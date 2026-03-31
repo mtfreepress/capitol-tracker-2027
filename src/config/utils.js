@@ -147,7 +147,7 @@ export async function fetchBillsWithAmendments() {
 
     // Reuse the in-flight promise so simultaneous callers share one network request
     if (!_billsFetchPromise) {
-      _billsFetchPromise = fetch('/capitol-tracker-2025/bills-with-amendments.txt')
+      _billsFetchPromise = fetch('/capitol-tracker-2027/bills-with-amendments.txt')
         .then(response => {
           if (!response.ok) throw new Error('Bills with amendments list not found');
           return response.text();
@@ -181,7 +181,7 @@ export async function fetchDocumentList(type, billId) {
     // use cached index
     if (!documentCache.getDocumentIndex()) {
       if (!_documentIndexPromise) {
-        _documentIndexPromise = fetch('/capitol-tracker-2025/document-index.json')
+        _documentIndexPromise = fetch('/capitol-tracker-2027/document-index.json')
           .then(response => {
             if (!response.ok) throw new Error('Document index not found');
             return response.json();

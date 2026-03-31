@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/generate-document-index.mjs && next dev",
     "prebuild": "find . -name \".DS_Store\" -type f -delete || true",
-    "build": "node scripts/generate-document-index.mjs && next build",
+    "build": "next build",
     "generate-docs": "node scripts/generate-document-index.mjs",
     "start": "next start",
     "lint": "next lint",

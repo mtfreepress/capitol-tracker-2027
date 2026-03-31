@@ -4,7 +4,7 @@ const fs = require('fs');
 const app = express();
 const port = 3000;
 
-const basePath = '/capitol-tracker-2025';
+const basePath = '/capitol-tracker-2027';
 const buildPath = path.join(__dirname, 'build');
 
 // Log requests

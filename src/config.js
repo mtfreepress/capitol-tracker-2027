@@ -3,7 +3,7 @@
 
 // TODO: Update this
 export const metaData = {
-    baseUrl: 'https://projects.montanafreepress.org/capitol-tracker-2025',
+    baseUrl: 'https://projects.montanafreepress.org/capitol-tracker-2027',
 }
 
 // TODO - update this link to a to a new one
@@ -20,8 +20,8 @@ export const footerMenus = [
                 url: 'https://montanafreepress.org/long-streets/',
             },
             {
-                label: '2025 Capitol Tracker',
-                url: 'https://montanafreepress.org/2025-capitol-tracker/',
+                label: '2027 Capitol Tracker',
+                url: 'https://montanafreepress.org/2027-capitol-tracker/',
             },
             {
                 label: 'Shared State',
@@ -64,7 +64,7 @@ export const footerMenus = [
             },
             {
                 label: 'Donate',
-                url: 'https://montanafreepress.org/donate?utm_source=website&utm_medium=capitoltracker&utm_campaign=2025-CapitolTracker-donate-footer',
+                url: 'https://montanafreepress.org/donate?utm_source=website&utm_medium=capitoltracker&utm_campaign=2027-CapitolTracker-donate-footer',
             }
         ]
     }

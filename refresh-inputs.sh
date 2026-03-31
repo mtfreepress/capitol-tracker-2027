@@ -2,7 +2,7 @@
 # Updates dynamic inputs by fetching pre-built data from legislative-interface
 # All data processing now happens in legislative-interface; this just downloads results.
 
-GITHUB_RAW_BASE="https://raw.githubusercontent.com/mtfreepress/legislative-interface/refs/heads/main"
+GITHUB_RAW_BASE="https://raw.githubusercontent.com/mtfreepress/legislative-interface-2027/refs/heads/main"
 
 # Helper to download a file with optional GitHub auth
 fetch_file() {

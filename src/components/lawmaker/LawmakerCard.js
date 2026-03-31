@@ -102,7 +102,7 @@ const lawmakerCardCss = css`
 
 `
 // TODO: Change this to projects.montanafreepress.org
-const BASE_URL = 'https://projects.montanafreepress.org/capitol-tracker-2025';
+const BASE_URL = 'https://projects.montanafreepress.org/capitol-tracker-2027';
 
 const LawmakerCard = ({ lawmaker, portrait, hideEmbed = false }) => {
   const {

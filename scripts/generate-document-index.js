@@ -69,7 +69,7 @@ documentTypes.forEach(type => {
 
                                 return {
                                     name: name,
-                                    url: `/capitol-tracker-2025/${type}/${billDir}/${encodeURIComponent(file)}`
+                                    url: `/capitol-tracker-2027/${type}/${billDir}/${encodeURIComponent(file)}`
                                 };
                             }
                         }
@@ -84,7 +84,7 @@ documentTypes.forEach(type => {
 
                         return {
                             name: name,
-                            url: `/capitol-tracker-2025/${type}/${billDir}/${encodeURIComponent(file)}`
+                            url: `/capitol-tracker-2027/${type}/${billDir}/${encodeURIComponent(file)}`
                         };
                     })
                     .sort((a, b) => a.name.localeCompare(b.name));

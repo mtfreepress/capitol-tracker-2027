@@ -4,7 +4,7 @@ This project is a Next.js-based static site by [Jacob Olness](https://github.com
 
 Montana Free Press is a 501(c)(3) nonprofit newsroom that aims to provide Montanans with in-depth, nonpartisan news coverage.
 
-A live version of the 2025 tracker can be found at [https://projects.montanafreepress.org/capitol-tracker-2025/](https://projects.montanafreepress.org/capitol-tracker-2025/)
+A live version of the 2027 tracker can be found at [https://projects.montanafreepress.org/capitol-tracker-2027/](https://projects.montanafreepress.org/capitol-tracker-2027/)
 
 ---
 
@@ -12,7 +12,7 @@ A live version of the 2025 tracker can be found at [https://projects.montanafree
 
 ### 1. Fork the Upstream Data Repository
 
-**Important:** You must first fork the [legislative-interface](https://github.com/mtfreepress/legislative-interface/) repository and update all data-fetching scripts to point to your fork.
+**Important:** You must first fork the [legislative-interface-2027](https://github.com/mtfreepress/legislative-interface-2027/) repository and update all data-fetching scripts to point to your fork.
 
 ### 2. Fork this repository and cleanup all old data in 
 [`inputs/`](inputs/)  
@@ -22,8 +22,8 @@ A live version of the 2025 tracker can be found at [https://projects.montanafree
 ### 3. Clone and Setup
 
 ```bash
-git clone https://github.com/mtfreepress/capitol-tracker-2025.git
-cd capitol-tracker-2025
+git clone https://github.com/mtfreepress/capitol-tracker-2027.git
+cd capitol-tracker-2027
 npm install
 ```
 

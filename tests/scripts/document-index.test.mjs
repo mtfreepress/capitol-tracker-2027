@@ -55,7 +55,7 @@ describe('document-index.json', () => {
 
     if (billIds.length > 0) {
       const firstDoc = amendments[billIds[0]][0]
-      expect(firstDoc.url).toMatch(/^\/capitol-tracker-2025\/amendments\//)
+      expect(firstDoc.url).toMatch(/^\/capitol-tracker-2027\/amendments\//)
     }
   })
 

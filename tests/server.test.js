@@ -8,7 +8,7 @@ import { join } from 'path'
 const require = createRequire(import.meta.url)
 const { app } = require('../server.cjs')
 
-const BASE_PATH = '/capitol-tracker-2025'
+const BASE_PATH = '/capitol-tracker-2027'
 const BUILD_DIR = join(process.cwd(), 'build')
 
 describe('Express static server', () => {

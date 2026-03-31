@@ -107,7 +107,7 @@ const progressStepStyle = css`
   }
 `
 
-const BASE_URL = 'https://projects.montanafreepress.org/capitol-tracker-2025';
+const BASE_URL = 'https://projects.montanafreepress.org/capitol-tracker-2027';
 
 const BillCard = ({ bill }) => {
     const {

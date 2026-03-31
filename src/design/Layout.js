@@ -56,6 +56,7 @@ const Layout = ({
     <div>
       <Head>
         <meta charSet="utf-8" />
+        <meta name="robots" content="noindex, nofollow" />
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="image" content={featureImage} />
@@ -63,7 +64,7 @@ const Layout = ({
         {/* OpenGraph / FB */}
         <meta property="og:url" content={pageUrl} />
         <meta property="og:locale" content="en_US" />
-        <meta property="og:site_name" content="2025 Capitol Tracker | Montana Free Press" />
+        <meta property="og:site_name" content="2027 Capitol Tracker | Montana Free Press" />
         <meta property="og:title" content={socialTitle || pageTitle } />
         <meta property="og:image" content={featureImage} />
         <meta property="og:image:width" content={pageFeatureImageWidth || "1920"} />
