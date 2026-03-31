@@ -3,7 +3,7 @@
 npm run build
 
 # Deploy HTML/JS/CSS only — PDFs and assets are deployed by legislative-interface
-aws s3 sync build s3://projects.montanafreepress.org/capitol-tracker-2025 \
+aws s3 sync build s3://projects.montanafreepress.org/capitol-tracker-2027 \
   --delete \
   --exact-timestamps \
   --exclude "bill-texts/*" \
@@ -13,4 +13,4 @@ aws s3 sync build s3://projects.montanafreepress.org/capitol-tracker-2025 \
   --exclude "veto-letters/*"
 
 # Invalidate CloudFront for site pages only
-aws cloudfront create-invalidation --distribution-id E1G7ISX2SZFY34 --paths "/capitol-tracker-2025/*"
+aws cloudfront create-invalidation --distribution-id E1G7ISX2SZFY34 --paths "/capitol-tracker-2027/*"
