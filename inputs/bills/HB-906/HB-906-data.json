@@ -1,0 +1,46 @@
+{
+    "key": "HB 906",
+    "identifierLong": "House Bill 906",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4310?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4310?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-906",
+    "lc": "LC4310",
+    "title": "Provide property tax rebates for principal residences",
+    "sponsor": "Terry Falk",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD10",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-906",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4310?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Terry Falk",
+    "primarySponsor": "Terry Falk",
+    "subjects": [
+        {
+            "subject": "Taxation--Property",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,41 @@
+{
+    "key": "HJ 31",
+    "identifierLong": "House Joint Resolution 31",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4327?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4327?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-31",
+    "lc": "LC4327",
+    "title": "Joint resolution honoring educational support professionals",
+    "sponsor": "Denise Joy",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD46",
+    "statusDate": "05/06/2025",
+    "lastAction": "(H) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4327?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Denise Joy",
+    "primarySponsor": "Denise Joy",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "General Joint Resolution",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,61 @@
+{
+    "key": "SB 192",
+    "identifierLong": "Senate Bill 192",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1649?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1649?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-192",
+    "lc": "LC1649",
+    "title": "Provide for digital advertising tax",
+    "sponsor": "Jeremy Trebas",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD10",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-192",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1649?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jeremy Trebas",
+    "primarySponsor": "Jeremy Trebas",
+    "subjects": [
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Communications  (see also: Information Technology)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Information Technology  (see also: Communications)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Sales",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

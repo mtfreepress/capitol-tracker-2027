@@ -1,0 +1,41 @@
+{
+    "key": "HJ 62",
+    "identifierLong": "House Joint Resolution 62",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1612?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1612?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-62",
+    "lc": "LC1612",
+    "title": "Study resolution on wildfire safety",
+    "sponsor": "Becky Edwards",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD61",
+    "statusDate": "05/06/2025",
+    "lastAction": "(H) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1612?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Becky Edwards",
+    "primarySponsor": "Becky Edwards",
+    "subjects": [
+        {
+            "subject": "Environmental Protection",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

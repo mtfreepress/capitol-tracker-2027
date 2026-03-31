@@ -1,0 +1,41 @@
+{
+    "key": "HB 330",
+    "identifierLong": "House Bill 330",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1302?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1302?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-330",
+    "lc": "LC1302",
+    "title": "Create auction or lottery licenses for antelope and swans",
+    "sponsor": "Jedediah Hinkle",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD67",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-330",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1302?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jedediah Hinkle",
+    "primarySponsor": "Jedediah Hinkle",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

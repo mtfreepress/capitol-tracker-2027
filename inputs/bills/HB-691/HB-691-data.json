@@ -1,0 +1,41 @@
+{
+    "key": "HB 691",
+    "identifierLong": "House Bill 691",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3434?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3434?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-691",
+    "lc": "LC3434",
+    "title": "Provide for legislative intent regarding the Montana criminal justice data warehouse",
+    "sponsor": "Bill Mercer",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD52",
+    "statusDate": "05/22/2025",
+    "lastAction": "(S) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3434?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Bill Mercer",
+    "primarySponsor": "Bill Mercer",
+    "subjects": [
+        {
+            "subject": "Criminal Procedure  (see also: Law Enforcement)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Information Technology  (see also: Communications)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,46 @@
+{
+    "key": "HB 592",
+    "identifierLong": "House Bill 592",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3348?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3348?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-592",
+    "lc": "LC3348",
+    "title": "Generally revise agency rulemaking under MAPA",
+    "sponsor": "Courtenay Sprunger",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD7",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-592",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3348?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Lyn Bennett",
+    "primarySponsor": "Courtenay Sprunger",
+    "subjects": [
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

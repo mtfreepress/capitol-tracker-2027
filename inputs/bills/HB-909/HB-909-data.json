@@ -1,0 +1,46 @@
+{
+    "key": "HB 909",
+    "identifierLong": "House Bill 909",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3812?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3812?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-909",
+    "lc": "LC3812",
+    "title": "Create a technology interim committee",
+    "sponsor": "Mary Caferro",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD81",
+    "statusDate": "04/05/2025",
+    "lastAction": "(H) Fiscal Note Printed",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-909",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3812?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Mary Caferro",
+    "primarySponsor": "Mary Caferro",
+    "subjects": [
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Information Technology  (see also: Communications)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

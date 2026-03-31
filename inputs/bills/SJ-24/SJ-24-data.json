@@ -1,0 +1,41 @@
+{
+    "key": "SJ 24",
+    "identifierLong": "Senate Joint Resolution 24",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4286?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4286?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sj-24",
+    "lc": "LC4286",
+    "title": "Joint resolution supporting the national popular vote initiative",
+    "sponsor": "Jonathan Windy Boy",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD16",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4286?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jonathan Windy Boy",
+    "primarySponsor": "Jonathan Windy Boy",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "General Joint Resolution",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

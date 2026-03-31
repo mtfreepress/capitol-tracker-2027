@@ -1,0 +1,36 @@
+{
+    "key": "HB 870",
+    "identifierLong": "House Bill 870",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1333?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1333?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-870",
+    "lc": "LC1333",
+    "title": "Revise laws related to surplus revenue",
+    "sponsor": "Jane Gillette",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD77",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1333?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jedediah Hinkle",
+    "primarySponsor": "Jane Gillette",
+    "subjects": [
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

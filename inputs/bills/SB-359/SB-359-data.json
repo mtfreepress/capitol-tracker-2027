@@ -1,0 +1,46 @@
+{
+    "key": "SB 359",
+    "identifierLong": "Senate Bill 359",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3221?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3221?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-359",
+    "lc": "LC3221",
+    "title": "Revise traffic laws related to distracted driving",
+    "sponsor": "Sara Novak",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD36",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-359",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3221?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Sara Novak",
+    "primarySponsor": "Sara Novak",
+    "subjects": [
+        {
+            "subject": "Safety  (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Transportation  (see also: Motor Vehicles; Taxation--Transportation)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Insurance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

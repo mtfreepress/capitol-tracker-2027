@@ -1,0 +1,41 @@
+{
+    "key": "HB 704",
+    "identifierLong": "House Bill 704",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4169?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4169?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-704",
+    "lc": "LC4169",
+    "title": "Generally revise ground water laws",
+    "sponsor": "Mike Vinton",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD40",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-704",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4169?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "John Fitzpatrick",
+    "primarySponsor": "Mike Vinton",
+    "subjects": [
+        {
+            "subject": "Water",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

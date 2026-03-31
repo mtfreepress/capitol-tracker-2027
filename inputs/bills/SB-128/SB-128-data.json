@@ -1,0 +1,46 @@
+{
+    "key": "SB 128",
+    "identifierLong": "Senate Bill 128",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0255?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0255?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-128",
+    "lc": "LC0255",
+    "title": "Revise county clerk and recorder election laws",
+    "sponsor": "Jeremy Trebas",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD10",
+    "statusDate": "05/23/2025",
+    "lastAction": "(H) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0255?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jeremy Trebas",
+    "primarySponsor": "Jeremy Trebas",
+    "subjects": [
+        {
+            "subject": "County Officers  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Local Government  (see also: City Subjects; County Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

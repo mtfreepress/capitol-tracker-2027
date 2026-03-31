@@ -1,0 +1,41 @@
+{
+    "key": "HB 731",
+    "identifierLong": "House Bill 731",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3648?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3648?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-731",
+    "lc": "LC3648",
+    "title": "Revise laws related to airports and light aircraft",
+    "sponsor": "Shane Klakken",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD37",
+    "statusDate": "05/22/2025",
+    "lastAction": "(S) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-731",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3648?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brad Barker",
+    "primarySponsor": "Shane Klakken",
+    "subjects": [
+        {
+            "subject": "Information Technology  (see also: Communications)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Transportation  (see also: Motor Vehicles; Taxation--Transportation)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,51 @@
+{
+    "key": "HB 10",
+    "identifierLong": "House Bill 10",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0715?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0715?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-10",
+    "lc": "LC0715",
+    "title": "Long-range information technology appropriations",
+    "sponsor": "John Fitzpatrick",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD76",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-10",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0715?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Office of Budget and Program Planning",
+    "primarySponsor": "John Fitzpatrick",
+    "subjects": [
+        {
+            "subject": "Information Technology  (see also: Communications)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Money Transfer",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Motor Vehicles (see also: Taxation--Trans; Traffic Regulations; Transportation)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

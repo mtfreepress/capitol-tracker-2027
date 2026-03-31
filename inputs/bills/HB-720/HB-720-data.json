@@ -1,0 +1,36 @@
+{
+    "key": "HB 720",
+    "identifierLong": "House Bill 720",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4311?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4311?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-720",
+    "lc": "LC4311",
+    "title": "Generally revising board of massage therapy member qualifications",
+    "sponsor": "Nelly Nicol",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD53",
+    "statusDate": "05/13/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4311?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jodee Etchart",
+    "primarySponsor": "Nelly Nicol",
+    "subjects": [
+        {
+            "subject": "Professions and Occupations  Generally",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

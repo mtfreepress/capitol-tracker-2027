@@ -1,0 +1,46 @@
+{
+    "key": "HB 898",
+    "identifierLong": "House Bill 898",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3626?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3626?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-898",
+    "lc": "LC3626",
+    "title": "Generally revise laws related to LLC operating agreements",
+    "sponsor": "Eric Tilleman",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD23",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-898",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3626?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brad Barker",
+    "primarySponsor": "Eric Tilleman",
+    "subjects": [
+        {
+            "subject": "Corporations/Partnerships/Associations",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Contracts  (see also: Public Contracts)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

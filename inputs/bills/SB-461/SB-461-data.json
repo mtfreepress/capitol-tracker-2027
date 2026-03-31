@@ -1,0 +1,36 @@
+{
+    "key": "SB 461",
+    "identifierLong": "Senate Bill 461",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4318?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4318?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-461",
+    "lc": "LC4318",
+    "title": "Generally revise administration of drug and substance laws",
+    "sponsor": "Sara Novak",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD36",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-461",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4318?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Sara Novak",
+    "primarySponsor": "Sara Novak",
+    "subjects": [
+        {
+            "subject": "Alcohol and Drugs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

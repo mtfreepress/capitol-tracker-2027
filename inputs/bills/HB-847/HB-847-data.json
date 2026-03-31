@@ -1,0 +1,36 @@
+{
+    "key": "HB 847",
+    "identifierLong": "House Bill 847",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3715?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3715?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-847",
+    "lc": "LC3715",
+    "title": "Provide funding for grizzly bear management",
+    "sponsor": "Scott Rosenzweig",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD57",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-847",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3715?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Scott Rosenzweig",
+    "primarySponsor": "Scott Rosenzweig",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

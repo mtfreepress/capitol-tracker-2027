@@ -1,0 +1,51 @@
+{
+    "key": "HB 56",
+    "identifierLong": "House Bill 56",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0205?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0205?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-56",
+    "lc": "LC0205",
+    "title": "Establish ambulance provider assessment fee program",
+    "sponsor": "Ed Buttrey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD21",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-56",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0205?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Economic Affairs Interim Committee",
+    "primarySponsor": "Ed Buttrey",
+    "subjects": [
+        {
+            "subject": "Emergency and Disaster Services",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

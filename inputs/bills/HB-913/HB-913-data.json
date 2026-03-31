@@ -1,0 +1,56 @@
+{
+    "key": "HB 913",
+    "identifierLong": "House Bill 913",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4220?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4220?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-913",
+    "lc": "LC4220",
+    "title": "Authorize transfers and other necessary measures to implement HB2 Section D",
+    "sponsor": "Fiona Nave",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD56",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-913",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4220?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Fiona Nave",
+    "primarySponsor": "Fiona Nave",
+    "subjects": [
+        {
+            "subject": "State Finance  (see also: Appropriations; Taxation Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Corrections",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Judges and Justices  (see also: Courts)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

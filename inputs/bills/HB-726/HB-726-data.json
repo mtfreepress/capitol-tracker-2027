@@ -1,0 +1,36 @@
+{
+    "key": "HB 726",
+    "identifierLong": "House Bill 726",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3077?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3077?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-726",
+    "lc": "LC3077",
+    "title": "Generally revise bail bonds laws",
+    "sponsor": "Nelly Nicol",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD53",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-726",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3077?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Nelly Nicol",
+    "primarySponsor": "Nelly Nicol",
+    "subjects": [
+        {
+            "subject": "Criminal Procedure  (see also: Law Enforcement)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

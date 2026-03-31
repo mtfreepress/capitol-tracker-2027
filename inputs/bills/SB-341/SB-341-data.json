@@ -1,0 +1,41 @@
+{
+    "key": "SB 341",
+    "identifierLong": "Senate Bill 341",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0622?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0622?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-341",
+    "lc": "LC0622",
+    "title": "Revise laws related to recreational vehicle sales",
+    "sponsor": "Barry Usher",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD19",
+    "statusDate": "04/18/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0622?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Barry Usher",
+    "primarySponsor": "Barry Usher",
+    "subjects": [
+        {
+            "subject": "Motor Vehicles (see also: Taxation--Trans; Traffic Regulations; Transportation)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Transportation  (see also: Motor Vehicles; Taxation--Transportation)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

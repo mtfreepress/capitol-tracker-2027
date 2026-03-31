@@ -1,0 +1,46 @@
+{
+    "key": "HB 772",
+    "identifierLong": "House Bill 772",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2374?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2374?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-772",
+    "lc": "LC2374",
+    "title": "Revise writ of mandamus laws",
+    "sponsor": "Greg Overstreet",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD88",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2374?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steve Fitzpatrick",
+    "primarySponsor": "Greg Overstreet",
+    "subjects": [
+        {
+            "subject": "Courts  (see also: Judges and Justices; Juries and Jurors)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Judges and Justices  (see also: Courts)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Civil Procedure",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

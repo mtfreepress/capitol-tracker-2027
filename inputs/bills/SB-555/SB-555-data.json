@@ -1,0 +1,41 @@
+{
+    "key": "SB 555",
+    "identifierLong": "Senate Bill 555",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2686?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2686?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-555",
+    "lc": "LC2686",
+    "title": "Generally revise gambling laws",
+    "sponsor": "Vince Ricci",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD27",
+    "statusDate": "05/16/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-555",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2686?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Gayle  Lammers",
+    "primarySponsor": "Vince Ricci",
+    "subjects": [
+        {
+            "subject": "Gambling",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

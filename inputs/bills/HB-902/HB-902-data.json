@@ -1,0 +1,46 @@
+{
+    "key": "HB 902",
+    "identifierLong": "House Bill 902",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1226?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1226?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-902",
+    "lc": "LC1226",
+    "title": "Generally revise Montana SNAP program laws",
+    "sponsor": "Sherry Essmann",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD49",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-902",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1226?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Sherry Essmann",
+    "primarySponsor": "Sherry Essmann",
+    "subjects": [
+        {
+            "subject": "Social Services",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

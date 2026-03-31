@@ -1,0 +1,72 @@
+{
+    "key": "HB 841",
+    "identifierLong": "House Bill 841",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3590?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3590?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-841",
+    "lc": "LC3590",
+    "title": "Constitutional amendment to use sales tax revenue for education",
+    "sponsor": "Brad Barker",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD55",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-841",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3590?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brad Barker",
+    "primarySponsor": "Brad Barker",
+    "subjects": [
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Colleges  (see also: University System)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Constitutional Amendment Proposals",
+            "fiscalCode": "",
+            "voteReq": "TWO_THIRDS_LEGISLATURE"
+        },
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Sales",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "School Finance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Property",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "University System (see also:  Colleges)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "TWO_THIRDS_LEGISLATURE",
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

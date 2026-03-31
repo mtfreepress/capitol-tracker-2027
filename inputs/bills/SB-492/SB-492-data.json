@@ -1,0 +1,41 @@
+{
+    "key": "SB 492",
+    "identifierLong": "Senate Bill 492",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1032?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1032?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-492",
+    "lc": "LC1032",
+    "title": "Generally revise business disclosure statement requirements for elected officials and department directors",
+    "sponsor": "Greg Hertz",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD7",
+    "statusDate": "05/16/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1032?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Greg Hertz",
+    "primarySponsor": "Greg Hertz",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

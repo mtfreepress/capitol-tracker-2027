@@ -1,0 +1,36 @@
+{
+    "key": "HB 443",
+    "identifierLong": "House Bill 443",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2006?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2006?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-443",
+    "lc": "LC2006",
+    "title": "Repeal county licensing of transient retail merchants",
+    "sponsor": "Braxton Mitchell",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD5",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2006?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Braxton Mitchell",
+    "primarySponsor": "Braxton Mitchell",
+    "subjects": [
+        {
+            "subject": "Local Government  (see also: City Subjects; County Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

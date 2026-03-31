@@ -1,0 +1,46 @@
+{
+    "key": "HB 393",
+    "identifierLong": "House Bill 393",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3582?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3582?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-393",
+    "lc": "LC3582",
+    "title": "Require towns to record meetings in audio format",
+    "sponsor": "Brad Barker",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD55",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-393",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3582?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brad Barker",
+    "primarySponsor": "Brad Barker",
+    "subjects": [
+        {
+            "subject": "Cities and Towns  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Counties  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Local Government  (see also: City Subjects; County Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

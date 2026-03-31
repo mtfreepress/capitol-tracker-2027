@@ -1,0 +1,41 @@
+{
+    "key": "SB 422",
+    "identifierLong": "Senate Bill 422",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1934?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1934?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-422",
+    "lc": "LC1934",
+    "title": "Generally revise laws relating to insurance coverage relating to cancer",
+    "sponsor": "Ellie Boldman",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD47",
+    "statusDate": "07/14/2025",
+    "lastAction": "(S) Veto Override Failed in Legislature",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-422",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": "/bills/veto-letter/sb-422",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1934?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Ellie Boldman",
+    "primarySponsor": "Ellie Boldman",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Insurance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

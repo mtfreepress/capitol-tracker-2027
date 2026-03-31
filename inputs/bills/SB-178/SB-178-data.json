@@ -1,0 +1,41 @@
+{
+    "key": "SB 178",
+    "identifierLong": "Senate Bill 178",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0431?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0431?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-178",
+    "lc": "LC0431",
+    "title": "Provide for temporary lease of water rights",
+    "sponsor": "Sue Vinton",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD20",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-178",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0431?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Barry Usher",
+    "primarySponsor": "Sue Vinton",
+    "subjects": [
+        {
+            "subject": "Water",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,56 @@
+{
+    "key": "HB 893",
+    "identifierLong": "House Bill 893",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4442?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4442?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-893",
+    "lc": "LC4442",
+    "title": "Revise lottery state finance laws related to property tax relief",
+    "sponsor": "Katie Zolnikov",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD44",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-893",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4442?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Matt Regier",
+    "primarySponsor": "Katie Zolnikov",
+    "subjects": [
+        {
+            "subject": "State Finance  (see also: Appropriations; Taxation Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Property",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

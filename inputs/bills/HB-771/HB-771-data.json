@@ -1,0 +1,41 @@
+{
+    "key": "HB 771",
+    "identifierLong": "House Bill 771",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2874?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2874?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-771",
+    "lc": "LC2874",
+    "title": "Revise university system laws to remove barriers to freshmen living off campus",
+    "sponsor": "Jodee Etchart",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD51",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": "/bills/legal-note/hb-771",
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2874?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jodee Etchart",
+    "primarySponsor": "Jodee Etchart",
+    "subjects": [
+        {
+            "subject": "Colleges  (see also: University System)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "University System (see also:  Colleges)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

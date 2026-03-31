@@ -1,0 +1,41 @@
+{
+    "key": "SB 529",
+    "identifierLong": "Senate Bill 529",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2334?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2334?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-529",
+    "lc": "LC2334",
+    "title": "Revise campaign finance laws to limit certain tax-exempt organization contributions",
+    "sponsor": "Josh Kassmier",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD13",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2334?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steve Fitzpatrick",
+    "primarySponsor": "Josh Kassmier",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Ballot Issues  (see also: Elections)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

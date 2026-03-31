@@ -1,0 +1,41 @@
+{
+    "key": "SB 40",
+    "identifierLong": "Senate Bill 40",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0614?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0614?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-40",
+    "lc": "LC0614",
+    "title": "Revise supreme court public records laws by opening deliberations and files to the public",
+    "sponsor": "Greg Hertz",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD7",
+    "statusDate": "06/27/2025",
+    "lastAction": "(S) Veto Override Failed in Legislature",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-40",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": "/bills/veto-letter/sb-40",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0614?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Senate Select Committee on Judicial Oversight and Reform",
+    "primarySponsor": "Greg Hertz",
+    "subjects": [
+        {
+            "subject": "Courts  (see also: Judges and Justices; Juries and Jurors)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Judges and Justices  (see also: Courts)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,41 @@
+{
+    "key": "HB 626",
+    "identifierLong": "House Bill 626",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3024?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3024?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-626",
+    "lc": "LC3024",
+    "title": "Generally revise DUI laws",
+    "sponsor": "Bill Mercer",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD52",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3024?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steve Fitzpatrick",
+    "primarySponsor": "Bill Mercer",
+    "subjects": [
+        {
+            "subject": "Alcohol and Drugs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

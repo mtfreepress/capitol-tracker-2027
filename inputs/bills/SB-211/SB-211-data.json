@@ -1,0 +1,41 @@
+{
+    "key": "SB 211",
+    "identifierLong": "Senate Bill 211",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1412?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1412?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-211",
+    "lc": "LC1412",
+    "title": "Revise emergency use of epinephrine in school setting to include nasal spray",
+    "sponsor": "Cora Neumann",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD30",
+    "statusDate": "04/17/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1412?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Eric Matthews",
+    "primarySponsor": "Cora Neumann",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

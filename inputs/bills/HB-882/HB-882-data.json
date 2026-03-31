@@ -1,0 +1,41 @@
+{
+    "key": "HB 882",
+    "identifierLong": "House Bill 882",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1356?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1356?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-882",
+    "lc": "LC1356",
+    "title": "Generally revise alcohol laws",
+    "sponsor": "Ed Buttrey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD21",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-882",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1356?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Ed Buttrey",
+    "primarySponsor": "Ed Buttrey",
+    "subjects": [
+        {
+            "subject": "Alcohol and Drugs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

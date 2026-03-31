@@ -1,0 +1,51 @@
+{
+    "key": "HB 4",
+    "identifierLong": "House Bill 4",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0709?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0709?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-4",
+    "lc": "LC0709",
+    "title": "Appropriations by budget amendment",
+    "sponsor": "Llew Jones",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD18",
+    "statusDate": "06/20/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-4",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0709?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Office of Budget and Program Planning",
+    "primarySponsor": "Llew Jones",
+    "subjects": [
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriation Process",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Federal Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "State Finance  (see also: Appropriations; Taxation Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

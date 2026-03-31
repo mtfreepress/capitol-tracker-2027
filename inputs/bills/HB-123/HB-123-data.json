@@ -1,0 +1,36 @@
+{
+    "key": "HB 123",
+    "identifierLong": "House Bill 123",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0884?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0884?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-123",
+    "lc": "LC0884",
+    "title": "Revise alcohol laws relating to self-service",
+    "sponsor": "Katie Zolnikov",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD44",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-123",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0884?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Katie Zolnikov",
+    "primarySponsor": "Katie Zolnikov",
+    "subjects": [
+        {
+            "subject": "Alcohol and Drugs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

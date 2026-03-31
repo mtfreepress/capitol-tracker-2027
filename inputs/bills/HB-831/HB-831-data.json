@@ -1,0 +1,56 @@
+{
+    "key": "HB 831",
+    "identifierLong": "House Bill 831",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2505?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2505?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-831",
+    "lc": "LC2505",
+    "title": "Increase elderly homeowner and renter income tax credit",
+    "sponsor": "George Nikolakakos",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD22",
+    "statusDate": "07/23/2025",
+    "lastAction": "(H) Veto Override Failed in Legislature",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-831",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": "/bills/veto-letter/hb-831",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2505?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "George Nikolakakos",
+    "primarySponsor": "George Nikolakakos",
+    "subjects": [
+        {
+            "subject": "Housing",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Individual Income",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Property",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

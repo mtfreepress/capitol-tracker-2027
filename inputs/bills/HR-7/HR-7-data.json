@@ -1,0 +1,41 @@
+{
+    "key": "HR 7",
+    "identifierLong": "House Resolution 7",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4273?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4273?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hr-7",
+    "lc": "LC4273",
+    "title": "House resolution for legislators to offset appropriations in introduced bills by identifying the programs from which funds are to be reallocated in the same bill",
+    "sponsor": "Nelly Nicol",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD53",
+    "statusDate": "05/22/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4273?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Nelly Nicol",
+    "primarySponsor": "Nelly Nicol",
+    "subjects": [
+        {
+            "subject": "Public Officers and Employees",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

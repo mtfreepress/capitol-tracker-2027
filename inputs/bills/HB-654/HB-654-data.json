@@ -1,0 +1,46 @@
+{
+    "key": "HB 654",
+    "identifierLong": "House Bill 654",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1610?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1610?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-654",
+    "lc": "LC1610",
+    "title": "Increase access to early literacy targeted intervention programs",
+    "sponsor": "Becky Edwards",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD61",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-654",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1610?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Becky Edwards",
+    "primarySponsor": "Becky Edwards",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "School Finance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

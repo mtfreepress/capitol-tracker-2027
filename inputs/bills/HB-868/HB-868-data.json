@@ -1,0 +1,51 @@
+{
+    "key": "HB 868",
+    "identifierLong": "House Bill 868",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3705?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3705?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-868",
+    "lc": "LC3705",
+    "title": "Revise taxation of net long-term capital gains",
+    "sponsor": "Scott Rosenzweig",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD57",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-868",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3705?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Scott Rosenzweig",
+    "primarySponsor": "Scott Rosenzweig",
+    "subjects": [
+        {
+            "subject": "Military Affairs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Individual Income",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,46 @@
+{
+    "key": "SB 419",
+    "identifierLong": "Senate Bill 419",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3331?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3331?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-419",
+    "lc": "LC3331",
+    "title": "Revising pension laws related to service credit for legislative members",
+    "sponsor": "Ellie Boldman",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD47",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-419",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3331?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Ellie Boldman",
+    "primarySponsor": "Ellie Boldman",
+    "subjects": [
+        {
+            "subject": "Public Officers and Employees",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Retirement (see also: Senior Citizens)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

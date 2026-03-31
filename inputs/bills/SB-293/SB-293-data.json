@@ -1,0 +1,51 @@
+{
+    "key": "SB 293",
+    "identifierLong": "Senate Bill 293",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0671?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0671?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-293",
+    "lc": "LC0671",
+    "title": "Revising claimants' ability to receive insurance information",
+    "sponsor": "Andrea Olsen",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD48",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0671?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Andrea Olsen",
+    "primarySponsor": "Andrea Olsen",
+    "subjects": [
+        {
+            "subject": "Insurance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Liability  (see also: Remedies; Torts)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Remedies  (see also: Liability; Torts)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Torts  (see also: Remedies;  Liabilities)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

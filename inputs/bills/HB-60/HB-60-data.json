@@ -1,0 +1,36 @@
+{
+    "key": "HB 60",
+    "identifierLong": "House Bill 60",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0102?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0102?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-60",
+    "lc": "LC0102",
+    "title": "Generally revise state auditor laws",
+    "sponsor": "Ed Buttrey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD21",
+    "statusDate": "02/28/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-60",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0102?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "State Auditor",
+    "primarySponsor": "Ed Buttrey",
+    "subjects": [
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

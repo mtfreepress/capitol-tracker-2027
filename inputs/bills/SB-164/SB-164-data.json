@@ -1,0 +1,41 @@
+{
+    "key": "SB 164",
+    "identifierLong": "Senate Bill 164",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0608?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0608?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-164",
+    "lc": "LC0608",
+    "title": "Revise offense of endangering the welfare of children",
+    "sponsor": "John Fuller",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD4",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0608?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "John Fuller",
+    "primarySponsor": "John Fuller",
+    "subjects": [
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Minors  (see also: Family Law)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

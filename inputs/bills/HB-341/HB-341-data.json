@@ -1,0 +1,46 @@
+{
+    "key": "HB 341",
+    "identifierLong": "House Bill 341",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0418?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0418?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-341",
+    "lc": "LC0418",
+    "title": "Revise laws relating to brain injuries",
+    "sponsor": "Ed Buttrey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD21",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-341",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0418?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Wendy McKamey",
+    "primarySponsor": "Ed Buttrey",
+    "subjects": [
+        {
+            "subject": "Insurance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

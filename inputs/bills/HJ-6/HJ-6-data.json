@@ -1,0 +1,46 @@
+{
+    "key": "HJ 6",
+    "identifierLong": "House Joint Resolution 6",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1645?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1645?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-6",
+    "lc": "LC1645",
+    "title": "Joint resolution recognizing the 250th birthday of the United States of America",
+    "sponsor": "Caleb Hinkle",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD68",
+    "statusDate": "05/01/2025",
+    "lastAction": "(H) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1645?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Caleb Hinkle",
+    "primarySponsor": "Caleb Hinkle",
+    "subjects": [
+        {
+            "subject": "Federal Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "General Joint Resolution",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

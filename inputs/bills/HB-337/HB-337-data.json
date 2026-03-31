@@ -1,0 +1,46 @@
+{
+    "key": "HB 337",
+    "identifierLong": "House Bill 337",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1716?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1716?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-337",
+    "lc": "LC1716",
+    "title": "Revise income tax laws to lower income taxes",
+    "sponsor": "Brandon Ler",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD33",
+    "statusDate": "04/28/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-337",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1716?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brandon Ler",
+    "primarySponsor": "Brandon Ler",
+    "subjects": [
+        {
+            "subject": "Taxation--Individual Income",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

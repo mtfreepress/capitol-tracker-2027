@@ -1,0 +1,36 @@
+{
+    "key": "SR 77",
+    "identifierLong": "Senate Resolution 77",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4448?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4448?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sr-77",
+    "lc": "LC4448",
+    "title": "Confirm governor's appointee for director of the department of environmental quality",
+    "sponsor": "Wylie Galt",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD39",
+    "statusDate": "04/16/2025",
+    "lastAction": "(S) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4448?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Matt Regier",
+    "primarySponsor": "Wylie Galt",
+    "subjects": [
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,46 @@
+{
+    "key": "HB 33",
+    "identifierLong": "House Bill 33",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0507?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0507?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-33",
+    "lc": "LC0507",
+    "title": "Revise law related to petitions to initiate agency rulemaking",
+    "sponsor": "Neil Duram",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD1",
+    "statusDate": "05/22/2025",
+    "lastAction": "(S) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-33",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0507?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Fish, Wildlife, and Parks",
+    "primarySponsor": "Neil Duram",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Administrative Rules; Revision or Repeal",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

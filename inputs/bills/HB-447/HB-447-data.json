@@ -1,0 +1,46 @@
+{
+    "key": "HB 447",
+    "identifierLong": "House Bill 447",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4181?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4181?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-447",
+    "lc": "LC4181",
+    "title": "Enact the Respiratory Care Interstate Compact",
+    "sponsor": "Ed Buttrey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD21",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-447",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4181?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Ed Buttrey",
+    "primarySponsor": "Ed Buttrey",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Professions and Occupations O-Z",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

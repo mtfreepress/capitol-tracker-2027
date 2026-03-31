@@ -1,0 +1,36 @@
+{
+    "key": "SB 411",
+    "identifierLong": "Senate Bill 411",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0402?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0402?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-411",
+    "lc": "LC0402",
+    "title": "Allow recordings to be treated as wills",
+    "sponsor": "Daniel Zolnikov",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD22",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-411",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0402?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Daniel Zolnikov",
+    "primarySponsor": "Daniel Zolnikov",
+    "subjects": [
+        {
+            "subject": "Estates and Trusts",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

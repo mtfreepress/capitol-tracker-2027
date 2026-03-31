@@ -1,0 +1,51 @@
+{
+    "key": "SB 262",
+    "identifierLong": "Senate Bill 262",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0587?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0587?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-262",
+    "lc": "LC0587",
+    "title": "Exempt subdivision, water/sewer plans from environmental review",
+    "sponsor": "Forrest Mandeville",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD28",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-262",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0587?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Forrest Mandeville",
+    "primarySponsor": "Forrest Mandeville",
+    "subjects": [
+        {
+            "subject": "Environmental Protection",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Water",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Local Government  (see also: City Subjects; County Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

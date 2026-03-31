@@ -1,0 +1,41 @@
+{
+    "key": "HB 493",
+    "identifierLong": "House Bill 493",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1791?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1791?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-493",
+    "lc": "LC1791",
+    "title": "Establish the crime of possession of stolen firearm or ammunition",
+    "sponsor": "Steven Kelly",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD9",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-493",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1791?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Denise Baum",
+    "primarySponsor": "Steven Kelly",
+    "subjects": [
+        {
+            "subject": "Guns and Weapons",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

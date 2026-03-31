@@ -1,0 +1,41 @@
+{
+    "key": "HB 947",
+    "identifierLong": "House Bill 947",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2363?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2363?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-947",
+    "lc": "LC2363",
+    "title": "Revise insurance laws relating to continuous glucose monitors and supplies",
+    "sponsor": "Fiona Nave",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD56",
+    "statusDate": "05/22/2025",
+    "lastAction": "(S) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-947",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2363?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steve Fitzpatrick",
+    "primarySponsor": "Fiona Nave",
+    "subjects": [
+        {
+            "subject": "Insurance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

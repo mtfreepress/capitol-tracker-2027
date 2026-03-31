@@ -1,0 +1,36 @@
+{
+    "key": "SB 148",
+    "identifierLong": "Senate Bill 148",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1994?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1994?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-148",
+    "lc": "LC1994",
+    "title": "Allow landowners to designate licenses to persons with disabilities",
+    "sponsor": "Denley Loge",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD45",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-148",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1994?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Denley Loge",
+    "primarySponsor": "Denley Loge",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

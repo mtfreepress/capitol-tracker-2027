@@ -1,0 +1,41 @@
+{
+    "key": "HB 514",
+    "identifierLong": "House Bill 514",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3972?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3972?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-514",
+    "lc": "LC3972",
+    "title": "Criminalize use of real and digitally fabricated sexually explicit images",
+    "sponsor": "Jill Cohenour",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD83",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-514",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3972?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jill Cohenour",
+    "primarySponsor": "Jill Cohenour",
+    "subjects": [
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Information Technology  (see also: Communications)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

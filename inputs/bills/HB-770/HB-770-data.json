@@ -1,0 +1,36 @@
+{
+    "key": "HB 770",
+    "identifierLong": "House Bill 770",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2880?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2880?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-770",
+    "lc": "LC2880",
+    "title": "Revise candidate campaign finance reporting laws",
+    "sponsor": "Jodee Etchart",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD51",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2880?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jodee Etchart",
+    "primarySponsor": "Jodee Etchart",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,56 @@
+{
+    "key": "SB 321",
+    "identifierLong": "Senate Bill 321",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0462?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0462?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-321",
+    "lc": "LC0462",
+    "title": "Provide tax credits for children and child care",
+    "sponsor": "Josh Kassmier",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD13",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-321",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0462?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Josh Kassmier",
+    "primarySponsor": "Josh Kassmier",
+    "subjects": [
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Minors  (see also: Family Law)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Individual Income",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Corporations",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

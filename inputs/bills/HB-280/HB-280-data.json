@@ -1,0 +1,36 @@
+{
+    "key": "HB 280",
+    "identifierLong": "House Bill 280",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1646?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1646?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-280",
+    "lc": "LC1646",
+    "title": "Repeal interagency coordinating council for state prevention programs",
+    "sponsor": "Lyn Bennett",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD4",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-280",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1646?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Lyn Bennett",
+    "primarySponsor": "Lyn Bennett",
+    "subjects": [
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

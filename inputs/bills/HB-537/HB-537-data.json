@@ -1,0 +1,51 @@
+{
+    "key": "HB 537",
+    "identifierLong": "House Bill 537",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2021?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2021?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-537",
+    "lc": "LC2021",
+    "title": "Provide for a birth day tax credit for the birth of a child",
+    "sponsor": "Lukas Schubert",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD8",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-537",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2021?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Lukas Schubert",
+    "primarySponsor": "Lukas Schubert",
+    "subjects": [
+        {
+            "subject": "Taxation--Individual Income",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Minors  (see also: Family Law)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

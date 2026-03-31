@@ -1,0 +1,36 @@
+{
+    "key": "HB 602",
+    "identifierLong": "House Bill 602",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2027?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2027?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-602",
+    "lc": "LC2027",
+    "title": "Require school district personnel to inform board of trustees of reductions in force",
+    "sponsor": "Greg Overstreet",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD88",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2027?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Greg Overstreet",
+    "primarySponsor": "Greg Overstreet",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

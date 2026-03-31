@@ -1,0 +1,46 @@
+{
+    "key": "HB 897",
+    "identifierLong": "House Bill 897",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3993?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3993?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-897",
+    "lc": "LC3993",
+    "title": "Generally revise laws related to shed hunting on wildlife management areas",
+    "sponsor": "Jill Cohenour",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD83",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-897",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3993?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jill Cohenour",
+    "primarySponsor": "Jill Cohenour",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

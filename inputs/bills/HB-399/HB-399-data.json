@@ -1,0 +1,41 @@
+{
+    "key": "HB 399",
+    "identifierLong": "House Bill 399",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1957?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1957?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-399",
+    "lc": "LC1957",
+    "title": "Revise prior authorization laws",
+    "sponsor": "Jonathan Karlen",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD98",
+    "statusDate": "04/17/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-399",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1957?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jonathan Karlen",
+    "primarySponsor": "Jonathan Karlen",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Insurance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

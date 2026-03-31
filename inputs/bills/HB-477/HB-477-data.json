@@ -1,0 +1,46 @@
+{
+    "key": "HB 477",
+    "identifierLong": "House Bill 477",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1971?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1971?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-477",
+    "lc": "LC1971",
+    "title": "Phase out polystyrene single use food containers (with exceptions)",
+    "sponsor": "Marilyn Marler",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD94",
+    "statusDate": "05/01/2025",
+    "lastAction": "(H) Vetoed by Governor",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-477",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": "/bills/veto-letter/hb-477",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1971?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Marilyn Marler",
+    "primarySponsor": "Marilyn Marler",
+    "subjects": [
+        {
+            "subject": "Health (see also: Health Care Services; Safety)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Environmental Protection",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

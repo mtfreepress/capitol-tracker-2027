@@ -1,0 +1,36 @@
+{
+    "key": "SB 423",
+    "identifierLong": "Senate Bill 423",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1941?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1941?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-423",
+    "lc": "LC1941",
+    "title": "Generally revise the route of the Lewis and Clark Highway",
+    "sponsor": "Ellie Boldman",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD47",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-423",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1941?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Ellie Boldman",
+    "primarySponsor": "Ellie Boldman",
+    "subjects": [
+        {
+            "subject": "Transportation  (see also: Motor Vehicles; Taxation--Transportation)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,41 @@
+{
+    "key": "HB 242",
+    "identifierLong": "House Bill 242",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2203?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2203?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-242",
+    "lc": "LC2203",
+    "title": "Revise fines related to aquatic invasive species",
+    "sponsor": "Tom Millett",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD2",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-242",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2203?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Tom Millett",
+    "primarySponsor": "Tom Millett",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,36 @@
+{
+    "key": "HB 402",
+    "identifierLong": "House Bill 402",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4322?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4322?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-402",
+    "lc": "LC4322",
+    "title": "Move the cowboy hall of fame and western heritage center to Wolf Point, Montana",
+    "sponsor": "Frank Smith",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD31",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-402",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4322?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Frank Smith",
+    "primarySponsor": "Frank Smith",
+    "subjects": [
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

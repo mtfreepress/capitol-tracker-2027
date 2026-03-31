@@ -1,0 +1,41 @@
+{
+    "key": "SB 375",
+    "identifierLong": "Senate Bill 375",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0682?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0682?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-375",
+    "lc": "LC0682",
+    "title": "Prohibit sale of edible products that contain hemp",
+    "sponsor": "Mark Noland",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD6",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0682?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Mark Noland",
+    "primarySponsor": "Mark Noland",
+    "subjects": [
+        {
+            "subject": "Alcohol and Drugs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Consumer Protection",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

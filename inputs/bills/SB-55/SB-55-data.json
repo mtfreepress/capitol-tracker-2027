@@ -1,0 +1,36 @@
+{
+    "key": "SB 55",
+    "identifierLong": "Senate Bill 55",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0551?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0551?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-55",
+    "lc": "LC0551",
+    "title": "Provide for legislative intent regarding streamflow information",
+    "sponsor": "Willis Curdy",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD49",
+    "statusDate": "04/03/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0551?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Water Policy Interim Committee",
+    "primarySponsor": "Willis Curdy",
+    "subjects": [
+        {
+            "subject": "Water",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

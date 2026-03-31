@@ -1,0 +1,46 @@
+{
+    "key": "HB 504",
+    "identifierLong": "House Bill 504",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2854?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2854?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-504",
+    "lc": "LC2854",
+    "title": "Expand livestock loss eligibility to include domestic bison",
+    "sponsor": "Eric Tilleman",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD23",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-504",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2854?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Eric Tilleman",
+    "primarySponsor": "Eric Tilleman",
+    "subjects": [
+        {
+            "subject": "Agriculture  (see also: Livestock; Taxation--Agriculture/Livestock)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Livestock (see also: Agriculture; Taxation--Agriculture/Livestock)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

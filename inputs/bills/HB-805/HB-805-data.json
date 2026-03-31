@@ -1,0 +1,36 @@
+{
+    "key": "HB 805",
+    "identifierLong": "House Bill 805",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3090?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3090?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-805",
+    "lc": "LC3090",
+    "title": "Generally revise workers' compensation laws",
+    "sponsor": "Nelly Nicol",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD53",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-805",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3090?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Nelly Nicol",
+    "primarySponsor": "Nelly Nicol",
+    "subjects": [
+        {
+            "subject": "Workers' Compensation  (see also: Labor and Employment)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

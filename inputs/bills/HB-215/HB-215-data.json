@@ -1,0 +1,36 @@
+{
+    "key": "HB 215",
+    "identifierLong": "House Bill 215",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1642?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1642?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-215",
+    "lc": "LC1642",
+    "title": "Revise laws on state appointments and vacancies of executive boards and commissions",
+    "sponsor": "Caleb Hinkle",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD68",
+    "statusDate": "04/07/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1642?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Caleb Hinkle",
+    "primarySponsor": "Caleb Hinkle",
+    "subjects": [
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

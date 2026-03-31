@@ -1,0 +1,36 @@
+{
+    "key": "SB 61",
+    "identifierLong": "Senate Bill 61",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0552?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0552?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-61",
+    "lc": "LC0552",
+    "title": "Revise laws related to considerations for measuring of streamflow",
+    "sponsor": "Bruce \"Butch\" Gillespie",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD9",
+    "statusDate": "02/27/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0552?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Water Policy Interim Committee",
+    "primarySponsor": "Bruce \"Butch\" Gillespie",
+    "subjects": [
+        {
+            "subject": "Water",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

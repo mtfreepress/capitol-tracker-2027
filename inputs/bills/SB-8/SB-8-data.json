@@ -1,0 +1,41 @@
+{
+    "key": "SB 8",
+    "identifierLong": "Senate Bill 8",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0231?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0231?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-8",
+    "lc": "LC0231",
+    "title": "Allowing online voter registration",
+    "sponsor": "Wendy McKamey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD12",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-8",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0231?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "State Administration and Veterans' Affairs Interim Committee",
+    "primarySponsor": "Wendy McKamey",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,51 @@
+{
+    "key": "HB 394",
+    "identifierLong": "House Bill 394",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2263?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2263?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-394",
+    "lc": "LC2263",
+    "title": "Revise local government public notice and resolution requirements",
+    "sponsor": "Larry Brewster",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD43",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2263?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Larry Brewster",
+    "primarySponsor": "Larry Brewster",
+    "subjects": [
+        {
+            "subject": "Local Government  (see also: City Subjects; County Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Cities and Towns  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "City Officers  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Counties  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,46 @@
+{
+    "key": "HJ 25",
+    "identifierLong": "House Joint Resolution 25",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2903?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2903?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-25",
+    "lc": "LC2903",
+    "title": "Joint house resolution calling for the repeal of the 17th Amendment",
+    "sponsor": "Tom Millett",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD2",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2903?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Tom Millett",
+    "primarySponsor": "Tom Millett",
+    "subjects": [
+        {
+            "subject": "Federal Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Public Officers and Employees",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

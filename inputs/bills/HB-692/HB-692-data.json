@@ -1,0 +1,36 @@
+{
+    "key": "HB 692",
+    "identifierLong": "House Bill 692",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3429?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3429?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-692",
+    "lc": "LC3429",
+    "title": "Generally revise the SMART Act",
+    "sponsor": "Bill Mercer",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD52",
+    "statusDate": "05/16/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-692",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3429?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Bill Mercer",
+    "primarySponsor": "Bill Mercer",
+    "subjects": [
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

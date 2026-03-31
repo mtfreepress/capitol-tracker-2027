@@ -1,0 +1,41 @@
+{
+    "key": "HB 457",
+    "identifierLong": "House Bill 457",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2106?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2106?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-457",
+    "lc": "LC2106",
+    "title": "Revise best beginnings eligibility",
+    "sponsor": "Jonathan Karlen",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD98",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-457",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2106?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jonathan Karlen",
+    "primarySponsor": "Jonathan Karlen",
+    "subjects": [
+        {
+            "subject": "Minors  (see also: Family Law)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

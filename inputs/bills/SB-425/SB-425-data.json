@@ -1,0 +1,36 @@
+{
+    "key": "SB 425",
+    "identifierLong": "Senate Bill 425",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1938?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1938?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-425",
+    "lc": "LC1938",
+    "title": "Prohibit incarceration of certain inmates out of state",
+    "sponsor": "Ellie Boldman",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD47",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-425",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1938?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Ellie Boldman",
+    "primarySponsor": "Ellie Boldman",
+    "subjects": [
+        {
+            "subject": "Corrections",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,41 @@
+{
+    "key": "HB 811",
+    "identifierLong": "House Bill 811",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2787?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2787?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-811",
+    "lc": "LC2787",
+    "title": "Increase the generating capacity for customer-generated electricity",
+    "sponsor": "Jamie Isaly",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD58",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2787?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jamie Isaly",
+    "primarySponsor": "Jamie Isaly",
+    "subjects": [
+        {
+            "subject": "Energy",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Utilities",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

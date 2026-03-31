@@ -1,0 +1,36 @@
+{
+    "key": "HB 446",
+    "identifierLong": "House Bill 446",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1270?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1270?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-446",
+    "lc": "LC1270",
+    "title": "Revise indecent exposure laws",
+    "sponsor": "Jedediah Hinkle",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD67",
+    "statusDate": "05/16/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-446",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1270?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jedediah Hinkle",
+    "primarySponsor": "Jedediah Hinkle",
+    "subjects": [
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

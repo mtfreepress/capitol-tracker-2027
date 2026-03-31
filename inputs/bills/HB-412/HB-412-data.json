@@ -1,0 +1,51 @@
+{
+    "key": "HB 412",
+    "identifierLong": "House Bill 412",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1380?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1380?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-412",
+    "lc": "LC1380",
+    "title": "Provide exemption for certain modifications to residential property",
+    "sponsor": "Jane Gillette",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD77",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-412",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1380?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jane Gillette",
+    "primarySponsor": "Jane Gillette",
+    "subjects": [
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Property",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, Local",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

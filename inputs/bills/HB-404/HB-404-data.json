@@ -1,0 +1,36 @@
+{
+    "key": "HB 404",
+    "identifierLong": "House Bill 404",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0892?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0892?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-404",
+    "lc": "LC0892",
+    "title": "Require official action to release Montana national guard to active duty combat",
+    "sponsor": "Lee Deming",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD54",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-404",
+    "legalNoteUrl": "/bills/legal-note/hb-404",
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0892?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Lee Deming",
+    "primarySponsor": "Lee Deming",
+    "subjects": [
+        {
+            "subject": "Military Affairs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

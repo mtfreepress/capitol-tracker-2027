@@ -1,0 +1,51 @@
+{
+    "key": "HB 950",
+    "identifierLong": "House Bill 950",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3618?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3618?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-950",
+    "lc": "LC3618",
+    "title": "Establishing a Montana trade office in Israel",
+    "sponsor": "Brad Barker",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD55",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3618?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brad Barker",
+    "primarySponsor": "Brad Barker",
+    "subjects": [
+        {
+            "subject": "Economic Development",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Trade Regulations and Competition",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "International Relations",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

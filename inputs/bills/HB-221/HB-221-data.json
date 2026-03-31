@@ -1,0 +1,41 @@
+{
+    "key": "HB 221",
+    "identifierLong": "House Bill 221",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1733?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1733?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-221",
+    "lc": "LC1733",
+    "title": "Revise election laws to require certain local elections to take place in even-numbered years",
+    "sponsor": "Lukas Schubert",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD8",
+    "statusDate": "05/22/2025",
+    "lastAction": "(S) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1733?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Lukas Schubert",
+    "primarySponsor": "Lukas Schubert",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Local Government  (see also: City Subjects; County Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

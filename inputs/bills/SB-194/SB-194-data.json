@@ -1,0 +1,41 @@
+{
+    "key": "SB 194",
+    "identifierLong": "Senate Bill 194",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1887?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1887?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-194",
+    "lc": "LC1887",
+    "title": "Eliminate the board of public assistance",
+    "sponsor": "Jeremy Trebas",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD10",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-194",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1887?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jeremy Trebas",
+    "primarySponsor": "Jeremy Trebas",
+    "subjects": [
+        {
+            "subject": "Social Services",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Civil Procedure",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

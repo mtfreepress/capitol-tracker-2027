@@ -1,0 +1,36 @@
+{
+    "key": "SR 100",
+    "identifierLong": "Senate Resolution 100",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4461?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4461?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sr-100",
+    "lc": "LC4461",
+    "title": "Confirm governor's appointee for board of oil and gas conservation",
+    "sponsor": "Daniel Zolnikov",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD22",
+    "statusDate": "04/24/2025",
+    "lastAction": "(S) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4461?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Matt Regier",
+    "primarySponsor": "Daniel Zolnikov",
+    "subjects": [
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

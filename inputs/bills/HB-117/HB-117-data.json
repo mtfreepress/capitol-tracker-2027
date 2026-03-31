@@ -1,0 +1,46 @@
+{
+    "key": "HB 117",
+    "identifierLong": "House Bill 117",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0239?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0239?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-117",
+    "lc": "LC0239",
+    "title": "Establish criminal justice data warehouse priorities",
+    "sponsor": "Amy Regier",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD6",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-117",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0239?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Criminal Justice Oversight Council",
+    "primarySponsor": "Amy Regier",
+    "subjects": [
+        {
+            "subject": "Criminal Procedure  (see also: Law Enforcement)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Information Technology  (see also: Communications)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

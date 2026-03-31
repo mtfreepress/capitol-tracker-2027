@@ -1,0 +1,41 @@
+{
+    "key": "SB 552",
+    "identifierLong": "Senate Bill 552",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0041?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0041?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-552",
+    "lc": "LC0041",
+    "title": "Generally revise criminal justice laws",
+    "sponsor": "Barry Usher",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD19",
+    "statusDate": "05/16/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-552",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0041?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Barry Usher",
+    "primarySponsor": "Barry Usher",
+    "subjects": [
+        {
+            "subject": "Criminal Procedure  (see also: Law Enforcement)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

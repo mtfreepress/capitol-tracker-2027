@@ -1,0 +1,36 @@
+{
+    "key": "HJ 22",
+    "identifierLong": "House Joint Resolution 22",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4329?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4329?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-22",
+    "lc": "LC4329",
+    "title": "Joint resolution acknowledging that Christ is King",
+    "sponsor": "Lukas Schubert",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD8",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4329?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Lukas Schubert",
+    "primarySponsor": "Lukas Schubert",
+    "subjects": [
+        {
+            "subject": "Religion",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

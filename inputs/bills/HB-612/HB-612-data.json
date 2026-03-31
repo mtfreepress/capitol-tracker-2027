@@ -1,0 +1,36 @@
+{
+    "key": "HB 612",
+    "identifierLong": "House Bill 612",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3230?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3230?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-612",
+    "lc": "LC3230",
+    "title": "Generally revise criminal procedure laws",
+    "sponsor": "Greg Overstreet",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD88",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-612",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3230?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jeremy Trebas",
+    "primarySponsor": "Greg Overstreet",
+    "subjects": [
+        {
+            "subject": "Criminal Procedure  (see also: Law Enforcement)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

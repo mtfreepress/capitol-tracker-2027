@@ -1,0 +1,41 @@
+{
+    "key": "SR 59",
+    "identifierLong": "Senate Resolution 59",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4424?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4424?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sr-59",
+    "lc": "LC4424",
+    "title": "Confirm governor's appointee for the pacific northwest electric power and conservation planning council",
+    "sponsor": "Daniel Zolnikov",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD22",
+    "statusDate": "04/30/2025",
+    "lastAction": "(S) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4424?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Matt Regier",
+    "primarySponsor": "Daniel Zolnikov",
+    "subjects": [
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Energy",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

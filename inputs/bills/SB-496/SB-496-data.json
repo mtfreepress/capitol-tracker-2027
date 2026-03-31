@@ -1,0 +1,41 @@
+{
+    "key": "SB 496",
+    "identifierLong": "Senate Bill 496",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2041?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2041?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-496",
+    "lc": "LC2041",
+    "title": "Providing a use policy for the executive residence when the governor has an alternate residence",
+    "sponsor": "Mary Ann Dunwell",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD42",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2041?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Mary Ann Dunwell",
+    "primarySponsor": "Mary Ann Dunwell",
+    "subjects": [
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

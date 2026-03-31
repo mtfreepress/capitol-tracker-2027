@@ -1,0 +1,46 @@
+{
+    "key": "SB 163",
+    "identifierLong": "Senate Bill 163",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0005?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0005?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-163",
+    "lc": "LC0005",
+    "title": "Generally revise privacy laws related to biometric, genetic, and neural data",
+    "sponsor": "Daniel Zolnikov",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD22",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-163",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0005?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Daniel Zolnikov",
+    "primarySponsor": "Daniel Zolnikov",
+    "subjects": [
+        {
+            "subject": "Communications  (see also: Information Technology)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Information Technology  (see also: Communications)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Privacy",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

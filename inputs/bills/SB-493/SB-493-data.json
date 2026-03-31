@@ -1,0 +1,36 @@
+{
+    "key": "SB 493",
+    "identifierLong": "Senate Bill 493",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1023?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1023?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-493",
+    "lc": "LC1023",
+    "title": "Establish the offense of trespass by unmanned aerial vehicle",
+    "sponsor": "Greg Hertz",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD7",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-493",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1023?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Greg Hertz",
+    "primarySponsor": "Greg Hertz",
+    "subjects": [
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

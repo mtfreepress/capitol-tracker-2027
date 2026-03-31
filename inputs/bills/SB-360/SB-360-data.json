@@ -1,0 +1,36 @@
+{
+    "key": "SB 360",
+    "identifierLong": "Senate Bill 360",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1964?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1964?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-360",
+    "lc": "LC1964",
+    "title": "Revise election laws related to definitions",
+    "sponsor": "Shelley Vance",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD34",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1964?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Shelley Vance",
+    "primarySponsor": "Shelley Vance",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

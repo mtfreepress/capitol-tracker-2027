@@ -1,0 +1,51 @@
+{
+    "key": "HB 609",
+    "identifierLong": "House Bill 609",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3410?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3410?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-609",
+    "lc": "LC3410",
+    "title": "Establish criminal offense of abortion trafficking",
+    "sponsor": "Kerri Seekins-Crowe",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD39",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3410?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Lukas Schubert",
+    "primarySponsor": "Kerri Seekins-Crowe",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Health (see also: Health Care Services; Safety)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Abortion",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,46 @@
+{
+    "key": "HB 935",
+    "identifierLong": "House Bill 935",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0557?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0557?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-935",
+    "lc": "LC0557",
+    "title": "Limits to Fox Hills-Hell Creek aquifer withdrawals",
+    "sponsor": "Morgan Thiel",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD30",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-935",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0557?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Russ Miner",
+    "primarySponsor": "Morgan Thiel",
+    "subjects": [
+        {
+            "subject": "Water",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

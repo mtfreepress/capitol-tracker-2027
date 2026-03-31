@@ -1,0 +1,41 @@
+{
+    "key": "HB 59",
+    "identifierLong": "House Bill 59",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0555?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0555?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-59",
+    "lc": "LC0555",
+    "title": "Revise board of water well contractors laws",
+    "sponsor": "Mike Vinton",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD40",
+    "statusDate": "05/16/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0555?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Natural Resources and Conservation",
+    "primarySponsor": "Mike Vinton",
+    "subjects": [
+        {
+            "subject": "Water",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Professions and Occupations O-Z",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

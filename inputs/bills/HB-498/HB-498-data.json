@@ -1,0 +1,46 @@
+{
+    "key": "HB 498",
+    "identifierLong": "House Bill 498",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1978?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1978?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-498",
+    "lc": "LC1978",
+    "title": "Prohibit adding fluoride to public water supply systems",
+    "sponsor": "Lukas Schubert",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD8",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1978?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Daniel Emrich",
+    "primarySponsor": "Lukas Schubert",
+    "subjects": [
+        {
+            "subject": "Consumer Protection",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Health (see also: Health Care Services; Safety)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Water",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

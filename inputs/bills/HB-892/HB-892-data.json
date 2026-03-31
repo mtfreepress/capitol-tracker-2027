@@ -1,0 +1,51 @@
+{
+    "key": "HB 892",
+    "identifierLong": "House Bill 892",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4443?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4443?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-892",
+    "lc": "LC4443",
+    "title": "Revise allocation of the insurance premium tax to fund property tax relief",
+    "sponsor": "Jane Gillette",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD77",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-892",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4443?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Matt Regier",
+    "primarySponsor": "Jane Gillette",
+    "subjects": [
+        {
+            "subject": "Insurance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Property",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

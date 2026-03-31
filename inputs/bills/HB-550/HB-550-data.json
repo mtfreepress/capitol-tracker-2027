@@ -1,0 +1,41 @@
+{
+    "key": "HB 550",
+    "identifierLong": "House Bill 550",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2357?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2357?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-550",
+    "lc": "LC2357",
+    "title": "Revise laws relating to automobile businesses and electric and hybrid vehicles",
+    "sponsor": "Randyn Gregg",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD78",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2357?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steve Fitzpatrick",
+    "primarySponsor": "Randyn Gregg",
+    "subjects": [
+        {
+            "subject": "Economic Development",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Motor Vehicles (see also: Taxation--Trans; Traffic Regulations; Transportation)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,46 @@
+{
+    "key": "HJ 51",
+    "identifierLong": "House Joint Resolution 51",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1782?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1782?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-51",
+    "lc": "LC1782",
+    "title": "Request interim study on special education",
+    "sponsor": "Melissa Romano",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD80",
+    "statusDate": "05/22/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1782?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Melissa Romano",
+    "primarySponsor": "Melissa Romano",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Developmental Disabilities, Persons With (see also: Institutions)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

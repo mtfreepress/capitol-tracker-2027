@@ -1,0 +1,36 @@
+{
+    "key": "SB 433",
+    "identifierLong": "Senate Bill 433",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0783?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0783?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-433",
+    "lc": "LC0783",
+    "title": "Revise right-of-way laws for roundabouts",
+    "sponsor": "Theresa Manzella",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD44",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-433",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0783?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Kenneth Bogner",
+    "primarySponsor": "Theresa Manzella",
+    "subjects": [
+        {
+            "subject": "Highways and Roads",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

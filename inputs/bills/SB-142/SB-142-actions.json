@@ -1,0 +1,468 @@
+[
+    {
+        "id": "SB142-0001",
+        "bill": "SB 142",
+        "date": "11/06/2024",
+        "description": "Drafter Assigned",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Drafter Assigned",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0002",
+        "bill": "SB 142",
+        "date": "11/06/2024",
+        "description": "Draft On Hold",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft On Hold",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0003",
+        "bill": "SB 142",
+        "date": "12/26/2024",
+        "description": "Draft Taken Off Hold",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft Taken Off Hold",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0005",
+        "bill": "SB 142",
+        "date": "01/09/2025",
+        "description": "Draft in Legal Review",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft in Legal Review",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0006",
+        "bill": "SB 142",
+        "date": "01/10/2025",
+        "description": "Draft in Edit",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft in Edit",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0007",
+        "bill": "SB 142",
+        "date": "01/11/2025",
+        "description": "Draft in Input/Proofing",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft in Input/Proofing",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0008",
+        "bill": "SB 142",
+        "date": "01/11/2025",
+        "description": "Draft in Final Drafter Review",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft in Final Drafter Review",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0009",
+        "bill": "SB 142",
+        "date": "01/12/2025",
+        "description": "Draft in Assembly",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft in Assembly",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0010",
+        "bill": "SB 142",
+        "date": "01/14/2025",
+        "description": "Draft Ready for Delivery",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft Ready for Delivery",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0011",
+        "bill": "SB 142",
+        "date": "01/14/2025",
+        "description": "Draft Delivered to Requester",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft Delivered to Requester",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0012",
+        "bill": "SB 142",
+        "date": "01/14/2025",
+        "description": "Introduced",
+        "possession": "Senate",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Introduced",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0013",
+        "bill": "SB 142",
+        "date": "01/15/2025",
+        "description": "First Reading",
+        "possession": "Senate",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "First Reading",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0014",
+        "bill": "SB 142",
+        "date": "01/15/2025",
+        "description": "Referred to Committee",
+        "possession": "Senate",
+        "committee": "(S) State Administration",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Referred to Committee",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0015",
+        "bill": "SB 142",
+        "date": "01/24/2025",
+        "description": "Hearing",
+        "possession": "Senate",
+        "committee": "(S) State Administration",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Hearing",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0016",
+        "bill": "SB 142",
+        "date": "02/07/2025",
+        "description": "Committee Executive Action--Bill Not Passed",
+        "possession": "Senate",
+        "committee": "(S) State Administration",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Committee Executive Action--Bill Not Passed",
+        "committeeHearingTime": null,
+        "vote": {
+            "action": "SB142-0016",
+            "bill": "SB 142",
+            "date": "02/07/2025",
+            "type": "committee",
+            "seqNumber": "S5",
+            "voteChamber": "senate",
+            "voteUrl": null,
+            "session": "2",
+            "motion": "Committee Executive Action--Bill Not Passed",
+            "thresholdRequired": "simple",
+            "count": {
+                "Y": 0,
+                "N": 9
+            },
+            "gopCount": {
+                "Y": 0,
+                "N": 6,
+                "A": 0,
+                "E": 0,
+                "O": 0
+            },
+            "demCount": {
+                "Y": 0,
+                "N": 3,
+                "A": 0,
+                "E": 0,
+                "O": 0
+            },
+            "motionPassed": false,
+            "gopSupported": false,
+            "demSupported": false,
+            "votes": [
+                {
+                    "option": "N",
+                    "name": "Matt Regier",
+                    "lastName": "Regier",
+                    "party": "R",
+                    "locale": "Kalispell",
+                    "district": "SD 5"
+                },
+                {
+                    "option": "N",
+                    "name": "Bob Phalen",
+                    "lastName": "Phalen",
+                    "party": "R",
+                    "locale": "Glendive",
+                    "district": "SD 17"
+                },
+                {
+                    "option": "N",
+                    "name": "Tony Tezak",
+                    "lastName": "Tezak",
+                    "party": "R",
+                    "locale": "Ennis",
+                    "district": "SD 35"
+                },
+                {
+                    "option": "N",
+                    "name": "Shelley Vance",
+                    "lastName": "Vance",
+                    "party": "R",
+                    "locale": "Belgrade",
+                    "district": "SD 34"
+                },
+                {
+                    "option": "N",
+                    "name": "Jacinda Morigeau",
+                    "lastName": "Morigeau",
+                    "party": "D",
+                    "locale": "Arlee",
+                    "district": "SD 46"
+                },
+                {
+                    "option": "N",
+                    "name": "Janet Ellis",
+                    "lastName": "Ellis",
+                    "party": "D",
+                    "locale": "Helena",
+                    "district": "SD 41"
+                },
+                {
+                    "option": "N",
+                    "name": "Denise Hayman",
+                    "lastName": "Hayman",
+                    "party": "D",
+                    "locale": "Bozeman",
+                    "district": "SD 32"
+                },
+                {
+                    "option": "N",
+                    "name": "Wendy McKamey",
+                    "lastName": "McKamey",
+                    "party": "R",
+                    "locale": "Great Falls",
+                    "district": "SD 12"
+                },
+                {
+                    "option": "N",
+                    "name": "Theresa Manzella",
+                    "lastName": "Manzella",
+                    "party": "R",
+                    "locale": "Hamilton",
+                    "district": "SD 44"
+                }
+            ]
+        },
+        "voteSeq": "S5"
+    },
+    {
+        "id": "SB142-0017",
+        "bill": "SB 142",
+        "date": "02/07/2025",
+        "description": "Tabled in Committee",
+        "possession": "Senate",
+        "committee": "(S) State Administration",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Tabled in Committee",
+        "committeeHearingTime": null,
+        "vote": {
+            "action": "SB142-0017",
+            "bill": "SB 142",
+            "date": "02/07/2025",
+            "type": "committee",
+            "seqNumber": "S4",
+            "voteChamber": "senate",
+            "voteUrl": null,
+            "session": "2",
+            "motion": "Tabled in Committee",
+            "thresholdRequired": "simple",
+            "count": {
+                "Y": 9,
+                "N": 0
+            },
+            "gopCount": {
+                "Y": 6,
+                "N": 0,
+                "A": 0,
+                "E": 0,
+                "O": 0
+            },
+            "demCount": {
+                "Y": 3,
+                "N": 0,
+                "A": 0,
+                "E": 0,
+                "O": 0
+            },
+            "motionPassed": true,
+            "gopSupported": true,
+            "demSupported": true,
+            "votes": [
+                {
+                    "option": "Y",
+                    "name": "Matt Regier",
+                    "lastName": "Regier",
+                    "party": "R",
+                    "locale": "Kalispell",
+                    "district": "SD 5"
+                },
+                {
+                    "option": "Y",
+                    "name": "Bob Phalen",
+                    "lastName": "Phalen",
+                    "party": "R",
+                    "locale": "Glendive",
+                    "district": "SD 17"
+                },
+                {
+                    "option": "Y",
+                    "name": "Tony Tezak",
+                    "lastName": "Tezak",
+                    "party": "R",
+                    "locale": "Ennis",
+                    "district": "SD 35"
+                },
+                {
+                    "option": "Y",
+                    "name": "Shelley Vance",
+                    "lastName": "Vance",
+                    "party": "R",
+                    "locale": "Belgrade",
+                    "district": "SD 34"
+                },
+                {
+                    "option": "Y",
+                    "name": "Jacinda Morigeau",
+                    "lastName": "Morigeau",
+                    "party": "D",
+                    "locale": "Arlee",
+                    "district": "SD 46"
+                },
+                {
+                    "option": "Y",
+                    "name": "Janet Ellis",
+                    "lastName": "Ellis",
+                    "party": "D",
+                    "locale": "Helena",
+                    "district": "SD 41"
+                },
+                {
+                    "option": "Y",
+                    "name": "Denise Hayman",
+                    "lastName": "Hayman",
+                    "party": "D",
+                    "locale": "Bozeman",
+                    "district": "SD 32"
+                },
+                {
+                    "option": "Y",
+                    "name": "Wendy McKamey",
+                    "lastName": "McKamey",
+                    "party": "R",
+                    "locale": "Great Falls",
+                    "district": "SD 12"
+                },
+                {
+                    "option": "Y",
+                    "name": "Theresa Manzella",
+                    "lastName": "Manzella",
+                    "party": "R",
+                    "locale": "Hamilton",
+                    "district": "SD 44"
+                }
+            ]
+        },
+        "voteSeq": "S4"
+    },
+    {
+        "id": "SB142-0018",
+        "bill": "SB 142",
+        "date": "03/12/2025",
+        "description": "Missed Deadline for General Bill Transmittal",
+        "possession": "Senate",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Missed Deadline for General Bill Transmittal",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "SB142-0019",
+        "bill": "SB 142",
+        "date": "05/23/2025",
+        "description": "Died in Process",
+        "possession": "Senate",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Died in Process",
+        "committeeHearingTime": null,
+        "vote": null
+    }
+]

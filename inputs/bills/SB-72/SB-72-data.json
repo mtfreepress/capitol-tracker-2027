@@ -1,0 +1,46 @@
+{
+    "key": "SB 72",
+    "identifierLong": "Senate Bill 72",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0724?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0724?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-72",
+    "lc": "LC0724",
+    "title": "Provide presumptive eligibility for Medicaid coverage of home and community-based services",
+    "sponsor": "Mike Yakawich",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD24",
+    "statusDate": "06/18/2025",
+    "lastAction": "(S) Veto Override Failed in Legislature",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-72",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": "/bills/veto-letter/sb-72",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0724?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Children, Families, Health and Human Services Interim Committee",
+    "primarySponsor": "Mike Yakawich",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Health (see also: Health Care Services; Safety)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Senior Citizens  (see also: Retirement)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

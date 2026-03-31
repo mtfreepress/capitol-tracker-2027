@@ -1,0 +1,46 @@
+{
+    "key": "HB 878",
+    "identifierLong": "House Bill 878",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3755?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3755?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-878",
+    "lc": "LC3755",
+    "title": "Authorize additional funding for coal trust loan program for housing",
+    "sponsor": "Mark Thane",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD89",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-878",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3755?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Christopher Pope",
+    "primarySponsor": "Mark Thane",
+    "subjects": [
+        {
+            "subject": "Housing",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Coal  (see also: Appropriations, Coal Tax Fund Principal)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,46 @@
+{
+    "key": "HB 839",
+    "identifierLong": "House Bill 839",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4083?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4083?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-839",
+    "lc": "LC4083",
+    "title": "Provide income tax credit for certain long-time residents",
+    "sponsor": "Lukas Schubert",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD8",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-839",
+    "legalNoteUrl": "/bills/legal-note/hb-839",
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4083?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Lukas Schubert",
+    "primarySponsor": "Lukas Schubert",
+    "subjects": [
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Individual Income",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

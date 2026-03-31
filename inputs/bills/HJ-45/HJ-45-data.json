@@ -1,0 +1,51 @@
+{
+    "key": "HJ 45",
+    "identifierLong": "House Joint Resolution 45",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3562?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3562?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-45",
+    "lc": "LC3562",
+    "title": "Interim study on the impact collateral consequences have on criminal record expungement",
+    "sponsor": "Kerri Seekins-Crowe",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD39",
+    "statusDate": "05/06/2025",
+    "lastAction": "(H) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3562?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Kerri Seekins-Crowe",
+    "primarySponsor": "Kerri Seekins-Crowe",
+    "subjects": [
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Statutory, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

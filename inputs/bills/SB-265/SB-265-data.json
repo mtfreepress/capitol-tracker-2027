@@ -1,0 +1,41 @@
+{
+    "key": "SB 265",
+    "identifierLong": "Senate Bill 265",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0324?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0324?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-265",
+    "lc": "LC0324",
+    "title": "Revise cryptocurrency laws to create Financial Freedom and Innovation Act",
+    "sponsor": "Daniel Zolnikov",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD22",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0324?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Daniel Zolnikov",
+    "primarySponsor": "Daniel Zolnikov",
+    "subjects": [
+        {
+            "subject": "Trade Regulations and Competition",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

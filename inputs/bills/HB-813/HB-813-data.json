@@ -1,0 +1,36 @@
+{
+    "key": "HB 813",
+    "identifierLong": "House Bill 813",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4348?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4348?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-813",
+    "lc": "LC4348",
+    "title": "Provide for the agricultural emissions right to repair act",
+    "sponsor": "Tom France",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD99",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4348?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Tom France",
+    "primarySponsor": "Tom France",
+    "subjects": [
+        {
+            "subject": "Agriculture  (see also: Livestock; Taxation--Agriculture/Livestock)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,36 @@
+{
+    "key": "HB 315",
+    "identifierLong": "House Bill 315",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0901?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0901?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-315",
+    "lc": "LC0901",
+    "title": "Revise alcohol laws relating to restaurant beer and wine licenses",
+    "sponsor": "Lee Deming",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD54",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-315",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0901?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Lee Deming",
+    "primarySponsor": "Lee Deming",
+    "subjects": [
+        {
+            "subject": "Alcohol and Drugs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

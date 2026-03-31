@@ -1,0 +1,46 @@
+{
+    "key": "HB 585",
+    "identifierLong": "House Bill 585",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1850?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1850?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-585",
+    "lc": "LC1850",
+    "title": "Revise provider rate laws for physical therapists, speech-language pathologists, and occupational therapists",
+    "sponsor": "Ed Buttrey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD21",
+    "statusDate": "07/15/2025",
+    "lastAction": "(H) Veto Override Failed in Legislature",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-585",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": "/bills/veto-letter/hb-585",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1850?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Ed Buttrey",
+    "primarySponsor": "Ed Buttrey",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Professions and Occupations  Generally",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

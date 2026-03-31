@@ -1,0 +1,46 @@
+{
+    "key": "SB 519",
+    "identifierLong": "Senate Bill 519",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2192?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2192?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-519",
+    "lc": "LC2192",
+    "title": "Prohibit tax assessor entry to private property without permission",
+    "sponsor": "Tony Tezak",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD35",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-519",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2192?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Tony Tezak",
+    "primarySponsor": "Tony Tezak",
+    "subjects": [
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Property",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Property",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

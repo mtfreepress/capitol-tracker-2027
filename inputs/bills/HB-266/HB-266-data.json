@@ -1,0 +1,41 @@
+{
+    "key": "HB 266",
+    "identifierLong": "House Bill 266",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2919?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2919?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-266",
+    "lc": "LC2919",
+    "title": "Establish education inflation reconciliation process",
+    "sponsor": "Luke Muszkiewicz",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD79",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-266",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2919?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Luke Muszkiewicz",
+    "primarySponsor": "Luke Muszkiewicz",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "School Finance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

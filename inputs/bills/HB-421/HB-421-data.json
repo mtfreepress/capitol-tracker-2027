@@ -1,0 +1,41 @@
+{
+    "key": "HB 421",
+    "identifierLong": "House Bill 421",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2695?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2695?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-421",
+    "lc": "LC2695",
+    "title": "Increase DNRC fire assessment fees",
+    "sponsor": "Steve Gist",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD25",
+    "statusDate": "05/16/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-421",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2695?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steve Gist",
+    "primarySponsor": "Steve Gist",
+    "subjects": [
+        {
+            "subject": "Fires and Fire Protection",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

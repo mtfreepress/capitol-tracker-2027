@@ -1,0 +1,56 @@
+{
+    "key": "HJ 8",
+    "identifierLong": "House Joint Resolution 8",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0645?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0645?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-8",
+    "lc": "LC0645",
+    "title": "Study resolution on EV taxation and fees",
+    "sponsor": "Becky Edwards",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD61",
+    "statusDate": "05/22/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0645?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Janet Ellis",
+    "primarySponsor": "Becky Edwards",
+    "subjects": [
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Motor Vehicles (see also: Taxation--Trans; Traffic Regulations; Transportation)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Transportation and Vehicles",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Fuels",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

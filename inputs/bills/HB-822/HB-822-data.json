@@ -1,0 +1,42 @@
+{
+    "key": "HB 822",
+    "identifierLong": "House Bill 822",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4035?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4035?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-822",
+    "lc": "LC4035",
+    "title": "Revise vote requirement to enact constitutional amendment by legislative referendum",
+    "sponsor": "Jodee Etchart",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD51",
+    "statusDate": "05/22/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4035?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jodee Etchart",
+    "primarySponsor": "Jodee Etchart",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Constitutional Amendment Proposals",
+            "fiscalCode": "",
+            "voteReq": "TWO_THIRDS_LEGISLATURE"
+        }
+    ],
+    "voteRequirements": [
+        "TWO_THIRDS_LEGISLATURE",
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

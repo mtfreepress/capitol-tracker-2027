@@ -1,0 +1,56 @@
+{
+    "key": "HB 934",
+    "identifierLong": "House Bill 934",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0855?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0855?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-934",
+    "lc": "LC0855",
+    "title": "Establish the Senior and Long-Term Care Home and Community-Based Services Access and Stabilization Act",
+    "sponsor": "Mary Caferro",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD81",
+    "statusDate": "04/02/2025",
+    "lastAction": "(H) Bill Withdrawn per House Rule H30-50(3)(b)",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0855?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Pat Flowers",
+    "primarySponsor": "Mary Caferro",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Senior Citizens  (see also: Retirement)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Health (see also: Health Care Services; Safety)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Social Services",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

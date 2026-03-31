@@ -1,0 +1,41 @@
+{
+    "key": "HB 717",
+    "identifierLong": "House Bill 717",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3000?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3000?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-717",
+    "lc": "LC3000",
+    "title": "Revise transfer of mining operator to successor",
+    "sponsor": "John Fitzpatrick",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD76",
+    "statusDate": "05/13/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3000?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Marta Bertoglio",
+    "primarySponsor": "John Fitzpatrick",
+    "subjects": [
+        {
+            "subject": "Mining and Minerals  (see also: Oil and Gas)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

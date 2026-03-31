@@ -1,0 +1,41 @@
+{
+    "key": "HB 496",
+    "identifierLong": "House Bill 496",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2581?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2581?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-496",
+    "lc": "LC2581",
+    "title": "Amend laws related to the retrocession of jurisdiction over federal lands",
+    "sponsor": "Ed Buttrey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD21",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2581?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Ed Buttrey",
+    "primarySponsor": "Ed Buttrey",
+    "subjects": [
+        {
+            "subject": "Federal Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

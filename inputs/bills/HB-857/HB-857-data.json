@@ -1,0 +1,41 @@
+{
+    "key": "HB 857",
+    "identifierLong": "House Bill 857",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1442?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1442?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-857",
+    "lc": "LC1442",
+    "title": "Establishing a surcharge for hunters and anglers who lease land",
+    "sponsor": "Tom France",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD99",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-857",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1442?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Tom France",
+    "primarySponsor": "Tom France",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

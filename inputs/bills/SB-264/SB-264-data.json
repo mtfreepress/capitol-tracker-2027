@@ -1,0 +1,36 @@
+{
+    "key": "SB 264",
+    "identifierLong": "Senate Bill 264",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0244?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0244?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-264",
+    "lc": "LC0244",
+    "title": "Eliminate a defense to the vehicle noise statute",
+    "sponsor": "Russ Tempel",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD14",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-264",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0244?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Russ Tempel",
+    "primarySponsor": "Russ Tempel",
+    "subjects": [
+        {
+            "subject": "Motor Vehicles (see also: Taxation--Trans; Traffic Regulations; Transportation)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

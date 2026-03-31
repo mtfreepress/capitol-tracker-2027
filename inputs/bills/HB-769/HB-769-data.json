@@ -1,0 +1,36 @@
+{
+    "key": "HB 769",
+    "identifierLong": "House Bill 769",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1421?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1421?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-769",
+    "lc": "LC1421",
+    "title": "Revise labor law relating to computation of meal allowances",
+    "sponsor": "Eric Matthews",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD66",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-769",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1421?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Eric Matthews",
+    "primarySponsor": "Eric Matthews",
+    "subjects": [
+        {
+            "subject": "Labor and Employment  (see also: Unemployment Insurance; Workers' Comp)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

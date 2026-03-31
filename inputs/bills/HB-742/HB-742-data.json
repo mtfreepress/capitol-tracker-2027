@@ -1,0 +1,46 @@
+{
+    "key": "HB 742",
+    "identifierLong": "House Bill 742",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2290?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2290?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-742",
+    "lc": "LC2290",
+    "title": "Revise nuisance compliance laws",
+    "sponsor": "Steve Gist",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD25",
+    "statusDate": "05/21/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2290?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steve Gist",
+    "primarySponsor": "Steve Gist",
+    "subjects": [
+        {
+            "subject": "Local Government  (see also: City Subjects; County Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Cities and Towns  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Counties  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

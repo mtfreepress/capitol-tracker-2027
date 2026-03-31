@@ -1,0 +1,36 @@
+{
+    "key": "HB 924",
+    "identifierLong": "House Bill 924",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1199?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1199?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-924",
+    "lc": "LC1199",
+    "title": "Generally revise state finance laws",
+    "sponsor": "Llew Jones",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD18",
+    "statusDate": "06/20/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-924",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1199?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Llew Jones",
+    "primarySponsor": "Llew Jones",
+    "subjects": [
+        {
+            "subject": "State Finance  (see also: Appropriations; Taxation Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

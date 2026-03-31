@@ -1,0 +1,36 @@
+{
+    "key": "SB 63",
+    "identifierLong": "Senate Bill 63",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0506?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0506?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-63",
+    "lc": "LC0506",
+    "title": "Revise law related to the use of motion-tracking devices while hunting",
+    "sponsor": "Pat Flowers",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD31",
+    "statusDate": "05/23/2025",
+    "lastAction": "(H) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0506?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Fish, Wildlife, and Parks",
+    "primarySponsor": "Pat Flowers",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

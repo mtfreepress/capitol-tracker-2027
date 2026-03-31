@@ -1,0 +1,36 @@
+{
+    "key": "HB 72",
+    "identifierLong": "House Bill 72",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0278?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0278?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-72",
+    "lc": "LC0278",
+    "title": "Revise enlisted militia compensation for SAD",
+    "sponsor": "Brad Barker",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD55",
+    "statusDate": "03/27/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0278?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Military Affairs",
+    "primarySponsor": "Brad Barker",
+    "subjects": [
+        {
+            "subject": "Military Affairs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

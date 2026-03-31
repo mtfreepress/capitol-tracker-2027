@@ -1,0 +1,56 @@
+{
+    "key": "HB 200",
+    "identifierLong": "House Bill 200",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3553?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3553?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-200",
+    "lc": "LC3553",
+    "title": "Provide for increase in total MEDIA act film tax credits",
+    "sponsor": "Kerri Seekins-Crowe",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD39",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-200",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3553?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Kerri Seekins-Crowe",
+    "primarySponsor": "Kerri Seekins-Crowe",
+    "subjects": [
+        {
+            "subject": "Arts and Antiquities",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Corporations",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Individual Income",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

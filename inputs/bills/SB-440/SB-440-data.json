@@ -1,0 +1,41 @@
+{
+    "key": "SB 440",
+    "identifierLong": "Senate Bill 440",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3240?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3240?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-440",
+    "lc": "LC3240",
+    "title": "Revising election laws related to reporting election results",
+    "sponsor": "Theresa Manzella",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD44",
+    "statusDate": "05/16/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-440",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3240?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Theresa Manzella",
+    "primarySponsor": "Theresa Manzella",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

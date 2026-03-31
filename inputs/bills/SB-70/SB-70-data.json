@@ -1,0 +1,41 @@
+{
+    "key": "SB 70",
+    "identifierLong": "Senate Bill 70",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0242?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0242?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-70",
+    "lc": "LC0242",
+    "title": "Generally revise laws related to supervision on probation",
+    "sponsor": "Gayle  Lammers",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD21",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0242?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Criminal Justice Oversight Council",
+    "primarySponsor": "Gayle  Lammers",
+    "subjects": [
+        {
+            "subject": "Corrections",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Criminal Procedure  (see also: Law Enforcement)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

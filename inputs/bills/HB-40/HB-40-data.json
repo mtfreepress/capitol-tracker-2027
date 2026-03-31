@@ -1,0 +1,56 @@
+{
+    "key": "HB 40",
+    "identifierLong": "House Bill 40",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0563?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0563?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-40",
+    "lc": "LC0563",
+    "title": "Revise public water supply fee accounts",
+    "sponsor": "John Fitzpatrick",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD76",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-40",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0563?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Environmental Quality",
+    "primarySponsor": "John Fitzpatrick",
+    "subjects": [
+        {
+            "subject": "Housing",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Planning and Development",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Water",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,41 @@
+{
+    "key": "HB 758",
+    "identifierLong": "House Bill 758",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2288?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2288?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-758",
+    "lc": "LC2288",
+    "title": "Revise health care laws relating to out-of-network services",
+    "sponsor": "Steve Gist",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD25",
+    "statusDate": "05/22/2025",
+    "lastAction": "(S) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-758",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2288?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steve Gist",
+    "primarySponsor": "Steve Gist",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,51 @@
+{
+    "key": "SB 12",
+    "identifierLong": "Senate Bill 12",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0277?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0277?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-12",
+    "lc": "LC0277",
+    "title": "Eliminate board of county printing and transfer duties to Dept of Administration",
+    "sponsor": "Jeremy Trebas",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD10",
+    "statusDate": "04/17/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-12",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0277?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Administration",
+    "primarySponsor": "Jeremy Trebas",
+    "subjects": [
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Counties  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Local Government  (see also: City Subjects; County Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

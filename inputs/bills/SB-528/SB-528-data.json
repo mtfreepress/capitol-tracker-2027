@@ -1,0 +1,41 @@
+{
+    "key": "SB 528",
+    "identifierLong": "Senate Bill 528",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3023?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3023?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-528",
+    "lc": "LC3023",
+    "title": "Revising laws related to credit card transaction fees",
+    "sponsor": "Jeremy Trebas",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD10",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3023?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steve Fitzpatrick",
+    "primarySponsor": "Jeremy Trebas",
+    "subjects": [
+        {
+            "subject": "Consumer Protection",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Credit Transactions  (see also: Financial Institutions)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

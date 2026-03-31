@@ -1,0 +1,36 @@
+{
+    "key": "HB 448",
+    "identifierLong": "House Bill 448",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3335?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3335?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-448",
+    "lc": "LC3335",
+    "title": "Establish the Jim Loud Thunder Gopher memorial highway",
+    "sponsor": "Jane Weber",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD19",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-448",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3335?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jane Weber",
+    "primarySponsor": "Jane Weber",
+    "subjects": [
+        {
+            "subject": "Highways and Roads",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

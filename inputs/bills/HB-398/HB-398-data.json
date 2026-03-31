@@ -1,0 +1,51 @@
+{
+    "key": "HB 398",
+    "identifierLong": "House Bill 398",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1785?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1785?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-398",
+    "lc": "LC1785",
+    "title": "Generally revise insurance laws related to prior authorization of chronic conditions",
+    "sponsor": "Jonathan Karlen",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD98",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-398",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1785?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jonathan Karlen",
+    "primarySponsor": "Jonathan Karlen",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Insurance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Professions and Occupations  Generally",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

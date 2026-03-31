@@ -1,0 +1,46 @@
+{
+    "key": "HJ 58",
+    "identifierLong": "House Joint Resolution 58",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2785?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2785?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-58",
+    "lc": "LC2785",
+    "title": "Request interim study on increasing impact of school counselors",
+    "sponsor": "Jamie Isaly",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD58",
+    "statusDate": "05/22/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2785?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jamie Isaly",
+    "primarySponsor": "Jamie Isaly",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Health (see also: Health Care Services; Safety)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

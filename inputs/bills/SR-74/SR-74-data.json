@@ -1,0 +1,41 @@
+{
+    "key": "SR 74",
+    "identifierLong": "Senate Resolution 74",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4435?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4435?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sr-74",
+    "lc": "LC4435",
+    "title": "Confirm governor's appointee for the board of veterans' affairs",
+    "sponsor": "Theresa Manzella",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD44",
+    "statusDate": "04/30/2025",
+    "lastAction": "(S) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4435?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Matt Regier",
+    "primarySponsor": "Theresa Manzella",
+    "subjects": [
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Military Affairs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

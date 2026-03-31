@@ -1,0 +1,36 @@
+{
+    "key": "HB 517",
+    "identifierLong": "House Bill 517",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3649?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3649?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-517",
+    "lc": "LC3649",
+    "title": "Revising classification and motor carrier certificate laws",
+    "sponsor": "Brad Barker",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD55",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3649?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brad Barker",
+    "primarySponsor": "Brad Barker",
+    "subjects": [
+        {
+            "subject": "Utilities",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

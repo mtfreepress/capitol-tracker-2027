@@ -1,0 +1,41 @@
+{
+    "key": "HR 3",
+    "identifierLong": "House Resolution 3",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3519?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3519?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hr-3",
+    "lc": "LC3519",
+    "title": "Resolution to protect online personally identifiable information",
+    "sponsor": "Donavon Hawk",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD72",
+    "statusDate": "05/01/2025",
+    "lastAction": "(H) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3519?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Bob Carter",
+    "primarySponsor": "Donavon Hawk",
+    "subjects": [
+        {
+            "subject": "Information Technology  (see also: Communications)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Privacy",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

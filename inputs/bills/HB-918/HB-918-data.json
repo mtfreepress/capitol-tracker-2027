@@ -1,0 +1,46 @@
+{
+    "key": "HB 918",
+    "identifierLong": "House Bill 918",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4163?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4163?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-918",
+    "lc": "LC4163",
+    "title": "Authorize transfers and other necessary measures to implement HB 2-Section B",
+    "sponsor": "Jane Gillette",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD77",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4163?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jane Gillette",
+    "primarySponsor": "Jane Gillette",
+    "subjects": [
+        {
+            "subject": "State Finance  (see also: Appropriations; Taxation Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Health (see also: Health Care Services; Safety)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

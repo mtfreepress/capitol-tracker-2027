@@ -1,0 +1,41 @@
+{
+    "key": "SB 261",
+    "identifierLong": "Senate Bill 261",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2975?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2975?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-261",
+    "lc": "LC2975",
+    "title": "Generally revise endangering the welfare of children",
+    "sponsor": "Greg Hertz",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD7",
+    "statusDate": "04/17/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2975?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brandon Ler",
+    "primarySponsor": "Greg Hertz",
+    "subjects": [
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Criminal Procedure  (see also: Law Enforcement)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

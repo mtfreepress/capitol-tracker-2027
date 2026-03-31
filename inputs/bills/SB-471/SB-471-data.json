@@ -1,0 +1,36 @@
+{
+    "key": "SB 471",
+    "identifierLong": "Senate Bill 471",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2782?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2782?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-471",
+    "lc": "LC2782",
+    "title": "Generally revise vehicular traffic laws related to pedestrian crossings",
+    "sponsor": "Dave Fern",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD2",
+    "statusDate": "05/13/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-471",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2782?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Dave Fern",
+    "primarySponsor": "Dave Fern",
+    "subjects": [
+        {
+            "subject": "Traffic Regulations  (see also: Motor Vehicles)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

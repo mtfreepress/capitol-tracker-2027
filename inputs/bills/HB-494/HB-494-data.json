@@ -1,0 +1,46 @@
+{
+    "key": "HB 494",
+    "identifierLong": "House Bill 494",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1626?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1626?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-494",
+    "lc": "LC1626",
+    "title": "Revise tobacco settlement allocations",
+    "sponsor": "Ron Marshall",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD87",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-494",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1626?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Ron Marshall",
+    "primarySponsor": "Ron Marshall",
+    "subjects": [
+        {
+            "subject": "Cigarettes and Tobacco",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "State Finance  (see also: Appropriations; Taxation Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Health (see also: Health Care Services; Safety)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

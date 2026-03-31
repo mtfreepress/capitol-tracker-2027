@@ -1,0 +1,41 @@
+{
+    "key": "SB 347",
+    "identifierLong": "Senate Bill 347",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3474?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3474?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-347",
+    "lc": "LC3474",
+    "title": "Revise medical resident licensure laws",
+    "sponsor": "Sue Vinton",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD20",
+    "statusDate": "04/17/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3474?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Sue Vinton",
+    "primarySponsor": "Sue Vinton",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Professions and Occupations  Generally",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

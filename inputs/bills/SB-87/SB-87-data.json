@@ -1,0 +1,36 @@
+{
+    "key": "SB 87",
+    "identifierLong": "Senate Bill 87",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0112?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0112?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-87",
+    "lc": "LC0112",
+    "title": "Modify holidays for certain employees and create an annual floating holiday",
+    "sponsor": "Derek Harvey",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD37",
+    "statusDate": "04/03/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0112?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Unknown Requester Type: NON_STANDING_COMMITTEE (ID: 17)",
+    "primarySponsor": "Derek Harvey",
+    "subjects": [
+        {
+            "subject": "Public Officers and Employees",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

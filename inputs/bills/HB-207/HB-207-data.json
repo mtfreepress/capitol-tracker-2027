@@ -1,0 +1,36 @@
+{
+    "key": "HB 207",
+    "identifierLong": "House Bill 207",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1223?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1223?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-207",
+    "lc": "LC1223",
+    "title": "Revise candidate filing and write-in candidate laws",
+    "sponsor": "Jodee Etchart",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD51",
+    "statusDate": "05/16/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1223?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jodee Etchart",
+    "primarySponsor": "Jodee Etchart",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

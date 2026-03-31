@@ -1,0 +1,36 @@
+{
+    "key": "HB 338",
+    "identifierLong": "House Bill 338",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1779?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1779?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-338",
+    "lc": "LC1779",
+    "title": "Revise laws regarding targeted early numeracy intervention",
+    "sponsor": "Melissa Romano",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD80",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-338",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1779?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Melissa Romano",
+    "primarySponsor": "Melissa Romano",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

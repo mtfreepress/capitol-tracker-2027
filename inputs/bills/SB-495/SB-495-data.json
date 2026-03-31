@@ -1,0 +1,36 @@
+{
+    "key": "SB 495",
+    "identifierLong": "Senate Bill 495",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1903?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1903?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-495",
+    "lc": "LC1903",
+    "title": "Eliminate the tobacco prevention advisory board",
+    "sponsor": "Greg Hertz",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD7",
+    "statusDate": "04/18/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-495",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1903?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Josh Kassmier",
+    "primarySponsor": "Greg Hertz",
+    "subjects": [
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,46 @@
+{
+    "key": "SB 122",
+    "identifierLong": "Senate Bill 122",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0020?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0020?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-122",
+    "lc": "LC0020",
+    "title": "Revising the actuarially determined employer contribution rate and setting a minimum contribution rate",
+    "sponsor": "Forrest Mandeville",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD28",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-122",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0020?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Forrest Mandeville",
+    "primarySponsor": "Forrest Mandeville",
+    "subjects": [
+        {
+            "subject": "Public Officers and Employees",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Retirement (see also: Senior Citizens)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

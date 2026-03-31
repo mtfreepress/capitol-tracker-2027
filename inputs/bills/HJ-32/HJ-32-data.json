@@ -1,0 +1,41 @@
+{
+    "key": "HJ 32",
+    "identifierLong": "House Joint Resolution 32",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2312?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2312?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-32",
+    "lc": "LC2312",
+    "title": "Interim study of advanced investigator qualifications for law enforcement",
+    "sponsor": "Steven Kelly",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD9",
+    "statusDate": "05/06/2025",
+    "lastAction": "(H) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2312?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steven Kelly",
+    "primarySponsor": "Steven Kelly",
+    "subjects": [
+        {
+            "subject": "Law Enforcement  (see also: Criminal Procedure)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

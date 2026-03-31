@@ -1,0 +1,41 @@
+{
+    "key": "HB 944",
+    "identifierLong": "House Bill 944",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4259?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4259?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-944",
+    "lc": "LC4259",
+    "title": "Authorize transfers and other necessary measures to implement HB2 Section A",
+    "sponsor": "Terry Falk",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD10",
+    "statusDate": "05/22/2025",
+    "lastAction": "(S) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-944",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4259?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Terry Falk",
+    "primarySponsor": "Terry Falk",
+    "subjects": [
+        {
+            "subject": "State Finance  (see also: Appropriations; Taxation Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

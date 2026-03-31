@@ -1,0 +1,359 @@
+[
+    {
+        "id": "HB188-0001",
+        "bill": "HB 188",
+        "date": "11/14/2024",
+        "description": "Drafter Assigned",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Drafter Assigned",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0002",
+        "bill": "HB 188",
+        "date": "01/04/2025",
+        "description": "Draft in Legal Review",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft in Legal Review",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0003",
+        "bill": "HB 188",
+        "date": "01/07/2025",
+        "description": "Draft in Edit",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft in Edit",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0004",
+        "bill": "HB 188",
+        "date": "01/08/2025",
+        "description": "Draft in Input/Proofing",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft in Input/Proofing",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0005",
+        "bill": "HB 188",
+        "date": "01/08/2025",
+        "description": "Draft in Final Drafter Review",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft in Final Drafter Review",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0006",
+        "bill": "HB 188",
+        "date": "01/10/2025",
+        "description": "Draft in Assembly",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft in Assembly",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0007",
+        "bill": "HB 188",
+        "date": "01/13/2025",
+        "description": "Draft Ready for Delivery",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft Ready for Delivery",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0008",
+        "bill": "HB 188",
+        "date": "01/13/2025",
+        "description": "Draft Delivered to Requester",
+        "possession": "undefined",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Draft Delivered to Requester",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0009",
+        "bill": "HB 188",
+        "date": "01/14/2025",
+        "description": "Introduced",
+        "possession": "House",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Introduced",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0010",
+        "bill": "HB 188",
+        "date": "01/14/2025",
+        "description": "Referred to Committee",
+        "possession": "House",
+        "committee": "(H) Legislative Administration",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Referred to Committee",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0011",
+        "bill": "HB 188",
+        "date": "01/14/2025",
+        "description": "First Reading",
+        "possession": "House",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "First Reading",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0012",
+        "bill": "HB 188",
+        "date": "01/15/2025",
+        "description": "Hearing",
+        "possession": "House",
+        "committee": "(H) Legislative Administration",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Hearing",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0013",
+        "bill": "HB 188",
+        "date": "02/03/2025",
+        "description": "Tabled in Committee",
+        "possession": "House",
+        "committee": "(H) Legislative Administration",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Tabled in Committee",
+        "committeeHearingTime": null,
+        "vote": {
+            "action": "HB188-0013",
+            "bill": "HB 188",
+            "date": "02/03/2025",
+            "type": "committee",
+            "seqNumber": "H4",
+            "voteChamber": "house",
+            "voteUrl": null,
+            "session": "2",
+            "motion": "Tabled in Committee",
+            "thresholdRequired": "simple",
+            "count": {
+                "Y": 8,
+                "N": 6
+            },
+            "gopCount": {
+                "Y": 8,
+                "N": 0,
+                "A": 0,
+                "E": 0,
+                "O": 0
+            },
+            "demCount": {
+                "Y": 0,
+                "N": 6,
+                "A": 0,
+                "E": 0,
+                "O": 0
+            },
+            "motionPassed": true,
+            "gopSupported": true,
+            "demSupported": false,
+            "votes": [
+                {
+                    "option": "Y",
+                    "name": "George Nikolakakos",
+                    "lastName": "Nikolakakos",
+                    "party": "R",
+                    "locale": "Great Falls",
+                    "district": "HD 22"
+                },
+                {
+                    "option": "N",
+                    "name": "Paul Tuss",
+                    "lastName": "Tuss",
+                    "party": "D",
+                    "locale": "Havre",
+                    "district": "HD 27"
+                },
+                {
+                    "option": "Y",
+                    "name": "Gary Parry",
+                    "lastName": "Parry",
+                    "party": "R",
+                    "locale": "Colstrip",
+                    "district": "HD 35"
+                },
+                {
+                    "option": "Y",
+                    "name": "Lukas Schubert",
+                    "lastName": "Schubert",
+                    "party": "R",
+                    "locale": "Kalispell",
+                    "district": "HD 8"
+                },
+                {
+                    "option": "N",
+                    "name": "Jonathan Karlen",
+                    "lastName": "Karlen",
+                    "party": "D",
+                    "locale": "Missoula",
+                    "district": "HD 98"
+                },
+                {
+                    "option": "Y",
+                    "name": "Terry Falk",
+                    "lastName": "Falk",
+                    "party": "R",
+                    "locale": "Kalispell",
+                    "district": "HD 10"
+                },
+                {
+                    "option": "N",
+                    "name": "Shelly Fyant",
+                    "lastName": "Fyant",
+                    "party": "D",
+                    "locale": "Arlee",
+                    "district": "HD 91"
+                },
+                {
+                    "option": "Y",
+                    "name": "Lee Deming",
+                    "lastName": "Deming",
+                    "party": "R",
+                    "locale": "Laurel",
+                    "district": "HD 54"
+                },
+                {
+                    "option": "N",
+                    "name": "Becky Edwards",
+                    "lastName": "Edwards",
+                    "party": "D",
+                    "locale": "Bozeman",
+                    "district": "HD 61"
+                },
+                {
+                    "option": "Y",
+                    "name": "Amy Regier",
+                    "lastName": "Regier",
+                    "party": "R",
+                    "locale": "Kalispell",
+                    "district": "HD 6"
+                },
+                {
+                    "option": "N",
+                    "name": "Marilyn Marler",
+                    "lastName": "Marler",
+                    "party": "D",
+                    "locale": "Missoula",
+                    "district": "HD 94"
+                },
+                {
+                    "option": "Y",
+                    "name": "Greg Kmetz",
+                    "lastName": "Kmetz",
+                    "party": "R",
+                    "locale": "Miles City",
+                    "district": "HD 36"
+                },
+                {
+                    "option": "N",
+                    "name": "Melissa Romano",
+                    "lastName": "Romano",
+                    "party": "D",
+                    "locale": "Helena",
+                    "district": "HD 80"
+                },
+                {
+                    "option": "Y",
+                    "name": "Ken Walsh",
+                    "lastName": "Walsh",
+                    "party": "R",
+                    "locale": "Twin Bridges",
+                    "district": "HD 69"
+                }
+            ]
+        },
+        "voteSeq": "H4"
+    },
+    {
+        "id": "HB188-0014",
+        "bill": "HB 188",
+        "date": "03/12/2025",
+        "description": "Missed Deadline for General Bill Transmittal",
+        "possession": "House",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Missed Deadline for General Bill Transmittal",
+        "committeeHearingTime": null,
+        "vote": null
+    },
+    {
+        "id": "HB188-0015",
+        "bill": "HB 188",
+        "date": "05/20/2025",
+        "description": "Died in Process",
+        "possession": "House",
+        "committee": "undefined",
+        "actionUrl": null,
+        "recordings": [],
+        "transcriptUrl": null,
+        "key": "Died in Process",
+        "committeeHearingTime": null,
+        "vote": null
+    }
+]

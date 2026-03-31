@@ -1,0 +1,46 @@
+{
+    "key": "HB 939",
+    "identifierLong": "House Bill 939",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0739?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0739?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-939",
+    "lc": "LC0739",
+    "title": "Revise laws relating to wind turbine generators",
+    "sponsor": "Katie Zolnikov",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD44",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-939",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0739?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Kenneth Bogner",
+    "primarySponsor": "Katie Zolnikov",
+    "subjects": [
+        {
+            "subject": "Energy",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Utilities",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

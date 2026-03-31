@@ -1,0 +1,46 @@
+{
+    "key": "HB 749",
+    "identifierLong": "House Bill 749",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3819?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3819?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-749",
+    "lc": "LC3819",
+    "title": "Revise procurement laws to provide priority criteria for certain public assistance and human services contractors",
+    "sponsor": "Mary Caferro",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD81",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3819?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Mary Caferro",
+    "primarySponsor": "Mary Caferro",
+    "subjects": [
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Public Contracts  (see also: Contracts)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

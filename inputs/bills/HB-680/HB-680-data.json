@@ -1,0 +1,46 @@
+{
+    "key": "HB 680",
+    "identifierLong": "House Bill 680",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3617?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3617?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-680",
+    "lc": "LC3617",
+    "title": "Generally revise trade and commerce laws",
+    "sponsor": "Ken Walsh",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD69",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-680",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3617?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brad Barker",
+    "primarySponsor": "Ken Walsh",
+    "subjects": [
+        {
+            "subject": "Economic Development",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Trade Regulations and Competition",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Public Contracts  (see also: Contracts)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

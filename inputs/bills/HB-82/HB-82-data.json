@@ -1,0 +1,41 @@
+{
+    "key": "HB 82",
+    "identifierLong": "House Bill 82",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0232?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0232?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-82",
+    "lc": "LC0232",
+    "title": "Generally revise laws related to crimes against children",
+    "sponsor": "Kathy Love",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD85",
+    "statusDate": "04/07/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-82",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0232?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Justice",
+    "primarySponsor": "Kathy Love",
+    "subjects": [
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

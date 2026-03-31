@@ -1,0 +1,46 @@
+{
+    "key": "HB 385",
+    "identifierLong": "House Bill 385",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1780?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1780?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-385",
+    "lc": "LC1780",
+    "title": "Establishing the school mental health promotion pilot program",
+    "sponsor": "Melissa Romano",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD80",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-385",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1780?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Melissa Romano",
+    "primarySponsor": "Melissa Romano",
+    "subjects": [
+        {
+            "subject": "Mental Illness or Incapacity  (see also: Institutions)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

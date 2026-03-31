@@ -1,0 +1,56 @@
+{
+    "key": "HB 357",
+    "identifierLong": "House Bill 357",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1788?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1788?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-357",
+    "lc": "LC1788",
+    "title": "Provide funding for middle school career and technical education",
+    "sponsor": "Eric Tilleman",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD23",
+    "statusDate": "04/17/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1788?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Eric Tilleman",
+    "primarySponsor": "Eric Tilleman",
+    "subjects": [
+        {
+            "subject": "Vocational Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "School Finance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Rule Making",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

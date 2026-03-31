@@ -1,0 +1,41 @@
+{
+    "key": "HB 146",
+    "identifierLong": "House Bill 146",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1497?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1497?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-146",
+    "lc": "LC1497",
+    "title": "Revise hunting license fees to include cranes and swans",
+    "sponsor": "Gary Parry",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD35",
+    "statusDate": "04/07/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-146",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1497?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Gary Parry",
+    "primarySponsor": "Gary Parry",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

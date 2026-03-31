@@ -1,0 +1,46 @@
+{
+    "key": "HB 395",
+    "identifierLong": "House Bill 395",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0499?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0499?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-395",
+    "lc": "LC0499",
+    "title": "Generally revise voting laws related to individuals of unsound mind",
+    "sponsor": "Braxton Mitchell",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD5",
+    "statusDate": "05/22/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0499?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Dennis Lenz",
+    "primarySponsor": "Braxton Mitchell",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Mental Illness or Incapacity  (see also: Institutions)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

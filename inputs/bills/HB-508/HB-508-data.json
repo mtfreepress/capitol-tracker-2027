@@ -1,0 +1,41 @@
+{
+    "key": "HB 508",
+    "identifierLong": "House Bill 508",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1665?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1665?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-508",
+    "lc": "LC1665",
+    "title": "Emphasize media literacy in legislative goals for education",
+    "sponsor": "Kelly Kortum",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD64",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1665?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Kelly Kortum",
+    "primarySponsor": "Kelly Kortum",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Communications  (see also: Information Technology)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

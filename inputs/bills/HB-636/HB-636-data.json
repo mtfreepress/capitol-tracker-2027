@@ -1,0 +1,36 @@
+{
+    "key": "HB 636",
+    "identifierLong": "House Bill 636",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1966?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1966?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-636",
+    "lc": "LC1966",
+    "title": "Generally revise marijuana laws",
+    "sponsor": "Jodee Etchart",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD51",
+    "statusDate": "05/13/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1966?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Lukas Schubert",
+    "primarySponsor": "Jodee Etchart",
+    "subjects": [
+        {
+            "subject": "Alcohol and Drugs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

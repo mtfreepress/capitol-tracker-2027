@@ -1,0 +1,41 @@
+{
+    "key": "HB 553",
+    "identifierLong": "House Bill 553",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3687?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3687?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-553",
+    "lc": "LC3687",
+    "title": "Generally revise military higher education act",
+    "sponsor": "George Nikolakakos",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD22",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3687?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brad Barker",
+    "primarySponsor": "George Nikolakakos",
+    "subjects": [
+        {
+            "subject": "Military Affairs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

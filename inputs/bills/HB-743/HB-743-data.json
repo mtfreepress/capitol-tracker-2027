@@ -1,0 +1,41 @@
+{
+    "key": "HB 743",
+    "identifierLong": "House Bill 743",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3424?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3424?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-743",
+    "lc": "LC3424",
+    "title": "Create reporting requirements for elder exploitation",
+    "sponsor": "Bill Mercer",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD52",
+    "statusDate": "05/13/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-743",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3424?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Bill Mercer",
+    "primarySponsor": "Bill Mercer",
+    "subjects": [
+        {
+            "subject": "Criminal Procedure  (see also: Law Enforcement)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Discrimination and Human Rights",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

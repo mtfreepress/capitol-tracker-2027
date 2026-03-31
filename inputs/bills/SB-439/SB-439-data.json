@@ -1,0 +1,41 @@
+{
+    "key": "SB 439",
+    "identifierLong": "Senate Bill 439",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3239?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3239?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-439",
+    "lc": "LC3239",
+    "title": "Generally revise laws related to voter list maintenance",
+    "sponsor": "Theresa Manzella",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD44",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3239?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Theresa Manzella",
+    "primarySponsor": "Theresa Manzella",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Local Government  (see also: City Subjects; County Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

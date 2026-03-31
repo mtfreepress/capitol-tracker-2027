@@ -1,0 +1,36 @@
+{
+    "key": "SB 58",
+    "identifierLong": "Senate Bill 58",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2038?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2038?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-58",
+    "lc": "LC2038",
+    "title": "Revise vote count procedures",
+    "sponsor": "Mike Cuffe",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD1",
+    "statusDate": "04/18/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2038?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Unknown Requester Type: NON_STANDING_COMMITTEE (ID: 39)",
+    "primarySponsor": "Mike Cuffe",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

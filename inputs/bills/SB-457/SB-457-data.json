@@ -1,0 +1,46 @@
+{
+    "key": "SB 457",
+    "identifierLong": "Senate Bill 457",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2754?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2754?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-457",
+    "lc": "LC2754",
+    "title": "Revise laws regarding legislative subpoenas",
+    "sponsor": "Sue Vinton",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD20",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2754?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Kenneth Bogner",
+    "primarySponsor": "Sue Vinton",
+    "subjects": [
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Courts  (see also: Judges and Justices; Juries and Jurors)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Crimes",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

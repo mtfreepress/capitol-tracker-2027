@@ -1,0 +1,46 @@
+{
+    "key": "SB 14",
+    "identifierLong": "Senate Bill 14",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0620?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0620?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-14",
+    "lc": "LC0620",
+    "title": "Audit Office of Disciplinary Council",
+    "sponsor": "Barry Usher",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD19",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-14",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0620?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Senate Select Committee on Judicial Oversight and Reform",
+    "primarySponsor": "Barry Usher",
+    "subjects": [
+        {
+            "subject": "Courts  (see also: Judges and Justices; Juries and Jurors)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Professions and Occupations  Generally",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Professions and Occupations A-D",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

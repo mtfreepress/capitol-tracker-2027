@@ -1,0 +1,36 @@
+{
+    "key": "HB 294",
+    "identifierLong": "House Bill 294",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4232?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4232?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-294",
+    "lc": "LC4232",
+    "title": "Revise laws relating to the adult basic education fund and its distribution.",
+    "sponsor": "David Bedey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD86",
+    "statusDate": "02/25/2025",
+    "lastAction": "(H) Bill Withdrawn per House Rule H30-50(3)(b)",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4232?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "David Bedey",
+    "primarySponsor": "David Bedey",
+    "subjects": [
+        {
+            "subject": "School Finance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,41 @@
+{
+    "key": "HB 812",
+    "identifierLong": "House Bill 812",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1406?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1406?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-812",
+    "lc": "LC1406",
+    "title": "Generally revise unemployment laws relating to non-professional employees of educational institutions",
+    "sponsor": "Denise Joy",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD46",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-812",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1406?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Eric Matthews",
+    "primarySponsor": "Denise Joy",
+    "subjects": [
+        {
+            "subject": "Unemployment Insurance  (see also: Labor and Employment)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

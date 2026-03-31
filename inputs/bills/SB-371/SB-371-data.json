@@ -1,0 +1,56 @@
+{
+    "key": "SB 371",
+    "identifierLong": "Senate Bill 371",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3248?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3248?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-371",
+    "lc": "LC3248",
+    "title": "Generally revise agriculture laws - MT made products",
+    "sponsor": "Cora Neumann",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD30",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-371",
+    "legalNoteUrl": "/bills/legal-note/sb-371",
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3248?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Cora Neumann",
+    "primarySponsor": "Cora Neumann",
+    "subjects": [
+        {
+            "subject": "Agriculture  (see also: Livestock; Taxation--Agriculture/Livestock)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Sales",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation (Generally)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Individual Income",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

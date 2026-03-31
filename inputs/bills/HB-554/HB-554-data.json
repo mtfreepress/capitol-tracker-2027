@@ -1,0 +1,36 @@
+{
+    "key": "HB 554",
+    "identifierLong": "House Bill 554",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1321?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1321?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-554",
+    "lc": "LC1321",
+    "title": "Remove FWP requirement to regulate wolves as furbearers or game animals",
+    "sponsor": "Brandon Ler",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD33",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1321?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jedediah Hinkle",
+    "primarySponsor": "Brandon Ler",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

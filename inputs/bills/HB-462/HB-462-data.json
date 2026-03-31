@@ -1,0 +1,41 @@
+{
+    "key": "HB 462",
+    "identifierLong": "House Bill 462",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3017?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3017?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-462",
+    "lc": "LC3017",
+    "title": "Encourage academic excellence through high-quality instructional materials",
+    "sponsor": "David Bedey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD86",
+    "statusDate": "05/13/2025",
+    "lastAction": "(H) Vetoed by Governor",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-462",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": "/bills/veto-letter/hb-462",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3017?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Melissa Nikolakakos",
+    "primarySponsor": "David Bedey",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

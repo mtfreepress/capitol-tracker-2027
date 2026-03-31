@@ -1,0 +1,36 @@
+{
+    "key": "HB 2",
+    "identifierLong": "House Bill 2",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0708?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0708?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-2",
+    "lc": "LC0708",
+    "title": "General Appropriations Act",
+    "sponsor": "Llew Jones",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD18",
+    "statusDate": "06/20/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": "/bills/veto-letter/hb-2",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0708?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Office of Budget and Program Planning",
+    "primarySponsor": "Llew Jones",
+    "subjects": [
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

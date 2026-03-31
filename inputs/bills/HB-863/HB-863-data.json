@@ -1,0 +1,41 @@
+{
+    "key": "HB 863",
+    "identifierLong": "House Bill 863",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1150?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1150?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-863",
+    "lc": "LC1150",
+    "title": "Generally revise state finance laws",
+    "sponsor": "Llew Jones",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD18",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1150?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Llew Jones",
+    "primarySponsor": "Llew Jones",
+    "subjects": [
+        {
+            "subject": "State Finance  (see also: Appropriations; Taxation Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

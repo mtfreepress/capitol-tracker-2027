@@ -1,0 +1,36 @@
+{
+    "key": "HB 348",
+    "identifierLong": "House Bill 348",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2506?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2506?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-348",
+    "lc": "LC2506",
+    "title": "Revise special session polling laws",
+    "sponsor": "George Nikolakakos",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD22",
+    "statusDate": "05/16/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2506?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "George Nikolakakos",
+    "primarySponsor": "George Nikolakakos",
+    "subjects": [
+        {
+            "subject": "Legislature",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

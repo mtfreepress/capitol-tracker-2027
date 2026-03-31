@@ -1,0 +1,41 @@
+{
+    "key": "HB 669",
+    "identifierLong": "House Bill 669",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1207?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1207?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-669",
+    "lc": "LC1207",
+    "title": "Revise laws related to educating children receiving in-state inpatient treatment of serious emotional disturbances",
+    "sponsor": "David Bedey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD86",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1207?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "David Bedey",
+    "primarySponsor": "David Bedey",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Health (see also: Health Care Services; Safety)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,36 @@
+{
+    "key": "HB 549",
+    "identifierLong": "House Bill 549",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0732?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0732?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-549",
+    "lc": "LC0732",
+    "title": "Allowing for distillery warehouse receipts",
+    "sponsor": "Kerri Seekins-Crowe",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD39",
+    "statusDate": "05/13/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-549",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0732?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Kenneth Bogner",
+    "primarySponsor": "Kerri Seekins-Crowe",
+    "subjects": [
+        {
+            "subject": "Alcohol and Drugs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

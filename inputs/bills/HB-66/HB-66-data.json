@@ -1,0 +1,41 @@
+{
+    "key": "HB 66",
+    "identifierLong": "House Bill 66",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0281?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0281?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-66",
+    "lc": "LC0281",
+    "title": "Adopt most recent federal military codes and regulations",
+    "sponsor": "Pete Elverum",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD82",
+    "statusDate": "03/27/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0281?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Military Affairs",
+    "primarySponsor": "Pete Elverum",
+    "subjects": [
+        {
+            "subject": "Military Affairs",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Federal Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

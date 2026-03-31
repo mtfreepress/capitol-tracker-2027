@@ -1,0 +1,46 @@
+{
+    "key": "HB 511",
+    "identifierLong": "House Bill 511",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4344?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4344?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-511",
+    "lc": "LC4344",
+    "title": "Provide grant funding for firefighting training facilities",
+    "sponsor": "Scott DeMarois",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD71",
+    "statusDate": "06/27/2025",
+    "lastAction": "(H) Veto Override Failed in Legislature",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-511",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": "/bills/veto-letter/hb-511",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4344?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Marc Lee",
+    "primarySponsor": "Scott DeMarois",
+    "subjects": [
+        {
+            "subject": "Fires and Fire Protection",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "State Finance  (see also: Appropriations; Taxation Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,41 @@
+{
+    "key": "SB 482",
+    "identifierLong": "Senate Bill 482",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2182?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2182?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-482",
+    "lc": "LC2182",
+    "title": "Revise contract laws relating to student athletes",
+    "sponsor": "Ellie Boldman",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD47",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-482",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2182?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Steve Fitzpatrick",
+    "primarySponsor": "Ellie Boldman",
+    "subjects": [
+        {
+            "subject": "Contracts  (see also: Public Contracts)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Colleges  (see also: University System)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

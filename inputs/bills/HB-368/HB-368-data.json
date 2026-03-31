@@ -1,0 +1,46 @@
+{
+    "key": "HB 368",
+    "identifierLong": "House Bill 368",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3242?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3242?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-368",
+    "lc": "LC3242",
+    "title": "Generally revise water supply requirements for coal-fired generating units",
+    "sponsor": "Gary Parry",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD35",
+    "statusDate": "06/17/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-368",
+    "legalNoteUrl": "/bills/legal-note/hb-368",
+    "governorVetoLetterUrl": "/bills/veto-letter/hb-368",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3242?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Gary Parry",
+    "primarySponsor": "Gary Parry",
+    "subjects": [
+        {
+            "subject": "Energy",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Water",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Environmental Protection",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

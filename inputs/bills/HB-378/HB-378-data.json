@@ -1,0 +1,56 @@
+{
+    "key": "HB 378",
+    "identifierLong": "House Bill 378",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3842?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3842?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-378",
+    "lc": "LC3842",
+    "title": "Remove the restriction on inclusionary zoning",
+    "sponsor": "Debo Powers",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD3",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3842?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Debo Powers",
+    "primarySponsor": "Debo Powers",
+    "subjects": [
+        {
+            "subject": "Housing",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Local Government  (see also: City Subjects; County Subjects)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Planning and Development",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Cities and Towns  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Counties  (see also: Local Government)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

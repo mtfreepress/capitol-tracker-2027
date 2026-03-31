@@ -1,0 +1,41 @@
+{
+    "key": "HJ 56",
+    "identifierLong": "House Joint Resolution 56",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4482?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4482?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-56",
+    "lc": "LC4482",
+    "title": "Study resolution of search and rescue services and funding",
+    "sponsor": "Braxton Mitchell",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD5",
+    "statusDate": "05/06/2025",
+    "lastAction": "(H) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4482?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Gayle  Lammers",
+    "primarySponsor": "Braxton Mitchell",
+    "subjects": [
+        {
+            "subject": "Emergency and Disaster Services",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

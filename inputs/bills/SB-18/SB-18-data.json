@@ -1,0 +1,41 @@
+{
+    "key": "SB 18",
+    "identifierLong": "Senate Bill 18",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0726?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0726?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-18",
+    "lc": "LC0726",
+    "title": "Revise the definition of child abuse or neglect",
+    "sponsor": "Dennis Lenz",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD25",
+    "statusDate": "04/03/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0726?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Children, Families, Health and Human Services Interim Committee",
+    "primarySponsor": "Dennis Lenz",
+    "subjects": [
+        {
+            "subject": "Family Law  (see also: Minors)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Minors  (see also: Family Law)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

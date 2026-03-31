@@ -1,0 +1,36 @@
+{
+    "key": "HB 26",
+    "identifierLong": "House Bill 26",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0542?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0542?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-26",
+    "lc": "LC0542",
+    "title": "Repeal mercury thermostat collection act",
+    "sponsor": "Becky Edwards",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD61",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0542?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Environmental Quality",
+    "primarySponsor": "Becky Edwards",
+    "subjects": [
+        {
+            "subject": "Environmental Protection",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

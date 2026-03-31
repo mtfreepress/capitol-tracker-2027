@@ -1,0 +1,41 @@
+{
+    "key": "SB 342",
+    "identifierLong": "Senate Bill 342",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2062?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2062?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-342",
+    "lc": "LC2062",
+    "title": "Provide that chief justice appoints the court administrator",
+    "sponsor": "John Fuller",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD4",
+    "statusDate": "05/08/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2062?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Amy Regier",
+    "primarySponsor": "John Fuller",
+    "subjects": [
+        {
+            "subject": "Courts  (see also: Judges and Justices; Juries and Jurors)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Public Officers and Employees",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

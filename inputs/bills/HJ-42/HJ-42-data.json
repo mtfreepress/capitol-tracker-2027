@@ -1,0 +1,41 @@
+{
+    "key": "HJ 42",
+    "identifierLong": "House Joint Resolution 42",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4368?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4368?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-42",
+    "lc": "LC4368",
+    "title": "Interim study on procurement, no-bid contracts, and transparency on no-bid purchases",
+    "sponsor": "Becky Edwards",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD61",
+    "statusDate": "05/06/2025",
+    "lastAction": "(H) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC4368?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Katie Sullivan",
+    "primarySponsor": "Becky Edwards",
+    "subjects": [
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Public Contracts  (see also: Contracts)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

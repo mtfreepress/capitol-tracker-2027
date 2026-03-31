@@ -1,0 +1,41 @@
+{
+    "key": "HB 853",
+    "identifierLong": "House Bill 853",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3536?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3536?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-853",
+    "lc": "LC3536",
+    "title": "Revise fees for licensed establishments",
+    "sponsor": "George Nikolakakos",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD22",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-853",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3536?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Josh Kassmier",
+    "primarySponsor": "George Nikolakakos",
+    "subjects": [
+        {
+            "subject": "Corporations/Partnerships/Associations",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Revenue, State",
+            "fiscalCode": "Revenue",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

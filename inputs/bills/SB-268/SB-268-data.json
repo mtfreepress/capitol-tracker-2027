@@ -1,0 +1,41 @@
+{
+    "key": "SB 268",
+    "identifierLong": "Senate Bill 268",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0468?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0468?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-268",
+    "lc": "LC0468",
+    "title": "A bill to renew the dependency and neglect court system task force",
+    "sponsor": "Dennis Lenz",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD25",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-268",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0468?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Dennis Lenz",
+    "primarySponsor": "Dennis Lenz",
+    "subjects": [
+        {
+            "subject": "Family Law  (see also: Minors)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Minors  (see also: Family Law)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

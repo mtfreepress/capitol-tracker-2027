@@ -1,0 +1,41 @@
+{
+    "key": "SJ 9",
+    "identifierLong": "Senate Joint Resolution 9",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2799?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2799?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sj-9",
+    "lc": "LC2799",
+    "title": "Joint resolution on the economic dangers of federal debt and deficits",
+    "sponsor": "Tom McGillvray",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD26",
+    "statusDate": "04/08/2025",
+    "lastAction": "(S) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2799?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Tom McGillvray",
+    "primarySponsor": "Tom McGillvray",
+    "subjects": [
+        {
+            "subject": "Federal Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "General Joint Resolution",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

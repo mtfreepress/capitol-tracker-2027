@@ -1,0 +1,36 @@
+{
+    "key": "HB 603",
+    "identifierLong": "House Bill 603",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1885?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1885?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-603",
+    "lc": "LC1885",
+    "title": "Eliminate attorney requirements on quasi-judicial boards",
+    "sponsor": "Greg Overstreet",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD88",
+    "statusDate": "05/05/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1885?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Greg Overstreet",
+    "primarySponsor": "Greg Overstreet",
+    "subjects": [
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

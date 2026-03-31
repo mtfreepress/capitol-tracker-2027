@@ -1,0 +1,46 @@
+{
+    "key": "HJ 19",
+    "identifierLong": "House Joint Resolution 19",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2562?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2562?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-19",
+    "lc": "LC2562",
+    "title": "Resolution to provide for frontotemporal degeneration awareness week",
+    "sponsor": "James Reavis",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "HD47",
+    "statusDate": "05/06/2025",
+    "lastAction": "(H) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2562?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "James Reavis",
+    "primarySponsor": "James Reavis",
+    "subjects": [
+        {
+            "subject": "Health Care Services (see also: Health)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Health (see also: Health Care Services; Safety)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "General Joint Resolution",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

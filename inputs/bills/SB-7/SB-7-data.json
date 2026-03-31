@@ -1,0 +1,41 @@
+{
+    "key": "SB 7",
+    "identifierLong": "Senate Bill 7",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0226?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0226?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-7",
+    "lc": "LC0226",
+    "title": "Repeal of retirement criteria change for HPORS and SRS",
+    "sponsor": "Wendy McKamey",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD12",
+    "statusDate": "05/13/2025",
+    "lastAction": "(S) Vetoed by Governor",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-7",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": "/bills/veto-letter/sb-7",
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0226?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "State Administration and Veterans' Affairs Interim Committee",
+    "primarySponsor": "Wendy McKamey",
+    "subjects": [
+        {
+            "subject": "Public Officers and Employees",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Retirement (see also: Senior Citizens)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

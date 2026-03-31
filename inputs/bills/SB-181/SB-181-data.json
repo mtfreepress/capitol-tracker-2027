@@ -1,0 +1,46 @@
+{
+    "key": "SB 181",
+    "identifierLong": "Senate Bill 181",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1350?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1350?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-181",
+    "lc": "LC1350",
+    "title": "Generally revise Indian education for all laws",
+    "sponsor": "Jonathan Windy Boy",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD16",
+    "statusDate": "05/13/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/sb-181",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1350?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Jonathan Windy Boy",
+    "primarySponsor": "Jonathan Windy Boy",
+    "subjects": [
+        {
+            "subject": "Indians",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "School Finance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

@@ -1,0 +1,36 @@
+{
+    "key": "HB 98",
+    "identifierLong": "House Bill 98",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0513?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0513?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-98",
+    "lc": "LC0513",
+    "title": "Revising laws related to possession and validation of licenses, permits, or tags",
+    "sponsor": "Gary Parry",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD35",
+    "statusDate": "04/03/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0513?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Fish, Wildlife, and Parks",
+    "primarySponsor": "Gary Parry",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

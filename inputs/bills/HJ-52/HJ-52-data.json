@@ -1,0 +1,46 @@
+{
+    "key": "HJ 52",
+    "identifierLong": "House Joint Resolution 52",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2928?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2928?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hj-52",
+    "lc": "LC2928",
+    "title": "Interim study on the Montana cattle industry",
+    "sponsor": "Eric Tilleman",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD23",
+    "statusDate": "05/06/2025",
+    "lastAction": "(H) Filed with Secretary of State",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2928?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Brandon Ler",
+    "primarySponsor": "Eric Tilleman",
+    "subjects": [
+        {
+            "subject": "Agriculture  (see also: Livestock; Taxation--Agriculture/Livestock)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Statutory, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

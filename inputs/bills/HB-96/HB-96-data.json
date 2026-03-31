@@ -1,0 +1,36 @@
+{
+    "key": "HB 96",
+    "identifierLong": "House Bill 96",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0514?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0514?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-96",
+    "lc": "LC0514",
+    "title": "Create a trapper apprentice program",
+    "sponsor": "Paul Fielder",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD14",
+    "statusDate": "04/03/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0514?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Department of Fish, Wildlife, and Parks",
+    "primarySponsor": "Paul Fielder",
+    "subjects": [
+        {
+            "subject": "Fish and Wildlife",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

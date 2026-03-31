@@ -1,0 +1,36 @@
+{
+    "key": "HB 728",
+    "identifierLong": "House Bill 728",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3085?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3085?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-728",
+    "lc": "LC3085",
+    "title": "Revise campaign finance laws to prohibit contributions from public entities",
+    "sponsor": "Nelly Nicol",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD53",
+    "statusDate": "05/20/2025",
+    "lastAction": "(H) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": "/bills/legal-note/hb-728",
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3085?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Nelly Nicol",
+    "primarySponsor": "Nelly Nicol",
+    "subjects": [
+        {
+            "subject": "Elections  (see also: Ballot Issues)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

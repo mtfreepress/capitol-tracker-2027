@@ -1,0 +1,41 @@
+{
+    "key": "HB 343",
+    "identifierLong": "House Bill 343",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2657?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2657?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-343",
+    "lc": "LC2657",
+    "title": "Require schools to provide religious instruction released time program",
+    "sponsor": "Randyn Gregg",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD78",
+    "statusDate": "05/15/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC2657?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Braxton Mitchell",
+    "primarySponsor": "Randyn Gregg",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Religion",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

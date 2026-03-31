@@ -1,0 +1,51 @@
+{
+    "key": "SJ 32",
+    "identifierLong": "Senate Joint Resolution 32",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0503?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0503?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sj-32",
+    "lc": "LC0503",
+    "title": "Study citizen's review board law for child protective service cases",
+    "sponsor": "Dennis Lenz",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "SD25",
+    "statusDate": "05/23/2025",
+    "lastAction": "(H) Died in Standing Committee",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0503?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Dennis Lenz",
+    "primarySponsor": "Dennis Lenz",
+    "subjects": [
+        {
+            "subject": "Family Law  (see also: Minors)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Legislature, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Minors  (see also: Family Law)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Statutory, Interim Studies",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

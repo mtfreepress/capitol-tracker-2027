@@ -1,0 +1,56 @@
+{
+    "key": "HB 515",
+    "identifierLong": "House Bill 515",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1376?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1376?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-515",
+    "lc": "LC1376",
+    "title": "Generally revise laws relating to school facilities consolidating two existing state special revenue accounts",
+    "sponsor": "Linda Reksten",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD13",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": "/bills/fiscal-note/hb-515",
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC1376?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Linda Reksten",
+    "primarySponsor": "Linda Reksten",
+    "subjects": [
+        {
+            "subject": "School Finance",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Appropriations  (see also: State Finance)",
+            "fiscalCode": "Appropriation",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Money Transfer",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Taxation--Coal  (see also: Appropriations, Coal Tax Fund Principal)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

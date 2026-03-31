@@ -1,0 +1,36 @@
+{
+    "key": "HB 778",
+    "identifierLong": "House Bill 778",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3162?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3162?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/hb-778",
+    "lc": "LC3162",
+    "title": "Generally revise laws related to homeschooling",
+    "sponsor": "Randyn Gregg",
+    "sponsorParty": "Republican",
+    "sponsorDistrict": "HD78",
+    "statusDate": "05/19/2025",
+    "lastAction": "Chapter Number Assigned",
+    "billStatus": "Became Law",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3162?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Randyn Gregg",
+    "primarySponsor": "Randyn Gregg",
+    "subjects": [
+        {
+            "subject": "Schools and Education",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}

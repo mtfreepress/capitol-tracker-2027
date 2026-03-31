@@ -1,0 +1,46 @@
+{
+    "key": "SB 462",
+    "identifierLong": "Senate Bill 462",
+    "session": "2",
+    "billPageUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3222?open_tab=sum",
+    "billTextUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3222?open_tab=bill",
+    "billPdfUrl": "/bills/bill-text/sb-462",
+    "lc": "LC3222",
+    "title": "Generally revise department of motor vehicles laws",
+    "sponsor": "Sara Novak",
+    "sponsorParty": "Democrat",
+    "sponsorDistrict": "SD36",
+    "statusDate": "05/23/2025",
+    "lastAction": "(S) Died in Process",
+    "billStatus": "Probably Dead",
+    "fiscalNotesListUrl": null,
+    "legalNoteUrl": null,
+    "governorVetoLetterUrl": null,
+    "amendmentListUrl": "https://bills.legmt.gov/#/laws/bill/2/LC3222?open_tab=amend",
+    "draftRequestor": null,
+    "billRequestor": "Sara Novak",
+    "primarySponsor": "Sara Novak",
+    "subjects": [
+        {
+            "subject": "Motor Vehicles (see also: Taxation--Trans; Traffic Regulations; Transportation)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "State Government",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        },
+        {
+            "subject": "Minors  (see also: Family Law)",
+            "fiscalCode": "",
+            "voteReq": "SIMPLE"
+        }
+    ],
+    "voteRequirements": [
+        "SIMPLE"
+    ],
+    "deadlineCategory": "undefined",
+    "transmittalDeadline": "undefined",
+    "amendedReturnDeadline": "undefined"
+}
