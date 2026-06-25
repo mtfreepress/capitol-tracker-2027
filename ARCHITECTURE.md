@@ -38,6 +38,20 @@ staging parity has been observed across repeated scheduled runs.
 Local verification:
 
 ```bash
+npm run pipeline:update
+npm run dev
+```
+
+To prepare and validate the data already checked out without contacting the
+remote source:
+
+```bash
+npm run pipeline:update:offline
+```
+
+The individual pipeline phases remain available for debugging:
+
+```bash
 npm run pipeline:release
 npm run pipeline:validate
 npm run pipeline:parity

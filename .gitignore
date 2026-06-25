@@ -44,3 +44,7 @@ public/amendments/
 public/fiscal-notes/
 public/legal-notes/
 public/veto-letters/
+
+# Generated from the document directories by scripts/generate-document-index.mjs
+public/document-index.json
+public/bills-with-amendments.txt

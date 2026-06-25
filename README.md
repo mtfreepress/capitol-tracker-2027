@@ -30,18 +30,11 @@ npm install
 ### 4. Run the Data Pipeline
 
 ```bash
-# Fetch all upstream data and process it
-# make refresh inputs executable
-chmod +x ./refresh-inputs
+# Fetch normalized upstream data, generate local indexes, and validate it
+npm run pipeline:update
 
-# run the script
-./refresh-inputs
-
-# Or run steps manually:
-node inputs/coverage/fetch.js           # MTFP article coverage
-node inputs/bills/fetch.js              # Bill and action data
-node inputs/bills/fetch-bill-notes.js   # PDFs and documents
-node process/main.js                    # Transform data for frontend
+# Or validate and prepare the existing local data without fetching
+npm run pipeline:update:offline
 ```
 
 ### 5. Start Development Server

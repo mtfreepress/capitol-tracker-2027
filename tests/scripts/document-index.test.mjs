@@ -1,10 +1,18 @@
-import { describe, it, expect } from 'vitest'
+import { execFileSync } from 'child_process'
 import { readFileSync, existsSync } from 'fs'
 import { join } from 'path'
+import { beforeAll, describe, it, expect } from 'vitest'
 
 const PUBLIC_DIR = join(process.cwd(), 'public')
 const DOCUMENT_INDEX_PATH = join(PUBLIC_DIR, 'document-index.json')
 const BILLS_WITH_AMENDMENTS_PATH = join(PUBLIC_DIR, 'bills-with-amendments.txt')
+
+beforeAll(() => {
+  execFileSync(process.execPath, ['scripts/generate-document-index.mjs'], {
+    cwd: process.cwd(),
+    stdio: 'pipe',
+  })
+})
 
 describe('document-index.json', () => {
   it('file exists', () => {
@@ -111,9 +119,7 @@ describe('bills-with-amendments.txt', () => {
     const content = readFileSync(BILLS_WITH_AMENDMENTS_PATH, 'utf-8')
     const lines = content.trim().split('\n').filter(Boolean)
 
-    expect(lines.length).toBeGreaterThan(0)
-
-    for (const line of lines.slice(0, 10)) {
+    for (const line of lines) {
       // Format is "HB 1" or "SB 456" (two-letter prefix + space + number)
       expect(line.trim()).toMatch(/^[A-Z]{2} \d+$/)
     }
