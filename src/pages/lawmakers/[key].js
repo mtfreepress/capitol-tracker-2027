@@ -14,7 +14,8 @@ import LawmakerElectionHistory from '../../components/lawmaker/ElectionHistory';
 import LawmakerCommittees from '../../components/lawmaker/Committees';
 import LawmakerVotingSummary from '../../components/lawmaker/VotingSummary';
 import LawmakerKeyVotes from '../../components/lawmaker/KeyVotes';
-import { fetchLawmakerPaths, fetchLawmakerData, fetchPortraitImage } from "../../lib/lawmaker";
+import { fetchLawmakerPaths, fetchLawmakerData } from "../../lib/lawmaker";
+import { fetchPortraitImage } from "../../lib/portrait";
 
 import { listToText, cleanPhoneString, ordinalize } from '../../config/utils';
 import { partyColors } from '../../config/config';

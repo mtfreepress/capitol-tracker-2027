@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://projects.montanafreepress.org/contracts/capitol-tracker/bill.schema.json",
+  "title": "Capitol Tracker bill",
+  "type": "object",
+  "required": ["key", "identifier", "title", "type", "status"],
+  "properties": {
+    "key": { "type": "string", "pattern": "^[a-z]{2}-[0-9]+$" },
+    "identifier": { "type": "string" },
+    "title": { "type": "string" },
+    "type": { "type": "string" },
+    "status": { "type": ["object", "string"] },
+    "actions": { "type": "array" }
+  },
+  "additionalProperties": true
+}

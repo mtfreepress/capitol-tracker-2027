@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { partyColors } from '../config/config';
 import { lawmakerUrl } from '../config/utils';
-import { fetchPortraitImage } from '@/lib/lawmaker';
+import { fetchPortraitImage } from '@/lib/portrait';
 
 const lawmakerTableCss = css`
     max-width: 95vw;
@@ -137,4 +137,3 @@ const Row = ({ name, party, district, locale, portrait, lawmakers }) => {
 };
 
 export default LawmakerTable;
-

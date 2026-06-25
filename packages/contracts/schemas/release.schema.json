@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://projects.montanafreepress.org/contracts/capitol-tracker/release.schema.json",
+  "title": "Capitol Tracker release",
+  "type": "object",
+  "required": ["schemaVersion", "releaseId", "generatedAt", "files", "counts"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "releaseId": { "type": "string", "pattern": "^[a-f0-9]{16}$" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["sha256", "bytes"],
+        "properties": {
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["bills", "lawmakers", "committees", "calendarDays"],
+      "properties": {
+        "bills": { "type": "integer", "minimum": 0 },
+        "lawmakers": { "type": "integer", "minimum": 0 },
+        "committees": { "type": "integer", "minimum": 0 },
+        "calendarDays": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "additionalProperties": true
+}

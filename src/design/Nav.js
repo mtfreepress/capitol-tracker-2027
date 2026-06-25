@@ -1,7 +1,7 @@
 import React from 'react';
 import { css, Global } from '@emotion/react';
 import Link from 'next/link';
-import lawmakers from '../data/lawmakers.json'
+import navigation from '../data/navigation.json';
 
 const navStyle = css`
     position: sticky;
@@ -105,10 +105,7 @@ const PAGE_LINKS = [
 ];
 
 function getChamberControl(chamber) {
-    const activeLawmakers = lawmakers.filter((lawmaker) => lawmaker.isActive && lawmaker.chamber === chamber);
-
-    const republicans = activeLawmakers.filter((lawmaker) => lawmaker.party === 'R').length;
-    const democrats = activeLawmakers.filter((lawmaker) => lawmaker.party === 'D').length;
+    const { republicans, democrats } = navigation[chamber];
 
     const control = republicans > democrats ? 'GOP' : 'Dem';
     const split = `${republicans}-${democrats}`;

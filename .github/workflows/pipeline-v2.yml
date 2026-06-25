@@ -1,0 +1,64 @@
+name: Staging monorepo pipeline
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 12-23,0-5 * * *"
+
+concurrency:
+  group: capitol-tracker-2027-staging
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  update-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CAPITOL_S3_BUCKET: projects.montanafreepress.org
+      CAPITOL_DEPLOY_PREFIX: capitol-tracker-2027-next
+      CAPITOL_CLOUDFRONT_DISTRIBUTION_ID: E1G7ISX2SZFY34
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install -e .
+
+      - name: Fetch current normalized source data
+        run: ./refresh-inputs.sh
+
+      - name: Test pipeline contracts
+        run: npm run pipeline:test
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-west-2
+
+      - name: Build, validate, compare, and deploy changed files
+        run: ./build-and-deploy.sh
+
+      - name: Publish job summary
+        if: always()
+        run: |
+          if test -f .artifacts/current.json; then
+            python -c 'import json; p=json.load(open(".artifacts/current.json")); print("### Release `" + p["releaseId"] + "`")' >> "$GITHUB_STEP_SUMMARY"
+          fi

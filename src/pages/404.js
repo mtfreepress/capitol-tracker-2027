@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import Layout from "../design/Layout";
 import Link from 'next/link';
 import { css } from '@emotion/react';
-import calendar from "../data/calendar.json";
+import calendar from "../data/calendar-index.json";
 
 // TODO: Set this up later:
 

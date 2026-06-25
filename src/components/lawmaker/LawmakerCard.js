@@ -122,8 +122,6 @@ const LawmakerCard = ({ lawmaker, portrait, hideEmbed = false }) => {
   const mainCommittee = committees[0];
   const otherCommittees = committees.slice(1);
 
-  console.log(committees)
-
   const embedCode = `<div class="tracker-sidebar alignleft">
   <style>
       @media (max-width: 680px) {

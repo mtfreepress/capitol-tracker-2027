@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
-import calendar from "../data/calendar.json";
+import calendar from "../data/calendar-index.json";
 
 const CalendarRedirect = () => {
   const router = useRouter();

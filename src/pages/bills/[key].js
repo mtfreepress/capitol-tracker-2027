@@ -1,9 +1,8 @@
-import { promises as fs } from 'fs';
-import path from 'path';
 import BillPage from '../../components/bill/BillPage';
-import bills from '../../data/bills.json'
+import { getBill, getBillActions, getBills } from '../../lib/server-data';
 
 export async function getStaticPaths() {
+    const bills = getBills();
     const paths = bills.map(bill => ({
         params: { key: bill.key },
     }));
@@ -12,13 +11,13 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-    const bill = bills.find(bill => bill.key === params.key);
+    const bill = getBill(params.key);
     
     if (!bill) {
         return { notFound: true };
     }
 
-    const actions = await loadBillActions(bill.identifier);
+    const actions = getBillActions(bill.identifier);
 
     return { 
         props: { 
@@ -28,19 +27,6 @@ export async function getStaticProps({ params }) {
             } 
         } 
     };
-}
-
-// for new indivudual bill-actions
-async function loadBillActions(billId) {
-  try {
-    const normalizedBillId = billId.replace(' ', '-');
-    const filePath = path.join(process.cwd(), 'src/data/bills', `${normalizedBillId}-actions.json`);
-    const fileContent = await fs.readFile(filePath, 'utf8');
-    return JSON.parse(fileContent);
-  } catch (error) {
-    console.error(`Error loading actions for ${billId}:`, error);
-    return [];
-  }
 }
 
 const Bill = ({ bill }) => {

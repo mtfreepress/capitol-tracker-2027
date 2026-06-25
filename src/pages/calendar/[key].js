@@ -5,9 +5,7 @@ import Layout from "../../design/Layout";
 import BillTable from "../../components/BillTable";
 import CalendarNavigator from "../../components/CalendarNavigator";
 import { shortDateWithWeekday } from "../../config/utils";
-import calendar from "../../data/calendar.json";
-import allBills from "../../data/bills.json";
-import committees from "../../data/committees.json";
+import { getBills, getCalendar, getCalendarDay, getCalendarIndex, getCommittees } from "../../lib/server-data";
 
 
 
@@ -46,7 +44,7 @@ const Committee = ({ committee, onCalendarBills, hearings }) => {
     );
 };
 
-export default function CalendarDay({ dateData, onCalendarBills, committees, isInvalidDate, dateStr, redirectToDate }) {
+export default function CalendarDay({ dateData, onCalendarBills, committees, calendarDates, isInvalidDate, dateStr, redirectToDate }) {
     const router = useRouter();
     const [isSticky, setIsSticky] = useState(false);
     const [navHeight, setNavHeight] = useState(88);
@@ -239,7 +237,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
                             <p>There are no scheduled legislative events for this date. Please select a date from the calendar below.</p>
                         </div>
                         <CalendarNavigator
-                            dates={calendar.dates}
+                            dates={calendarDates}
                             currentPageDate={null}
                         />
                     </>
@@ -595,7 +593,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
 </div>
 
             <CalendarNavigator
-                dates={calendar.dates}
+                dates={calendarDates}
                 currentPageDate={dateData.key}
             />
 
@@ -914,6 +912,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
 }
 
 export async function getStaticPaths() {
+    const calendar = getCalendar();
     return {
         paths: calendar.dateKeys.map((key) => ({
             params: { key }
@@ -923,7 +922,11 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-    const dateData = calendar.dateMap[params.key];
+    const calendar = getCalendar();
+    const calendarIndex = getCalendarIndex();
+    const allBills = getBills();
+    const committees = getCommittees();
+    const dateData = getCalendarDay(params.key);
 
     if (!dateData) {
         return {
@@ -931,6 +934,7 @@ export async function getStaticProps({ params }) {
                 isInvalidDate: true,
                 dateStr: params.key, 
                 committees: committees || [],
+                calendarDates: calendarIndex.dates,
                 onCalendarBills: [],
                 redirectToDate: calendar.mostRecentActiveDay
             }
@@ -951,6 +955,7 @@ export async function getStaticProps({ params }) {
             dateData,
             onCalendarBills,
             committees: committees || [],
+            calendarDates: calendarIndex.dates,
             isInvalidDate: false,
             dateStr: params.key,
             // set redirectToDate if this day has no activity

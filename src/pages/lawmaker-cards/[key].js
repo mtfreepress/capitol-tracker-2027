@@ -3,7 +3,8 @@ import { useRouter } from 'next/router';
 import Head from 'next/head';
 import { css } from '@emotion/react';
 import LawmakerCard from '../../components/lawmaker/LawmakerCard';
-import { fetchLawmakerPaths, fetchLawmakerData, fetchPortraitImage } from "../../lib/lawmaker";
+import { fetchLawmakerPaths, fetchLawmakerData } from "../../lib/lawmaker";
+import { fetchPortraitImage } from "../../lib/portrait";
 
 // Style for embedded mode
 const embedContainerCss = css`

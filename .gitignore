@@ -18,6 +18,15 @@ out/
 .env.local
 .env.*.local
 venv/
+.venv/
+
+# Pipeline runtime state and generated release artifacts
+.artifacts/
+.pipeline-cache/
+.deploy-stage/
+packages/interface/state/
+src/data/navigation.json
+src/data/calendar-index.json
 
 # IDE specific
 .vscode/
@@ -26,6 +35,8 @@ venv/
 .DS_Store
 **/.DS_Store
 *.swp
+__pycache__/
+*.pyc
 
 # PDFs are deployed from legislative-interface directly to S3
 public/bill-texts/

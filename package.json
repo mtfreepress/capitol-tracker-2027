@@ -2,17 +2,26 @@
   "name": "capitol-tracker-2027",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "node scripts/generate-document-index.mjs && next dev",
-    "prebuild": "find . -name \".DS_Store\" -type f -delete || true",
-    "build": "next build",
+    "dev": "node scripts/generate-runtime-indexes.mjs && node scripts/generate-document-index.mjs && next dev",
+    "prebuild": "find . -name \".DS_Store\" -type f -delete || true && node scripts/generate-runtime-indexes.mjs",
+    "build": "next build --webpack",
     "generate-docs": "node scripts/generate-document-index.mjs",
     "start": "next start",
     "lint": "next lint",
     "sitemap": "next-sitemap",
     "test": "vitest run",
     "test:watch": "vitest",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "pipeline:release": "python3 -m packages.data.release",
+    "pipeline:validate": "python3 -m packages.data.validate",
+    "pipeline:deploy": "python3 scripts/pipeline/deploy.py",
+    "pipeline:parity": "python3 scripts/pipeline/parity.py",
+    "pipeline:test": "python3 -m unittest discover -s tests/pipeline -p 'test_*.py'"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

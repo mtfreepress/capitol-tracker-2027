@@ -1,0 +1,77 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from packages.contracts.release import (
+    REQUIRED_BILL_KEYS,
+    REQUIRED_LAWMAKER_KEYS,
+    REQUIRED_RELEASE_KEYS,
+    SCHEMA_VERSION,
+)
+from packages.data.release import DEFAULT_OUTPUT
+
+
+def validate_release(artifacts: Path) -> list[str]:
+    errors: list[str] = []
+    pointer = json.loads((artifacts / "current.json").read_text(encoding="utf-8"))
+    release_root = artifacts / "releases" / pointer["releaseId"]
+    manifest = json.loads((release_root / "manifest.json").read_text(encoding="utf-8"))
+
+    missing_manifest_keys = REQUIRED_RELEASE_KEYS - manifest.keys()
+    if missing_manifest_keys:
+        errors.append(f"manifest missing keys: {sorted(missing_manifest_keys)}")
+    if manifest.get("schemaVersion") != SCHEMA_VERSION:
+        errors.append(f"unsupported schema version: {manifest.get('schemaVersion')}")
+
+    for relative, expected in manifest.get("files", {}).items():
+        path = release_root / relative
+        if not path.exists():
+            errors.append(f"missing release file: {relative}")
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != expected["sha256"]:
+            errors.append(f"checksum mismatch: {relative}")
+        if path.stat().st_size != expected["bytes"]:
+            errors.append(f"size mismatch: {relative}")
+
+    bill_files = sorted((release_root / "data/bills").glob("*.json"))
+    for path in bill_files:
+        bill = json.loads(path.read_text(encoding="utf-8"))
+        missing = REQUIRED_BILL_KEYS - bill.keys()
+        if missing:
+            errors.append(f"{path.name} missing bill keys: {sorted(missing)}")
+        if not isinstance(bill.get("actions"), list):
+            errors.append(f"{path.name} actions is not an array")
+
+    lawmaker_files = sorted((release_root / "data/lawmakers").glob("*.json"))
+    for path in lawmaker_files:
+        lawmaker = json.loads(path.read_text(encoding="utf-8"))
+        missing = REQUIRED_LAWMAKER_KEYS - lawmaker.keys()
+        if missing:
+            errors.append(f"{path.name} missing lawmaker keys: {sorted(missing)}")
+
+    expected_counts = manifest.get("counts", {})
+    if len(bill_files) != expected_counts.get("bills"):
+        errors.append("bill file count does not match manifest")
+    if len(lawmaker_files) != expected_counts.get("lawmakers"):
+        errors.append("lawmaker file count does not match manifest")
+    return errors
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Validate a Capitol Tracker data release")
+    parser.add_argument("--artifacts", type=Path, default=DEFAULT_OUTPUT)
+    arguments = parser.parse_args()
+    errors = validate_release(arguments.artifacts)
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}")
+        raise SystemExit(1)
+    print("Release validation passed")
+
+
+if __name__ == "__main__":
+    main()
