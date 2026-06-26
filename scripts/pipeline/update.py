@@ -35,11 +35,19 @@ def build_phases(
         phases.append(
             Phase(
                 "Refresh legacy normalized UI data",
-                ("./refresh-inputs.sh",),
+                (sys.executable, "-m", "packages.interface.legacy_normalized"),
             )
         )
     phases.extend(
         (
+            Phase(
+                "Validate normalized UI inputs",
+                (sys.executable, "-m", "packages.data.normalized"),
+            ),
+            Phase(
+                "Report local source coverage",
+                (sys.executable, "-m", "packages.data.source_inventory"),
+            ),
             Phase(
                 "Build compact runtime indexes",
                 ("node", "scripts/generate-runtime-indexes.mjs"),

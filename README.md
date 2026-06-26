@@ -6,7 +6,7 @@ This repository builds and deploys Montana Free Press’ public Capitol Tracker 
 - `packages/data/`: builds validated, immutable data releases consumed by the site.
 - `src/`: the public UI. The UI and routes should remain stable while the internals are replaced.
 
-The current transition state still has one explicit bridge: `refresh-inputs.sh` fetches legacy normalized UI JSON from `legislative-interface-2027` until the source-to-UI transformer is fully ported into this repository. The pipeline reports when that bridge is used so it is visible in CI.
+The current transition state still has one explicit bridge: `packages.interface.legacy_normalized` fetches legacy normalized UI JSON from `legislative-interface-2027` until the source-to-UI transformer is fully ported into this repository. `refresh-inputs.sh` remains as a compatibility wrapper. The pipeline reports when that bridge is used so it is visible in CI.
 
 Live staging/prod prefixes are controlled by workflow environment variables. The default public URL is:
 
@@ -43,8 +43,17 @@ npm run pipeline:acquire:bills
 # Acquire PDFs into the ignored .documents archive.
 npm run pipeline:acquire:documents
 
+# Refresh the temporary legacy normalized UI-data bridge directly.
+npm run pipeline:refresh:legacy
+
+# Report how current legacy UI data maps to acquired local source state.
+npm run pipeline:source:inventory
+
 # Run Python pipeline tests.
 npm run pipeline:test
+
+# Validate the normalized src/data and public document-index inputs directly.
+npm run pipeline:validate:inputs
 
 # Run JS/Vitest tests.
 npm test
@@ -69,14 +78,16 @@ npm run pipeline:update
 That currently runs:
 
 1. `packages.interface.acquire --no-parity`: fetches a raw Montana API bill snapshot into `packages/interface/state/`.
-2. `refresh-inputs.sh`: temporary bridge that refreshes legacy normalized UI files in `src/data/` and document indexes in `public/`.
-3. `scripts/generate-runtime-indexes.mjs`: creates compact UI indexes used by navigation/calendar pages.
-4. `scripts/generate-document-index.mjs`: rebuilds document lookup files.
-5. `packages.data.release`: builds an immutable release under `.artifacts/releases/<releaseId>/`.
-6. `packages.data.validate`: validates the release contract.
-7. `scripts/pipeline/parity.py`: compares the release against current UI data.
+2. `packages.interface.legacy_normalized`: temporary bridge that refreshes legacy normalized UI files in `src/data/` and document indexes in `public/`.
+3. `packages.data.normalized`: validates the normalized UI inputs before generating derived files.
+4. `packages.data.source_inventory`: reports how much current legacy UI data can be traced to acquired local source state.
+5. `scripts/generate-runtime-indexes.mjs`: creates compact UI indexes used by navigation/calendar pages.
+6. `scripts/generate-document-index.mjs`: rebuilds document lookup files.
+7. `packages.data.release`: builds an immutable release under `.artifacts/releases/<releaseId>/`.
+8. `packages.data.validate`: validates the release contract.
+9. `scripts/pipeline/parity.py`: compares the release against current UI data.
 
-The command writes `.artifacts/pipeline-report.json`. To print a Markdown summary:
+The command writes `.artifacts/pipeline-report.json` and `.artifacts/source-coverage.json`. To print a Markdown summary:
 
 ```bash
 npm run pipeline:report
@@ -119,6 +130,17 @@ Safety behavior:
 - Production builds remove those symlinks.
 - `scripts/pipeline/deploy_documents.py` refuses to deploy an empty PDF archive unless `--allow-empty` is passed.
 
+For a full local document refresh, use:
+
+```bash
+CAPITOL_S3_BUCKET=projects.montanafreepress.org \
+CAPITOL_DEPLOY_PREFIX=capitol-tracker-2027-next \
+CAPITOL_CLOUDFRONT_DISTRIBUTION_ID=E1G7ISX2SZFY34 \
+./nightly-pdf-refresh.sh
+```
+
+If `CAPITOL_S3_BUCKET` is not set, the script acquires documents and rebuilds document indexes without deploying.
+
 ## Deployment
 
 The staging workflow is `.github/workflows/pipeline-v2.yml`.
@@ -155,6 +177,11 @@ Deploy behavior:
 - It invalidates only HTML/current-data paths that need CloudFront refresh.
 - The site deploy manifest is `.deploy-manifest.json` in the S3 prefix.
 - The document deploy manifest is `.document-deploy-manifest.json` in the S3 prefix.
+
+Legacy workflows:
+
+- `.github/workflows/data.yml` is manual-only and exists as a compatibility check for the new update pipeline.
+- `.github/workflows/refresh-all-pdfs.yml` is manual-only and validates document acquisition/indexing without committing generated files.
 
 For a dry-run diff against an exported remote manifest:
 
@@ -205,7 +232,7 @@ scripts/pipeline/                   Update, parity, deploy, document, report scr
 
 The UI/functionality should remain unchanged for users while these internals are replaced:
 
-- Port the legacy source-to-UI transformer into `packages/data` so `refresh-inputs.sh` can be deleted.
+- Port the legacy source-to-UI transformer into `packages/data` so `packages.interface.legacy_normalized` and the `refresh-inputs.sh` compatibility wrapper can be deleted.
 - Remove remaining runtime reliance on `src/data` once all pages read immutable release artifacts/read models.
 - Keep PDFs out of the main static deploy and deploy them through the document manifest path.
 - Continue reducing shared client payloads and generated static size.
@@ -214,6 +241,7 @@ The UI/functionality should remain unchanged for users while these internals are
 ## Troubleshooting
 
 - Missing or stale bills: run `npm run pipeline:update`, then inspect `.artifacts/pipeline-report.json` and `src/data/bills.json`.
+- Incomplete legacy refresh: run `npm run pipeline:validate:inputs`; it checks required JSON files, entity keys, per-bill action files, calendar shape, and document indexes.
 - Montana API snapshot problems: run `npm run pipeline:acquire:bills` directly; this standalone command includes parity checks against current site data.
 - Missing PDFs locally: run `npm run pipeline:acquire:documents`, then `python3 scripts/pipeline/link_documents.py`.
 - PDF deploy refuses to run: `.documents/` is empty; restore/acquire documents or pass `--allow-empty` only if remote deletion is intentional.

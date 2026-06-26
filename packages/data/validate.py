@@ -13,6 +13,8 @@ from packages.contracts.release import (
 )
 from packages.data.release import DEFAULT_OUTPUT
 
+DOCUMENT_INDEX_TYPES = ("amendments", "fiscal-notes", "legal-notes")
+
 
 def validate_release(artifacts: Path) -> list[str]:
     errors: list[str] = []
@@ -58,6 +60,27 @@ def validate_release(artifacts: Path) -> list[str]:
         errors.append("bill file count does not match manifest")
     if len(lawmaker_files) != expected_counts.get("lawmakers"):
         errors.append("lawmaker file count does not match manifest")
+
+    document_index = release_root / "data/documents/index.json"
+    if document_index.exists():
+        documents = json.loads(document_index.read_text(encoding="utf-8"))
+        if not isinstance(documents, dict):
+            errors.append("document index is not an object")
+        else:
+            missing_types = [
+                document_type
+                for document_type in DOCUMENT_INDEX_TYPES
+                if document_type not in documents
+            ]
+            if missing_types:
+                errors.append(f"document index missing keys: {missing_types}")
+            for document_type in DOCUMENT_INDEX_TYPES:
+                if document_type in documents and not isinstance(documents[document_type], dict):
+                    errors.append(f"document index {document_type} is not an object")
+
+    amendments = release_root / "data/documents/bills-with-amendments.txt"
+    if amendments.exists() and not amendments.read_text(encoding="utf-8").strip():
+        errors.append("bills-with-amendments.txt is empty")
     return errors
 
 

@@ -53,6 +53,11 @@ class ReleaseBuilderTest(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(value), encoding="utf-8")
 
+    def write_public_json(self, relative: str, value: object) -> None:
+        path = self.public / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value), encoding="utf-8")
+
     def test_release_is_entity_scoped_and_valid(self) -> None:
         manifest = build_release(self.source, self.public, self.output)
         release = self.output / "releases" / manifest["releaseId"]
@@ -71,6 +76,32 @@ class ReleaseBuilderTest(unittest.TestCase):
         self.write("header.json", {"updateTime": "2027-01-01T00:20:00Z"})
         second = build_release(self.source, self.public, self.output)
         self.assertEqual(first["releaseId"], second["releaseId"])
+
+    def test_document_indexes_are_included_and_validated(self) -> None:
+        self.write_public_json(
+            "document-index.json",
+            {"amendments": {}, "fiscal-notes": {}, "legal-notes": {}},
+        )
+        (self.public / "bills-with-amendments.txt").write_text("HB-1\n", encoding="utf-8")
+
+        manifest = build_release(self.source, self.public, self.output)
+        release = self.output / "releases" / manifest["releaseId"]
+
+        self.assertTrue((release / "data/documents/index.json").exists())
+        self.assertTrue((release / "data/documents/bills-with-amendments.txt").exists())
+        self.assertEqual(validate_release(self.output), [])
+
+    def test_rejects_bad_document_index_in_release(self) -> None:
+        self.write_public_json("document-index.json", {"amendments": []})
+        (self.public / "bills-with-amendments.txt").write_text("HB-1\n", encoding="utf-8")
+
+        build_release(self.source, self.public, self.output)
+        errors = validate_release(self.output)
+
+        self.assertTrue(any("document index missing keys" in error for error in errors))
+        self.assertTrue(
+            any("document index amendments is not an object" in error for error in errors)
+        )
 
 
 if __name__ == "__main__":

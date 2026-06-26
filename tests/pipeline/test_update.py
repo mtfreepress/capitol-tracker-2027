@@ -17,12 +17,17 @@ class UpdatePipelineTest(unittest.TestCase):
             phases[0].command,
             (sys.executable, "-m", "packages.interface.acquire", "--no-parity"),
         )
-        self.assertEqual(phases[1].command, ("./refresh-inputs.sh",))
+        self.assertEqual(
+            phases[1].command,
+            (sys.executable, "-m", "packages.interface.legacy_normalized"),
+        )
         self.assertEqual(
             [phase.name for phase in phases],
             [
                 "Acquire Montana API source snapshot",
                 "Refresh legacy normalized UI data",
+                "Validate normalized UI inputs",
+                "Report local source coverage",
                 "Build compact runtime indexes",
                 "Build document indexes",
                 "Build immutable data release",
@@ -37,12 +42,16 @@ class UpdatePipelineTest(unittest.TestCase):
             refresh_legacy_normalized_data=False,
         )
 
-        self.assertEqual(len(phases), 5)
-        self.assertNotIn(("./refresh-inputs.sh",), [phase.command for phase in phases])
-        self.assertEqual(
-            phases[-3].command,
-            (sys.executable, "-m", "packages.data.release"),
+        self.assertEqual(len(phases), 7)
+        self.assertNotIn(
+            (sys.executable, "-m", "packages.interface.legacy_normalized"),
+            [phase.command for phase in phases],
         )
+        self.assertIn(
+            (sys.executable, "-m", "packages.data.normalized"),
+            [phase.command for phase in phases],
+        )
+        self.assertEqual(phases[-3].command, (sys.executable, "-m", "packages.data.release"))
 
     def test_can_refresh_legacy_data_without_state_acquisition(self) -> None:
         phases = build_phases(
@@ -50,7 +59,10 @@ class UpdatePipelineTest(unittest.TestCase):
             refresh_legacy_normalized_data=True,
         )
 
-        self.assertEqual(phases[0].command, ("./refresh-inputs.sh",))
+        self.assertEqual(
+            phases[0].command,
+            (sys.executable, "-m", "packages.interface.legacy_normalized"),
+        )
         self.assertNotIn(
             (sys.executable, "-m", "packages.interface.acquire", "--no-parity"),
             [phase.command for phase in phases],

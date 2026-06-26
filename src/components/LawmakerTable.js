@@ -86,9 +86,9 @@ const LawmakerTable = ({ lawmakers }) => {
         (a, b) => sortFunctions[sortFunctionKey](b, a) // reverse sort direction
         : sortFunctions[sortFunctionKey];
 
-    const rows = lawmakers
+    const rows = [...lawmakers]
         .sort(rowSort)
-        .map(lawmaker => <Row key={lawmaker.key} lawmakers={lawmakers} {...lawmaker} />);
+        .map(({ key, ...lawmaker }) => <Row key={key} {...lawmaker} />);
 
     return (
         <div>
@@ -105,10 +105,7 @@ const LawmakerTable = ({ lawmakers }) => {
     );
 };
 
-const Row = ({ name, party, district, locale, portrait, lawmakers }) => {
-    const lawmakerData = lawmakers.find(lawmaker => lawmaker.name === name);
-
-    const imageSlug = lawmakerData.imageSlug; 
+const Row = ({ name, party, district, locale, imageSlug }) => {
     const imageUrl = imageSlug ? fetchPortraitImage(imageSlug) : null; 
 
     return (

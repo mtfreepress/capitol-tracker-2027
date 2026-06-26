@@ -60,13 +60,18 @@ const Senate = ({ senators, committees }) => {
 
       <h3 id="committees">Senate Committees</h3>
       {committees.map((committee) => {
-        const { name, key, members } = committee;
+        const { name, key, members, ...committeeProps } = committee;
         return (
-          <div key={name} css={committeeItemStyle}>
+          <div key={key} css={committeeItemStyle}>
             <h4>
               👥 <Link href={`/committees/${key}/`}>{name}</Link> • {members.length} members
             </h4>
-            <CommitteeSummary {...committee} billCount={committee.bills.length} />
+            <CommitteeSummary
+              {...committeeProps}
+              name={name}
+              members={members}
+              billCount={committee.bills.length}
+            />
           </div>
         );
       })}
