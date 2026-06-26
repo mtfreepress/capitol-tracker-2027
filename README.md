@@ -1,241 +1,225 @@
 # Montana Free Press Capitol Tracker
 
-This project is a Next.js-based static site by [Jacob Olness](https://github.com/jolness1) and [Eric Dietrich](https://github.com/eidietrich) that transforms legislative data from Montana's Legislature into an accessible public-facing web application for [Montana Free Press](https://montanafreepress.org/). It processes bills, lawmakers, committees, votes, and documents to help journalists and citizens track Montana's biannual legislative sessions in near real-time.
+This repository builds and deploys Montana Free Press’ public Capitol Tracker site. The long-term architecture is a single repository with separated layers:
 
-Montana Free Press is a 501(c)(3) nonprofit newsroom that aims to provide Montanans with in-depth, nonpartisan news coverage.
+- `packages/interface/`: acquires raw Montana Legislature API data and document PDFs.
+- `packages/data/`: builds validated, immutable data releases consumed by the site.
+- `src/`: the public UI. The UI and routes should remain stable while the internals are replaced.
 
-A live version of the 2027 tracker can be found at [https://projects.montanafreepress.org/capitol-tracker-2027/](https://projects.montanafreepress.org/capitol-tracker-2027/)
+The current transition state still has one explicit bridge: `refresh-inputs.sh` fetches legacy normalized UI JSON from `legislative-interface-2027` until the source-to-UI transformer is fully ported into this repository. The pipeline reports when that bridge is used so it is visible in CI.
 
----
+Live staging/prod prefixes are controlled by workflow environment variables. The default public URL is:
 
-## Quick Start
+https://projects.montanafreepress.org/capitol-tracker-2027/
 
-### 1. Fork the Upstream Data Repository
+## Requirements
 
-**Important:** You must first fork the [legislative-interface-2027](https://github.com/mtfreepress/legislative-interface-2027/) repository and update all data-fetching scripts to point to your fork.
+- Node.js 22 for the current Next.js toolchain.
+- Python 3.13+.
+- AWS credentials for deploys.
+- `GITHUB_TOKEN` for authenticated GitHub raw downloads during the temporary legacy bridge.
 
-### 2. Fork this repository and cleanup all old data in 
-[`inputs/`](inputs/)  
-[`public/`](public/)  
-[`data/`](data/)  
-
-### 3. Clone and Setup
+Install dependencies:
 
 ```bash
-git clone https://github.com/mtfreepress/capitol-tracker-2027.git
-cd capitol-tracker-2027
-npm install
+npm ci
+python3 -m pip install -e .
 ```
 
-### 4. Run the Data Pipeline
+For day-to-day local work, `npm install` is also fine if you are not reproducing CI exactly.
+
+## Common commands
 
 ```bash
-# Fetch normalized upstream data, generate local indexes, and validate it
+# Fetch/update data, build indexes, build the immutable release, validate, and run parity checks.
 npm run pipeline:update
 
-# Or validate and prepare the existing local data without fetching
+# Same preparation, but without network acquisition/fetching.
+npm run pipeline:update:offline
+
+# Acquire only the Montana API bill snapshot into packages/interface/state.
+npm run pipeline:acquire:bills
+
+# Acquire PDFs into the ignored .documents archive.
+npm run pipeline:acquire:documents
+
+# Run Python pipeline tests.
+npm run pipeline:test
+
+# Run JS/Vitest tests.
+npm test
+
+# Start local development.
+npm run dev
+
+# Build static output.
+npm run build
+```
+
+`npm run dev` links `.documents/*` into `public/*` for local PDF testing. `npm run build` unlinks those directories before production builds so the main site deploy does not upload the PDF archive.
+
+## Data update flow
+
+The main local/CI update command is:
+
+```bash
+npm run pipeline:update
+```
+
+That currently runs:
+
+1. `packages.interface.acquire --no-parity`: fetches a raw Montana API bill snapshot into `packages/interface/state/`.
+2. `refresh-inputs.sh`: temporary bridge that refreshes legacy normalized UI files in `src/data/` and document indexes in `public/`.
+3. `scripts/generate-runtime-indexes.mjs`: creates compact UI indexes used by navigation/calendar pages.
+4. `scripts/generate-document-index.mjs`: rebuilds document lookup files.
+5. `packages.data.release`: builds an immutable release under `.artifacts/releases/<releaseId>/`.
+6. `packages.data.validate`: validates the release contract.
+7. `scripts/pipeline/parity.py`: compares the release against current UI data.
+
+The command writes `.artifacts/pipeline-report.json`. To print a Markdown summary:
+
+```bash
+npm run pipeline:report
+```
+
+If you only want to work with the data already on disk:
+
+```bash
 npm run pipeline:update:offline
 ```
 
-### 5. Start Development Server
+## Document/PDF workflow
+
+PDFs are intentionally managed separately from the main static build because they dominate repository/build size.
+
+Acquire documents:
 
 ```bash
-npm run dev
+# All configured document types for all acquired bills.
+npm run pipeline:acquire:documents
+
+# Examples for smaller checks.
+python3 -m packages.interface.documents --bill HB-2
+python3 -m packages.interface.documents --types amendments,fiscal-notes --limit 25
 ```
 
-Visit [http://localhost:3000/capitol-tracker-{year}](http://localhost:3000/capitol-tracker-{year}) to view the tracker.
+Deploy document changes independently:
 
----
-
-## How the Data Pipeline Works
-
-The pipeline consists of three main phases that transform raw legislative data into a public-facing website:
-
-### Phase 1: Data Collection
-
-| Script | Purpose |
-|--------|---------|
-| [`inputs/coverage/fetch.js`](inputs/coverage/fetch.js) | Downloads MTFP article data from CMS to link stories to bills/lawmakers |
-| [`inputs/bills/fetch.js`](inputs/bills/fetch.js) | Downloads bill data and actions from the [legislative-interface](https://github.com/mtfreepress/legislative-interface/) repository |
-| [`inputs/bills/fetch-bill-notes.js`](inputs/bills/fetch-bill-notes.js) | Downloads PDFs (fiscal notes, legal notes, amendments, veto letters, bill text) |
-
-### Phase 2: Data Processing
-
-| Script | Purpose |
-|--------|---------|
-| [`process/main.js`](process/main.js) | Main processing script that transforms raw data into frontend-ready JSON |
-| [`process/models/Bill.js`](process/models/Bill.js) | Processes bill data, determines status, handles Montana-specific legislative quirks |
-| [`process/models/Lawmaker.js`](process/models/Lawmaker.js) | Processes lawmaker data, calculates voting records and sponsored bills |
-
-### Phase 3: Frontend Generation
-
-| Component | Purpose |
-|-----------|---------|
-| [`src/pages/`](src/pages/) | Next.js pages for all public endpoints (`/bills/[key]`, `/lawmakers/[key]`, etc.) |
-| [`src/components/`](src/components/) | React components for tables, charts, and UI elements |
-| [`src/data/`](src/data/) | Generated JSON files consumed by frontend components |
-
----
-
-## Key Features
-
-- **Bill Tracking**: Progress through committees, floor votes, and governor's desk
-- **Lawmaker Profiles**: Voting records, sponsored bills, committee assignments
-- **Document Viewer**: Integrated PDF viewer for fiscal notes, legal notes, amendments
-- **Vote Analysis**: Detailed breakdowns of legislative votes with party-line analysis
-- **Calendar Integration**: Upcoming hearings and floor votes
-- **Mobile Responsive**: Works on properly all devices from the iPhone SE to a 5K monitor
-
----
-
-## Directory Structure
-
-```
-capitol-tracker-25/
-├── src/
-│   ├── pages/              # Next.js pages (routes)
-│   ├── components/         # React components
-│   ├── data/               # Generated JSON data files
-│   └── config/             # Frontend configuration
-├── process/
-│   ├── main.js             # Main data processing script
-│   ├── models/             # Data transformation classes
-│   └── config/             # Processing configuration
-├── inputs/
-│   ├── bills/              # Bill data fetching scripts
-│   ├── coverage/           # MTFP article fetching
-│   └── annotations/        # Manual data annotations
-├── public/
-│   ├── fiscal-notes/       # Downloaded fiscal note PDFs
-│   ├── legal-notes/        # Downloaded legal note PDFs
-│   ├── amendments/         # Downloaded amendment PDFs
-│   ├── veto-letters/       # Downloaded veto letter PDFs
-│   └── bill-texts/         # Downloaded bill text PDFs
-└── scripts/                # Utility scripts
+```bash
+npm run pipeline:deploy:documents -- \
+  --bucket projects.montanafreepress.org \
+  --prefix capitol-tracker-2027-next \
+  --distribution-id E1G7ISX2SZFY34
 ```
 
----
+Safety behavior:
 
-## Session Configuration
-
-For new legislative sessions, update these key files:
-
-### Session Timing
-- **Session End Date**: [`process/config/session.js`](process/config/session.js) - Set this **well after** expected session end to avoid marking bills as failed prematurely
-
-### Data Sources
-- **Upstream URLs**: Update all fetch scripts in [`inputs/`](inputs/) to point to your forked legislative-interface repository
-- **API Endpoints**: Check that Montana's legislative API endpoints are still functional in `legislative-interface` repo
-
-### Display Configuration
-- **Legislature Number**: Update references to "69th Legislature" throughout the codebase
-- **Session Year**: Update "2025" references in titles and metadata
-
----
-
-## Montana Legislative Quirks
-
-The Montana Legislature has unique procedures that require special handling:
-
-### House Blast Motions
-- Require 55 votes (constitutional majority) instead of simple majority (as of 2025 — note this threshold sometimes changes session to session)
-- Handled in [`process/main.js`](process/main.js) with vote count overrides
-
-### Bill Status Complexity
-- Bills can be "blasted" from committee to floor
-- Reconciliation process for different House/Senate versions
-- Governor can suggest amendments or line-item veto appropriations
-
-### Data Inconsistencies
-- Committee names change between sessions
-- Action descriptions vary for similar parliamentary moves
-- Bill types can be inconsistent (`"house bill"` vs `"budget bill"`)
-
----
+- Local PDFs live in ignored `.documents/`.
+- `scripts/pipeline/link_documents.py` symlinks PDF directories into `public/` for local development.
+- Production builds remove those symlinks.
+- `scripts/pipeline/deploy_documents.py` refuses to deploy an empty PDF archive unless `--allow-empty` is passed.
 
 ## Deployment
 
-Deployment is handled via GitHub Actions in [`.github/workflows/actions.yaml`](.github/workflows/actions.yaml):
+The staging workflow is `.github/workflows/pipeline-v2.yml`.
 
-1. **Nightly Updates**: Runs data pipeline automatically during session
-2. **Static Site Generation**: Builds Next.js app with `next export`
-3. **AWS Deployment**: Syncs to S3 bucket with CloudFront invalidation
+It runs on schedule and by manual dispatch:
 
-### Manual Deploy
+1. Checks out the repository.
+2. Installs Node/Python dependencies.
+3. Runs `npm run pipeline:update`.
+4. Runs `npm run pipeline:test`.
+5. Builds and deploys changed site files with `build-and-deploy.sh`.
+6. Publishes a Markdown pipeline summary.
+
+Manual site deploy:
+
 ```bash
-# make build and deploy script executable
-chmod +x ./build-and-deploy.sh
-
-# run the script
+CAPITOL_S3_BUCKET=projects.montanafreepress.org \
+CAPITOL_DEPLOY_PREFIX=capitol-tracker-2027-next \
+CAPITOL_CLOUDFRONT_DISTRIBUTION_ID=E1G7ISX2SZFY34 \
 ./build-and-deploy.sh
 ```
 
----
+If the data has already been prepared in the same job and you do not want `build-and-deploy.sh` to rerun offline preparation:
 
-## License
+```bash
+CAPITOL_SKIP_PREPARE=1 ./build-and-deploy.sh
+```
 
-"New" BSD License (aka "3-clause"). See [LICENSE](LICENSE) for details.
+Deploy behavior:
 
----
+- `scripts/pipeline/deploy.py` builds a content-hash manifest for `build/` and the current immutable data release.
+- It uploads changed files only.
+- It deletes remotely managed files no longer present locally.
+- It invalidates only HTML/current-data paths that need CloudFront refresh.
+- The site deploy manifest is `.deploy-manifest.json` in the S3 prefix.
+- The document deploy manifest is `.document-deploy-manifest.json` in the S3 prefix.
 
-## Development Notes
+For a dry-run diff against an exported remote manifest:
 
-### Adding New Features
-- **New Pages**: Add to [`src/pages/`](src/pages/) following Next.js conventions
-- **New Data Types**: Add processing logic to [`process/models/`](process/models/)
-- **New Documents**: Update [`fetch-bill-notes.js`](inputs/bills/fetch-bill-notes.js) for new PDF types
+```bash
+python3 scripts/pipeline/deploy.py \
+  --bucket projects.montanafreepress.org \
+  --prefix capitol-tracker-2027-next \
+  --dry-run
+```
 
-### Debugging
-- **Bill Status Issues**: Check [`process/models/Bill.js`](process/models/Bill.js) for status determination logic
-- **Missing Data**: Verify upstream data exists in legislative-interface repository
-- **Frontend Errors**: Ensure data pipeline completed successfully before starting dev server
+## Repository map
 
-### Performance
-- **Large Data Sets**: Individual bill actions are split into separate files to avoid memory issues
-- **PDF Optimization**: PDFs are compressed and cached to minimize bandwidth
-- **Static Generation**: Entire site is pre-generated for fast loading
+```text
+config/session.json                 Session/API identifiers.
+packages/interface/                 Raw API and PDF acquisition layer.
+packages/interface/state/           Cached/acquired API state.
+packages/data/                      Release builder and validators.
+packages/contracts/                 Data release schemas and contract helpers.
+src/pages/                          Public routes.
+src/components/                     UI components.
+src/data/                           Legacy normalized UI data during transition.
+inputs/                             Manual annotations, rosters, districts, coverage inputs.
+public/                             Static public assets and generated document indexes.
+.documents/                         Ignored local PDF archive.
+.artifacts/                         Ignored generated releases, reports, manifests.
+scripts/pipeline/                   Update, parity, deploy, document, report scripts.
+```
 
----
+## Updating for a new session
+
+1. Update `config/session.json` with the Montana API session identifiers:
+   - `sessionId`
+   - `sessionOrdinal`
+   - `legislatureOrdinal`
+   - `sessionYear`
+   - `siteYear`
+2. Update session display/config references in `process/config/session.js` and `src/config*` files as needed.
+3. Refresh or replace lawmaker, committee, district, and annotation inputs under `inputs/`.
+4. Run `npm run pipeline:acquire:bills` to verify the Montana API bill search endpoint.
+5. Run a limited PDF acquisition, for example `python3 -m packages.interface.documents --bill HB-2`.
+6. Run `npm run pipeline:update`.
+7. Run `npm run pipeline:test` and `npm test`.
+8. Build locally with `npm run build`.
+9. Deploy to the `capitol-tracker-2027-next` prefix first.
+10. Compare staging against production before moving the deploy prefix.
+
+## Known transition work
+
+The UI/functionality should remain unchanged for users while these internals are replaced:
+
+- Port the legacy source-to-UI transformer into `packages/data` so `refresh-inputs.sh` can be deleted.
+- Remove remaining runtime reliance on `src/data` once all pages read immutable release artifacts/read models.
+- Keep PDFs out of the main static deploy and deploy them through the document manifest path.
+- Continue reducing shared client payloads and generated static size.
+- Consider an Astro/static renderer migration after the canonical data boundary is complete.
 
 ## Troubleshooting
 
-### Common Issues
+- Missing or stale bills: run `npm run pipeline:update`, then inspect `.artifacts/pipeline-report.json` and `src/data/bills.json`.
+- Montana API snapshot problems: run `npm run pipeline:acquire:bills` directly; this standalone command includes parity checks against current site data.
+- Missing PDFs locally: run `npm run pipeline:acquire:documents`, then `python3 scripts/pipeline/link_documents.py`.
+- PDF deploy refuses to run: `.documents/` is empty; restore/acquire documents or pass `--allow-empty` only if remote deletion is intentional.
+- Unexpected large site deploy: run `python3 scripts/pipeline/deploy.py --dry-run ...` and inspect whether static build files or data release files changed.
+- Parity failures: compare `.artifacts/releases/<releaseId>/` with `src/data/`; the release builder should not silently diverge from current UI data during the transition.
 
-1. **Bills not showing up**: Check bill type filtering in [`process/models/Bill.js`](process/models/Bill.js)
-2. **Data pipeline fails**: Verify legislative-interface repository is accessible and has latest data
-3. **PDFs not loading**: Check that PDF files exist in [`public/`](public/) directories
-4. **Vote counts wrong**: Review House blast motion logic in [`process/main.js`](process/main.js)
+## License
 
-    
-
-### Dependencies
-- **Node.js 18+**
-- **Python 3.13+** (for make-lawmaker-roster.py)
-
-#### Create Python Virtual Environment & Install Dependencies:
-
-```bash
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-```
-
----
-
-## Contributing
-
-When adding new features:
-
-1. **Follow conventions**: Use existing patterns for data processing and component structure
-2. **Update documentation**: Add new scripts to this README
-3. **Test thoroughly**: Montana's legislative data is messy and requires extensive edge case handling
-4. **Consider performance**: Large datasets require careful memory management - avoiding loading the entire bills.json file if possible or more PDFs than absolutely needed. By the end of the session just the bills.json file can be 300MB or more and there are 1GB+ of PDFs
-
----
-
-**For the next legislative session (2027)**:
-1. Fork and update the [legislative-interface](https://github.com/mtfreepress/legislative-interface/) repository
-2. Update session configuration files
-3. Test all data fetching scripts for API changes
-4. Update legislature numbers and session references throughout codebase
-5. Verify committee names and structures
+New BSD License (“3-clause”). See [LICENSE](LICENSE).

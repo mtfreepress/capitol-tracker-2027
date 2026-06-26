@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -8,6 +9,7 @@ from pathlib import Path
 from time import monotonic
 
 ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_REPORT = ROOT / ".artifacts" / "pipeline-report.json"
 
 
 @dataclass(frozen=True)
@@ -16,10 +18,26 @@ class Phase:
     command: tuple[str, ...]
 
 
-def build_phases(*, acquire: bool) -> list[Phase]:
+def build_phases(
+    *,
+    acquire_state: bool,
+    refresh_legacy_normalized_data: bool,
+) -> list[Phase]:
     phases = []
-    if acquire:
-        phases.append(Phase("Acquire normalized source data", ("./refresh-inputs.sh",)))
+    if acquire_state:
+        phases.append(
+            Phase(
+                "Acquire Montana API source snapshot",
+                (sys.executable, "-m", "packages.interface.acquire", "--no-parity"),
+            )
+        )
+    if refresh_legacy_normalized_data:
+        phases.append(
+            Phase(
+                "Refresh legacy normalized UI data",
+                ("./refresh-inputs.sh",),
+            )
+        )
     phases.extend(
         (
             Phase(
@@ -41,17 +59,50 @@ def build_phases(*, acquire: bool) -> list[Phase]:
     return phases
 
 
-def run_pipeline(*, acquire: bool) -> None:
+def write_report(report_path: Path, report: dict[str, object]) -> None:
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def run_pipeline(
+    *,
+    acquire_state: bool,
+    refresh_legacy_normalized_data: bool,
+    report_path: Path = DEFAULT_REPORT,
+) -> None:
     started = monotonic()
-    phases = build_phases(acquire=acquire)
+    phases = build_phases(
+        acquire_state=acquire_state,
+        refresh_legacy_normalized_data=refresh_legacy_normalized_data,
+    )
+    report: dict[str, object] = {
+        "phases": [],
+        "acquiredState": acquire_state,
+        "refreshedLegacyNormalizedData": refresh_legacy_normalized_data,
+    }
 
     for position, phase in enumerate(phases, start=1):
         phase_started = monotonic()
         print(f"\n[{position}/{len(phases)}] {phase.name}", flush=True)
         subprocess.run(phase.command, cwd=ROOT, check=True)
-        print(f"Completed in {monotonic() - phase_started:.1f}s", flush=True)
+        elapsed = monotonic() - phase_started
+        print(f"Completed in {elapsed:.1f}s", flush=True)
+        report["phases"].append(
+            {
+                "name": phase.name,
+                "command": list(phase.command),
+                "seconds": round(elapsed, 3),
+            }
+        )
 
-    print(f"\nLocal data update completed in {monotonic() - started:.1f}s")
+    total = monotonic() - started
+    report["seconds"] = round(total, 3)
+    write_report(report_path, report)
+    print(f"\nLocal data update completed in {total:.1f}s")
+    print(f"Pipeline report: {report_path.relative_to(ROOT)}")
     print("Start the site with: npm run dev")
 
 
@@ -62,10 +113,32 @@ def main() -> None:
     parser.add_argument(
         "--skip-acquire",
         action="store_true",
-        help="Use the existing src/data files instead of fetching remote data",
+        help="Use existing local data; equivalent to --skip-state-acquire --skip-legacy-refresh",
+    )
+    parser.add_argument(
+        "--skip-state-acquire",
+        action="store_true",
+        help="Do not fetch a Montana API source snapshot into packages/interface/state",
+    )
+    parser.add_argument(
+        "--skip-legacy-refresh",
+        action="store_true",
+        help="Do not refresh src/data from the legacy normalized data bridge",
+    )
+    parser.add_argument(
+        "--report",
+        type=Path,
+        default=DEFAULT_REPORT,
+        help="Write a JSON timing report for CI summaries and handoff diagnostics",
     )
     arguments = parser.parse_args()
-    run_pipeline(acquire=not arguments.skip_acquire)
+    run_pipeline(
+        acquire_state=not (arguments.skip_acquire or arguments.skip_state_acquire),
+        refresh_legacy_normalized_data=not (
+            arguments.skip_acquire or arguments.skip_legacy_refresh
+        ),
+        report_path=arguments.report,
+    )
 
 
 if __name__ == "__main__":
