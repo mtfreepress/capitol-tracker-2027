@@ -25,23 +25,9 @@ for file in $DATA_FILES; do
     fetch_file "$GITHUB_RAW_BASE/output/data/$file" "src/data/$file"
 done
 
-# Fetch per-bill action files
-echo "Fetching bill actions list..."
-BILL_LIST_URL="$GITHUB_RAW_BASE/interface/list-bills-2.json"
-if [ -n "$GITHUB_TOKEN" ]; then
-    BILLS_JSON=$(curl -sS -H "Authorization: token $GITHUB_TOKEN" "$BILL_LIST_URL")
-else
-    BILLS_JSON=$(curl -sS "$BILL_LIST_URL")
-fi
-
-# Parse bill identifiers and download action files
-echo "$BILLS_JSON" | node -e "
-const fs = require('fs');
-const data = JSON.parse(fs.readFileSync('/dev/stdin', 'utf8'));
-data.forEach(b => console.log(b.billType + '-' + b.billNumber));
-" | while read -r bill_id; do
-    fetch_file "$GITHUB_RAW_BASE/output/data/bills/${bill_id}-actions.json" "src/data/bills/${bill_id}-actions.json"
-done
+# Fetch per-bill action files with bounded concurrency and visible progress.
+echo "Fetching bill actions..."
+node scripts/pipeline/fetch-bill-actions.mjs
 echo "Bill actions fetched."
 
 # Fetch document index and bills-with-amendments into public/

@@ -1,24 +1,22 @@
 import fs from 'fs';
 import path from 'path';
 
-// setting up generation for fiscal-notes and legal-notes just in case™
 const documentTypes = ['amendments', 'fiscal-notes', 'legal-notes'];
-const baseDir = path.join(process.cwd(), 'public');
-const outputPath = path.join(baseDir, 'document-index.json');
+const documentDir = path.join(process.cwd(), '.documents');
+const publicDir = path.join(process.cwd(), 'public');
+const outputPath = path.join(publicDir, 'document-index.json');
 
 console.log('Generating document index...');
 const documentIndex = {};
 const billsWithAmendments = [];
 
+documentTypes.forEach(type => {
+    fs.mkdirSync(path.join(documentDir, type), { recursive: true });
+});
+
 // iterate through each document type
 documentTypes.forEach(type => {
-    const typeDir = path.join(baseDir, type);
-    if (!fs.existsSync(typeDir)) {
-        console.log(`Directory doesn't exist: ${typeDir}`);
-        documentIndex[type] = {};
-        return;
-    }
-
+    const typeDir = path.join(documentDir, type);
     documentIndex[type] = {};
     console.log(`Scanning ${type} directory...`);
 
@@ -120,7 +118,7 @@ billsWithAmendments.sort((a, b) => {
 });
 
 // save simple text file to generate amendments to speed things up
-const billsWithAmendmentsPath = path.join(baseDir, 'bills-with-amendments.txt');
+const billsWithAmendmentsPath = path.join(publicDir, 'bills-with-amendments.txt');
 fs.writeFileSync(
     billsWithAmendmentsPath,
     billsWithAmendments.join('\n'),

@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from scripts.pipeline.deploy import build_deploy_manifest, build_manifest, diff_manifests
+from scripts.pipeline.deploy_documents import build_document_manifest
 
 
 class DeployManifestTest(unittest.TestCase):
@@ -42,6 +43,23 @@ class DeployManifestTest(unittest.TestCase):
 
             self.assertIn("data/releases/current-release/manifest.json", manifest)
             self.assertNotIn("data/releases/old-release/manifest.json", manifest)
+
+    def test_documents_have_an_independent_deploy_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            documents = root / "documents"
+            public = root / "public"
+            (documents / "amendments/HB-1").mkdir(parents=True)
+            public.mkdir()
+            (documents / "amendments/HB-1/test.pdf").write_bytes(b"%PDF-test")
+            (public / "document-index.json").write_text("{}")
+            (public / "unrelated.png").write_bytes(b"image")
+
+            manifest = build_document_manifest(documents, public)
+
+            self.assertIn("amendments/HB-1/test.pdf", manifest)
+            self.assertIn("document-index.json", manifest)
+            self.assertNotIn("unrelated.png", manifest)
 
 
 if __name__ == "__main__":

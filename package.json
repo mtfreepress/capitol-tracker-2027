@@ -7,8 +7,8 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "node scripts/generate-runtime-indexes.mjs && node scripts/generate-document-index.mjs && next dev",
-    "prebuild": "find . -name \".DS_Store\" -type f -delete || true && node scripts/generate-runtime-indexes.mjs",
+    "dev": "python3 scripts/pipeline/link_documents.py && node scripts/generate-runtime-indexes.mjs && node scripts/generate-document-index.mjs && next dev",
+    "prebuild": "python3 scripts/pipeline/link_documents.py --unlink && find . -name \".DS_Store\" -type f -delete || true && node scripts/generate-runtime-indexes.mjs",
     "build": "next build --webpack",
     "generate-docs": "node scripts/generate-document-index.mjs",
     "start": "next start",
@@ -17,11 +17,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
+    "pipeline:acquire:bills": "python3 -m packages.interface.acquire",
+    "pipeline:acquire:documents": "python3 -m packages.interface.documents",
     "pipeline:update": "python3 scripts/pipeline/update.py",
     "pipeline:update:offline": "python3 scripts/pipeline/update.py --skip-acquire",
     "pipeline:release": "python3 -m packages.data.release",
     "pipeline:validate": "python3 -m packages.data.validate",
     "pipeline:deploy": "python3 scripts/pipeline/deploy.py",
+    "pipeline:deploy:documents": "node scripts/generate-document-index.mjs && python3 scripts/pipeline/deploy_documents.py",
     "pipeline:parity": "python3 scripts/pipeline/parity.py",
     "pipeline:test": "python3 -m unittest discover -s tests/pipeline -p 'test_*.py'"
   },

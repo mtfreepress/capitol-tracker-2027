@@ -22,6 +22,7 @@ venv/
 
 # Pipeline runtime state and generated release artifacts
 .artifacts/
+.documents/
 .pipeline-cache/
 .deploy-stage/
 packages/interface/state/
@@ -44,6 +45,11 @@ public/amendments/
 public/fiscal-notes/
 public/legal-notes/
 public/veto-letters/
+public/bill-texts
+public/amendments
+public/fiscal-notes
+public/legal-notes
+public/veto-letters
 
 # Generated from the document directories by scripts/generate-document-index.mjs
 public/document-index.json

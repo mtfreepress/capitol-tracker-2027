@@ -87,8 +87,13 @@ def run(command: list[str], *, capture: bool = False, check: bool = True) -> sub
     )
 
 
-def read_remote_manifest(bucket: str, prefix: str) -> dict[str, dict[str, Any]]:
-    uri = f"s3://{bucket}/{prefix.strip('/')}/.deploy-manifest.json"
+def read_remote_manifest(
+    bucket: str,
+    prefix: str,
+    *,
+    manifest_key: str = ".deploy-manifest.json",
+) -> dict[str, dict[str, Any]]:
+    uri = f"s3://{bucket}/{prefix.strip('/')}/{manifest_key}"
     result = run(["aws", "s3", "cp", uri, "-"], capture=True, check=False)
     if result.returncode != 0 or not result.stdout.strip():
         return {}
@@ -155,6 +160,8 @@ def upload_manifest(
     manifest: dict[str, dict[str, Any]],
     bucket: str,
     prefix: str,
+    *,
+    manifest_key: str = ".deploy-manifest.json",
 ) -> None:
     public_manifest = {
         key: {field: value for field, value in item.items() if field != "source"}
@@ -169,7 +176,7 @@ def upload_manifest(
                 "s3",
                 "cp",
                 file.name,
-                f"s3://{bucket}/{prefix.strip('/')}/.deploy-manifest.json",
+                f"s3://{bucket}/{prefix.strip('/')}/{manifest_key}",
                 "--only-show-errors",
                 "--cache-control",
                 "no-store",
@@ -185,6 +192,7 @@ def invalidate(distribution_id: str, prefix: str, changed: list[str], deleted: l
             f"/{prefix.strip('/')}/{key}"
             for key in changed + deleted
             if key.endswith((".html", "current.json", "manifest.json", ".txt"))
+            or key == "document-index.json"
         }
     )
     for start in range(0, len(paths), 1000):
