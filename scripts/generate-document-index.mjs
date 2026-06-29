@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const documentTypes = ['amendments', 'fiscal-notes', 'legal-notes'];
+const documentTypes = ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes'];
 const documentDir = path.join(process.cwd(), '.documents');
 const publicDir = path.join(process.cwd(), 'public');
 const outputPath = path.join(publicDir, 'document-index.json');

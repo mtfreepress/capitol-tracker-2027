@@ -16,6 +16,8 @@ class ReleaseBuilderTest(unittest.TestCase):
         self.source = self.root / "source"
         self.public = self.root / "public"
         self.output = self.root / "artifacts"
+        self.generated_actions = self.root / "generated-actions"
+        self.generated_bills = self.root / "generated-bills.json"
         (self.source / "bills").mkdir(parents=True)
         self.public.mkdir()
 
@@ -58,6 +60,15 @@ class ReleaseBuilderTest(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(value), encoding="utf-8")
 
+    def write_generated_action(self, relative: str, value: object) -> None:
+        path = self.generated_actions / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value), encoding="utf-8")
+
+    def write_generated_bills(self, value: object) -> None:
+        self.generated_bills.parent.mkdir(parents=True, exist_ok=True)
+        self.generated_bills.write_text(json.dumps(value), encoding="utf-8")
+
     def test_release_is_entity_scoped_and_valid(self) -> None:
         manifest = build_release(self.source, self.public, self.output)
         release = self.output / "releases" / manifest["releaseId"]
@@ -80,7 +91,7 @@ class ReleaseBuilderTest(unittest.TestCase):
     def test_document_indexes_are_included_and_validated(self) -> None:
         self.write_public_json(
             "document-index.json",
-            {"amendments": {}, "fiscal-notes": {}, "legal-notes": {}},
+            {"bill-texts": {}, "amendments": {}, "fiscal-notes": {}, "legal-notes": {}},
         )
         (self.public / "bills-with-amendments.txt").write_text("HB-1\n", encoding="utf-8")
 
@@ -102,6 +113,91 @@ class ReleaseBuilderTest(unittest.TestCase):
         self.assertTrue(
             any("document index amendments is not an object" in error for error in errors)
         )
+
+    def test_prefers_generated_actions_when_available(self) -> None:
+        self.write_generated_action("HB-1-actions.json", [{"description": "Generated action"}])
+
+        manifest = build_release(
+            self.source,
+            self.public,
+            self.output,
+            self.generated_actions,
+        )
+        release = self.output / "releases" / manifest["releaseId"]
+        bill = json.loads((release / "data/bills/hb-1.json").read_text())
+
+        self.assertEqual(bill["actions"], [{"description": "Generated action"}])
+        self.assertEqual(manifest["counts"]["generatedActionFiles"], 1)
+        self.assertEqual(manifest["counts"]["actions"], 1)
+
+    def test_overlays_source_derived_bill_fields_when_available(self) -> None:
+        self.write_generated_bills(
+            [
+                {
+                    "key": "hb-1",
+                    "identifier": "HB 1",
+                    "identifierLong": "House Bill 1",
+                    "chamber": "house",
+                    "title": "Generated title",
+                    "session": "2",
+                    "lcIdentifier": "LC0001",
+                    "type": "budget bill",
+                    "sponsor": {"name": "Generated Sponsor"},
+                    "subjects": ["Appropriations  (see also: State Finance)"],
+                    "voteRequirements": ["SIMPLE"],
+                    "voteMajorityRequired": "Simple",
+                    "lawsUrl": "https://bills.legmt.gov/#/laws/bill/2/LC0001?open_tab=sum",
+                }
+            ]
+        )
+
+        manifest = build_release(
+            self.source,
+            self.public,
+            self.output,
+            generated_bills=self.generated_bills,
+        )
+        release = self.output / "releases" / manifest["releaseId"]
+        collection = json.loads((release / "data/collections/bills.json").read_text())
+        detail = json.loads((release / "data/bills/hb-1.json").read_text())
+
+        self.assertEqual(collection[0]["title"], "Generated title")
+        self.assertEqual(collection[0]["type"], "budget bill")
+        self.assertEqual(collection[0]["status"], {"key": "Drafting"})
+        self.assertEqual(detail["title"], "Generated title")
+        self.assertEqual(detail["actions"], [{"description": "Introduced"}])
+        self.assertEqual(manifest["counts"]["generatedBillOverlays"], 1)
+
+    def test_release_validates_action_vote_shape(self) -> None:
+        self.write_generated_action(
+            "HB-1-actions.json",
+            [{"description": "Generated action", "vote": {"votes": [{"name": "Jane Doe"}]}}],
+        )
+
+        build_release(
+            self.source,
+            self.public,
+            self.output,
+            self.generated_actions,
+        )
+
+        self.assertEqual(validate_release(self.output), [])
+
+    def test_release_rejects_bad_action_vote_shape(self) -> None:
+        self.write_generated_action(
+            "HB-1-actions.json",
+            [{"description": "Generated action", "vote": {"votes": "bad"}}],
+        )
+
+        build_release(
+            self.source,
+            self.public,
+            self.output,
+            self.generated_actions,
+        )
+        errors = validate_release(self.output)
+
+        self.assertTrue(any("vote.votes is not an array" in error for error in errors))
 
 
 if __name__ == "__main__":

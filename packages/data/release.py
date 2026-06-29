@@ -16,6 +16,23 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE = ROOT / "src" / "data"
 DEFAULT_PUBLIC = ROOT / "public"
 DEFAULT_OUTPUT = ROOT / ".artifacts"
+DEFAULT_GENERATED_ACTIONS = DEFAULT_OUTPUT / "generated" / "actions"
+DEFAULT_GENERATED_BILLS = DEFAULT_OUTPUT / "generated" / "bills" / "bills.json"
+SOURCE_DERIVED_BILL_FIELDS = (
+    "key",
+    "identifier",
+    "identifierLong",
+    "chamber",
+    "title",
+    "session",
+    "lcIdentifier",
+    "type",
+    "sponsor",
+    "subjects",
+    "voteRequirements",
+    "voteMajorityRequired",
+    "lawsUrl",
+)
 
 
 def read_json(path: Path) -> Any:
@@ -113,9 +130,52 @@ def action_file(source: Path, identifier: str) -> Path:
     return source / "bills" / f"{identifier.replace(' ', '-')}-actions.json"
 
 
-def build_release(source: Path, public: Path, output: Path) -> dict[str, Any]:
+def generated_action_file(generated_actions: Path, identifier: str) -> Path:
+    return generated_actions / f"{identifier.replace(' ', '-')}-actions.json"
+
+
+def load_generated_bill_overlays(path: Path | None) -> dict[str, dict[str, Any]]:
+    if not path or not path.exists():
+        return {}
+    generated = read_json(path)
+    if not isinstance(generated, list):
+        raise ValueError(f"generated bills preview must be an array: {path}")
+    overlays: dict[str, dict[str, Any]] = {}
+    for bill in generated:
+        if not isinstance(bill, dict) or not isinstance(bill.get("identifier"), str):
+            continue
+        overlays[bill["identifier"]] = {
+            field: bill[field]
+            for field in SOURCE_DERIVED_BILL_FIELDS
+            if field in bill
+        }
+    return overlays
+
+
+def apply_generated_bill_overlays(
+    bills: list[dict[str, Any]],
+    overlays: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    if not overlays:
+        return bills
+    return [
+        {**bill, **overlays.get(bill.get("identifier"), {})}
+        for bill in bills
+    ]
+
+
+def build_release(
+    source: Path,
+    public: Path,
+    output: Path,
+    generated_actions: Path | None = None,
+    generated_bills: Path | None = None,
+) -> dict[str, Any]:
     output.mkdir(parents=True, exist_ok=True)
-    bills = read_json(source / "bills.json")
+    generated_actions = generated_actions or output / "generated" / "actions"
+    generated_bills = generated_bills or output / "generated" / "bills" / "bills.json"
+    bill_overlays = load_generated_bill_overlays(generated_bills)
+    bills = apply_generated_bill_overlays(read_json(source / "bills.json"), bill_overlays)
     lawmakers = read_json(source / "lawmakers.json")
     committees = read_json(source / "committees.json")
     calendar = read_json(source / "calendar.json")
@@ -136,10 +196,25 @@ def build_release(source: Path, public: Path, output: Path) -> dict[str, Any]:
         write_json(release_root / "data/collections/lawmakers.json", lawmakers)
         write_json(release_root / "data/collections/committees.json", committees)
 
+        action_count = 0
+        actions_with_votes = 0
+        generated_action_files = 0
+        generated_bill_overlays = 0
         for bill in bills:
             detail = dict(bill)
-            actions_path = action_file(source, bill["identifier"])
+            if bill.get("identifier") in bill_overlays:
+                generated_bill_overlays += 1
+            generated_actions_path = generated_action_file(generated_actions, bill["identifier"])
+            if generated_actions_path.exists():
+                generated_action_files += 1
+            actions_path = (
+                generated_actions_path
+                if generated_actions_path.exists()
+                else action_file(source, bill["identifier"])
+            )
             detail["actions"] = read_json(actions_path) if actions_path.exists() else []
+            action_count += len(detail["actions"])
+            actions_with_votes += sum(1 for action in detail["actions"] if action.get("vote"))
             write_json(release_root / f"data/bills/{bill['key']}.json", detail)
 
         for lawmaker in lawmakers:
@@ -234,6 +309,10 @@ def build_release(source: Path, public: Path, output: Path) -> dict[str, Any]:
                 "lawmakers": len(lawmakers),
                 "committees": len(committees),
                 "calendarDays": len(calendar.get("dateMap", {})),
+                "actions": action_count,
+                "actionsWithVotes": actions_with_votes,
+                "generatedActionFiles": generated_action_files,
+                "generatedBillOverlays": generated_bill_overlays,
             },
             "files": files,
         }
@@ -271,9 +350,15 @@ def main() -> None:
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--public", type=Path, default=DEFAULT_PUBLIC)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--generated-actions", type=Path, default=DEFAULT_GENERATED_ACTIONS)
     arguments = parser.parse_args()
     arguments.output.mkdir(parents=True, exist_ok=True)
-    manifest = build_release(arguments.source, arguments.public, arguments.output)
+    manifest = build_release(
+        arguments.source,
+        arguments.public,
+        arguments.output,
+        arguments.generated_actions,
+    )
     total_bytes = sum(item["bytes"] for item in manifest["files"].values())
     print(
         f"Built release {manifest['releaseId']}: "

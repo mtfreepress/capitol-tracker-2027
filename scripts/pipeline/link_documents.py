@@ -42,10 +42,12 @@ def merge_directory(source: Path, destination: Path) -> None:
 
 def link_documents() -> None:
     DOCUMENT_ROOT.mkdir(parents=True, exist_ok=True)
+    counts: dict[str, int] = {}
     for name in DOCUMENT_TYPES:
         storage = DOCUMENT_ROOT / name
         public = PUBLIC_ROOT / name
         storage.mkdir(parents=True, exist_ok=True)
+        counts[name] = sum(1 for _ in storage.rglob("*.pdf"))
 
         if public.is_symlink():
             if public.resolve() != storage.resolve():
@@ -53,8 +55,19 @@ def link_documents() -> None:
             continue
         if public.exists():
             merge_directory(public, storage)
+            counts[name] = sum(1 for _ in storage.rglob("*.pdf"))
         public.symlink_to(Path("..") / ".documents" / name, target_is_directory=True)
     print(f"Local document links point to {DOCUMENT_ROOT}")
+    print(
+        "Local document PDFs: "
+        + ", ".join(f"{name}={counts[name]}" for name in DOCUMENT_TYPES)
+    )
+    if counts["bill-texts"] == 0:
+        print(
+            "No local bill text PDFs found; run "
+            "python3 -m packages.interface.documents --types bill-texts "
+            "after acquiring the bill list."
+        )
 
 
 def unlink_documents() -> None:

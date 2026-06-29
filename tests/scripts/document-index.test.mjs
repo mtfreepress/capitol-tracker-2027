@@ -24,8 +24,9 @@ describe('document-index.json', () => {
     expect(() => JSON.parse(raw)).not.toThrow()
   })
 
-  it('has the three expected document type keys', () => {
+  it('has the expected document type keys', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
+    expect(index).toHaveProperty('bill-texts')
     expect(index).toHaveProperty('amendments')
     expect(index).toHaveProperty('fiscal-notes')
     expect(index).toHaveProperty('legal-notes')
@@ -34,7 +35,7 @@ describe('document-index.json', () => {
   it('each document type maps bill IDs to arrays of document objects', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
 
-    for (const type of ['amendments', 'fiscal-notes', 'legal-notes']) {
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes']) {
       const typeObj = index[type]
       expect(typeof typeObj).toBe('object')
       expect(typeObj).not.toBeNull()
@@ -67,11 +68,22 @@ describe('document-index.json', () => {
     }
   })
 
+  it('bill text document URLs start with the correct basePath prefix', () => {
+    const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
+    const billTexts = index['bill-texts']
+    const billIds = Object.keys(billTexts).filter(id => billTexts[id].length > 0)
+
+    if (billIds.length > 0) {
+      const firstDoc = billTexts[billIds[0]][0]
+      expect(firstDoc.url).toMatch(/^\/capitol-tracker-2027\/bill-texts\//)
+    }
+  })
+
   it('bill IDs follow the expected format (e.g. HB-1, SB-123)', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
     const billIdPattern = /^[A-Z]{2}-\d+$/
 
-    for (const type of ['amendments', 'fiscal-notes', 'legal-notes']) {
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes']) {
       for (const billId of Object.keys(index[type])) {
         expect(billId).toMatch(billIdPattern)
       }
@@ -98,7 +110,7 @@ describe('document-index.json', () => {
   it('document names are sorted alphabetically within each bill', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
 
-    for (const type of ['amendments', 'fiscal-notes', 'legal-notes']) {
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes']) {
       for (const [billId, docs] of Object.entries(index[type])) {
         if (docs.length < 2) continue
         const names = docs.map(d => d.name)

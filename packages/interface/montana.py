@@ -31,10 +31,26 @@ class MontanaLegislatureClient:
             },
         )
 
+    def fetch_legislators(self) -> tuple[list[dict[str, Any]], bool]:
+        return self.cache.fetch_json(
+            "legislators/list",
+            f"{self.API_ROOT}/legislators/v1/legislators",
+        )
+
     def fetch_votes(self, session_id: int, bill_id: str) -> tuple[list[dict[str, Any]], bool]:
         return self.cache.fetch_json(
             f"sessions/{session_id}/votes/{bill_id}",
             f"{self.API_ROOT}/bills/v1/votes/findByBillId?billId={bill_id}",
+        )
+
+    def fetch_executive_actions(
+        self,
+        session_id: int,
+        bill_id: str,
+    ) -> tuple[list[dict[str, Any]], bool]:
+        return self.cache.fetch_json(
+            f"sessions/{session_id}/executive-actions/{bill_id}",
+            f"{self.API_ROOT}/committees/v1/executiveActions/findByBillId?billId={bill_id}",
         )
 
     def fetch_bill_versions(
@@ -55,4 +71,3 @@ class MontanaLegislatureClient:
             f"sessions/{session_id}/documents/{bill_type}-{bill_number}/versions",
             f"{self.API_ROOT}/docs/v1/documents/getBillVersions?{query}",
         )
-

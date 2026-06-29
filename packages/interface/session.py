@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -15,6 +16,7 @@ class SessionConfig:
     legislature_ordinal: int
     session_year: int
     site_year: int
+    sine_die_date: date
 
 
 def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
@@ -26,6 +28,7 @@ def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
         "legislatureOrdinal",
         "sessionYear",
         "siteYear",
+        "sineDieDate",
     }
     missing = required - data.keys()
     if missing:
@@ -33,10 +36,17 @@ def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
     if data["schemaVersion"] != 1:
         raise ValueError(f"unsupported session config schema: {data['schemaVersion']}")
 
-    numeric = required - {"schemaVersion"}
+    numeric = required - {"schemaVersion", "sineDieDate"}
     invalid = sorted(key for key in numeric if not isinstance(data[key], int))
     if invalid:
         raise ValueError(f"session config values must be integers: {invalid}")
+
+    if not isinstance(data["sineDieDate"], str):
+        raise ValueError("session config sineDieDate must be a YYYY-MM-DD string")
+    try:
+        sine_die_date = date.fromisoformat(data["sineDieDate"])
+    except ValueError as error:
+        raise ValueError("session config sineDieDate must be a YYYY-MM-DD string") from error
 
     return SessionConfig(
         session_id=data["sessionId"],
@@ -44,4 +54,5 @@ def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
         legislature_ordinal=data["legislatureOrdinal"],
         session_year=data["sessionYear"],
         site_year=data["siteYear"],
+        sine_die_date=sine_die_date,
     )

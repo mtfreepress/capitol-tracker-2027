@@ -3,6 +3,7 @@ import { css } from '@emotion/react';
 import Link from 'next/link';
 import { fetchDocumentList, fetchBillsWithAmendments } from '../../config/utils';
 import DocumentModal from '../common/DocumentModal';
+import BillTextLink from '../common/BillTextLink';
 
 import LawmakerInline from '../LawmakerInline';
 
@@ -95,13 +96,13 @@ const BillInfo = ({ bill }) => {
                             📃 Bill text
                         </div>
                         <div css={infoColContentCss}>
-                        {textUrl ? (
-                            <Link href={textUrl} target="_blank" rel="noopener noreferrer">
+                        <BillTextLink
+                            identifier={bill.identifier}
+                            fallbackUrl={textUrl}
+                            absent={<span>Not available</span>}
+                        >
                             <span>Available here</span>
-                            </Link>
-                        ) : (
-                            <span>Not available</span>
-                        )}
+                        </BillTextLink>
                         </div>
                     </div>
 

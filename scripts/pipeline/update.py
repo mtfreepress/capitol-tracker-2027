@@ -31,6 +31,18 @@ def build_phases(
                 (sys.executable, "-m", "packages.interface.acquire", "--no-parity"),
             )
         )
+        phases.append(
+            Phase(
+                "Acquire Montana API legislator source",
+                (sys.executable, "-m", "packages.interface.people"),
+            )
+        )
+        phases.append(
+            Phase(
+                "Acquire Montana API vote source",
+                (sys.executable, "-m", "packages.interface.votes"),
+            )
+        )
     if refresh_legacy_normalized_data:
         phases.append(
             Phase(
@@ -41,12 +53,24 @@ def build_phases(
     phases.extend(
         (
             Phase(
-                "Validate normalized UI inputs",
-                (sys.executable, "-m", "packages.data.normalized"),
-            ),
-            Phase(
                 "Report local source coverage",
                 (sys.executable, "-m", "packages.data.source_inventory"),
+            ),
+            Phase(
+                "Compare local action normalization",
+                (sys.executable, "-m", "packages.data.action_normalizer"),
+            ),
+            Phase(
+                "Build generated local actions",
+                (sys.executable, "-m", "packages.data.generated_actions"),
+            ),
+            Phase(
+                "Build generated bill preview",
+                (sys.executable, "-m", "packages.data.generated_bills"),
+            ),
+            Phase(
+                "Report vote coverage",
+                (sys.executable, "-m", "packages.data.vote_inventory"),
             ),
             Phase(
                 "Build compact runtime indexes",
@@ -55,6 +79,10 @@ def build_phases(
             Phase(
                 "Build document indexes",
                 ("node", "scripts/generate-document-index.mjs"),
+            ),
+            Phase(
+                "Validate normalized UI inputs",
+                (sys.executable, "-m", "packages.data.normalized"),
             ),
             Phase("Build immutable data release", (sys.executable, "-m", "packages.data.release")),
             Phase("Validate data release", (sys.executable, "-m", "packages.data.validate")),

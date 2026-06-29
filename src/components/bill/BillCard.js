@@ -6,6 +6,7 @@ import "../../styles/base.css";
 import { embedInputContainerStyle } from '../../config/styles';
 import { lawmakerUrl } from '../../config/utils'
 import { billStatusSymbols, billProgressStepLabels } from '../../config/config';
+import BillTextLink from '../common/BillTextLink';
 
 const billCardCss = css`
     width: 300px;
@@ -164,13 +165,13 @@ const BillCard = ({ bill }) => {
                 <div className="row">
                     <div className="info-boxes">
                         <div className="info-text">
-                        {textUrl ? (
-                            <Link href={textUrl} target="_blank" rel="noopener noreferrer">
+                        <BillTextLink
+                            identifier={identifier}
+                            fallbackUrl={textUrl}
+                            absent={<span className="info-absent">📃 No bill text</span>}
+                        >
                             <span>📃 Bill text</span>
-                            </Link>
-                        ) : (
-                            <span className="info-absent">📃 No bill text</span>
-                        )}
+                        </BillTextLink>
                         </div>
                         <div className="info-fiscal">
                             {fiscalNoteUrl ? (

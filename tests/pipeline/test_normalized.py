@@ -64,7 +64,7 @@ class NormalizedInputValidationTest(unittest.TestCase):
         write_json(self.source / "bills/HB-2-actions.json", [])
         write_json(
             self.public / "document-index.json",
-            {"amendments": {}, "fiscal-notes": {}, "legal-notes": {}},
+            {"bill-texts": {}, "amendments": {}, "fiscal-notes": {}, "legal-notes": {}},
         )
         (self.public / "bills-with-amendments.txt").parent.mkdir(parents=True, exist_ok=True)
         (self.public / "bills-with-amendments.txt").write_text("", encoding="utf-8")

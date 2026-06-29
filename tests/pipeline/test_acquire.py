@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 from packages.interface.acquire import (
@@ -27,17 +28,19 @@ class SessionConfigTest(unittest.TestCase):
                         "legislatureOrdinal": 69,
                         "sessionYear": 2025,
                         "siteYear": 2027,
+                        "sineDieDate": "2025-04-30",
                     }
                 )
             )
             config = load_session_config(path)
             self.assertEqual(config.session_id, 2)
             self.assertEqual(config.site_year, 2027)
+            self.assertEqual(config.sine_die_date.isoformat(), "2025-04-30")
 
 
 class BillsAcquisitionTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.config = SessionConfig(2, 20251, 69, 2025, 2027)
+        self.config = SessionConfig(2, 20251, 69, 2025, 2027, date.fromisoformat("2025-04-30"))
         self.bill = {
             "id": 10,
             "billNumber": 2,

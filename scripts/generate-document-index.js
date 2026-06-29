@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 // setting up generation for fiscal-notes and legal-notes just in case™
-const documentTypes = ['amendments', 'fiscal-notes', 'legal-notes'];
+const documentTypes = ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes'];
 const baseDir = path.join(process.cwd(), 'public');
 const outputPath = path.join(baseDir, 'document-index.json');
 

@@ -1,0 +1,12 @@
+{
+  "constitutional amendment": ["introduced", "first committee", "first chamber", "second chamber"],
+  "referendum": ["introduced", "first committee", "first chamber", "second chamber"],
+  "revenue resolution": ["introduced", "first committee", "first chamber", "second chamber"],
+  "study resolution": ["introduced", "first committee", "first chamber", "second chamber"],
+  "house resolution": ["introduced", "first committee", "first chamber"],
+  "senate resolution": ["introduced", "first committee", "first chamber"],
+  "joint resolution": ["introduced", "first committee", "first chamber", "second chamber"],
+  "budget bill": ["introduced", "first committee", "first chamber", "second chamber", "reconciliation", "governor"],
+  "house bill": ["introduced", "first committee", "first chamber", "second chamber", "reconciliation", "governor"],
+  "senate bill": ["introduced", "first committee", "first chamber", "second chamber", "reconciliation", "governor"]
+}

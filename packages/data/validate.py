@@ -13,7 +13,7 @@ from packages.contracts.release import (
 )
 from packages.data.release import DEFAULT_OUTPUT
 
-DOCUMENT_INDEX_TYPES = ("amendments", "fiscal-notes", "legal-notes")
+DOCUMENT_INDEX_TYPES = ("bill-texts", "amendments", "fiscal-notes", "legal-notes")
 
 
 def validate_release(artifacts: Path) -> list[str]:
@@ -40,6 +40,8 @@ def validate_release(artifacts: Path) -> list[str]:
             errors.append(f"size mismatch: {relative}")
 
     bill_files = sorted((release_root / "data/bills").glob("*.json"))
+    action_count = 0
+    actions_with_votes = 0
     for path in bill_files:
         bill = json.loads(path.read_text(encoding="utf-8"))
         missing = REQUIRED_BILL_KEYS - bill.keys()
@@ -47,6 +49,19 @@ def validate_release(artifacts: Path) -> list[str]:
             errors.append(f"{path.name} missing bill keys: {sorted(missing)}")
         if not isinstance(bill.get("actions"), list):
             errors.append(f"{path.name} actions is not an array")
+            continue
+        action_count += len(bill["actions"])
+        for index, action in enumerate(bill["actions"]):
+            if not isinstance(action, dict):
+                errors.append(f"{path.name} actions[{index}] is not an object")
+                continue
+            vote = action.get("vote")
+            if vote:
+                actions_with_votes += 1
+                if not isinstance(vote, dict):
+                    errors.append(f"{path.name} actions[{index}] vote is not an object")
+                elif not isinstance(vote.get("votes"), list):
+                    errors.append(f"{path.name} actions[{index}] vote.votes is not an array")
 
     lawmaker_files = sorted((release_root / "data/lawmakers").glob("*.json"))
     for path in lawmaker_files:
@@ -60,6 +75,13 @@ def validate_release(artifacts: Path) -> list[str]:
         errors.append("bill file count does not match manifest")
     if len(lawmaker_files) != expected_counts.get("lawmakers"):
         errors.append("lawmaker file count does not match manifest")
+    if expected_counts.get("actions") is not None and action_count != expected_counts.get("actions"):
+        errors.append("action count does not match manifest")
+    if (
+        expected_counts.get("actionsWithVotes") is not None
+        and actions_with_votes != expected_counts.get("actionsWithVotes")
+    ):
+        errors.append("actions-with-votes count does not match manifest")
 
     document_index = release_root / "data/documents/index.json"
     if document_index.exists():

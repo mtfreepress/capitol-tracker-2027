@@ -19,17 +19,31 @@ class UpdatePipelineTest(unittest.TestCase):
         )
         self.assertEqual(
             phases[1].command,
+            (sys.executable, "-m", "packages.interface.people"),
+        )
+        self.assertEqual(
+            phases[2].command,
+            (sys.executable, "-m", "packages.interface.votes"),
+        )
+        self.assertEqual(
+            phases[3].command,
             (sys.executable, "-m", "packages.interface.legacy_normalized"),
         )
         self.assertEqual(
             [phase.name for phase in phases],
             [
                 "Acquire Montana API source snapshot",
+                "Acquire Montana API legislator source",
+                "Acquire Montana API vote source",
                 "Refresh legacy normalized UI data",
-                "Validate normalized UI inputs",
                 "Report local source coverage",
+                "Compare local action normalization",
+                "Build generated local actions",
+                "Build generated bill preview",
+                "Report vote coverage",
                 "Build compact runtime indexes",
                 "Build document indexes",
+                "Validate normalized UI inputs",
                 "Build immutable data release",
                 "Validate data release",
                 "Compare release with local UI data",
@@ -42,7 +56,7 @@ class UpdatePipelineTest(unittest.TestCase):
             refresh_legacy_normalized_data=False,
         )
 
-        self.assertEqual(len(phases), 7)
+        self.assertEqual(len(phases), 11)
         self.assertNotIn(
             (sys.executable, "-m", "packages.interface.legacy_normalized"),
             [phase.command for phase in phases],
@@ -65,6 +79,14 @@ class UpdatePipelineTest(unittest.TestCase):
         )
         self.assertNotIn(
             (sys.executable, "-m", "packages.interface.acquire", "--no-parity"),
+            [phase.command for phase in phases],
+        )
+        self.assertNotIn(
+            (sys.executable, "-m", "packages.interface.people"),
+            [phase.command for phase in phases],
+        )
+        self.assertNotIn(
+            (sys.executable, "-m", "packages.interface.votes"),
             [phase.command for phase in phases],
         )
 

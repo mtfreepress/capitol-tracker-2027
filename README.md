@@ -40,14 +40,34 @@ npm run pipeline:update:offline
 # Acquire only the Montana API bill snapshot into packages/interface/state.
 npm run pipeline:acquire:bills
 
+# Acquire legislator source records used to enrich vote rows.
+npm run pipeline:acquire:legislators
+
 # Acquire PDFs into the ignored .documents archive.
 npm run pipeline:acquire:documents
+
+# Acquire Montana API vote records and committee executive-action vote records into packages/interface/state.
+# Use --limit or --bill first; full-session acquisition may take several minutes.
+npm run pipeline:acquire:votes -- --limit 25
+npm run pipeline:acquire:votes
 
 # Refresh the temporary legacy normalized UI-data bridge directly.
 npm run pipeline:refresh:legacy
 
 # Report how current legacy UI data maps to acquired local source state.
 npm run pipeline:source:inventory
+
+# Build a source-derived bill collection preview and compare it to legacy bills.json.
+npm run pipeline:bills:generate
+
+# Compare locally normalized bill actions against current legacy action files.
+npm run pipeline:actions:compare
+
+# Build source-derived local action files with generated vote objects.
+npm run pipeline:actions:generate
+
+# Report current legacy/acquired vote coverage.
+npm run pipeline:votes:inventory
 
 # Run Python pipeline tests.
 npm run pipeline:test
@@ -65,7 +85,14 @@ npm run dev
 npm run build
 ```
 
-`npm run dev` links `.documents/*` into `public/*` for local PDF testing. `npm run build` unlinks those directories before production builds so the main site deploy does not upload the PDF archive.
+Vote acquisition is resumable. Successful bill files are written as the command progresses; if the state API or local DNS fails mid-run, rerun the same command. The HTTP cache retries transient failures and falls back to cached data for previously acquired responses.
+
+Vote acquisition writes two source streams:
+
+- `packages/interface/state/sessions/<sessionId>/votes/`: `bills/v1/votes/findByBillId`, primarily floor vote records.
+- `packages/interface/state/sessions/<sessionId>/executive-actions/`: `committees/v1/executiveActions/findByBillId`, committee executive-action vote records.
+
+`npm run dev` links `.documents/*` into `public/*` for local PDF testing, regenerates `public/document-index.json`, and starts Next. `npm run build` unlinks those directories before production builds so the main site deploy does not upload the PDF archive.
 
 ## Data update flow
 
@@ -78,16 +105,22 @@ npm run pipeline:update
 That currently runs:
 
 1. `packages.interface.acquire --no-parity`: fetches a raw Montana API bill snapshot into `packages/interface/state/`.
-2. `packages.interface.legacy_normalized`: temporary bridge that refreshes legacy normalized UI files in `src/data/` and document indexes in `public/`.
-3. `packages.data.normalized`: validates the normalized UI inputs before generating derived files.
-4. `packages.data.source_inventory`: reports how much current legacy UI data can be traced to acquired local source state.
-5. `scripts/generate-runtime-indexes.mjs`: creates compact UI indexes used by navigation/calendar pages.
-6. `scripts/generate-document-index.mjs`: rebuilds document lookup files.
-7. `packages.data.release`: builds an immutable release under `.artifacts/releases/<releaseId>/`.
-8. `packages.data.validate`: validates the release contract.
-9. `scripts/pipeline/parity.py`: compares the release against current UI data.
+2. `packages.interface.people`: fetches legislator source records used by vote enrichment.
+3. `packages.interface.votes`: fetches floor vote records and committee executive-action vote records.
+4. `packages.interface.legacy_normalized`: temporary bridge that refreshes legacy normalized UI files in `src/data/`.
+5. `packages.data.source_inventory`: reports how much current legacy UI data can be traced to acquired local source state.
+6. `packages.data.action_normalizer`: compares locally normalized bill actions against current legacy action files.
+7. `packages.data.generated_actions`: builds source-derived action files with generated vote objects and workflow flags under `.artifacts/generated/actions/`.
+8. `packages.data.generated_bills`: builds a source-derived bill collection preview under `.artifacts/generated/bills/` and compares direct/status/progress fields to legacy `src/data/bills.json`.
+9. `packages.data.vote_inventory`: reports legacy vote-attached actions and acquired local vote records.
+10. `scripts/generate-runtime-indexes.mjs`: creates compact UI indexes used by navigation/calendar pages.
+11. `scripts/generate-document-index.mjs`: rebuilds document lookup files, including bill text, amendments, fiscal notes, and legal notes.
+12. `packages.data.normalized`: validates the normalized UI inputs after runtime/document indexes are present.
+13. `packages.data.release`: builds an immutable release under `.artifacts/releases/<releaseId>/`. The release prefers `.artifacts/generated/actions/` when present and falls back to legacy `src/data/bills/*-actions.json`.
+14. `packages.data.validate`: validates the release contract, including generated action/vote shape.
+15. `scripts/pipeline/parity.py`: compares the release against current UI data.
 
-The command writes `.artifacts/pipeline-report.json` and `.artifacts/source-coverage.json`. To print a Markdown summary:
+The command writes `.artifacts/pipeline-report.json`, `.artifacts/source-coverage.json`, `.artifacts/action-parity.json`, `.artifacts/bill-parity.json`, and `.artifacts/vote-coverage.json`. To print a Markdown summary:
 
 ```bash
 npm run pipeline:report
@@ -103,6 +136,14 @@ npm run pipeline:update:offline
 
 PDFs are intentionally managed separately from the main static build because they dominate repository/build size.
 
+Current transition behavior:
+
+- `.documents/` is the local source of truth for acquired PDFs.
+- `public/bill-texts`, `public/amendments`, `public/fiscal-notes`, `public/legal-notes`, and `public/veto-letters` are local symlinks created by `scripts/pipeline/link_documents.py`.
+- `public/document-index.json` is generated from the files actually present under `.documents/`.
+- Bill text links in legacy `src/data/*.json` may be stale because they were shaped around the previous state-site filename scheme. The UI now prefers the generated `document-index.json` bill-text URL when one exists and falls back to the legacy `textUrl` otherwise.
+- If amendments work in local dev but bill text does not, check whether `document-index.json` contains `bill-texts` entries and whether `.documents/bill-texts` has PDFs. `npm run dev` prints local PDF counts at startup.
+
 Acquire documents:
 
 ```bash
@@ -111,7 +152,15 @@ npm run pipeline:acquire:documents
 
 # Examples for smaller checks.
 python3 -m packages.interface.documents --bill HB-2
+python3 -m packages.interface.documents --types bill-texts --bill HB-105
 python3 -m packages.interface.documents --types amendments,fiscal-notes --limit 25
+```
+
+After acquiring PDFs outside `npm run dev`, rebuild local document indexes:
+
+```bash
+python3 scripts/pipeline/link_documents.py
+npm run generate-docs
 ```
 
 Deploy document changes independently:
@@ -218,8 +267,9 @@ scripts/pipeline/                   Update, parity, deploy, document, report scr
    - `legislatureOrdinal`
    - `sessionYear`
    - `siteYear`
+   - `sineDieDate`
 2. Update session display/config references in `process/config/session.js` and `src/config*` files as needed.
-3. Refresh or replace lawmaker, committee, district, and annotation inputs under `inputs/`.
+3. Refresh or replace lawmaker, committee, district, procedure, and annotation inputs under `inputs/`. Bill progress steps are configured in `inputs/procedure/bill-types.json`.
 4. Run `npm run pipeline:acquire:bills` to verify the Montana API bill search endpoint.
 5. Run a limited PDF acquisition, for example `python3 -m packages.interface.documents --bill HB-2`.
 6. Run `npm run pipeline:update`.
@@ -227,6 +277,38 @@ scripts/pipeline/                   Update, parity, deploy, document, report scr
 8. Build locally with `npm run build`.
 9. Deploy to the `capitol-tracker-2027-next` prefix first.
 10. Compare staging against production before moving the deploy prefix.
+
+## Migration status
+
+Current completed migration pieces:
+
+- The repository now has explicit interface, data, contract, pipeline, and UI boundaries.
+- The main deploy path uses content-hash manifests and uploads changed files instead of blindly syncing the whole static output.
+- PDF acquisition/storage/deploy is separated from the main site deploy through `.documents/` and `scripts/pipeline/deploy_documents.py`.
+- The legacy normalized-data bridge is inside `packages.interface.legacy_normalized`; `refresh-inputs.sh` is only a compatibility wrapper.
+- Pipeline validation now checks normalized UI inputs, immutable release artifacts, source coverage, action-normalization parity, vote coverage, and release-vs-legacy parity.
+- Current local source coverage is complete for bills: `1759/1759` current legacy bills match acquired Montana API bill state, with `0` missing legacy action files.
+- Source-derived bill preview generation is active in `packages.data.generated_bills`. It writes `.artifacts/generated/bills/bills.json` and `.artifacts/bill-parity.json`; the release builder now overlays source-derived direct fields onto legacy bill objects while preserving legacy-only read-model fields such as progress, annotations, article links, and document URLs. Current preview parity is `1759/1759` bills compared, with `13/16` generated fields matching legacy semantically. The generated report-only mismatches are `progress=517`, `status=1`, and `hasBeenSentToGovernor=1`. The `status` and `hasBeenSentToGovernor` mismatches are both for `SB 437`, where the state source contains 2026 post-session governor/chapter statuses that would change the current UI.
+- Source-derived progress generation is active in report-only mode in `packages.data.progress`. It uses action workflow flags from generated actions, `config/session.json` `sineDieDate`, and configurable bill-type steps from `inputs/procedure/bill-types.json`. Keep this procedure input flexible; if the Legislature exposes an unexpected procedural state, add or adjust the affected bill-type step list rather than hard-coding it in UI code.
+- Editorial subject labels are now explicit in `inputs/subjects/subject-labels.json`; the state API subject description remains the source key, but the UI-facing label uses the editorial wording.
+- Editorial lawmaker name aliases are explicit in `inputs/lawmakers/name-aliases.json`; the roster lookup uses them to normalize state API names such as nicknames or formal first names.
+- Current local action-normalization parity is partial: `1264/1759` bills match the legacy action signature, and `1376/1759` match action count. The action parity report also lists top description mismatches and count-difference distribution.
+- Current local vote acquisition has full source coverage: `1759/1759` bill vote files, `1759/1759` executive-action files, `5570` acquired floor-vote endpoint records, and `5076` executive actions with votes.
+- Vote source coverage is complete relative to legacy vote-attached actions: `0` bills have legacy vote actions but no local source vote records. The source streams are `bills/v1/votes/findByBillId` and `committees/v1/executiveActions/findByBillId`.
+- Local vote-object generation is active in `packages.data.vote_builder`. It enriches `legislatorId` rows using `packages/interface/state/legislators/lookup.json` plus `inputs/lawmakers/legislator-roster-2025.json`. The current action parity report matches local vote source status IDs to `1717/1726` bills with legacy votes after applying the legacy `Indefinitely Postpone` skip rule.
+- Generated source-derived action files are built under `.artifacts/generated/actions/` and now feed the immutable release. The latest generated set has `57238` actions for `1759` bills and `8568` actions with generated vote objects. The generator drops redundant no-vote committee/table duplicates when the same bill/date/committee/action already has a vote-bearing source row, while preserving multiple vote-bearing motions. Generated actions now also carry workflow flags needed for progress/status generation.
+- The latest generated-action release is `83.8 MiB`, down from the previous legacy-action release size of roughly `132.9 MiB`.
+
+Remaining migration work before deleting the legacy bridge:
+
+- Continue replacing remaining legacy action/read-model fields, using state source data as truth and legacy output only as a shape reference.
+- Decide how to handle post-session state corrections such as `SB 437` before overlaying generated `status` and `hasBeenSentToGovernor`.
+- Reduce generated `progress` mismatches by improving action workflow flags/status filtering and then decide when generated progress is safe to overlay into releases.
+- Finish local action normalization for the remaining date/description/count mismatches. The current largest gaps appear to require vote/action synthesis and careful filtering of state status rows, not just simple field mapping.
+- Port bill detail normalization from `legislative-interface-2027` into `packages/data` and compare generated `src/data/bills.json` shape before swapping it.
+- Port lawmaker, committee, calendar, vote, and page/read-model generation into `packages/data`.
+- Replace UI fallback reads from `src/data` with immutable release/read-model reads once parity is stable.
+- Remove the old generated-data workflows entirely after staging proves the single-repo pipeline.
 
 ## Known transition work
 

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { css } from '@emotion/react';
 import Link from 'next/link';
 import DocumentModal from './common/DocumentModal';
+import BillTextLink from './common/BillTextLink';
 import { fetchDocumentList } from '../config/utils';
 import { billStatusSymbols, billProgressStepLabels, statusColors, partyColors } from '../config/config';
 import { billUrl, lawmakerUrl, fetchBillsWithAmendments } from '../config/utils';
@@ -206,11 +207,9 @@ const Bill = ({ title, identifier, chamber, status, explanation, textUrl, fiscal
                 </span>
               </Link>
             )}
-            {textUrl && (
-              <Link href={textUrl} target="_blank" rel="noopener noreferrer">
+            <BillTextLink identifier={identifier} fallbackUrl={textUrl}>
                 <span css={billLinkCss}>📃 Bill text</span>
-              </Link>
-            )}
+            </BillTextLink>
             {fiscalNoteUrl && (
               <Link href={fiscalNoteUrl} target="_blank" rel="noopener noreferrer">
                 <span css={billLinkCss}>💵 Fiscal note</span>
