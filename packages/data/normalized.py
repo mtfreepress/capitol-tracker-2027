@@ -30,7 +30,7 @@ REQUIRED_BILL_FIELDS = ("key", "identifier", "title", "type", "status", "progres
 REQUIRED_LAWMAKER_FIELDS = ("key", "name", "party", "chamber", "district")
 REQUIRED_COMMITTEE_FIELDS = ("key", "name", "chamber", "bills")
 REQUIRED_CALENDAR_FIELDS = ("dates", "dateMap")
-DOCUMENT_INDEX_TYPES = ("bill-texts", "amendments", "fiscal-notes", "legal-notes")
+DOCUMENT_INDEX_TYPES = ("bill-texts", "amendments", "fiscal-notes", "legal-notes", "veto-letters")
 
 
 def read_json(path: Path, errors: list[str]) -> Any | None:

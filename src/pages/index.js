@@ -9,12 +9,9 @@ import BillLookup from '../components/input/BillLookup';
 import LawmakerLookup from '../components/input/LawmakerLookup';
 import DistrictLookup from '../components/input/DistrictLookup';
 import { urlize } from '../config/utils';
-import processAnnotations from '../data/process-annotations.json';
-import keyBillCategories from '../data/bill-categories.json';
-import bills from '../data/bills.json'
-import lawmakers from '../data/lawmakers.json'
+import { billTableRow, getBillCategories, getBills, getLawmakers, getProcessAnnotations, withShellData } from '../lib/server-data';
 
-const Index = ({ keyBills, billIndex, lawmakerIndex }) => {
+const Index = ({ keyBills, billIndex, lawmakerIndex, keyBillCategories, processAnnotations }) => {
   const howBillsMoveObj = processAnnotations.find(item => item.key === "howBillsMove");
   const howBillsMove = howBillsMoveObj ? howBillsMoveObj.content : null;
 
@@ -70,7 +67,16 @@ const Index = ({ keyBills, billIndex, lawmakerIndex }) => {
 };
 
 export async function getStaticProps() {
-  const keyBills = bills.filter(bill => bill.isMajorBill);
+  const bills = getBills();
+  const lawmakers = getLawmakers();
+  const keyBillCategories = getBillCategories();
+  const processAnnotations = getProcessAnnotations();
+  const keyBills = bills
+    .filter(bill => bill.isMajorBill)
+    .map(bill => ({
+      ...billTableRow(bill),
+      majorBillCategory: bill.majorBillCategory,
+    }));
   // Trim to only fields used by BillLookup (key, identifier, title)
   const billIndex = bills.map(({ key, identifier, title }) => ({ key, identifier, title }));
   // Trim to only fields used by LawmakerLookup and DistrictLookup
@@ -79,11 +85,13 @@ export async function getStaticProps() {
   }));
 
   return {
-    props: {
+    props: withShellData({
       keyBills,
       billIndex,
       lawmakerIndex,
-    },
+      keyBillCategories,
+      processAnnotations,
+    }),
   };
 }
 

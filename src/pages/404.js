@@ -3,11 +3,11 @@ import { useRouter } from 'next/router';
 import Layout from "../design/Layout";
 import Link from 'next/link';
 import { css } from '@emotion/react';
-import calendar from "../data/calendar-index.json";
+import { getCalendarIndex, withShellData } from "../lib/server-data";
 
 // TODO: Set this up later:
 
-export default function Custom404() {
+export default function Custom404({ calendar }) {
   const router = useRouter();
   const [message, setMessage] = useState('');
   const [isRedirecting, setIsRedirecting] = useState(false);
@@ -72,7 +72,7 @@ export default function Custom404() {
         }
       }
     }
-  }, []);
+  }, [calendar]);
 
   return (
     <Layout
@@ -102,4 +102,12 @@ export default function Custom404() {
       </div>
     </Layout>
   );
+}
+
+export async function getStaticProps() {
+  return {
+    props: withShellData({
+      calendar: getCalendarIndex(),
+    }),
+  };
 }

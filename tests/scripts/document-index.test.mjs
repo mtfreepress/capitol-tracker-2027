@@ -35,7 +35,7 @@ describe('document-index.json', () => {
   it('each document type maps bill IDs to arrays of document objects', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
 
-    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes']) {
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters']) {
       const typeObj = index[type]
       expect(typeof typeObj).toBe('object')
       expect(typeObj).not.toBeNull()
@@ -79,11 +79,33 @@ describe('document-index.json', () => {
     }
   })
 
+  it('document URLs percent-encode parentheses in PDF filenames', () => {
+    const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
+
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters']) {
+      for (const docs of Object.values(index[type])) {
+        for (const doc of docs) {
+          expect(doc.url).not.toMatch(/[()]/)
+        }
+      }
+    }
+  })
+
+  it('bill text URLs use canonical alias filenames instead of state filenames', () => {
+    const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
+
+    for (const [billId, docs] of Object.entries(index['bill-texts'])) {
+      docs.forEach(doc => {
+        expect(doc.url).toMatch(new RegExp(`/${billId}(?:-\\d+)?\\.pdf$`))
+      })
+    }
+  })
+
   it('bill IDs follow the expected format (e.g. HB-1, SB-123)', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
     const billIdPattern = /^[A-Z]{2}-\d+$/
 
-    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes']) {
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters']) {
       for (const billId of Object.keys(index[type])) {
         expect(billId).toMatch(billIdPattern)
       }
@@ -110,7 +132,7 @@ describe('document-index.json', () => {
   it('document names are sorted alphabetically within each bill', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
 
-    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes']) {
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters']) {
       for (const [billId, docs] of Object.entries(index[type])) {
         if (docs.length < 2) continue
         const names = docs.map(d => d.name)

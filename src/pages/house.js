@@ -10,10 +10,7 @@ import ChamberLeadership from '../components/ChamberLeadership';
 import CommitteeSummary from '../components/committee/Summary';
 import ContactUs from '../components/ContactUs';
 import NewsletterSignup from '../components/NewsletterSignup';
-
-import senateData from '../data/house.json';
-import committeesData from '../data/committees.json';
-import lawmakers from '../data/lawmakers.json'; 
+import { getCommittees, getHouse, getLawmakers, lawmakerRosterRow, withShellData } from '../lib/server-data';
 
 const committeeItemStyle = css`
   border: 1px solid var(--tan5);
@@ -32,8 +29,8 @@ const committeeItemStyle = css`
 `;
 
 // Page Component
-const House = ({ representatives, committees }) => {
-  const { text, leadership } = senateData
+const House = ({ representatives, committees, houseData }) => {
+  const { text, leadership } = houseData
 
   return (
     <Layout
@@ -84,14 +81,20 @@ const House = ({ representatives, committees }) => {
 export default House;
 
 export const getStaticProps = async () => {
-    const representatives = lawmakers.filter(lawmaker => lawmaker.chamber === 'house' && lawmaker.isActive);
+    const lawmakers = getLawmakers();
+    const committeesData = getCommittees();
+    const houseData = getHouse();
+    const representatives = lawmakers
+      .filter(lawmaker => lawmaker.chamber === 'house' && lawmaker.isActive)
+      .map(lawmakerRosterRow);
     
     const committees = committeesData.filter(committee => committee.chamber === 'house');
 
   return {
-    props: {
+    props: withShellData({
       representatives,
       committees,
-    },
+      houseData,
+    }),
   };
 };

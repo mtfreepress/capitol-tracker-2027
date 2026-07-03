@@ -51,6 +51,17 @@ def first_action_with_flag(actions: list[dict[str, Any]], flag: str) -> dict[str
     return next((action for action in actions if action.get(flag)), None)
 
 
+def has_returned_with_amendments(actions: list[dict[str, Any]]) -> bool:
+    return any(
+        isinstance(action.get("description"), str)
+        and (
+            "Returned to House with Amendments" in action["description"]
+            or "Returned to Senate with Amendments" in action["description"]
+        )
+        for action in actions
+    )
+
+
 def build_step(
     step: str,
     status: str,
@@ -93,6 +104,29 @@ def update_from_committee_action(
         has_passed_committee = True
     status_date = action.get("date")
     return status, status_label, status_date, has_passed_committee
+
+
+def is_decisive_committee_action(action: dict[str, Any]) -> bool:
+    return any(
+        action.get(flag)
+        for flag in (
+            "advanced",
+            "failed",
+            "missedDeadline",
+            "tabled",
+            "withdrawn",
+            "blasted",
+        )
+    )
+
+
+def latest_decisive_committee_action(
+    actions: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    return next(
+        (action for action in reversed(actions) if is_decisive_committee_action(action)),
+        None,
+    )
 
 
 def generate_progress(
@@ -171,9 +205,9 @@ def generate_progress(
             if has_been_introduced and committee_actions_in_first_chamber:
                 status, status_label, status_date, committee_passed = (
                     update_from_committee_action(
-                        committee_actions_in_first_committee[-1]
-                        if committee_actions_in_first_committee
-                        else None,
+                        latest_decisive_committee_action(
+                            committee_actions_in_first_committee
+                        ),
                         default_status=status,
                         default_label=status_label,
                     )
@@ -203,7 +237,9 @@ def generate_progress(
                 elif committee_actions_in_subsequent_committees:
                     status, status_label, status_date, committee_passed = (
                         update_from_committee_action(
-                            committee_actions_in_subsequent_committees[-1],
+                            latest_decisive_committee_action(
+                                committee_actions_in_subsequent_committees
+                            ),
                             default_status=status,
                             default_label=status_label,
                         )
@@ -226,17 +262,7 @@ def generate_progress(
                         status = "passed"
                         status_label = f"Passed {capitalize(second_chamber)}"
                         has_passed_second_chamber = True
-                        if progress_flag_in_actions(second_actions, "amended"):
-                            reconciliation_necessary = any(
-                                action.get("description")
-                                and (
-                                    "Returned to House with Amendments"
-                                    in action.get("description", "")
-                                    or "Returned to Senate with Amendments"
-                                    in action.get("description", "")
-                                )
-                                for action in actions
-                            )
+                        reconciliation_necessary = has_returned_with_amendments(actions)
                     status_date = last_floor_action.get("date")
             progression_steps.append(build_step(step, status, status_label, status_date))
 
@@ -324,6 +350,9 @@ def generate_progress(
             ):
                 progression_steps[first_committee_idx]["status"] = "blocked"
                 progression_steps[first_committee_idx]["statusLabel"] = "Blast motion not taken up"
+                progression_steps[first_committee_idx]["statusDate"] = (
+                    last_committee_action.get("date")
+                )
 
         blocked_found = False
         for progress_step in progression_steps:

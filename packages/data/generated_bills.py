@@ -3,13 +3,22 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import re
 import shutil
 import tempfile
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
+from zoneinfo import ZoneInfo
+
+try:
+    import yaml
+except ModuleNotFoundError:  # pragma: no cover - exercised when PyYAML is not installed.
+    yaml = None
 
 from packages.data.action_normalizer import bill_identifier_from_state
+from packages.data.legacy.bundle.config.people import LAWMAKER_NAME_CLEANING
 from packages.data.legacy.bundle.config.overrides import MANUAL_SIGNINGS, MANUAL_VETOS
 from packages.data.legacy.bundle.config.procedure import BILL_STATUSES
 from packages.data.progress import generate_progress, load_bill_type_steps
@@ -29,6 +38,11 @@ DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "bills"
 DEFAULT_REPORT = ROOT / ".artifacts" / "bill-parity.json"
 DEFAULT_SUBJECT_LABELS = ROOT / "inputs" / "subjects" / "subject-labels.json"
 DEFAULT_GENERATED_ACTIONS = ROOT / ".artifacts" / "generated" / "actions"
+DEFAULT_BILL_ANNOTATIONS = ROOT / "inputs" / "annotations" / "bills"
+DEFAULT_ARTICLES = ROOT / "inputs" / "coverage" / "articles.json"
+DEFAULT_DOCUMENTS = ROOT / ".documents"
+DEFAULT_GENERATED_CALENDAR = ROOT / ".artifacts" / "generated" / "calendar" / "calendar.json"
+LOCAL_TIMEZONE = ZoneInfo("America/Denver")
 
 GENERATED_FIELDS = (
     "key",
@@ -43,11 +57,31 @@ GENERATED_FIELDS = (
     "progress",
     "hasBeenSentToGovernor",
     "sponsor",
+    "requestor",
     "subjects",
+    "tags",
+    "isMajorBill",
+    "majorBillCategory",
+    "explanation",
+    "billPageText",
+    "articles",
+    "numArticles",
+    "vetoMemoUrl",
+    "vetoPollUrl",
+    "vetoProgress",
     "voteRequirements",
     "voteMajorityRequired",
     "lawsUrl",
+    "deadlineCategory",
+    "transmittalDeadline",
+    "secondHouseReturnIfAmendedDeadline",
+    "textUrl",
+    "fiscalNoteUrl",
+    "amendmentsUrl",
+    "legalNoteUrl",
+    "isOnCalendar",
 )
+EMPTY_LIST_EQUIVALENT_FIELDS = {"vetoProgress"}
 BUDGET_BILLS = {f"HB {number}" for number in range(1, 16)}
 VOTE_THRESHOLD_MAPPING = {
     "TWO_THIRDS_LEGISLATURE": "2/3 of Entire Legislature",
@@ -75,6 +109,62 @@ def write_json(path: Path, value: Any) -> None:
     path.write_bytes(canonical_json(value))
 
 
+def parse_scalar_yaml_value(value: str) -> Any:
+    value = value.strip()
+    if value.lower() == "true":
+        return True
+    if value.lower() == "false":
+        return False
+    if value.lower() in ("null", "none", "~"):
+        return None
+    return value.strip("'\"")
+
+
+def read_simple_yaml_mapping(path: Path) -> dict[str, Any]:
+    """Parse the simple annotation YAML files without requiring PyYAML.
+
+    The checked-in bill annotations currently use top-level scalar keys and
+    literal block strings. If annotations become more complex, installing
+    PyYAML remains supported and will take precedence.
+    """
+
+    data: dict[str, Any] = {}
+    lines = path.read_text(encoding="utf-8").splitlines()
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        stripped = line.strip()
+        if not stripped or stripped == "---" or stripped.startswith("#"):
+            index += 1
+            continue
+        if ":" not in line:
+            index += 1
+            continue
+        key, raw_value = line.split(":", 1)
+        key = key.strip()
+        raw_value = raw_value.strip()
+        if raw_value == "|":
+            index += 1
+            block: list[str] = []
+            while index < len(lines):
+                block_line = lines[index]
+                if block_line and not block_line.startswith((" ", "\t")):
+                    break
+                block.append(block_line[2:] if block_line.startswith("  ") else block_line.lstrip())
+                index += 1
+            data[key] = "\n".join(block) + ("\n" if block else "")
+            continue
+        data[key] = parse_scalar_yaml_value(raw_value)
+        index += 1
+    return data
+
+
+def read_yaml(path: Path) -> Any:
+    if yaml is not None:
+        return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return read_simple_yaml_mapping(path)
+
+
 def load_subject_labels(path: Path = DEFAULT_SUBJECT_LABELS) -> dict[str, str]:
     if not path.exists():
         return {}
@@ -84,6 +174,10 @@ def load_subject_labels(path: Path = DEFAULT_SUBJECT_LABELS) -> dict[str, str]:
 
 def bill_key(identifier: str) -> str:
     return identifier.lower().replace(" ", "-")
+
+
+def normalized_bill_identifier(identifier: str | None) -> str:
+    return "".join(character for character in (identifier or "").lower() if character.isalnum())
 
 
 def display_majority(value: str) -> str:
@@ -147,6 +241,29 @@ def sponsor_record(
     }
 
 
+def requestor_name(record: dict[str, Any], sponsor: dict[str, Any] | None) -> str | None:
+    """Return the best available requester label from local state data.
+
+    The current state bill records do not expose the old interface's requester
+    object. If a future endpoint adds it, prefer that explicit value; otherwise
+    fall back to the sponsor name so the UI keeps rendering a requester label
+    without depending on legacy tracker data.
+    """
+
+    for key in ("requestor", "requester", "billRequestor", "draftRequestor"):
+        value = record.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+        if isinstance(value, dict):
+            for name_key in ("name", "description", "displayName"):
+                name = value.get(name_key)
+                if isinstance(name, str) and name.strip():
+                    return name.strip()
+    if sponsor and isinstance(sponsor.get("name"), str):
+        return sponsor["name"]
+    return None
+
+
 def subject_codes(record: dict[str, Any]) -> list[dict[str, Any]]:
     subjects = (record.get("draft") or {}).get("subjects") or []
     if not isinstance(subjects, list):
@@ -206,6 +323,263 @@ def load_actions(actions_root: Path, identifier: str) -> list[dict[str, Any]]:
     return actions if isinstance(actions, list) else []
 
 
+def load_bill_annotations(path: Path = DEFAULT_BILL_ANNOTATIONS) -> dict[str, dict[str, Any]]:
+    if not path.exists():
+        return {}
+    annotations: dict[str, dict[str, Any]] = {}
+    for annotation_path in sorted(path.glob("*.yml")):
+        annotation = read_yaml(annotation_path)
+        if not isinstance(annotation, dict):
+            continue
+        key = normalized_bill_identifier(annotation.get("identifier"))
+        if key:
+            annotations[key] = annotation
+    return annotations
+
+
+def annotation_for_bill(
+    identifier: str,
+    annotations: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    return annotations.get(normalized_bill_identifier(identifier), {})
+
+
+def tag_names(annotation: dict[str, Any]) -> list[str]:
+    tags = annotation.get("tags") or []
+    if not isinstance(tags, list):
+        return []
+    names: list[str] = []
+    for tag in tags:
+        if isinstance(tag, dict) and isinstance(tag.get("name"), str):
+            names.append(tag["name"])
+        elif isinstance(tag, str):
+            names.append(tag)
+    return names
+
+
+def clean_bill_article_tag(tag: str) -> str:
+    replacements = (
+        ("House Joint Resolution ", "HJ R "),
+        ("Senate Joint Resolution ", "SJ R "),
+        ("House Bill ", "HB "),
+        ("Senate Bill ", "SB "),
+    )
+    for long, short in replacements:
+        if tag.startswith(long):
+            return short + tag[len(long):]
+
+    if re.match(r"^(HB|SB|HJ R|SJ R) ", tag):
+        for long, short in replacements:
+            tag = tag.replace(f" {long}", f" {short}")
+    return tag
+
+
+def is_bill_article_tag(tag: str) -> bool:
+    import re
+
+    return bool(re.search(r"(House|Senate|Joint) (Bill|Resolution) [0-9]{1,4}", tag))
+
+
+def is_governor_article_tag(tag: str) -> bool:
+    import re
+
+    return bool(re.search(r"(Greg Gianforte|Steve Bullock)", tag))
+
+
+def article_date(value: str | None) -> str | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return value
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=LOCAL_TIMEZONE)
+    parsed = parsed.astimezone(UTC)
+    return parsed.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def lawmaker_names(roster: dict[tuple[str, str], dict[str, Any]]) -> set[str]:
+    return {
+        name
+        for entry in roster.values()
+        if isinstance(name := entry.get("name"), str)
+    } | set(LAWMAKER_NAME_CLEANING.values())
+
+
+def normalize_article(
+    article: dict[str, Any],
+    *,
+    lawmaker_name_set: set[str],
+) -> dict[str, Any]:
+    tags = article.get("tags") or []
+    tags = tags if isinstance(tags, list) else []
+    categories = article.get("categories") or []
+    categories = categories if isinstance(categories, list) else []
+    return {
+        "title": article.get("title"),
+        "category": categories[0] if categories else None,
+        "subtitle": "",
+        "date": article_date(article.get("date")),
+        "link": article.get("link"),
+        "author": article.get("author"),
+        "imageUrl": article.get("featuredImage"),
+        "billTags": [
+            clean_bill_article_tag(tag)
+            for tag in tags
+            if isinstance(tag, str) and is_bill_article_tag(tag)
+        ],
+        "lawmakerTags": [
+            tag
+            for tag in tags
+            if isinstance(tag, str) and tag in lawmaker_name_set
+        ],
+        "governorTags": [
+            tag
+            for tag in tags
+            if isinstance(tag, str) and is_governor_article_tag(tag)
+        ],
+    }
+
+
+def load_articles_by_bill(
+    path: Path = DEFAULT_ARTICLES,
+    *,
+    roster: dict[tuple[str, str], dict[str, Any]],
+) -> dict[str, list[dict[str, Any]]]:
+    if not path.exists():
+        return {}
+    articles = read_json(path)
+    if not isinstance(articles, list):
+        return {}
+    by_bill: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    lawmaker_name_set = lawmaker_names(roster)
+    for raw_article in articles:
+        if not isinstance(raw_article, dict):
+            continue
+        article = normalize_article(raw_article, lawmaker_name_set=lawmaker_name_set)
+        for tag in article["billTags"]:
+            by_bill[tag].append(article)
+    return dict(by_bill)
+
+
+def load_veto_document_urls(documents: Path = DEFAULT_DOCUMENTS) -> dict[str, dict[str, str | None]]:
+    root = documents / "veto-letters"
+    if not root.exists():
+        return {}
+    urls: dict[str, dict[str, str | None]] = {}
+    for bill_dir in sorted(path for path in root.iterdir() if path.is_dir()):
+        files = sorted(path for path in bill_dir.iterdir() if path.is_file())
+        governor_veto = next((path for path in files if "GovVeto" in path.name), None)
+        veto_poll = next((path for path in files if "Veto-Poll" in path.name), None)
+        if not governor_veto and not veto_poll:
+            continue
+        urls[bill_dir.name.replace("-", " ")] = {
+            "vetoMemoUrl": (
+                f"/veto-letters/{bill_dir.name}/{quote(governor_veto.name)}"
+                if governor_veto
+                else None
+            ),
+            "vetoPollUrl": (
+                f"/veto-letters/{bill_dir.name}/{quote(veto_poll.name)}"
+                if veto_poll
+                else None
+            ),
+        }
+    return urls
+
+
+def document_url(kind: str, bill_key: str, filename: str) -> str:
+    return f"/{kind}/{bill_key}/{quote(filename)}"
+
+
+def first_pdf_url(documents: Path, kind: str, identifier: str) -> str | None:
+    bill_key = identifier.replace(" ", "-")
+    bill_dir = documents / kind / bill_key
+    if not bill_dir.exists():
+        return None
+    files = sorted(path for path in bill_dir.iterdir() if path.is_file() and path.suffix.lower() == ".pdf")
+    if not files:
+        return None
+    stable_alias = bill_dir / f"{bill_key}.pdf"
+    chosen = stable_alias if stable_alias.exists() else files[0]
+    return document_url(kind, bill_key, chosen.name)
+
+
+def load_document_urls(documents: Path = DEFAULT_DOCUMENTS) -> dict[str, dict[str, str | None]]:
+    bill_texts_root = documents / "bill-texts"
+    bill_keys = set()
+    if bill_texts_root.exists():
+        bill_keys.update(path.name for path in bill_texts_root.iterdir() if path.is_dir())
+    for kind in ("fiscal-notes", "legal-notes", "amendments"):
+        root = documents / kind
+        if root.exists():
+            bill_keys.update(path.name for path in root.iterdir() if path.is_dir())
+
+    urls: dict[str, dict[str, str | None]] = {}
+    for bill_key in sorted(bill_keys):
+        identifier = bill_key.replace("-", " ")
+        urls[identifier] = {
+            "textUrl": first_pdf_url(documents, "bill-texts", identifier),
+            "fiscalNoteUrl": first_pdf_url(documents, "fiscal-notes", identifier),
+            "legalNoteUrl": first_pdf_url(documents, "legal-notes", identifier),
+            "amendmentsUrl": first_pdf_url(documents, "amendments", identifier),
+        }
+    return urls
+
+
+def load_bills_on_calendar(path: Path = DEFAULT_GENERATED_CALENDAR) -> set[str]:
+    if not path.exists():
+        return set()
+    calendar = read_json(path)
+    bills = calendar.get("billsOnCalendar") if isinstance(calendar, dict) else None
+    return {bill for bill in bills if isinstance(bill, str)} if isinstance(bills, list) else set()
+
+
+def action_with_flag(actions: list[dict[str, Any]], flag: str) -> dict[str, Any] | None:
+    return next((action for action in actions if action.get(flag)), None)
+
+
+def build_veto_progress(actions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    veto_action = action_with_flag(actions, "vetoed")
+    poll_action = action_with_flag(actions, "vetoOverridePending")
+    failed_action = action_with_flag(actions, "vetoOverrideFailed")
+    overridden_action = action_with_flag(actions, "vetoOverridden")
+    if not any((veto_action, poll_action, failed_action, overridden_action)):
+        return []
+
+    steps: list[dict[str, Any]] = []
+    if veto_action:
+        steps.append(
+            {
+                "step": "governor veto",
+                "status": "blocked",
+                "statusLabel": "Governor veto",
+                "statusDate": veto_action.get("date"),
+            }
+        )
+    if poll_action:
+        steps.append(
+            {
+                "step": "veto override poll",
+                "status": "current" if not (failed_action or overridden_action) else "passed",
+                "statusLabel": "Override poll sent",
+                "statusDate": poll_action.get("date"),
+            }
+        )
+    if failed_action or overridden_action:
+        outcome = overridden_action or failed_action
+        steps.append(
+            {
+                "step": "veto override outcome",
+                "status": "passed" if overridden_action else "blocked",
+                "statusLabel": "Override passed" if overridden_action else "Override failed",
+                "statusDate": outcome.get("date") if outcome else None,
+            }
+        )
+    return steps
+
+
 def normalize_bill_record(
     record: dict[str, Any],
     *,
@@ -216,6 +590,11 @@ def normalize_bill_record(
     actions: list[dict[str, Any]],
     sine_die_date: date,
     bill_type_steps: dict[str, list[str]],
+    annotations: dict[str, dict[str, Any]],
+    articles_by_bill: dict[str, list[dict[str, Any]]],
+    veto_document_urls: dict[str, dict[str, str | None]],
+    document_urls: dict[str, dict[str, str | None]],
+    bills_on_calendar: set[str],
 ) -> dict[str, Any]:
     identifier = bill_identifier_from_state(record)
     bill_type = record.get("billType") or {}
@@ -249,6 +628,17 @@ def normalize_bill_record(
         if bill_type_value and chamber
         else []
     )
+    annotation = annotation_for_bill(identifier, annotations)
+    articles = articles_by_bill.get(identifier, [])
+    veto_documents = veto_document_urls.get(identifier, {})
+    local_documents = document_urls.get(identifier, {})
+    veto_memo_url = annotation.get("vetoMemoUrl") or veto_documents.get("vetoMemoUrl")
+    veto_poll_url = veto_documents.get("vetoPollUrl")
+    sponsor = sponsor_record(
+        record.get("sponsorId"),
+        legislators=legislators,
+        roster=roster,
+    )
     return {
         "key": bill_key(identifier),
         "identifier": identifier,
@@ -261,12 +651,19 @@ def normalize_bill_record(
         "status": bill_status(record, identifier),
         "progress": progress,
         "hasBeenSentToGovernor": has_been_sent_to_governor(record),
-        "sponsor": sponsor_record(
-            record.get("sponsorId"),
-            legislators=legislators,
-            roster=roster,
-        ),
+        "sponsor": sponsor,
+        "requestor": requestor_name(record, sponsor),
         "subjects": subject_descriptions,
+        "tags": tag_names(annotation),
+        "isMajorBill": annotation.get("isKeyBill"),
+        "majorBillCategory": annotation.get("category") or annotation.get("billCategory"),
+        "explanation": annotation.get("Explanation") or annotation.get("explanation"),
+        "billPageText": annotation.get("billPageText"),
+        "articles": articles,
+        "numArticles": len(articles),
+        "vetoMemoUrl": veto_memo_url,
+        "vetoPollUrl": veto_poll_url,
+        "vetoProgress": build_veto_progress(actions),
         "voteRequirements": vote_requirements,
         "voteMajorityRequired": display_majority(primary_requirement),
         "lawsUrl": (
@@ -274,6 +671,14 @@ def normalize_bill_record(
             if draft_number
             else None
         ),
+        "deadlineCategory": "undefined",
+        "transmittalDeadline": "undefined",
+        "secondHouseReturnIfAmendedDeadline": "undefined",
+        "textUrl": local_documents.get("textUrl"),
+        "fiscalNoteUrl": local_documents.get("fiscalNoteUrl"),
+        "amendmentsUrl": local_documents.get("amendmentsUrl"),
+        "legalNoteUrl": local_documents.get("legalNoteUrl"),
+        "isOnCalendar": identifier in bills_on_calendar,
     }
 
 
@@ -305,6 +710,8 @@ def compare_generated_bills(
             legacy_value = legacy_bill.get(field)
             if field == "voteRequirements" and isinstance(generated_value, list) and isinstance(legacy_value, list):
                 matches = set(generated_value) == set(legacy_value)
+            elif field in EMPTY_LIST_EQUIVALENT_FIELDS and generated_value == [] and legacy_value is None:
+                matches = True
             else:
                 matches = generated_value == legacy_value
             if matches:
@@ -348,6 +755,10 @@ def build_generated_bills(
     report: Path,
     actions: Path = DEFAULT_GENERATED_ACTIONS,
     sine_die_date: date | None = None,
+    annotations_path: Path = DEFAULT_BILL_ANNOTATIONS,
+    articles_path: Path = DEFAULT_ARTICLES,
+    documents: Path = DEFAULT_DOCUMENTS,
+    calendar: Path = DEFAULT_GENERATED_CALENDAR,
 ) -> dict[str, Any]:
     records_root = state / "sessions" / str(session_id) / "bills" / "records"
     if not records_root.exists():
@@ -356,6 +767,11 @@ def build_generated_bills(
     roster = roster_lookup()
     subject_labels = load_subject_labels()
     bill_type_steps = load_bill_type_steps()
+    annotations = load_bill_annotations(annotations_path)
+    articles_by_bill = load_articles_by_bill(articles_path, roster=roster)
+    veto_document_urls = load_veto_document_urls(documents)
+    document_urls = load_document_urls(documents)
+    bills_on_calendar = load_bills_on_calendar(calendar)
     sine_die_date = sine_die_date or date.today()
     bills = [
         normalize_bill_record(
@@ -367,6 +783,11 @@ def build_generated_bills(
             actions=load_actions(actions, bill_identifier_from_state(record)),
             sine_die_date=sine_die_date,
             bill_type_steps=bill_type_steps,
+            annotations=annotations,
+            articles_by_bill=articles_by_bill,
+            veto_document_urls=veto_document_urls,
+            document_urls=document_urls,
+            bills_on_calendar=bills_on_calendar,
         )
         for path in sorted(records_root.glob("*.json"))
     ]
@@ -394,6 +815,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     parser.add_argument("--actions", type=Path, default=DEFAULT_GENERATED_ACTIONS)
+    parser.add_argument("--calendar", type=Path, default=DEFAULT_GENERATED_CALENDAR)
     arguments = parser.parse_args()
     config = load_session_config(arguments.session_config)
     summary = build_generated_bills(
@@ -403,6 +825,7 @@ def main() -> None:
         output=arguments.output,
         report=arguments.report,
         actions=arguments.actions,
+        calendar=arguments.calendar,
         sine_die_date=config.sine_die_date,
     )
     counts = summary["counts"]

@@ -5,10 +5,11 @@ import DocumentModal from './common/DocumentModal';
 import BillTextLink from './common/BillTextLink';
 import { fetchDocumentList } from '../config/utils';
 import { billStatusSymbols, billProgressStepLabels, statusColors, partyColors } from '../config/config';
-import { billUrl, lawmakerUrl, fetchBillsWithAmendments } from '../config/utils';
+import { billUrl, lawmakerUrl, fetchBillsWithAmendments, fetchVetoDocuments } from '../config/utils';
 
 const DEFAULT_DISPLAY_LIMIT = 10;
 const DEFAULT_SORT = (a, b) => +a.identifier.substring(3) - +b.identifier.substring(3);
+const COMPACT_PROGRESS_STEPS = ['first committee', 'first chamber', 'second chamber', 'reconciliation', 'governor'];
 
 const BillTable = ({ bills, suppressCount, sortFunction = DEFAULT_SORT, displayLimit = DEFAULT_DISPLAY_LIMIT }) => {
   const [isTruncated, setIsTruncated] = useState(true);
@@ -157,12 +158,28 @@ const progressStepStyle = css`
 
 const pluralStory = val => (val !== 1) ? 'stories' : 'story';
 
-const Bill = ({ title, identifier, chamber, status, explanation, textUrl, fiscalNoteUrl, legalNoteUrl, vetoMemoUrl, amendmentsUrl, numArticles, sponsor, progress, hasAmendments }) => {
-  const statusColor = statusColors(status.status);
+const Bill = ({ title, identifier, chamber, status, explanation, textUrl, fiscalNoteUrl, legalNoteUrl, vetoMemoUrl, vetoPollUrl, amendmentsUrl, numArticles, sponsor, progress, hasAmendments }) => {
+  const statusColor = statusColors(typeof status === 'string' ? status : status?.status);
   const stepLabels = billProgressStepLabels(chamber);
 
   const [isAmendmentsModalOpen, setIsAmendmentsModalOpen] = useState(false);
   const [amendments, setAmendments] = useState([]);
+  const [vetoDocuments, setVetoDocuments] = useState({ vetoMemoUrl: null, vetoPollUrl: null });
+
+  useEffect(() => {
+    let isMounted = true;
+    const loadVetoDocuments = async () => {
+      const indexedVetoDocuments = await fetchVetoDocuments(identifier);
+      if (isMounted) {
+        setVetoDocuments(indexedVetoDocuments);
+      }
+    };
+
+    loadVetoDocuments();
+    return () => {
+      isMounted = false;
+    };
+  }, [identifier]);
 
   const handleOpenAmendmentsModal = async (e) => {
     e.preventDefault();
@@ -172,14 +189,18 @@ const Bill = ({ title, identifier, chamber, status, explanation, textUrl, fiscal
   };
 
 
-  const progression = progress
-    .filter(d => ['first committee', 'first chamber', 'second chamber', 'reconciliation', 'governor'].includes(d.step))
+  const progressSteps = Array.isArray(progress) && progress.length === COMPACT_PROGRESS_STEPS.length && progress.every(item => item === null || typeof item === 'string')
+    ? COMPACT_PROGRESS_STEPS.map((step, index) => ({ step, status: progress[index] }))
+    : progress;
+
+  const progression = (progressSteps || [])
+    .filter(d => COMPACT_PROGRESS_STEPS.includes(d.step))
     .filter(d => {
       if (d.step !== 'reconciliation') return true;
       return d.status !== 'skipped';
     })
     .map(d => {
-      const symbol = billStatusSymbols[d.status];
+      const symbol = billStatusSymbols[d.status] || billStatusSymbols.future;
       return (
         <div key={d.step} css={progressStepStyle}>
           <span className="icon" style={{ color: symbol.color }}>{symbol.icon}</span>
@@ -230,10 +251,15 @@ const Bill = ({ title, identifier, chamber, status, explanation, textUrl, fiscal
                 🖍 Proposed amendments
               </a>
             )}
-            {vetoMemoUrl && (
-              <Link href={vetoMemoUrl} target="_blank" rel="noopener noreferrer">
-                <span css={billLinkCss}>🚫 Veto memo</span>
-              </Link>
+            {vetoDocuments.vetoMemoUrl && (
+              <a css={billLinkCss} href={vetoDocuments.vetoMemoUrl} target="_blank" rel="noopener noreferrer">
+                🚫 Veto letter
+              </a>
+            )}
+            {vetoDocuments.vetoPollUrl && (
+              <a css={billLinkCss} href={vetoDocuments.vetoPollUrl} target="_blank" rel="noopener noreferrer">
+                🗳 Veto poll
+              </a>
             )}
             {/* {vetoMemoUrl && <a css={billLinkCss} href={vetoMemoUrl} target="_blank" rel="noopener noreferrer">🚫 Veto memo</a>} */}
             {(numArticles > 0) && (

@@ -46,6 +46,9 @@ jobs:
       - name: Test pipeline contracts
         run: npm run pipeline:test
 
+      - name: Build with strict release reads
+        run: npm run build:strict-release
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:

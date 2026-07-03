@@ -2,7 +2,7 @@ import React from 'react';
 import Layout from '../../design/Layout';
 import BillTable from '../../components/BillTable';
 import ContactUs from '../../components/ContactUs';
-import bills from '../../data/bills.json';
+import { billTableRow, getBills, withShellData } from '../../lib/server-data';
 
 const BillsWithAmendments = ({ bills }) => {
   return (
@@ -17,13 +17,16 @@ const BillsWithAmendments = ({ bills }) => {
 };
 
 export const getStaticProps = async () => {
+  const bills = getBills();
   // Filter bills with proposed amendments
-  const billsWithAmendments = bills.filter(bill => bill.amendmentsUrl !== null);
+  const billsWithAmendments = bills
+    .filter(bill => bill.amendmentsUrl !== null)
+    .map(billTableRow);
 
   return {
-    props: {
+    props: withShellData({
       bills: billsWithAmendments,
-    },
+    }),
   };
 };
 

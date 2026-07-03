@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown'
 import Layout from '../design/Layout'
 import NewsletterSignup from "../components/NewsletterSignup"
 import ContactUs from "../components/ContactUs"
-import participationData from '../data/participation.json'
+import { getParticipation, withShellData } from '../lib/server-data'
 
 const Participate = ({ text }) => {
     return (
@@ -26,12 +26,13 @@ const Participate = ({ text }) => {
 }
 
 export async function getStaticProps() {
+    const participationData = getParticipation();
     const { text } = participationData;
 
     return {
-        props: {
+        props: withShellData({
             text,
-        },
+        }),
     };
 }
 

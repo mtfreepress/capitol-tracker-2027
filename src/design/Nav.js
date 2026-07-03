@@ -1,7 +1,7 @@
 import React from 'react';
 import { css, Global } from '@emotion/react';
 import Link from 'next/link';
-import navigation from '../data/navigation.json';
+import { useShellData } from '../lib/shell-context';
 
 const navStyle = css`
     position: sticky;
@@ -104,7 +104,7 @@ const PAGE_LINKS = [
     // { path: '/participation/', label: '🙋 How to participate' },
 ];
 
-function getChamberControl(chamber) {
+function getChamberControl(navigation, chamber) {
     const { republicans, democrats } = navigation[chamber];
 
     const control = republicans > democrats ? 'GOP' : 'Dem';
@@ -114,8 +114,12 @@ function getChamberControl(chamber) {
 }
 
 const Nav = ({ location }) => {
-    const { control: houseControl, split: houseSplit } = getChamberControl('house');
-    const { control: senateControl, split: senateSplit } = getChamberControl('senate');
+    const { navigation = {
+        house: { republicans: 0, democrats: 0 },
+        senate: { republicans: 0, democrats: 0 },
+    } } = useShellData();
+    const { control: houseControl, split: houseSplit } = getChamberControl(navigation, 'house');
+    const { control: senateControl, split: senateSplit } = getChamberControl(navigation, 'senate');
 
     const isActiveStyle = location ? activeStyle : null;
 

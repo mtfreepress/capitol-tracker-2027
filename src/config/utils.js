@@ -205,6 +205,19 @@ export async function fetchDocumentList(type, billId) {
     return [];
   }
 }
+
+export async function fetchVetoDocuments(billId) {
+  const documents = await fetchDocumentList('veto-letters', billId);
+  return documents.reduce((result, document) => {
+    const value = `${document.name || ''} ${document.url || ''}`;
+    if (/GovVeto/i.test(value)) {
+      result.vetoMemoUrl = document.url;
+    } else if (/Veto-Poll/i.test(value)) {
+      result.vetoPollUrl = document.url;
+    }
+    return result;
+  }, { vetoMemoUrl: null, vetoPollUrl: null });
+}
 // export const sortByIdentifier = (a, b) => {
 // Not working
 //   console.log(a, b)

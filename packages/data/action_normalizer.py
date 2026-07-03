@@ -44,7 +44,21 @@ COMMITTEE_ALIASES = {
     42: "Joint Appropriations Section A — General Government",
     43: "Joint Appropriations Section E — Education",
 }
-ACTION_FLAGS_BY_DESCRIPTION = {action["key"]: action for action in ACTIONS}
+def action_flag_weight(action: dict[str, Any]) -> int:
+    return sum(1 for key, value in action.items() if key != "key" and value is not None)
+
+
+def build_action_flags_by_description() -> dict[str, dict[str, Any]]:
+    flags: dict[str, dict[str, Any]] = {}
+    for action in ACTIONS:
+        key = action["key"]
+        existing = flags.get(key)
+        if existing is None or action_flag_weight(action) > action_flag_weight(existing):
+            flags[key] = action
+    return flags
+
+
+ACTION_FLAGS_BY_DESCRIPTION = build_action_flags_by_description()
 DEDUPLICATE_IF_VOTED_DESCRIPTIONS = {
     "Tabled in Committee",
     "Taken from Table in Committee",
@@ -172,10 +186,7 @@ def normalize_action(
 
 def is_duplicate_committee_vote_candidate(action: dict[str, Any]) -> bool:
     description = action.get("description") or ""
-    return (
-        description.startswith("Committee Executive Action")
-        or description in DEDUPLICATE_IF_VOTED_DESCRIPTIONS
-    )
+    return description in DEDUPLICATE_IF_VOTED_DESCRIPTIONS
 
 
 def drop_unvoted_duplicate_committee_actions(
@@ -211,6 +222,27 @@ def drop_unvoted_duplicate_committee_actions(
     if not drop:
         return actions
     return [action for index, action in enumerate(actions) if index not in drop]
+
+
+def drop_duplicate_display_actions(actions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    seen: set[tuple[Any, Any, Any]] = set()
+    filtered: list[dict[str, Any]] = []
+    for action in actions:
+        if action.get("vote"):
+            filtered.append(action)
+            continue
+        key = (
+            action.get("date"),
+            action.get("description"),
+            action.get("billHolder"),
+            action.get("committee"),
+            bool(action.get("inDrafting")),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        filtered.append(action)
+    return filtered
 
 
 def normalize_actions_for_bill(
@@ -275,6 +307,7 @@ def normalize_actions_for_bill(
                 vote.setdefault("voteUrl", None)
                 action["vote"] = vote
         actions = drop_unvoted_duplicate_committee_actions(actions)
+    actions = drop_duplicate_display_actions(actions)
     return actions
 
 
@@ -417,7 +450,12 @@ def compare_actions(
         legacy_path = action_file(legacy, identifier)
         if not legacy_path.exists():
             continue
-        generated = normalize_actions_for_bill(record, committee_names=committee_names)
+        generated = normalize_actions_for_bill(
+            record,
+            committee_names=committee_names,
+            state=state,
+            session_id=session_id,
+        )
         legacy_rows = read_json(legacy_path)
         compared += 1
         generated_actions += len(generated)
@@ -576,7 +614,7 @@ def write_report(path: Path, report: dict[str, Any]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Compare locally normalized bill actions against legacy UI action files"
+        description="Run a legacy UI-action smoke comparison for locally normalized bill actions"
     )
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE)
     parser.add_argument("--legacy", type=Path, default=DEFAULT_LEGACY)
@@ -593,12 +631,12 @@ def main() -> None:
     write_report(arguments.output, report)
     counts = report["counts"]
     print(
-        "Action parity: "
+        "Action legacy smoke comparison: "
         f"{counts['signatureMatches']}/{counts['billsCompared']} bills match "
         "on date/description/holder/committee/drafting signature; "
         f"{counts['countMatches']} match on action count"
     )
-    print(f"Action parity report: {arguments.output}")
+    print(f"Action smoke report: {arguments.output}")
 
 
 if __name__ == "__main__":

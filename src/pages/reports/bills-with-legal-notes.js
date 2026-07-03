@@ -2,7 +2,7 @@ import React from "react";
 import Layout from '../../design/Layout';
 import BillTable from '../../components/BillTable';
 import ContactUs from '../../components/ContactUs';
-import bills from '../../data/bills.json'
+import { billTableRow, getBills, withShellData } from '../../lib/server-data';
 
 const LegalNoteBills = ({ billsWithLegalNotes }) => {
   return (
@@ -18,13 +18,16 @@ const LegalNoteBills = ({ billsWithLegalNotes }) => {
 
 // Function to fetch bills with legal notes
 export const getStaticProps = async () => {
+  const bills = getBills();
   // Filter bills to include only those with legal notes
-  const billsWithLegalNotes = bills.filter(bill => bill.legalNoteUrl !== null);
+  const billsWithLegalNotes = bills
+    .filter(bill => bill.legalNoteUrl !== null)
+    .map(billTableRow);
 
   return {
-    props: {
+    props: withShellData({
       billsWithLegalNotes,
-    },
+    }),
   };
 };
 

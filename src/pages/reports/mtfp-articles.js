@@ -1,12 +1,12 @@
 import React from "react";
 import Link from 'next/link';
 import Layout from '../../design/Layout';
-import articles from '../../data/articles.json';
 import { dateFormatWithYear, billUrl, lawmakerUrl } from '../../config/utils';
+import { getArticles, withShellData } from '../../lib/server-data';
 
 const presentDate = date => date ? dateFormatWithYear(new Date(date)) : null;
 
-const Articles = () => {
+const Articles = ({ articles }) => {
     return (
         <div>
             <Layout>
@@ -41,5 +41,13 @@ const Articles = () => {
         </div>
     );
 };
+
+export async function getStaticProps() {
+    return {
+        props: withShellData({
+            articles: getArticles(),
+        }),
+    };
+}
 
 export default Articles;

@@ -26,14 +26,15 @@ class DocumentAcquisitionTest(unittest.TestCase):
         documents = [
             {"id": 1, "fileName": "Legal Review Note.pdf"},
             {"id": 2, "fileName": "Governor Veto Letter.pdf"},
+            {"id": 3, "fileName": "HB-2-Veto-Poll.pdf"},
         ]
         self.assertEqual(
             select_documents(documents, DOCUMENT_TYPES["legal-notes"])[0]["id"],
             1,
         )
         self.assertEqual(
-            select_documents(documents, DOCUMENT_TYPES["veto-letters"])[0]["id"],
-            2,
+            [document["id"] for document in select_documents(documents, DOCUMENT_TYPES["veto-letters"])],
+            [2, 3],
         )
 
     def test_deduplicates_numbered_amendment_filenames(self) -> None:

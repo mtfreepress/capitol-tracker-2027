@@ -3,16 +3,22 @@ import Layout from '../../design/Layout';
 import BillTable from '../../components/BillTable';
 import ContactUs from '../../components/ContactUs';
 import { percentFormat } from '../../config/utils';
-import billsData from '../../data/bills.json';
+import { billTableRow, getBills, withShellData } from '../../lib/server-data';
 
-const RedTapeBills = () => {
-  const bills = billsData.filter(bill => bill.tags.includes("Red Tape Relief bills"))
-    .sort((a, b) => +a.identifier.slice(2,) - +b.identifier.slice(2,));
+const COMPACT_PROGRESS_STEPS = ['first committee', 'first chamber', 'second chamber', 'reconciliation', 'governor'];
 
-  const pastFirstCommittee = bills.filter(bill => bill.progress.find(d => d.step === 'first committee').status === 'passed');
-  const pastFirstChamber = bills.filter(bill => bill.progress.find(d => d.step === 'first chamber').status === 'passed');
-  const pastSecondChamber = bills.filter(bill => bill.progress.find(d => d.step === 'second chamber').status === 'passed');
-  const signed = bills.filter(bill => bill.progress.find(d => d.step === 'governor').status === 'passed');
+const progressStatus = (bill, stepName) => {
+  if (Array.isArray(bill.progress) && bill.progress.length === COMPACT_PROGRESS_STEPS.length && bill.progress.every(item => item === null || typeof item === 'string')) {
+    return bill.progress[COMPACT_PROGRESS_STEPS.indexOf(stepName)];
+  }
+  return bill.progress.find(d => d.step === stepName)?.status;
+};
+
+const RedTapeBills = ({ bills }) => {
+  const pastFirstCommittee = bills.filter(bill => progressStatus(bill, 'first committee') === 'passed');
+  const pastFirstChamber = bills.filter(bill => progressStatus(bill, 'first chamber') === 'passed');
+  const pastSecondChamber = bills.filter(bill => progressStatus(bill, 'second chamber') === 'passed');
+  const signed = bills.filter(bill => progressStatus(bill, 'governor') === 'passed');
 
   return (
     <div>
@@ -31,5 +37,17 @@ const RedTapeBills = () => {
     </div>
   );
 };
+
+export async function getStaticProps() {
+  const bills = getBills()
+    .filter(bill => bill.tags.includes("Red Tape Relief bills"))
+    .sort((a, b) => +a.identifier.slice(2,) - +b.identifier.slice(2,));
+
+  return {
+    props: withShellData({
+      bills: bills.map(billTableRow),
+    }),
+  };
+}
 
 export default RedTapeBills;

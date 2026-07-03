@@ -65,8 +65,40 @@ def build_phases(
                 (sys.executable, "-m", "packages.data.generated_actions"),
             ),
             Phase(
+                "Build generated calendar",
+                (sys.executable, "-m", "packages.data.generated_calendar"),
+            ),
+            Phase(
                 "Build generated bill preview",
                 (sys.executable, "-m", "packages.data.generated_bills"),
+            ),
+            Phase(
+                "Build generated article page data",
+                (sys.executable, "-m", "packages.data.generated_articles"),
+            ),
+            Phase(
+                "Build generated governor page data",
+                (sys.executable, "-m", "packages.data.generated_governor"),
+            ),
+            Phase(
+                "Build generated chamber page data",
+                (sys.executable, "-m", "packages.data.generated_chambers"),
+            ),
+            Phase(
+                "Build generated static page data",
+                (sys.executable, "-m", "packages.data.generated_static_pages"),
+            ),
+            Phase(
+                "Build generated committee collection preview",
+                (sys.executable, "-m", "packages.data.generated_committees"),
+            ),
+            Phase(
+                "Build generated vote analysis",
+                (sys.executable, "-m", "packages.data.generated_vote_analysis"),
+            ),
+            Phase(
+                "Build generated lawmaker collection preview",
+                (sys.executable, "-m", "packages.data.generated_lawmakers"),
             ),
             Phase(
                 "Report vote coverage",

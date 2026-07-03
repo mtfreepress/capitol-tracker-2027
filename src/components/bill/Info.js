@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { css } from '@emotion/react';
 import Link from 'next/link';
-import { fetchDocumentList, fetchBillsWithAmendments } from '../../config/utils';
+import { fetchDocumentList, fetchBillsWithAmendments, fetchVetoDocuments } from '../../config/utils';
 import DocumentModal from '../common/DocumentModal';
 import BillTextLink from '../common/BillTextLink';
 
@@ -52,6 +52,7 @@ const BillInfo = ({ bill }) => {
     const [documents, setDocuments] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [hasAmendments, setHasAmendments] = useState(false);
+    const [vetoDocuments, setVetoDocuments] = useState({ vetoMemoUrl: null, vetoPollUrl: null });
 
     useEffect(() => {
         const checkForAmendments = async () => {
@@ -60,6 +61,21 @@ const BillInfo = ({ bill }) => {
         };
 
         checkForAmendments();
+    }, [bill.identifier]);
+
+    useEffect(() => {
+        let isMounted = true;
+        const loadVetoDocuments = async () => {
+            const indexedVetoDocuments = await fetchVetoDocuments(bill.identifier);
+            if (isMounted) {
+                setVetoDocuments(indexedVetoDocuments);
+            }
+        };
+
+        loadVetoDocuments();
+        return () => {
+            isMounted = false;
+        };
     }, [bill.identifier]);
 
     const handleOpenModal = async () => {
@@ -78,9 +94,10 @@ const BillInfo = ({ bill }) => {
     const {
         lawsUrl, textUrl, fiscalNoteUrl, legalNoteUrl, amendmentsUrl,
         // transmittalDeadline, secondHouseReturnIfAmendedDeadline, 
-        voteMajorityRequired, vetoMemoUrl,
+        voteMajorityRequired,
         sponsor, requestor
     } = bill;
+    const { vetoMemoUrl, vetoPollUrl } = vetoDocuments;
 
     return (
         <div>
@@ -164,16 +181,29 @@ const BillInfo = ({ bill }) => {
                     {vetoMemoUrl && (
                         <div css={infoColCss}>
                             <div css={infoColLabelCss}>
-                                🚫 Veto memo
+                                🚫 Veto letter
                             </div>
                             <div css={infoColContentCss}>
                                 {vetoMemoUrl ? (
                                     <span>
-                                        <Link href={vetoMemoUrl} target="_blank" rel="noopener noreferrer">Available here</Link>
+                                        <a href={vetoMemoUrl} target="_blank" rel="noopener noreferrer">Available here</a>
                                     </span>
                                 ) : (
                                     <em>None on file</em>
                                 )}
+                            </div>
+                        </div>
+                    )}
+
+                    {vetoPollUrl && (
+                        <div css={infoColCss}>
+                            <div css={infoColLabelCss}>
+                                🗳 Veto override poll
+                            </div>
+                            <div css={infoColContentCss}>
+                                <span>
+                                    <a href={vetoPollUrl} target="_blank" rel="noopener noreferrer">Available here</a>
+                                </span>
                             </div>
                         </div>
                     )}

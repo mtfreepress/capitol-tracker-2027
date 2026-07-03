@@ -79,7 +79,7 @@ const progressionBinsStyle = css`
 const BillStatus = (props) => {
     const {
         // identifier, type, 
-        chamber, status, progress
+        chamber, status, progress, vetoProgress = []
     } = props;
 
     const stepLabels = billProgressStepLabels(chamber);
@@ -109,6 +109,11 @@ const BillStatus = (props) => {
                     .map(d => (
                         <ProgressStep key={d.step} {...d} stepLabels={stepLabels} />
                     ))}
+                {vetoProgress
+                    .filter(d => d.status !== 'skipped')
+                    .map(d => (
+                        <ProgressStep key={d.step} {...d} stepLabels={stepLabels} />
+                    ))}
             </div>
         </div>
     );
@@ -121,7 +126,7 @@ const ProgressStep = ({ step, status, statusLabel, statusDate, stepLabels }) => 
     
     return (
         <div className="step" style={{ backgroundColor: bgcolor, borderTop: `3px solid ${color}` }}>
-            <div className="step-title">{icon} {stepLabels[step]}</div>
+            <div className="step-title">{icon} {stepLabels[step] || step}</div>
             <div><span className="step-label">{statusLabel}</span></div>
             <div><span className="step-date">{statusDate && dateFormat(new Date(statusDate))}</span></div>
         </div>

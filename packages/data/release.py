@@ -18,21 +18,12 @@ DEFAULT_PUBLIC = ROOT / "public"
 DEFAULT_OUTPUT = ROOT / ".artifacts"
 DEFAULT_GENERATED_ACTIONS = DEFAULT_OUTPUT / "generated" / "actions"
 DEFAULT_GENERATED_BILLS = DEFAULT_OUTPUT / "generated" / "bills" / "bills.json"
-SOURCE_DERIVED_BILL_FIELDS = (
-    "key",
-    "identifier",
-    "identifierLong",
-    "chamber",
-    "title",
-    "session",
-    "lcIdentifier",
-    "type",
-    "sponsor",
-    "subjects",
-    "voteRequirements",
-    "voteMajorityRequired",
-    "lawsUrl",
-)
+DEFAULT_GENERATED_ARTICLES = DEFAULT_OUTPUT / "generated" / "pages" / "articles.json"
+DEFAULT_GENERATED_GOVERNOR = DEFAULT_OUTPUT / "generated" / "pages" / "governor.json"
+DEFAULT_GENERATED_PAGES = DEFAULT_OUTPUT / "generated" / "pages"
+DEFAULT_GENERATED_COMMITTEES = DEFAULT_OUTPUT / "generated" / "committees" / "committees.json"
+DEFAULT_GENERATED_LAWMAKERS = DEFAULT_OUTPUT / "generated" / "lawmakers" / "lawmakers.json"
+DEFAULT_GENERATED_CALENDAR = DEFAULT_OUTPUT / "generated" / "calendar" / "calendar.json"
 
 
 def read_json(path: Path) -> Any:
@@ -126,42 +117,46 @@ def lawmaker_search_record(lawmaker: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def action_file(source: Path, identifier: str) -> Path:
-    return source / "bills" / f"{identifier.replace(' ', '-')}-actions.json"
-
-
 def generated_action_file(generated_actions: Path, identifier: str) -> Path:
     return generated_actions / f"{identifier.replace(' ', '-')}-actions.json"
 
 
-def load_generated_bill_overlays(path: Path | None) -> dict[str, dict[str, Any]]:
-    if not path or not path.exists():
-        return {}
+def require_path(path: Path, label: str) -> Path:
+    if not path.exists():
+        raise FileNotFoundError(f"Required generated release input missing for {label}: {path}")
+    return path
+
+
+def load_generated_bills(path: Path | None) -> list[dict[str, Any]]:
+    if not path:
+        raise FileNotFoundError("Required generated bills path was not provided")
+    require_path(path, "bills")
     generated = read_json(path)
     if not isinstance(generated, list):
-        raise ValueError(f"generated bills preview must be an array: {path}")
-    overlays: dict[str, dict[str, Any]] = {}
+        raise ValueError(f"generated bills must be an array: {path}")
+    bills: list[dict[str, Any]] = []
     for bill in generated:
         if not isinstance(bill, dict) or not isinstance(bill.get("identifier"), str):
-            continue
-        overlays[bill["identifier"]] = {
-            field: bill[field]
-            for field in SOURCE_DERIVED_BILL_FIELDS
-            if field in bill
+            raise ValueError(f"generated bill record is missing an identifier: {path}")
+        bills.append(bill)
+    return bills
+
+
+def navigation_summary(lawmakers: list[dict[str, Any]]) -> dict[str, dict[str, int]]:
+    def chamber_summary(chamber: str) -> dict[str, int]:
+        active = [
+            lawmaker for lawmaker in lawmakers
+            if lawmaker.get("isActive") and lawmaker.get("chamber") == chamber
+        ]
+        return {
+            "republicans": sum(1 for lawmaker in active if lawmaker.get("party") == "R"),
+            "democrats": sum(1 for lawmaker in active if lawmaker.get("party") == "D"),
         }
-    return overlays
 
-
-def apply_generated_bill_overlays(
-    bills: list[dict[str, Any]],
-    overlays: dict[str, dict[str, Any]],
-) -> list[dict[str, Any]]:
-    if not overlays:
-        return bills
-    return [
-        {**bill, **overlays.get(bill.get("identifier"), {})}
-        for bill in bills
-    ]
+    return {
+        "house": chamber_summary("house"),
+        "senate": chamber_summary("senate"),
+    }
 
 
 def build_release(
@@ -170,15 +165,26 @@ def build_release(
     output: Path,
     generated_actions: Path | None = None,
     generated_bills: Path | None = None,
+    generated_articles: Path | None = None,
+    generated_governor: Path | None = None,
+    generated_pages: Path | None = None,
+    generated_committees: Path | None = None,
+    generated_lawmakers: Path | None = None,
+    generated_calendar: Path | None = None,
 ) -> dict[str, Any]:
     output.mkdir(parents=True, exist_ok=True)
     generated_actions = generated_actions or output / "generated" / "actions"
     generated_bills = generated_bills or output / "generated" / "bills" / "bills.json"
-    bill_overlays = load_generated_bill_overlays(generated_bills)
-    bills = apply_generated_bill_overlays(read_json(source / "bills.json"), bill_overlays)
-    lawmakers = read_json(source / "lawmakers.json")
-    committees = read_json(source / "committees.json")
-    calendar = read_json(source / "calendar.json")
+    generated_articles = generated_articles or output / "generated" / "pages" / "articles.json"
+    generated_governor = generated_governor or output / "generated" / "pages" / "governor.json"
+    generated_pages = generated_pages or output / "generated" / "pages"
+    generated_committees = generated_committees or output / "generated" / "committees" / "committees.json"
+    generated_lawmakers = generated_lawmakers or output / "generated" / "lawmakers" / "lawmakers.json"
+    generated_calendar = generated_calendar or output / "generated" / "calendar" / "calendar.json"
+    bills = load_generated_bills(generated_bills)
+    lawmakers = read_json(require_path(generated_lawmakers, "lawmakers"))
+    committees = read_json(require_path(generated_committees, "committees"))
+    calendar = read_json(require_path(generated_calendar, "calendar"))
 
     temporary_root = Path(tempfile.mkdtemp(prefix="capitol-release-", dir=output))
     release_root = temporary_root / "release"
@@ -199,20 +205,14 @@ def build_release(
         action_count = 0
         actions_with_votes = 0
         generated_action_files = 0
-        generated_bill_overlays = 0
+        generated_bill_records = 0
         for bill in bills:
             detail = dict(bill)
-            if bill.get("identifier") in bill_overlays:
-                generated_bill_overlays += 1
+            generated_bill_records += 1
             generated_actions_path = generated_action_file(generated_actions, bill["identifier"])
-            if generated_actions_path.exists():
-                generated_action_files += 1
-            actions_path = (
-                generated_actions_path
-                if generated_actions_path.exists()
-                else action_file(source, bill["identifier"])
-            )
-            detail["actions"] = read_json(actions_path) if actions_path.exists() else []
+            require_path(generated_actions_path, f"actions for {bill['identifier']}")
+            generated_action_files += 1
+            detail["actions"] = read_json(generated_actions_path)
             action_count += len(detail["actions"])
             actions_with_votes += sum(1 for action in detail["actions"] if action.get("vote"))
             write_json(release_root / f"data/bills/{bill['key']}.json", detail)
@@ -248,19 +248,36 @@ def build_release(
             write_json(release_root / f"data/calendar/days/{date_key}.json", day)
 
         passthrough = (
-            "articles.json",
             "bill-categories.json",
             "contact.json",
-            "governor.json",
-            "house.json",
             "participation.json",
             "process-annotations.json",
-            "senate.json",
         )
         for name in passthrough:
-            path = source / name
-            if path.exists():
-                write_json(release_root / f"data/pages/{name}", read_json(path))
+            generated_page = generated_pages / name
+            write_json(
+                release_root / f"data/pages/{name}",
+                read_json(require_path(generated_page, name)),
+            )
+
+        write_json(release_root / "data/pages/navigation.json", navigation_summary(lawmakers))
+
+        write_json(
+            release_root / "data/pages/articles.json",
+            read_json(require_path(generated_articles, "articles page")),
+        )
+
+        write_json(
+            release_root / "data/pages/governor.json",
+            read_json(require_path(generated_governor, "governor page")),
+        )
+
+        for chamber in ("house", "senate"):
+            generated_page = generated_pages / f"{chamber}.json"
+            write_json(
+                release_root / f"data/pages/{chamber}.json",
+                read_json(require_path(generated_page, f"{chamber} page")),
+            )
 
         document_index = public / "document-index.json"
         if document_index.exists():
@@ -312,7 +329,8 @@ def build_release(
                 "actions": action_count,
                 "actionsWithVotes": actions_with_votes,
                 "generatedActionFiles": generated_action_files,
-                "generatedBillOverlays": generated_bill_overlays,
+                "generatedBillRecords": generated_bill_records,
+                "generatedBillOverlays": generated_bill_records,
             },
             "files": files,
         }
@@ -351,6 +369,13 @@ def main() -> None:
     parser.add_argument("--public", type=Path, default=DEFAULT_PUBLIC)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--generated-actions", type=Path, default=DEFAULT_GENERATED_ACTIONS)
+    parser.add_argument("--generated-bills", type=Path, default=DEFAULT_GENERATED_BILLS)
+    parser.add_argument("--generated-articles", type=Path, default=DEFAULT_GENERATED_ARTICLES)
+    parser.add_argument("--generated-governor", type=Path, default=DEFAULT_GENERATED_GOVERNOR)
+    parser.add_argument("--generated-pages", type=Path, default=DEFAULT_GENERATED_PAGES)
+    parser.add_argument("--generated-committees", type=Path, default=DEFAULT_GENERATED_COMMITTEES)
+    parser.add_argument("--generated-lawmakers", type=Path, default=DEFAULT_GENERATED_LAWMAKERS)
+    parser.add_argument("--generated-calendar", type=Path, default=DEFAULT_GENERATED_CALENDAR)
     arguments = parser.parse_args()
     arguments.output.mkdir(parents=True, exist_ok=True)
     manifest = build_release(
@@ -358,6 +383,13 @@ def main() -> None:
         arguments.public,
         arguments.output,
         arguments.generated_actions,
+        arguments.generated_bills,
+        arguments.generated_articles,
+        arguments.generated_governor,
+        arguments.generated_pages,
+        arguments.generated_committees,
+        arguments.generated_lawmakers,
+        arguments.generated_calendar,
     )
     total_bytes = sum(item["bytes"] for item in manifest["files"].values())
     print(

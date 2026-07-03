@@ -5,8 +5,8 @@ import Link from 'next/link';
 
 // import MTFPLogo from '../images/mtfp-logo.png';
 import MTFPLogo from '../../public/mtfp-logo.png'
-import headerData from '../data/header.json';
 import { formatTimeLong } from '../config/utils';
+import { useShellData } from '../lib/shell-context';
 
 import '../styles/base.css';
 
@@ -73,7 +73,8 @@ const updateCss = css`
 `;
 
 const Header = () => {
-    const { updateTime } = headerData;
+    const { header = {} } = useShellData();
+    const { updateTime } = header;
 
     return (
         <div css={headerStyle}>
@@ -84,9 +85,11 @@ const Header = () => {
             <div css={mtfpBlurbCss}>
                 A digital guide by <img src={MTFPLogo.src} alt="MTFP Logo" style={{ height: '1.5em', verticalAlign: 'middle' }} /> | <a href={headerDonateLink}>Support this work</a>
             </div>
-            <div css={updateCss}>
-                Last update: {formatTimeLong(new Date(updateTime))}
-            </div>
+            {updateTime && (
+                <div css={updateCss}>
+                    Last update: {formatTimeLong(new Date(updateTime))}
+                </div>
+            )}
         </div>
     );
 }

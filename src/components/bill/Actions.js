@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { css } from '@emotion/react';
 import { statusColors } from '../../config/config';
 import Link from 'next/link';
@@ -6,11 +6,10 @@ import Layout from '../../design/Layout';
 
 import InfoPopup from '../InfoPopup';
 
-import processAnnotations from '../../data/process-annotations.json';
-
 import {
   dateFormat,
   committeeUrl,
+  fetchVetoDocuments,
 } from '../../config/utils';
 
 import {
@@ -74,22 +73,45 @@ const highlightRow = css`
   background-color: #cebc9f;
 `;
 
-const BillActions = ({ actions, lawsUrl, vetoMemoUrl }) => {
+const BillActions = ({ identifier, actions, lawsUrl, vetoMemoUrl, vetoPollUrl, howBillsMove }) => {
   const [showMinorActions, setShowMinorActions] = useState(false);
   const [showVotes, setShowVotes] = useState(true);
+  const [vetoDocuments, setVetoDocuments] = useState({ vetoMemoUrl: null, vetoPollUrl: null });
+
+  useEffect(() => {
+    let isMounted = true;
+    if (!identifier) return undefined;
+
+    const loadVetoDocuments = async () => {
+      const indexedVetoDocuments = await fetchVetoDocuments(identifier);
+      if (isMounted) {
+        setVetoDocuments(indexedVetoDocuments);
+      }
+    };
+
+    loadVetoDocuments();
+    return () => {
+      isMounted = false;
+    };
+  }, [identifier]);
 
   const toggleShowMinorActions = () => setShowMinorActions(!showMinorActions);
 
-  const howBillsMoveObj = processAnnotations.find(item => item.key === "howBillsMove");
-  const howBillsMove = howBillsMoveObj ? howBillsMoveObj.content : null;
   const actionFilter = showMinorActions ? (d) => true : (d) => d.isMajor;
   const annotations = [
     {
       key: 'vetoMemo',
       descriptionFilter: (action) =>
         ['Vetoed by Governor', "Returned with Governor's Line-item Veto"].includes(action.description),
-      label: (action) => 'Veto memo',
-      url: (action) => vetoMemoUrl,
+      label: (action) => 'Governor veto letter',
+      url: (action) => vetoDocuments.vetoMemoUrl,
+    },
+    {
+      key: 'vetoPoll',
+      descriptionFilter: (action) =>
+        action.description === 'Veto Override Vote Mail Poll in Progress',
+      label: (action) => 'Veto override poll',
+      url: (action) => vetoDocuments.vetoPollUrl,
     },
   ];
 
@@ -201,7 +223,7 @@ const Action = (action, showVotes, annotations) => {
             .filter((a) => a.descriptionFilter(action))
             .map((annot, index) => {
               if (annot.url(action)) {
-                return <Link key={index} href={annot.url(action)}>{annot.label(action)}</Link>;
+                return <a key={index} href={annot.url(action)} target="_blank" rel="noopener noreferrer">{annot.label(action)}</a>;
               } else {
                 return <span key={index}>{annot.label(action)}</span>;
               }

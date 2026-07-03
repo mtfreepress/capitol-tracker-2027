@@ -1,5 +1,5 @@
 import BillPage from '../../components/bill/BillPage';
-import { getBill, getBillActions, getBills } from '../../lib/server-data';
+import { getBill, getBillActions, getBills, getProcessAnnotations, withShellData } from '../../lib/server-data';
 
 export async function getStaticPaths() {
     const bills = getBills();
@@ -18,21 +18,24 @@ export async function getStaticProps({ params }) {
     }
 
     const actions = getBillActions(bill.identifier);
+    const processAnnotations = getProcessAnnotations();
+    const howBillsMove = processAnnotations.find(item => item.key === "howBillsMove")?.content || null;
 
     return { 
-        props: { 
+        props: withShellData({ 
             bill: {
                 ...bill,
                 actions: actions
-            } 
-        } 
+            },
+            howBillsMove,
+        }) 
     };
 }
 
-const Bill = ({ bill }) => {
+const Bill = ({ bill, howBillsMove }) => {
     if (!bill) return <div>Bill not found</div>;
 
-    return <BillPage bill={bill} />;
+    return <BillPage bill={bill} howBillsMove={howBillsMove} />;
 };
 
 export default Bill;

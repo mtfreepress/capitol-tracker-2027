@@ -34,7 +34,7 @@ class LegacyNormalizedRefreshTest(unittest.TestCase):
         write_json(self.remote / "output/data/bills/HB-2-actions.json", [])
         write_json(
             self.remote / "output/document-index.json",
-            {"amendments": {}, "fiscal-notes": {}, "legal-notes": {}},
+            {"amendments": {}, "fiscal-notes": {}, "legal-notes": {}, "veto-letters": {}},
         )
         (self.remote / "output/bills-with-amendments.txt").write_text(
             "HB-2\n",

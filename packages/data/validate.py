@@ -13,7 +13,7 @@ from packages.contracts.release import (
 )
 from packages.data.release import DEFAULT_OUTPUT
 
-DOCUMENT_INDEX_TYPES = ("bill-texts", "amendments", "fiscal-notes", "legal-notes")
+DOCUMENT_INDEX_TYPES = ("bill-texts", "amendments", "fiscal-notes", "legal-notes", "veto-letters")
 
 
 def validate_release(artifacts: Path) -> list[str]:

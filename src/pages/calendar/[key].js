@@ -5,7 +5,7 @@ import Layout from "../../design/Layout";
 import BillTable from "../../components/BillTable";
 import CalendarNavigator from "../../components/CalendarNavigator";
 import { shortDateWithWeekday } from "../../config/utils";
-import { getBills, getCalendar, getCalendarDay, getCalendarIndex, getCommittees } from "../../lib/server-data";
+import { billTableRow, getBills, getCalendar, getCalendarDay, getCalendarIndex, getCommittees, withShellData } from "../../lib/server-data";
 
 
 
@@ -27,6 +27,32 @@ const groupHearingsByCommittee = hearings => {
         return acc;
     }, {});
 };
+
+const calendarEventRow = event => ({
+    data: {
+        bill: event?.data?.bill ?? null,
+        billHolder: event?.data?.billHolder ?? null,
+        committee: event?.data?.committee ?? null,
+    },
+});
+
+const calendarDayProps = day => ({
+    annotation: day.annotation ?? null,
+    date: day.date,
+    finalVotes: (day.finalVotes || []).map(calendarEventRow),
+    floorDebates: (day.floorDebates || []).map(calendarEventRow),
+    hearings: (day.hearings || []).map(calendarEventRow),
+    hasActivity: Boolean((day.hearings || []).length || (day.floorDebates || []).length || (day.finalVotes || []).length),
+    key: day.key,
+});
+
+const calendarCommitteeRow = committee => ({
+    key: committee.key,
+    name: committee.name,
+    chamber: committee.chamber,
+    time: committee.time,
+    type: committee.type,
+});
 
 const Committee = ({ committee, onCalendarBills, hearings }) => {
     const committeeHearingBills = hearings
@@ -930,14 +956,14 @@ export async function getStaticProps({ params }) {
 
     if (!dateData) {
         return {
-            props: {
+            props: withShellData({
                 isInvalidDate: true,
                 dateStr: params.key, 
-                committees: committees || [],
+                committees: (committees || []).map(calendarCommitteeRow),
                 calendarDates: calendarIndex.dates,
                 onCalendarBills: [],
                 redirectToDate: calendar.mostRecentActiveDay
-            }
+            })
         };
     }
 
@@ -951,15 +977,15 @@ export async function getStaticProps({ params }) {
                        dateData.finalVotes.length > 0;
 
     return {
-        props: {
-            dateData,
-            onCalendarBills,
-            committees: committees || [],
+        props: withShellData({
+            dateData: calendarDayProps(dateData),
+            onCalendarBills: onCalendarBills.map(billTableRow),
+            committees: (committees || []).map(calendarCommitteeRow),
             calendarDates: calendarIndex.dates,
             isInvalidDate: false,
             dateStr: params.key,
             // set redirectToDate if this day has no activity
             redirectToDate: hasActivity ? null : calendar.mostRecentActiveDay
-        }
+        })
     };
 }

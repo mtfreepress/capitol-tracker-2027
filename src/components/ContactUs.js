@@ -2,8 +2,7 @@ import React from 'react';
 import { css } from '@emotion/react';
 import ReactMarkdown from 'react-markdown';
 
-import contactData from '../data/contact.json';
-const { text } = contactData;
+import { useShellData } from '../lib/shell-context';
 
 const containerCss = css`
     margin-top: 3em;
@@ -21,6 +20,9 @@ const containerCss = css`
 `;
 
 const ContactUs = () => {
+    const { contact = {} } = useShellData();
+    const { text = '' } = contact;
+
     return (
         <div css={containerCss}>
             <ReactMarkdown>{text}</ReactMarkdown>

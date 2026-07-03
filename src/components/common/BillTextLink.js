@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { fetchDocumentList } from '../../config/utils';
 
 const firstDocumentUrl = (documents) => {
@@ -14,15 +13,16 @@ const BillTextLink = ({
   absent = null,
   ...linkProps
 }) => {
-  const [indexedUrl, setIndexedUrl] = useState(null);
+  const [documentLookup, setDocumentLookup] = useState({ loaded: false, url: null });
 
   useEffect(() => {
     let isMounted = true;
+    setDocumentLookup({ loaded: false, url: null });
 
     const loadIndexedBillText = async () => {
       const documents = await fetchDocumentList('bill-texts', identifier);
       if (isMounted) {
-        setIndexedUrl(firstDocumentUrl(documents));
+        setDocumentLookup({ loaded: true, url: firstDocumentUrl(documents) });
       }
     };
 
@@ -32,13 +32,17 @@ const BillTextLink = ({
     };
   }, [identifier]);
 
-  const href = indexedUrl || fallbackUrl;
+  if (!documentLookup.loaded) {
+    return <span>{children}</span>;
+  }
+
+  const href = documentLookup.url || fallbackUrl;
   if (!href) return absent;
 
   return (
-    <Link href={href} target="_blank" rel="noopener noreferrer" {...linkProps}>
+    <a href={href} target="_blank" rel="noopener noreferrer" {...linkProps}>
       {children}
-    </Link>
+    </a>
   );
 };
 

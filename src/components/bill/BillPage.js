@@ -10,10 +10,10 @@ import BillStatus from '../bill/Status';
 import BillInfo from '../bill/Info';
 import BillActions from '../bill/Actions';
 
-const BillPage = ({ bill }) => {
+const BillPage = ({ bill, howBillsMove }) => {
   const {
-    key, identifier, identifierLong, title, status, progress, chamber,
-    lawsUrl, vetoMemoUrl, articles, actions,
+    key, identifier, identifierLong, title, status, progress, vetoProgress, chamber,
+    lawsUrl, vetoMemoUrl, vetoPollUrl, articles, actions,
     explanation, type,
     billPageText
   } = bill;
@@ -36,6 +36,7 @@ const BillPage = ({ bill }) => {
           type={type}
           status={status}
           progress={progress}
+          vetoProgress={vetoProgress}
         />
 
         <hr />
@@ -54,7 +55,14 @@ const BillPage = ({ bill }) => {
 
         <NewsletterSignup />
 
-        <BillActions actions={actions} lawsUrl={lawsUrl} vetoMemoUrl={vetoMemoUrl} />
+        <BillActions
+          identifier={identifier}
+          actions={actions}
+          lawsUrl={lawsUrl}
+          vetoMemoUrl={vetoMemoUrl}
+          vetoPollUrl={vetoPollUrl}
+          howBillsMove={howBillsMove}
+        />
 
         <ContactUs />
       </Layout>

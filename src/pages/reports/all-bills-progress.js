@@ -5,7 +5,7 @@ import { css } from "@emotion/react";
 import Layout from '../../design/Layout.js';
 
 import { dateFormat } from '../../config/utils.js';
-import bills from '../../data/bills.json';
+import { getBills, progressReportRow, withShellData } from '../../lib/server-data';
 
 const tableStyle = css`
     td {
@@ -24,12 +24,12 @@ const STEP_ICONS = {
     'skipped': ' ',
 };
 
-const AllBillsProgress = () => {
+const AllBillsProgress = ({ bills }) => {
     const rows = bills.map(bill => {
-        const dataCells = bill.progress.map(step => (
-            <td key={step.statusDate}> {/* Added a key for each step */}
-                <div><strong>{step.statusLabel}</strong></div>
-                <div>{STEP_ICONS[step.status]} {step.statusDate && dateFormat(new Date(step.statusDate))}</div>
+        const dataCells = bill.progress.map((step, index) => (
+            <td key={`${index}-${step[2] || ''}`}>
+                <div><strong>{step[1]}</strong></div>
+                <div>{STEP_ICONS[step[0]]} {step[2] && dateFormat(new Date(step[2]))}</div>
             </td>
         ));
 
@@ -64,6 +64,14 @@ const AllBillsProgress = () => {
             </Layout>
         </div>
     );
+}
+
+export async function getStaticProps() {
+    return {
+        props: withShellData({
+            bills: getBills().map(progressReportRow),
+        }),
+    };
 }
 
 export default AllBillsProgress;

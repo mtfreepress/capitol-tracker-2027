@@ -16,6 +16,7 @@ import LawmakerVotingSummary from '../../components/lawmaker/VotingSummary';
 import LawmakerKeyVotes from '../../components/lawmaker/KeyVotes';
 import { fetchLawmakerPaths, fetchLawmakerData } from "../../lib/lawmaker";
 import { fetchPortraitImage } from "../../lib/portrait";
+import { withShellData } from "../../lib/server-data";
 
 import { listToText, cleanPhoneString, ordinalize } from '../../config/utils';
 import { partyColors } from '../../config/config';
@@ -188,12 +189,12 @@ export async function getStaticProps({ params }) {
   const portrait = await fetchPortraitImage(lawmaker.portrait);
   // console.log('Fetched portrait:', portrait); // Debug log
   return {
-    props: {
+    props: withShellData({
       lawmaker: {
         ...lawmaker,
         portrait,
       },
-    },
+    }),
   };
 }
 

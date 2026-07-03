@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from packages.data.action_normalizer import (
+    ACTION_FLAGS_BY_DESCRIPTION,
     bill_holder,
     clean_status_name,
     compare_actions,
@@ -93,6 +94,12 @@ class ActionNormalizerTest(unittest.TestCase):
         self.assertTrue(actions[0]["inDrafting"])
         self.assertEqual(actions[1]["description"], "Introduced")
         self.assertEqual(actions[1]["billHolder"], "house")
+
+    def test_duplicate_procedure_keys_keep_rich_workflow_flags(self) -> None:
+        flags = ACTION_FLAGS_BY_DESCRIPTION["Committee Report--Bill Passed"]
+
+        self.assertTrue(flags["committeeAction"])
+        self.assertTrue(flags["advanced"])
 
     def test_compares_generated_actions_to_legacy_actions(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

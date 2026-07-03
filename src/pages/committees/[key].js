@@ -1,5 +1,5 @@
 import CommitteePage from '../../components/committee/CommitteePage';
-import { getBills, getCommittee, getCommittees } from '../../lib/server-data';
+import { billTableRow, getBills, getCommittee, getCommittees, withShellData } from '../../lib/server-data';
 
 export async function getStaticPaths() {
     const committees = getCommittees();
@@ -25,10 +25,10 @@ export async function getStaticProps({ params }) {
     );
 
     return {
-        props: {
+        props: withShellData({
             committee,
-            bills: relevantBills,
-        },
+            bills: relevantBills.map(billTableRow),
+        }),
     };
 }
 

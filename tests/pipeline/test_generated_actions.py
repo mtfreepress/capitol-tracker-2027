@@ -75,7 +75,7 @@ class GeneratedActionsTest(unittest.TestCase):
             self.assertTrue(actions[0]["firstChamberFloorAction"])
             self.assertTrue(actions[0]["preliminaryPassage"])
 
-    def test_drops_unvoted_duplicate_committee_action_with_voted_twin(self) -> None:
+    def test_preserves_unvoted_duplicate_committee_executive_action_with_voted_twin(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             state = root / "state"
@@ -139,11 +139,12 @@ class GeneratedActionsTest(unittest.TestCase):
             summary = build_generated_actions(state=state, legacy=legacy, session_id=2, output=output)
 
             self.assertEqual(summary["bills"], 1)
-            self.assertEqual(summary["actions"], 1)
+            self.assertEqual(summary["actions"], 2)
             self.assertEqual(summary["actionsWithVotes"], 1)
             actions = json.loads((output / "HB-2-actions.json").read_text(encoding="utf-8"))
-            self.assertEqual([action["id"] for action in actions], ["HB2-0002"])
-            self.assertEqual(actions[0]["vote"]["type"], "committee")
+            self.assertEqual([action["id"] for action in actions], ["HB2-0001", "HB2-0002"])
+            self.assertIsNone(actions[0]["vote"])
+            self.assertEqual(actions[1]["vote"]["type"], "committee")
 
     def test_preserves_multiple_voted_committee_actions_with_same_label(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

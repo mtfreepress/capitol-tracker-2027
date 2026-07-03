@@ -39,7 +39,15 @@ class UpdatePipelineTest(unittest.TestCase):
                 "Report local source coverage",
                 "Compare local action normalization",
                 "Build generated local actions",
+                "Build generated calendar",
                 "Build generated bill preview",
+                "Build generated article page data",
+                "Build generated governor page data",
+                "Build generated chamber page data",
+                "Build generated static page data",
+                "Build generated committee collection preview",
+                "Build generated vote analysis",
+                "Build generated lawmaker collection preview",
                 "Report vote coverage",
                 "Build compact runtime indexes",
                 "Build document indexes",
@@ -56,7 +64,7 @@ class UpdatePipelineTest(unittest.TestCase):
             refresh_legacy_normalized_data=False,
         )
 
-        self.assertEqual(len(phases), 11)
+        self.assertEqual(len(phases), 19)
         self.assertNotIn(
             (sys.executable, "-m", "packages.interface.legacy_normalized"),
             [phase.command for phase in phases],

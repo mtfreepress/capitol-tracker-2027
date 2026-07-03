@@ -44,7 +44,7 @@ DOCUMENT_TYPES = {
     "veto-letters": DocumentType(
         "veto-letters",
         "getBillOther",
-        "latest",
+        "all-veto-documents",
         lambda document: "Veto" in document.get("fileName", ""),
     ),
 }
@@ -85,6 +85,8 @@ def select_documents(
         return [max(candidates, key=lambda document: document["id"])]
     if document_type.selection == "latest-version":
         return [max(candidates, key=lambda document: document["id"])]
+    if document_type.selection == "all-veto-documents":
+        return sorted(candidates, key=lambda document: document["fileName"])
     if document_type.selection == "all-amendments":
         grouped: dict[str, list[dict[str, Any]]] = {}
         for document in candidates:
