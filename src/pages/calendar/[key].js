@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { css } from "@emotion/react";
 import Layout from "../../design/Layout";
-import BillTable from "../../components/BillTable";
+import BillTable, { expandBillRow } from "../../components/BillTable";
 import CalendarNavigator from "../../components/CalendarNavigator";
 import { shortDateWithWeekday } from "../../config/utils";
-import { billTableRow, getBills, getCalendar, getCalendarDay, getCalendarIndex, getCommittees, withShellData } from "../../lib/server-data";
+import { compactBillTableRow, getBills, getCalendar, getCalendarDay, getCalendarIndex, getCommittees, withShellData } from "../../lib/server-data";
 
 
 
@@ -76,6 +76,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, cal
     const [navHeight, setNavHeight] = useState(88);
     const headerRef = useRef(null);
     const observerRef = useRef(null);
+    const bills = useMemo(() => onCalendarBills.map(expandBillRow), [onCalendarBills]);
 
     useEffect(() => {
         // check if date has no activity
@@ -705,7 +706,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, cal
                                                 key={`${day}-${committee.name}`}
                                                 committee={committee.name}
                                                 hearings={dateData.hearings}
-                                                onCalendarBills={onCalendarBills}
+                                                onCalendarBills={bills}
                                             />
                                         ))}
                                     </div>
@@ -727,7 +728,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, cal
                                 Debates are followed by Second Reading votes.
                             </div>
                             <BillTable
-                                bills={onCalendarBills.filter(bill =>
+                                bills={bills.filter(bill =>
                                     dateData.floorDebates
                                         .filter(debate => debate.data.billHolder?.toLowerCase() === "house")
                                         .map(d => d.data.bill)
@@ -751,7 +752,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, cal
                                 Final votes determine if a bill advances to the next chamber or to the governor.
                             </div>
                             <BillTable
-                                bills={onCalendarBills.filter(bill =>
+                                bills={bills.filter(bill =>
                                     dateData.finalVotes
                                         .filter(vote => vote.data.billHolder?.toLowerCase() === "house")
                                         .map(d => d.data.bill)
@@ -811,7 +812,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, cal
                                                 key={`${day}-${committee.name}`}
                                                 committee={committee.name}
                                                 hearings={dateData.hearings}
-                                                onCalendarBills={onCalendarBills}
+                                                onCalendarBills={bills}
                                             />
                                         ))}
                                     </div>
@@ -833,7 +834,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, cal
                                 Debates are followed by Second Reading votes.
                             </div>
                             <BillTable
-                                bills={onCalendarBills.filter(bill =>
+                                bills={bills.filter(bill =>
                                     dateData.floorDebates
                                         .filter(debate => debate.data.billHolder?.toLowerCase() === "senate")
                                         .map(d => d.data.bill)
@@ -857,7 +858,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, cal
                                 Final votes determine if a bill advances to the next chamber or to the governor.
                             </div>
                             <BillTable
-                                bills={onCalendarBills.filter(bill =>
+                                bills={bills.filter(bill =>
                                     dateData.finalVotes
                                         .filter(vote => vote.data.billHolder?.toLowerCase() === "senate")
                                         .map(d => d.data.bill)
@@ -898,7 +899,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, cal
                                 <section id="other-debates">
                                     <h3>Floor Debates</h3>
                                     <BillTable
-                                        bills={onCalendarBills.filter(bill =>
+                                        bills={bills.filter(bill =>
                                             dateData.floorDebates
                                                 .filter(debate => !debate.data.billHolder ||
                                                     (debate.data.billHolder.toLowerCase() !== "house" &&
@@ -918,7 +919,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, cal
                                 <section id="other-votes">
                                     <h3>Final Votes</h3>
                                     <BillTable
-                                        bills={onCalendarBills.filter(bill =>
+                                        bills={bills.filter(bill =>
                                             dateData.finalVotes
                                                 .filter(vote => !vote.data.billHolder ||
                                                     (vote.data.billHolder.toLowerCase() !== "house" &&
@@ -979,7 +980,7 @@ export async function getStaticProps({ params }) {
     return {
         props: withShellData({
             dateData: calendarDayProps(dateData),
-            onCalendarBills: onCalendarBills.map(billTableRow),
+            onCalendarBills: onCalendarBills.map(compactBillTableRow),
             committees: (committees || []).map(calendarCommitteeRow),
             calendarDates: calendarIndex.dates,
             isInvalidDate: false,

@@ -1,14 +1,14 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import Head from 'next/head'; // For SEO
 import Layout from '../design/Layout';
 import LinksList from '../components/LinksList';
 import ContactUs from '../components/ContactUs';
-import BillTable from '../components/BillTable';
+import BillTable, { expandBillRow } from '../components/BillTable';
 import NewsletterSignup from '../components/NewsletterSignup';
 
 import { numberFormat, dateFormat } from '../config/utils';
-import { billTableRow, getBills, getGovernor, withShellData } from '../lib/server-data';
+import { compactBillTableRow, getBills, getGovernor, withShellData } from '../lib/server-data';
 
 const plural = (value) => (value !== 1 ? 's' : '');
 const governorStatusLabel = bill => (
@@ -18,10 +18,18 @@ const governorStatusLabel = bill => (
 
 const Governor = ({ billsTransmittedToGovernor, passedBothChambersNotSent, governorData }) => {
   const { text, articles } = governorData;
-  const allGovernorBills = [...billsTransmittedToGovernor, ...passedBothChambersNotSent];
+  const transmittedToGovernor = useMemo(
+    () => billsTransmittedToGovernor.map(expandBillRow),
+    [billsTransmittedToGovernor],
+  );
+  const passedButNotSent = useMemo(
+    () => passedBothChambersNotSent.map(expandBillRow),
+    [passedBothChambersNotSent],
+  );
+  const allGovernorBills = [...transmittedToGovernor, ...passedButNotSent];
 
   // Awaiting action only from transmitted bills
-  const awaitingActionBills = billsTransmittedToGovernor.filter(b => {
+  const awaitingActionBills = transmittedToGovernor.filter(b => {
     return governorStatusLabel(b) === 'Pending';
   });
 
@@ -68,7 +76,7 @@ const Governor = ({ billsTransmittedToGovernor, passedBothChambersNotSent, gover
   ]);
 
   // Filter out bills that have been vetoed or signed from the passedBothChambersNotSent list
-  const cleanPassedBothChambersNotSent = passedBothChambersNotSent.filter(
+  const cleanPassedBothChambersNotSent = passedButNotSent.filter(
     b => !excludeIds.has(b.identifier)
   );
 
@@ -86,7 +94,7 @@ const Governor = ({ billsTransmittedToGovernor, passedBothChambersNotSent, gover
         <ReactMarkdown>{text}</ReactMarkdown>
 
         <div>
-          <strong style={{ fontSize: '1.8em' }}>{numberFormat(billsTransmittedToGovernor.length)}</strong> 2025 bill{plural(billsTransmittedToGovernor.length)} have been transmitted to Gov. Gianforte for his signature.
+          <strong style={{ fontSize: '1.8em' }}>{numberFormat(transmittedToGovernor.length)}</strong> 2025 bill{plural(transmittedToGovernor.length)} have been transmitted to Gov. Gianforte for his signature.
         </div>
 
         <div>
@@ -199,8 +207,12 @@ export async function getStaticProps() {
 
   return {
     props: withShellData({
-      billsTransmittedToGovernor: billsTransmittedToGovernor.map(billTableRow),
-      passedBothChambersNotSent: passedBothChambersNotSent.map(billTableRow),
+      billsTransmittedToGovernor: billsTransmittedToGovernor.map(bill =>
+        compactBillTableRow(bill, { includeGovernorStatusLabel: true }),
+      ),
+      passedBothChambersNotSent: passedBothChambersNotSent.map(bill =>
+        compactBillTableRow(bill, { includeGovernorStatusLabel: true }),
+      ),
       governorData,
     }),
   };

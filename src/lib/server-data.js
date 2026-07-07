@@ -4,8 +4,22 @@ import path from 'node:path';
 const legacyRoot = path.join(process.cwd(), 'src', 'data');
 const artifactsRoot = path.join(process.cwd(), '.artifacts');
 const strictReleaseReads = process.env.CAPITOL_TRACKER_STRICT_RELEASE === '1';
+const basePath = process.env.BASE_PATH ?? '/capitol-tracker-2027';
+const cacheServerData = process.env.NODE_ENV === 'production';
+const jsonCache = new Map();
+let releaseRootCache;
 
-const readJson = filePath => JSON.parse(readFileSync(filePath, 'utf8'));
+const readJson = filePath => {
+  const absolutePath = path.resolve(filePath);
+  if (cacheServerData && jsonCache.has(absolutePath)) {
+    return jsonCache.get(absolutePath);
+  }
+  const value = JSON.parse(readFileSync(absolutePath, 'utf8'));
+  if (cacheServerData) {
+    jsonCache.set(absolutePath, value);
+  }
+  return value;
+};
 
 const releaseReadError = (relativePath, reason) => new Error(
   `Strict release read failed for ${relativePath}: ${reason}. ` +
@@ -13,21 +27,46 @@ const releaseReadError = (relativePath, reason) => new Error(
 );
 
 const releaseRoot = () => {
+  if (cacheServerData && releaseRootCache !== undefined) return releaseRootCache;
   const pointerPath = path.join(artifactsRoot, 'current.json');
   if (!existsSync(pointerPath)) {
     if (strictReleaseReads) throw releaseReadError('current.json', 'missing .artifacts/current.json');
+    if (cacheServerData) releaseRootCache = null;
     return null;
   }
   const pointer = readJson(pointerPath);
   const root = path.join(artifactsRoot, 'releases', pointer.releaseId);
   if (!existsSync(root)) {
     if (strictReleaseReads) throw releaseReadError(pointer.releaseId, 'current release directory is missing');
+    if (cacheServerData) releaseRootCache = null;
     return null;
   }
+  if (cacheServerData) releaseRootCache = root;
   return root;
 };
 
 const readLegacy = relativePath => readJson(path.join(legacyRoot, relativePath));
+
+const publicPath = value => {
+  if (!value || typeof value !== 'string') return value ?? null;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith('//')) return value;
+  if (!value.startsWith('/')) return value;
+  if (!basePath || value.startsWith(`${basePath}/`)) return value;
+  return `${basePath}${value}`;
+};
+
+const billTextAlias = identifier => {
+  if (!identifier || typeof identifier !== 'string') return null;
+  const billKey = identifier.replace(' ', '-');
+  return publicPath(`/bill-texts/${billKey}/${billKey}.pdf`);
+};
+
+const billTextRowFields = bill => {
+  const textUrl = publicPath(bill.textUrl);
+  if (!textUrl) return { hasBillText: false };
+  if (textUrl === billTextAlias(bill.identifier)) return { hasBillText: true };
+  return { hasBillText: true, textUrl };
+};
 
 const readRelease = (relativePath, fallbackPath) => {
   const root = releaseRoot();
@@ -72,8 +111,12 @@ export const billTableRow = bill => ({
   chamber: bill.chamber,
   status: bill.status?.status ?? null,
   explanation: bill.explanation,
-  fiscalNoteUrl: bill.fiscalNoteUrl,
-  legalNoteUrl: bill.legalNoteUrl,
+  ...billTextRowFields(bill),
+  fiscalNoteUrl: publicPath(bill.fiscalNoteUrl),
+  legalNoteUrl: publicPath(bill.legalNoteUrl),
+  amendmentsUrl: publicPath(bill.amendmentsUrl),
+  vetoMemoUrl: publicPath(bill.vetoMemoUrl),
+  vetoPollUrl: publicPath(bill.vetoPollUrl),
   numArticles: bill.numArticles,
   sponsor: bill.sponsor
     ? {
@@ -84,6 +127,32 @@ export const billTableRow = bill => ({
   progress: BILL_TABLE_PROGRESS_STEPS.map(stepName => progressStep(bill, stepName)?.status ?? null),
   governorStatusLabel: progressStep(bill, 'governor')?.statusLabel ?? null,
 });
+
+export const compactBillTableRow = (bill, options = {}) => {
+  const row = billTableRow(bill);
+  const compactRow = [
+    row.key,
+    row.title,
+    row.identifier,
+    row.chamber,
+    row.status,
+    row.explanation,
+    row.hasBillText ? 1 : 0,
+    row.textUrl ?? null,
+    row.fiscalNoteUrl ?? null,
+    row.legalNoteUrl ?? null,
+    row.amendmentsUrl ?? null,
+    row.vetoMemoUrl ?? null,
+    row.vetoPollUrl ?? null,
+    row.numArticles ?? null,
+    row.sponsor ? [row.sponsor.name, row.sponsor.party] : null,
+    row.progress,
+  ];
+  if (options.includeGovernorStatusLabel) {
+    compactRow.push(row.governorStatusLabel);
+  }
+  return compactRow;
+};
 
 export const progressReportRow = bill => ({
   key: bill.key,

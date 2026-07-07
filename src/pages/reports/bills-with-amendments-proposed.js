@@ -2,7 +2,7 @@ import React from 'react';
 import Layout from '../../design/Layout';
 import BillTable from '../../components/BillTable';
 import ContactUs from '../../components/ContactUs';
-import { billTableRow, getBills, withShellData } from '../../lib/server-data';
+import { compactBillTableRow, getBills, withShellData } from '../../lib/server-data';
 
 const BillsWithAmendments = ({ bills }) => {
   return (
@@ -21,7 +21,7 @@ export const getStaticProps = async () => {
   // Filter bills with proposed amendments
   const billsWithAmendments = bills
     .filter(bill => bill.amendmentsUrl !== null)
-    .map(billTableRow);
+    .map(compactBillTableRow);
 
   return {
     props: withShellData({

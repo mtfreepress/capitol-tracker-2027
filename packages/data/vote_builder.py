@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -64,6 +65,19 @@ def load_legislator_lookup(state: Path = DEFAULT_STATE) -> dict[str, dict[str, A
         return {}
     lookup = read_json(path)
     return lookup if isinstance(lookup, dict) else {}
+
+
+@dataclass(frozen=True)
+class VoteBuildContext:
+    legislators: dict[str, dict[str, Any]]
+    roster: dict[tuple[str, str], dict[str, Any]]
+
+
+def vote_build_context(state: Path = DEFAULT_STATE) -> VoteBuildContext:
+    return VoteBuildContext(
+        legislators=load_legislator_lookup(state),
+        roster=roster_lookup(),
+    )
 
 
 def vote_option(value: str | None) -> str | None:
@@ -201,9 +215,9 @@ def source_vote_index(
     status_by_id: dict[int, dict[str, Any]],
     action_descriptions_by_status_id: dict[int, str],
     action_dates_by_status_id: dict[int, str | None],
+    context: VoteBuildContext | None = None,
 ) -> dict[int, dict[str, Any]]:
-    legislators = load_legislator_lookup(state)
-    roster = roster_lookup()
+    context = context or vote_build_context(state)
     index: dict[int, dict[str, Any]] = {}
 
     votes_path = state / "sessions" / str(session_id) / "votes" / f"{bill_key}.json"
@@ -224,8 +238,8 @@ def source_vote_index(
                 source=source,
                 source_type="floor-vote",
                 session_id=session_id,
-                legislators=legislators,
-                roster=roster,
+                legislators=context.legislators,
+                roster=context.roster,
             )
             if vote:
                 index[status_id] = vote
@@ -245,8 +259,8 @@ def source_vote_index(
                 source=source,
                 source_type="executive-action",
                 session_id=session_id,
-                legislators=legislators,
-                roster=roster,
+                legislators=context.legislators,
+                roster=context.roster,
             )
             if vote:
                 index.setdefault(status_id, vote)

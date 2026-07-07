@@ -6,7 +6,7 @@ import BillTable from "../components/BillTable";
 import ContactUs from "../components/ContactUs";
 import NewsletterSignup from "../components/NewsletterSignup";
 import { capitalize, numberFormat } from "../config/utils";
-import { billTableRow, getBills, withShellData } from "../lib/server-data";
+import { compactBillTableRow, getBills, withShellData } from "../lib/server-data";
 import TruncatedContainer from "../components/TruncatedContainer";
 
 const types = [
@@ -78,7 +78,7 @@ export async function getStaticProps() {
   // Group bills by type at build time — avoids bundling bills.json into the client JS
   const billsByType = types.map(type => ({
     type,
-    bills: billsJson.filter(d => d.type === type).map(billTableRow),
+    bills: billsJson.filter(d => d.type === type).map(compactBillTableRow),
   }));
 
   return {

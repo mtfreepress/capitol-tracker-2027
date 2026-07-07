@@ -1,51 +1,70 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { css } from '@emotion/react';
 import Link from 'next/link';
 import DocumentModal from './common/DocumentModal';
 import BillTextLink from './common/BillTextLink';
 import { fetchDocumentList } from '../config/utils';
 import { billStatusSymbols, billProgressStepLabels, statusColors, partyColors } from '../config/config';
-import { billUrl, lawmakerUrl, fetchBillsWithAmendments, fetchVetoDocuments } from '../config/utils';
+import { billUrl, lawmakerUrl } from '../config/utils';
 
 const DEFAULT_DISPLAY_LIMIT = 10;
 const DEFAULT_SORT = (a, b) => +a.identifier.substring(3) - +b.identifier.substring(3);
 const COMPACT_PROGRESS_STEPS = ['first committee', 'first chamber', 'second chamber', 'reconciliation', 'governor'];
+const BASE_PATH = process.env.BASE_PATH || '';
+
+const publicPath = value => {
+  if (!value || typeof value !== 'string') return value ?? null;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith('//')) return value;
+  if (!value.startsWith('/')) return value;
+  if (!BASE_PATH || value.startsWith(`${BASE_PATH}/`)) return value;
+  return `${BASE_PATH}${value}`;
+};
+
+export const expandBillRow = row => {
+  if (!Array.isArray(row)) return row;
+  return {
+    key: row[0],
+    title: row[1],
+    identifier: row[2],
+    chamber: row[3],
+    status: row[4],
+    explanation: row[5],
+    hasBillText: Boolean(row[6]),
+    textUrl: row[7],
+    fiscalNoteUrl: row[8],
+    legalNoteUrl: row[9],
+    amendmentsUrl: row[10],
+    vetoMemoUrl: row[11],
+    vetoPollUrl: row[12],
+    numArticles: row[13],
+    sponsor: row[14] ? { name: row[14][0], party: row[14][1] } : null,
+    progress: row[15],
+    governorStatusLabel: row[16],
+  };
+};
 
 const BillTable = ({ bills, suppressCount, sortFunction = DEFAULT_SORT, displayLimit = DEFAULT_DISPLAY_LIMIT }) => {
   const [isTruncated, setIsTruncated] = useState(true);
-  const [billsWithAmendments, setBillsWithAmendments] = useState([]);
-
-  useEffect(() => {
-    let isMounted = true; 
-    // fetch the list of bills with amendments when component mounts
-    const loadBillsWithAmendments = async () => {
-      const amendmentsList = await fetchBillsWithAmendments();
-      setBillsWithAmendments(amendmentsList);
-    };
-
-    loadBillsWithAmendments();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
 
   const toggleDisplayLimit = () => {
     setIsTruncated(!isTruncated);
   };
 
+  // Spread to avoid mutating the prop array; memoize to skip re-sort on unrelated re-renders
+  const normalizedBills = useMemo(() => bills.map(expandBillRow), [bills]);
+  const sorted = useMemo(() => [...normalizedBills].sort(sortFunction), [normalizedBills, sortFunction]);
+
   if (bills.length === 0) {
     return <div className='note'>None at present</div>;
   }
 
-  // Spread to avoid mutating the prop array; memoize to skip re-sort on unrelated re-renders
-  const sorted = useMemo(() => [...bills].sort(sortFunction), [bills, sortFunction]);
   const rendered = isTruncated ? sorted.slice(0, displayLimit) : sorted;
   const rows = rendered.map((bill, i) => {
     const { key, ...rest } = bill;
     return <Bill
-      key={String(i)}
+      key={key || bill.identifier || String(i)}
       {...rest}
-      hasAmendments={billsWithAmendments.includes(bill.identifier)}
+      hasAmendments={Boolean(bill.amendmentsUrl)}
     />;
   });
   const isFadeApplied = isTruncated && (rendered.length < sorted.length);
@@ -158,28 +177,23 @@ const progressStepStyle = css`
 
 const pluralStory = val => (val !== 1) ? 'stories' : 'story';
 
-const Bill = ({ title, identifier, chamber, status, explanation, textUrl, fiscalNoteUrl, legalNoteUrl, vetoMemoUrl, vetoPollUrl, amendmentsUrl, numArticles, sponsor, progress, hasAmendments }) => {
+const billTextAlias = identifier => {
+  if (!identifier) return null;
+  const billKey = identifier.replace(' ', '-');
+  return publicPath(`/bill-texts/${billKey}/${billKey}.pdf`);
+};
+
+const Bill = ({ title, identifier, chamber, status, explanation, textUrl, hasBillText, fiscalNoteUrl, legalNoteUrl, vetoMemoUrl, vetoPollUrl, numArticles, sponsor, progress, hasAmendments }) => {
   const statusColor = statusColors(typeof status === 'string' ? status : status?.status);
   const stepLabels = billProgressStepLabels(chamber);
+  const billTextUrl = publicPath(textUrl) || (hasBillText ? billTextAlias(identifier) : null);
+  const fiscalNoteHref = publicPath(fiscalNoteUrl);
+  const legalNoteHref = publicPath(legalNoteUrl);
+  const vetoMemoHref = publicPath(vetoMemoUrl);
+  const vetoPollHref = publicPath(vetoPollUrl);
 
   const [isAmendmentsModalOpen, setIsAmendmentsModalOpen] = useState(false);
   const [amendments, setAmendments] = useState([]);
-  const [vetoDocuments, setVetoDocuments] = useState({ vetoMemoUrl: null, vetoPollUrl: null });
-
-  useEffect(() => {
-    let isMounted = true;
-    const loadVetoDocuments = async () => {
-      const indexedVetoDocuments = await fetchVetoDocuments(identifier);
-      if (isMounted) {
-        setVetoDocuments(indexedVetoDocuments);
-      }
-    };
-
-    loadVetoDocuments();
-    return () => {
-      isMounted = false;
-    };
-  }, [identifier]);
 
   const handleOpenAmendmentsModal = async (e) => {
     e.preventDefault();
@@ -228,18 +242,24 @@ const Bill = ({ title, identifier, chamber, status, explanation, textUrl, fiscal
                 </span>
               </Link>
             )}
-            <BillTextLink identifier={identifier} fallbackUrl={textUrl}>
+            {billTextUrl ? (
+              <a href={billTextUrl} target="_blank" rel="noopener noreferrer">
                 <span css={billLinkCss}>📃 Bill text</span>
-            </BillTextLink>
-            {fiscalNoteUrl && (
-              <Link href={fiscalNoteUrl} target="_blank" rel="noopener noreferrer">
-                <span css={billLinkCss}>💵 Fiscal note</span>
-              </Link>
+              </a>
+            ) : (
+              <BillTextLink identifier={identifier} fallbackUrl={textUrl}>
+                <span css={billLinkCss}>📃 Bill text</span>
+              </BillTextLink>
             )}
-            {legalNoteUrl && (
-              <Link href={legalNoteUrl} target="_blank" rel="noopener noreferrer">
+            {fiscalNoteHref && (
+              <a href={fiscalNoteHref} target="_blank" rel="noopener noreferrer">
+                <span css={billLinkCss}>💵 Fiscal note</span>
+              </a>
+            )}
+            {legalNoteHref && (
+              <a href={legalNoteHref} target="_blank" rel="noopener noreferrer">
                 <span css={billLinkCss}>🏛 Legal note</span>
-              </Link>
+              </a>
             )}
             {/* Only show amendments link if bill is in the amendments list */}
             {hasAmendments && (
@@ -251,13 +271,13 @@ const Bill = ({ title, identifier, chamber, status, explanation, textUrl, fiscal
                 🖍 Proposed amendments
               </a>
             )}
-            {vetoDocuments.vetoMemoUrl && (
-              <a css={billLinkCss} href={vetoDocuments.vetoMemoUrl} target="_blank" rel="noopener noreferrer">
+            {vetoMemoHref && (
+              <a css={billLinkCss} href={vetoMemoHref} target="_blank" rel="noopener noreferrer">
                 🚫 Veto letter
               </a>
             )}
-            {vetoDocuments.vetoPollUrl && (
-              <a css={billLinkCss} href={vetoDocuments.vetoPollUrl} target="_blank" rel="noopener noreferrer">
+            {vetoPollHref && (
+              <a css={billLinkCss} href={vetoPollHref} target="_blank" rel="noopener noreferrer">
                 🗳 Veto poll
               </a>
             )}

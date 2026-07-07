@@ -13,6 +13,7 @@ from packages.data.action_normalizer import (
     normalize_actions_for_bill,
 )
 from packages.data.release import canonical_json
+from packages.data.vote_builder import vote_build_context
 from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_config
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -37,6 +38,7 @@ def build_generated_actions(
     if not records_root.exists():
         raise FileNotFoundError(f"missing state bill records: {records_root}")
     committee_names = load_committee_names(legacy)
+    vote_context = vote_build_context(state)
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix=".generated-actions-", dir=output.parent))
     action_count = 0
@@ -51,6 +53,7 @@ def build_generated_actions(
                 committee_names=committee_names,
                 state=state,
                 session_id=session_id,
+                vote_context=vote_context,
             )
             action_count += len(actions)
             vote_count += sum(1 for action in actions if action.get("vote"))

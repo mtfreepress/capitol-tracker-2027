@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { css } from '@emotion/react';
 import { statusColors } from '../../config/config';
 import Link from 'next/link';
@@ -116,11 +116,11 @@ const BillActions = ({ identifier, actions, lawsUrl, vetoMemoUrl, vetoPollUrl, h
   ];
 
   // Sort actions by committeeHearingTime if it exists, otherwise by date
-  const sortedActions = actions.sort((a, b) => {
+  const sortedActions = useMemo(() => [...actions].sort((a, b) => {
     const dateA = a.committeeHearingTime ? new Date(a.committeeHearingTime) : new Date(a.date);
     const dateB = b.committeeHearingTime ? new Date(b.committeeHearingTime) : new Date(b.date);
     return dateA - dateB;
-  });
+  }), [actions]);
 
   const rows = sortedActions.filter(actionFilter).map((d, i) => Action(d, showVotes, annotations));
 

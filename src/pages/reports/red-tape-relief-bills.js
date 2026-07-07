@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useMemo } from "react";
 import Layout from '../../design/Layout';
-import BillTable from '../../components/BillTable';
+import BillTable, { expandBillRow } from '../../components/BillTable';
 import ContactUs from '../../components/ContactUs';
 import { percentFormat } from '../../config/utils';
-import { billTableRow, getBills, withShellData } from '../../lib/server-data';
+import { compactBillTableRow, getBills, withShellData } from '../../lib/server-data';
 
 const COMPACT_PROGRESS_STEPS = ['first committee', 'first chamber', 'second chamber', 'reconciliation', 'governor'];
 
@@ -15,23 +15,24 @@ const progressStatus = (bill, stepName) => {
 };
 
 const RedTapeBills = ({ bills }) => {
-  const pastFirstCommittee = bills.filter(bill => progressStatus(bill, 'first committee') === 'passed');
-  const pastFirstChamber = bills.filter(bill => progressStatus(bill, 'first chamber') === 'passed');
-  const pastSecondChamber = bills.filter(bill => progressStatus(bill, 'second chamber') === 'passed');
-  const signed = bills.filter(bill => progressStatus(bill, 'governor') === 'passed');
+  const billRows = useMemo(() => bills.map(expandBillRow), [bills]);
+  const pastFirstCommittee = billRows.filter(bill => progressStatus(bill, 'first committee') === 'passed');
+  const pastFirstChamber = billRows.filter(bill => progressStatus(bill, 'first chamber') === 'passed');
+  const pastSecondChamber = billRows.filter(bill => progressStatus(bill, 'second chamber') === 'passed');
+  const signed = billRows.filter(bill => progressStatus(bill, 'governor') === 'passed');
 
   return (
     <div>
       <Layout>
         <h1>Red Tape Relief Bills</h1>
         <ul>
-          <li>Introduced: {bills.length}</li>
-          <li>Past first committee: <strong>{pastFirstCommittee.length}</strong> ({percentFormat(pastFirstCommittee.length / bills.length)})</li>
-          <li>Past first chamber: <strong>{pastFirstChamber.length}</strong> ({percentFormat(pastFirstChamber.length / bills.length)})</li>
-          <li>Past second chamber: <strong>{pastSecondChamber.length}</strong> ({percentFormat(pastSecondChamber.length / bills.length)})</li>
-          <li>Signed by governor: <strong>{signed.length}</strong> ({percentFormat(signed.length / bills.length)})</li>
+          <li>Introduced: {billRows.length}</li>
+          <li>Past first committee: <strong>{pastFirstCommittee.length}</strong> ({percentFormat(pastFirstCommittee.length / billRows.length)})</li>
+          <li>Past first chamber: <strong>{pastFirstChamber.length}</strong> ({percentFormat(pastFirstChamber.length / billRows.length)})</li>
+          <li>Past second chamber: <strong>{pastSecondChamber.length}</strong> ({percentFormat(pastSecondChamber.length / billRows.length)})</li>
+          <li>Signed by governor: <strong>{signed.length}</strong> ({percentFormat(signed.length / billRows.length)})</li>
         </ul>
-        <BillTable bills={bills} displayLimit={1200} />
+        <BillTable bills={billRows} displayLimit={1200} />
         <ContactUs />
       </Layout>
     </div>
@@ -45,7 +46,7 @@ export async function getStaticProps() {
 
   return {
     props: withShellData({
-      bills: bills.map(billTableRow),
+      bills: bills.map(compactBillTableRow),
     }),
   };
 }

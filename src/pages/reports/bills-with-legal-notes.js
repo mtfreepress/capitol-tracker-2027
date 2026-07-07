@@ -2,7 +2,7 @@ import React from "react";
 import Layout from '../../design/Layout';
 import BillTable from '../../components/BillTable';
 import ContactUs from '../../components/ContactUs';
-import { billTableRow, getBills, withShellData } from '../../lib/server-data';
+import { compactBillTableRow, getBills, withShellData } from '../../lib/server-data';
 
 const LegalNoteBills = ({ billsWithLegalNotes }) => {
   return (
@@ -22,7 +22,7 @@ export const getStaticProps = async () => {
   // Filter bills to include only those with legal notes
   const billsWithLegalNotes = bills
     .filter(bill => bill.legalNoteUrl !== null)
-    .map(billTableRow);
+    .map(compactBillTableRow);
 
   return {
     props: withShellData({

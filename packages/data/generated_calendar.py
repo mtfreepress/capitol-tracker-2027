@@ -28,6 +28,8 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def parse_date(value: str) -> date:
+    if len(value) == 10 and value[2] == "/" and value[5] == "/":
+        return date(int(value[6:10]), int(value[0:2]), int(value[3:5]))
     return datetime.strptime(value, "%m/%d/%Y").date()
 
 

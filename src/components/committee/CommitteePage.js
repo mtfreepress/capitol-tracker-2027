@@ -1,11 +1,11 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { css } from '@emotion/react';
 import ReactMarkdown from 'react-markdown';
 import Layout from '../../design/Layout';
 import ContactUs from '../ContactUs';
 import NewsletterSignup from '../NewsletterSignup';
 import CommitteeSummary from './Summary';
-import BillTable from '../BillTable';
+import BillTable, { expandBillRow } from '../BillTable';
 import { lawmakerUrl, shortDateWithWeekday } from '../../config/utils';
 import { partyColors } from '../../config/config';
 import Link from 'next/link';
@@ -50,6 +50,7 @@ const buildNormalizedSet = (ids) => {
 
 const CommitteePage = ({ committee, bills }) => {
     const basePath = process.env.BASE_PATH || '';
+    const billRows = useMemo(() => bills.map(expandBillRow), [bills]);
 
     const {
         key, name, time, type, billCount, billsWithdrawn,
@@ -66,7 +67,7 @@ const CommitteePage = ({ committee, bills }) => {
     const blastedSet       = buildNormalizedSet(billsBlasted);
 
     // Build a Map from normalized identifier → bill object for O(1) day-schedule lookups
-    const billByNormalizedId = new Map(bills.map(d => [normalizeBillId(d.identifier), d]));
+    const billByNormalizedId = new Map(billRows.map(d => [normalizeBillId(d.identifier), d]));
 
     // Single pass: categorize each bill instead of 6 separate filter passes
     const unscheduledBills  = [];
@@ -76,7 +77,7 @@ const CommitteePage = ({ committee, bills }) => {
     const passedBills       = [];
     const blastedBills      = [];
 
-    for (const bill of bills) {
+    for (const bill of billRows) {
         const nid = normalizeBillId(bill.identifier);
         if (unscheduledSet.has(nid))  unscheduledBills.push(bill);
         if (awaitingVoteSet.has(nid)) awaitingVoteBills.push(bill);

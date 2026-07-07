@@ -29,7 +29,14 @@ const seedRelease = (root) => {
     senate: { republicans: 32, democrats: 18 },
   });
   writeJson(root, `${release}/data/collections/bills.json`, [
-    { key: 'hb-1', identifier: 'HB 1', title: 'Release bill' },
+    {
+      key: 'hb-1',
+      identifier: 'HB 1',
+      title: 'Release bill',
+      textUrl: '/bill-texts/HB-1/HB-1.pdf',
+      fiscalNoteUrl: '/fiscal-notes/HB-1/HB0001_1.pdf',
+      vetoMemoUrl: 'https://example.com/veto.pdf',
+    },
   ]);
   writeJson(root, `${release}/data/bills/hb-1.json`, {
     key: 'hb-1',
@@ -83,6 +90,23 @@ describe('server-data release reads', () => {
 
       expect(serverData.getContact().text).toBe('Contact from release');
       expect(serverData.getBills()[0].title).toBe('Release bill');
+      expect(serverData.billTableRow(serverData.getBills()[0])).toMatchObject({
+        hasBillText: true,
+        fiscalNoteUrl: '/capitol-tracker-2027/fiscal-notes/HB-1/HB0001_1.pdf',
+        vetoMemoUrl: 'https://example.com/veto.pdf',
+      });
+      expect(serverData.billTableRow(serverData.getBills()[0])).not.toHaveProperty('textUrl');
+      expect(serverData.compactBillTableRow(serverData.getBills()[0]).slice(0, 9)).toEqual([
+        'hb-1',
+        'Release bill',
+        'HB 1',
+        undefined,
+        null,
+        undefined,
+        1,
+        null,
+        '/capitol-tracker-2027/fiscal-notes/HB-1/HB0001_1.pdf',
+      ]);
       expect(serverData.getBill('hb-1').title).toBe('Release bill detail');
       expect(serverData.getBillActions('HB 1')).toEqual([
         { date: '2025-01-01', description: 'Introduced' },

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from packages.data.legacy.bundle.config.procedure import ACTIONS
-from packages.data.vote_builder import source_vote_index
+from packages.data.vote_builder import VoteBuildContext, source_vote_index, vote_build_context
 from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_config
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -86,6 +86,8 @@ def parse_timestamp(value: str | None) -> datetime:
 def format_date(value: str | None) -> str | None:
     if not value:
         return None
+    if len(value) >= 10 and value[4] == "-" and value[7] == "-":
+        return f"{value[5:7]}/{value[8:10]}/{value[:4]}"
     return parse_timestamp(value).strftime("%m/%d/%Y")
 
 
@@ -251,6 +253,7 @@ def normalize_actions_for_bill(
     committee_names: dict[int, str],
     state: Path | None = None,
     session_id: int | None = None,
+    vote_context: VoteBuildContext | None = None,
 ) -> list[dict[str, Any]]:
     identifier = bill_identifier_from_state(record)
     bill_key = identifier.replace(" ", "-")
@@ -297,6 +300,7 @@ def normalize_actions_for_bill(
             status_by_id=status_by_id,
             action_descriptions_by_status_id=descriptions_by_status_id,
             action_dates_by_status_id=dates_by_status_id,
+            context=vote_context,
         )
         for status, action in zip(sorted_statuses, actions, strict=False):
             status_id = status.get("id")
@@ -425,6 +429,7 @@ def compare_actions(
         raise FileNotFoundError(f"missing state bill records: {records_root}")
 
     committee_names = load_committee_names(legacy)
+    vote_context = vote_build_context(state)
     compared = 0
     exact = 0
     count_matches = 0
@@ -455,6 +460,7 @@ def compare_actions(
             committee_names=committee_names,
             state=state,
             session_id=session_id,
+            vote_context=vote_context,
         )
         legacy_rows = read_json(legacy_path)
         compared += 1

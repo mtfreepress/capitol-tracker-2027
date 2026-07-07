@@ -135,6 +135,14 @@ def write_report(report_path: Path, report: dict[str, object]) -> None:
     )
 
 
+def display_path(path: Path) -> str:
+    resolved = path.resolve()
+    try:
+        return str(resolved.relative_to(ROOT))
+    except ValueError:
+        return str(resolved)
+
+
 def run_pipeline(
     *,
     acquire_state: bool,
@@ -170,7 +178,7 @@ def run_pipeline(
     report["seconds"] = round(total, 3)
     write_report(report_path, report)
     print(f"\nLocal data update completed in {total:.1f}s")
-    print(f"Pipeline report: {report_path.relative_to(ROOT)}")
+    print(f"Pipeline report: {display_path(report_path)}")
     print("Start the site with: npm run dev")
 
 
