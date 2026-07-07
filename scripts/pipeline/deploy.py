@@ -105,6 +105,8 @@ def cache_control(key: str) -> str:
         return "public,max-age=31536000,immutable"
     if "_next/data/" in key and key.endswith(".json"):
         return "public,max-age=120"
+    if "bill-actions/" in key and key.endswith(".json"):
+        return "public,max-age=120"
     if key.endswith((".html", "current.json", "manifest.json", ".txt")):
         return "public,max-age=0,must-revalidate"
     return "public,max-age=3600"

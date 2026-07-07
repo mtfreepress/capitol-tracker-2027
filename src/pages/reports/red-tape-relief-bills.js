@@ -32,7 +32,7 @@ const RedTapeBills = ({ bills }) => {
           <li>Past second chamber: <strong>{pastSecondChamber.length}</strong> ({percentFormat(pastSecondChamber.length / billRows.length)})</li>
           <li>Signed by governor: <strong>{signed.length}</strong> ({percentFormat(signed.length / billRows.length)})</li>
         </ul>
-        <BillTable bills={billRows} displayLimit={1200} />
+        <BillTable bills={billRows} displayLimit={100} />
         <ContactUs />
       </Layout>
     </div>

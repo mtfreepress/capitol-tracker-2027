@@ -1,6 +1,6 @@
 import React from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
+import Link from '../components/InternalLink';
 import ReactMarkdown from 'react-markdown';
 
 import Layout from '../design/Layout';
@@ -42,7 +42,7 @@ const Senate = ({ senators, committees, senateData }) => {
     >
       
       <h1>The Montana Senate</h1>
-      <Link href="/senate#members">Senators ({senators.length})</Link> • <Link href="/senate#committees">Committees ({committees.length})</Link>
+      <Link href="/senate#members" prefetch={false}>Senators ({senators.length})</Link> • <Link href="/senate#committees" prefetch={false}>Committees ({committees.length})</Link>
       <ReactMarkdown>{text}</ReactMarkdown>
 
       <h3>Leadership</h3>
@@ -61,7 +61,7 @@ const Senate = ({ senators, committees, senateData }) => {
         return (
           <div key={key} css={committeeItemStyle}>
             <h4>
-              👥 <Link href={`/committees/${key}/`}>{name}</Link> • {members.length} members
+              👥 <Link href={`/committees/${key}/`} prefetch={false}>{name}</Link> • {members.length} members
             </h4>
             <CommitteeSummary
               {...committeeProps}

@@ -1,5 +1,4 @@
 import React from "react";
-import Link from 'next/link';
 import Layout from '../design/Layout';
 import BillTable from '../components/BillTable';
 import InfoPopup from '../components/InfoPopup';
@@ -78,11 +77,19 @@ export async function getStaticProps() {
       majorBillCategory: bill.majorBillCategory,
     }));
   // Trim to only fields used by BillLookup (key, identifier, title)
-  const billIndex = bills.map(({ key, identifier, title }) => ({ key, identifier, title }));
+  const billIndex = bills.map(({ key, identifier, title }) => [key, identifier, title]);
   // Trim to only fields used by LawmakerLookup and DistrictLookup
-  const lawmakerIndex = lawmakers.map(({ key, title, name, party, district, locale, phone, email, isActive }) => ({
-    key, title, name, party, district, locale, phone, email, isActive,
-  }));
+  const lawmakerIndex = lawmakers.map(({ key, title, name, party, district, locale, phone, email, isActive }) => [
+    key,
+    title,
+    name,
+    party,
+    district,
+    locale,
+    phone,
+    email,
+    isActive ? 1 : 0,
+  ]);
 
   return {
     props: withShellData({

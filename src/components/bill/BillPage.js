@@ -13,7 +13,7 @@ import BillActions from '../bill/Actions';
 const BillPage = ({ bill, howBillsMove }) => {
   const {
     key, identifier, identifierLong, title, status, progress, vetoProgress, chamber,
-    lawsUrl, vetoMemoUrl, vetoPollUrl, articles, actions,
+    lawsUrl, vetoMemoUrl, vetoPollUrl, articles,
     explanation, type,
     billPageText
   } = bill;
@@ -56,8 +56,8 @@ const BillPage = ({ bill, howBillsMove }) => {
         <NewsletterSignup />
 
         <BillActions
+          billKey={key}
           identifier={identifier}
-          actions={actions}
           lawsUrl={lawsUrl}
           vetoMemoUrl={vetoMemoUrl}
           vetoPollUrl={vetoPollUrl}

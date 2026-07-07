@@ -8,7 +8,6 @@ import CommitteeSummary from './Summary';
 import BillTable, { expandBillRow } from '../BillTable';
 import { lawmakerUrl, shortDateWithWeekday } from '../../config/utils';
 import { partyColors } from '../../config/config';
-import Link from 'next/link';
 
 const committeeMemberListStyle = css`
   display: flex;

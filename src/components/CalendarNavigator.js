@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
+import Link from './InternalLink';
 import { css } from '@emotion/react';
 import { shortDateWithWeekday } from '../config/utils';
 
@@ -374,7 +374,7 @@ const CalendarNavigator = ({ dates, currentPageDate }) => {
         `}
       >
         {prev ? (
-          <Link href={`/calendar/${prev}`}>
+          <Link href={`/calendar/${prev}`} prefetch={false}>
             <button
               className="nav-day-button"
               title="Go to Previous Legislative Day"
@@ -426,7 +426,7 @@ const CalendarNavigator = ({ dates, currentPageDate }) => {
           `}
         >
           {!isTodayPage() && (
-            <Link href="/calendar">
+            <Link href="/calendar" prefetch={false}>
               <button
                 className="today-button"
                 title="Go to Today"
@@ -455,7 +455,7 @@ const CalendarNavigator = ({ dates, currentPageDate }) => {
         </div>
 
         {next ? (
-          <Link href={`/calendar/${next}`}>
+          <Link href={`/calendar/${next}`} prefetch={false}>
             <button
               className="nav-day-button"
               title="Go to Next Legislative Day"
@@ -515,6 +515,7 @@ const CalendarNavigator = ({ dates, currentPageDate }) => {
                 day.isActive ? (
                   <Link
                     href={`/calendar/${day.key}`}
+                    prefetch={false}
                     className={isCurrentDay ? 'current' : ''}
                   >
                     {day.day}

@@ -1,7 +1,7 @@
 import React from "react";
 import { css } from '@emotion/react';
 
-import Link from 'next/link';
+import Link from '../components/InternalLink';
 
 // import MTFPLogo from '../images/mtfp-logo.png';
 import MTFPLogo from '../../public/mtfp-logo.png'
@@ -79,7 +79,7 @@ const Header = () => {
     return (
         <div css={headerStyle}>
             <h1 css={titleStyle}>
-                <Link href="/">{title}</Link>
+                <Link href="/" prefetch={false}>{title}</Link>
             </h1>
             <h2 css={subtitleStyle}>{subtitle}</h2>
             <div css={mtfpBlurbCss}>

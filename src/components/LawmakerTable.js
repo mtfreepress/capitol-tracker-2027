@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
+import Link from './InternalLink';
 
 import { partyColors } from '../config/config';
 import { lawmakerUrl } from '../config/utils';
@@ -65,6 +65,17 @@ const sortFunctions = {
     fractionVotesWithDemCaucus: (a, b) => a.votingSummary.fractionVotesWithDemCaucus - b.votingSummary.fractionVotesWithDemCaucus,
 };
 
+const expandLawmakerRow = row => Array.isArray(row)
+    ? {
+        key: row[0],
+        name: row[1],
+        party: row[2],
+        district: row[3],
+        locale: row[4],
+        imageSlug: row[5],
+    }
+    : row;
+
 const LawmakerTable = ({ lawmakers }) => {
     const [sortFunctionKey, setSortFunctionKey] = useState('district');
     const [isSortReversed, setIsSortReversed] = useState(false);
@@ -86,7 +97,7 @@ const LawmakerTable = ({ lawmakers }) => {
         (a, b) => sortFunctions[sortFunctionKey](b, a) // reverse sort direction
         : sortFunctions[sortFunctionKey];
 
-    const rows = [...lawmakers]
+    const rows = lawmakers.map(expandLawmakerRow)
         .sort(rowSort)
         .map(({ key, ...lawmaker }) => <Row key={key} {...lawmaker} />);
 

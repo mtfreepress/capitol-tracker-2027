@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
+import Link from '../InternalLink';
 import { cleanPhoneString } from '../../config/utils';
 import DistrictMatcher from '../../js/DistrictMatcher';
 
@@ -55,6 +55,20 @@ const messageLineCss = css`
     font-style: italic;
 `;
 
+const expandLawmakerIndexRow = row => Array.isArray(row)
+    ? {
+        key: row[0],
+        title: row[1],
+        name: row[2],
+        party: row[3],
+        district: row[4],
+        locale: row[5],
+        phone: row[6],
+        email: row[7],
+        isActive: Boolean(row[8]),
+    }
+    : row;
+
 const defaultAddress = 'e.g., 1301 E 6th Ave, Helena';
 class DistrictLookup extends Component {
     constructor(props) {
@@ -85,7 +99,7 @@ class DistrictLookup extends Component {
     }
 
     handleResult({ hd, sd, location }) {
-        const lawmakers = this.props.lawmakers;
+        const lawmakers = this.props.lawmakers.map(expandLawmakerIndexRow);
         const representative = lawmakers.find(lawmaker => lawmaker.district === hd);
         const senator = lawmakers.find(lawmaker => lawmaker.district === sd);
         this.setState({
@@ -139,7 +153,7 @@ const LawmakerEntry = ({ lawmaker, subtitle }) => {
         <div css={resultItem}>
             <div css={resultLabel}>{district.replace('SD', 'Senate District').replace('HD', 'House District')}</div>
             <div css={resultName}>
-                <Link href={`/lawmakers/${key}`}>{title} {name}</Link>
+                <Link href={`/lawmakers/${key}`} prefetch={false}>{title} {name}</Link>
             </div>
             <div>({party} - {locale})</div>
             <div>

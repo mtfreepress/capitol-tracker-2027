@@ -1,9 +1,12 @@
 import React, { Component } from 'react';
 import { css } from '@emotion/react';
 import TextInput from './TextInput';
-import Link from 'next/link';
+import Link from '../InternalLink';
 
 const standardize = string => string.toUpperCase().replace(/ /g, '');
+const expandBillIndexRow = row => Array.isArray(row)
+    ? { key: row[0], identifier: row[1], title: row[2] }
+    : row;
 
 class BillLookup extends Component {
     constructor(props) {
@@ -20,7 +23,7 @@ class BillLookup extends Component {
     }
 
     searchByIdentifier(input) {
-        const { bills } = this.props;
+        const bills = this.props.bills.map(expandBillIndexRow);
         const minSearchLength = 1;
         const resultLimit = 10;
 
@@ -42,7 +45,7 @@ class BillLookup extends Component {
     }
 
     searchByTitle(input) {
-        const { bills } = this.props;
+        const bills = this.props.bills.map(expandBillIndexRow);
         const minSearchLength = 3;
         const resultLimit = 10;
 

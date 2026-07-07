@@ -1,6 +1,6 @@
 import React from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
+import Link from '../components/InternalLink';
 import ReactMarkdown from 'react-markdown';
 
 import Layout from '../design/Layout';
@@ -42,7 +42,7 @@ const House = ({ representatives, committees, houseData }) => {
     >
       
       <h1>The Montana House</h1>
-      <Link href="/house#members">Representatives ({representatives.length})</Link> • <Link href="/house#committees">Committees ({committees.length})</Link>
+      <Link href="/house#members" prefetch={false}>Representatives ({representatives.length})</Link> • <Link href="/house#committees" prefetch={false}>Committees ({committees.length})</Link>
       <ReactMarkdown>{text}</ReactMarkdown>
 
       <h3>Leadership</h3>
@@ -61,7 +61,7 @@ const House = ({ representatives, committees, houseData }) => {
         return (
           <div key={key} css={committeeItemStyle}>
             <h4>
-              👥 <Link href={`/committees/${key}/`}>{name}</Link> • {members.length} members
+              👥 <Link href={`/committees/${key}/`} prefetch={false}>{name}</Link> • {members.length} members
             </h4>
             <CommitteeSummary
               {...committeeProps}

@@ -97,12 +97,56 @@ export const getBills = () =>
   readRelease('data/collections/bills.json', 'bills.json');
 
 const BILL_TABLE_PROGRESS_STEPS = ['first committee', 'first chamber', 'second chamber', 'reconciliation', 'governor'];
+const COMPACT_BILL_ROW_VERSION = 2;
+const CHAMBER_CODES = { house: 'h', senate: 's' };
+const STATUS_CODES = { live: 'l', stalled: 's', 'became-law': 'b' };
+const PROGRESS_CODES = { future: 'f', current: 'c', passed: 'p', blocked: 'b', skipped: 's' };
+const PROGRESS_LABEL_CODES = {
+  Advanced: 'A',
+  'Amendment suggested': 'AS',
+  'Became law unsigned': 'BU',
+  'Became law with line-item vetoes': 'BL',
+  'Blast motion not taken up': 'BM',
+  'Failed in House': 'FH',
+  'Failed in Senate': 'FS',
+  Introduced: 'I',
+  'Missed deadline': 'MD',
+  'No agreement between chambers': 'NA',
+  'No committee action before deadline': 'NC',
+  'Not required': 'NR',
+  Passed: 'P',
+  'Passed House': 'PH',
+  'Passed Senate': 'PS',
+  Pending: 'PE',
+  Signed: 'S',
+  Tabled: 'T',
+  Vetoed: 'V',
+  'Veto Override Pending': 'VP',
+  'Veto Overridden': 'VO',
+  Withdrawn: 'W',
+};
+const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DOC_FLAGS = [
+  ['textUrl', 2],
+  ['fiscalNoteUrl', 4],
+  ['legalNoteUrl', 8],
+  ['amendmentsUrl', 16],
+  ['vetoMemoUrl', 32],
+  ['vetoPollUrl', 64],
+];
 
 const progressStep = (bill, stepName) => (
   Array.isArray(bill.progress)
     ? bill.progress.find(step => step.step === stepName)
     : null
 );
+
+const shortDateLabel = value => {
+  if (!value) return null;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.valueOf())) return null;
+  return `${MONTH_LABELS[parsed.getMonth()]} ${parsed.getDate()}`;
+};
 
 export const billTableRow = bill => ({
   key: bill.key,
@@ -130,50 +174,60 @@ export const billTableRow = bill => ({
 
 export const compactBillTableRow = (bill, options = {}) => {
   const row = billTableRow(bill);
+  let flags = row.hasBillText ? 1 : 0;
+  const docs = [];
+  for (const [field, flag] of DOC_FLAGS) {
+    if (row[field]) {
+      flags |= flag;
+      docs.push(row[field]);
+    }
+  }
+  const extra = {};
+  if (row.explanation) extra.e = row.explanation;
+  if (row.numArticles) extra.n = row.numArticles;
+  if (options.includeGovernorStatusLabel && row.governorStatusLabel) {
+    extra.g = row.governorStatusLabel;
+  }
+
   const compactRow = [
+    COMPACT_BILL_ROW_VERSION,
     row.key ?? null,
     row.title ?? null,
     row.identifier ?? null,
-    row.chamber ?? null,
-    row.status ?? null,
-    row.explanation ?? null,
-    row.hasBillText ? 1 : 0,
-    row.textUrl ?? null,
-    row.fiscalNoteUrl ?? null,
-    row.legalNoteUrl ?? null,
-    row.amendmentsUrl ?? null,
-    row.vetoMemoUrl ?? null,
-    row.vetoPollUrl ?? null,
-    row.numArticles ?? null,
+    CHAMBER_CODES[row.chamber] ?? row.chamber ?? null,
+    STATUS_CODES[row.status] ?? row.status ?? null,
+    flags,
+    (row.progress || []).map(status => PROGRESS_CODES[status] ?? '.').join(''),
     row.sponsor ? [row.sponsor.name ?? null, row.sponsor.party ?? null] : null,
-    row.progress,
+    docs.length > 0 ? docs : null,
+    Object.keys(extra).length > 0 ? extra : null,
   ];
-  if (options.includeGovernorStatusLabel) {
-    compactRow.push(row.governorStatusLabel ?? null);
+  while (compactRow.length > 0 && compactRow[compactRow.length - 1] === null) {
+    compactRow.pop();
   }
   return compactRow;
 };
 
 export const progressReportRow = bill => ({
-  key: bill.key,
-  identifier: bill.identifier,
-  progress: Array.isArray(bill.progress)
+  k: bill.key,
+  i: bill.identifier,
+  p: Array.isArray(bill.progress)
     ? bill.progress.map(({ status, statusLabel, statusDate }) => [
-        status,
-        statusLabel,
-        statusDate,
+        PROGRESS_CODES[status] ?? status ?? '.',
+        PROGRESS_LABEL_CODES[statusLabel] ?? statusLabel ?? null,
+        shortDateLabel(statusDate),
       ])
     : [],
 });
 
-export const lawmakerRosterRow = lawmaker => ({
-  key: lawmaker.key,
-  name: lawmaker.name,
-  party: lawmaker.party,
-  district: lawmaker.district,
-  locale: lawmaker.locale,
-  imageSlug: lawmaker.imageSlug,
-});
+export const lawmakerRosterRow = lawmaker => [
+  lawmaker.key,
+  lawmaker.name,
+  lawmaker.party,
+  lawmaker.district,
+  lawmaker.locale,
+  lawmaker.imageSlug,
+];
 
 export const getArticles = () =>
   getPageData('articles');

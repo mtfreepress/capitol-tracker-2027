@@ -1,10 +1,9 @@
 import React from "react";
-import Link from 'next/link';
+import Link from '../../components/InternalLink';
 import { css } from "@emotion/react";
 
 import Layout from '../../design/Layout.js';
 
-import { dateFormat } from '../../config/utils.js';
 import { getBills, progressReportRow, withShellData } from '../../lib/server-data';
 
 const tableStyle = css`
@@ -17,25 +16,50 @@ const tableStyle = css`
 `;
 
 const STEP_ICONS = {
-    'future': ' ',
-    'current': '✴️',
-    'passed': '✅',
-    'blocked': '🛑',
-    'skipped': ' ',
+    f: ' ',
+    c: '✴️',
+    p: '✅',
+    b: '🛑',
+    s: ' ',
+};
+
+const LABELS = {
+    A: 'Advanced',
+    AS: 'Amendment suggested',
+    BU: 'Became law unsigned',
+    BL: 'Became law with line-item vetoes',
+    BM: 'Blast motion not taken up',
+    FH: 'Failed in House',
+    FS: 'Failed in Senate',
+    I: 'Introduced',
+    MD: 'Missed deadline',
+    NA: 'No agreement between chambers',
+    NC: 'No committee action before deadline',
+    NR: 'Not required',
+    P: 'Passed',
+    PH: 'Passed House',
+    PS: 'Passed Senate',
+    PE: 'Pending',
+    S: 'Signed',
+    T: 'Tabled',
+    V: 'Vetoed',
+    VP: 'Veto Override Pending',
+    VO: 'Veto Overridden',
+    W: 'Withdrawn',
 };
 
 const AllBillsProgress = ({ bills }) => {
     const rows = bills.map(bill => {
-        const dataCells = bill.progress.map((step, index) => (
+        const dataCells = bill.p.map((step, index) => (
             <td key={`${index}-${step[2] || ''}`}>
-                <div><strong>{step[1]}</strong></div>
-                <div>{STEP_ICONS[step[0]]} {step[2] && dateFormat(new Date(step[2]))}</div>
+                <div><strong>{LABELS[step[1]] || step[1]}</strong></div>
+                <div>{STEP_ICONS[step[0]] || ' '} {step[2]}</div>
             </td>
         ));
 
         return (
-            <tr key={bill.key}>
-                <td><Link href={`/bills/${bill.key}`} prefetch={false}>{bill.identifier}</Link></td>
+            <tr key={bill.k}>
+                <td><Link href={`/bills/${bill.k}`} prefetch={false}>{bill.i}</Link></td>
                 {dataCells}
             </tr>
         );

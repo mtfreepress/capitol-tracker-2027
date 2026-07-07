@@ -14,6 +14,7 @@ const cacheControlForPath = (filePath) => {
     const relativePath = path.relative(buildPath, filePath).split(path.sep).join('/');
     if (relativePath.startsWith('_next/static/')) return NEXT_STATIC_CACHE_CONTROL;
     if (relativePath.startsWith('_next/data/') && relativePath.endsWith('.json')) return NEXT_DATA_CACHE_CONTROL;
+    if (relativePath.startsWith('bill-actions/') && relativePath.endsWith('.json')) return NEXT_DATA_CACHE_CONTROL;
     if (relativePath.endsWith('.html') || relativePath.endsWith('.txt') || relativePath === 'document-index.json') {
         return REVALIDATE_CACHE_CONTROL;
     }

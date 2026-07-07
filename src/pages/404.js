@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Layout from "../design/Layout";
-import Link from 'next/link';
+import Link from '../components/InternalLink';
 import { css } from '@emotion/react';
 import { getCalendarIndex, withShellData } from "../lib/server-data";
 
@@ -95,9 +95,9 @@ export default function Custom404({ calendar }) {
         )}
         
         <div css={css`margin-top: 2rem;`}>
-          <Link href="/">Return to Homepage</Link>
+          <Link href="/" prefetch={false}>Return to Homepage</Link>
           {' '} | {' '}
-          <Link href="/calendar">View Legislative Calendar</Link>
+          <Link href="/calendar" prefetch={false}>View Legislative Calendar</Link>
         </div>
       </div>
     </Layout>

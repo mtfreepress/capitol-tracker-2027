@@ -1,10 +1,23 @@
 import React, { Component } from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
+import Link from '../InternalLink';
 import { cleanPhoneString } from '../../config/utils';
 import TextInput from './TextInput';
 
 const standardize = (string) => string.toUpperCase().replace(' ', '').replace('-', '');
+const expandLawmakerIndexRow = row => Array.isArray(row)
+    ? {
+        key: row[0],
+        title: row[1],
+        name: row[2],
+        party: row[3],
+        district: row[4],
+        locale: row[5],
+        phone: row[6],
+        email: row[7],
+        isActive: Boolean(row[8]),
+    }
+    : row;
 
 class LawmakerLookup extends Component {
     constructor(props) {
@@ -17,7 +30,7 @@ class LawmakerLookup extends Component {
     }
 
     searchByName(input) {
-        const { lawmakers } = this.props;
+        const lawmakers = this.props.lawmakers.map(expandLawmakerIndexRow);
         if (input.length < 3) {
             this.setState({
                 lawmakersFound: [],
@@ -100,7 +113,7 @@ const LawmakerEntry = ({ lawmaker }) => {
     const { key, title, name, party, district, locale, phone, email, isActive } = lawmaker;
     return (
       <div css={resultItem}>
-        <div css={resultLabel}>{district.key}</div>
+        <div css={resultLabel}>{district}</div>
         <div css={resultName}>
           <Link href={`/lawmakers/${key}`} prefetch={false}>{title} {name}</Link>
           {!isActive && <span css={inactiveBadge}>Inactive</span>}

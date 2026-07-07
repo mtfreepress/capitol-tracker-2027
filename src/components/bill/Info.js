@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
 import { fetchDocumentList, fetchBillsWithAmendments, fetchVetoDocuments } from '../../config/utils';
 import DocumentModal from '../common/DocumentModal';
 import BillTextLink from '../common/BillTextLink';
@@ -129,9 +128,9 @@ const BillInfo = ({ bill }) => {
                         </div>
                         <div css={infoColContentCss}>
                             {fiscalNoteUrl ? (
-                                <Link href={fiscalNoteUrl} target="_blank" rel="noopener noreferrer">
+                                <a href={fiscalNoteUrl} target="_blank" rel="noopener noreferrer">
                                     <span>Available here</span>
-                                </Link>
+                                </a>
                             ) : (
                                 <em>None on file</em>
                             )}
@@ -145,9 +144,9 @@ const BillInfo = ({ bill }) => {
                         <div css={infoColContentCss}>
                             {legalNoteUrl ? (
                                 <span>
-                                    <Link href={legalNoteUrl} target="_blank" rel="noopener noreferrer">
+                                    <a href={legalNoteUrl} target="_blank" rel="noopener noreferrer">
                                         <span>Available here</span>
-                                    </Link>
+                                    </a>
                                 </span>
                             ) : (
                                 <em>None on file</em>

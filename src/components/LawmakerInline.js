@@ -1,6 +1,6 @@
 import React from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
+import Link from './InternalLink';
 
 import { partyColors } from '../config/config';
 import { lawmakerUrl } from '../config/utils';

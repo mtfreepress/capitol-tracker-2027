@@ -1,14 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { css } from '@emotion/react';
 import { statusColors } from '../../config/config';
-import Link from 'next/link';
-import Layout from '../../design/Layout';
 
 import InfoPopup from '../InfoPopup';
 
 import {
   dateFormat,
   committeeUrl,
+  fetchBillActions,
   fetchVetoDocuments,
 } from '../../config/utils';
 
@@ -73,10 +72,31 @@ const highlightRow = css`
   background-color: #cebc9f;
 `;
 
-const BillActions = ({ identifier, actions, lawsUrl, vetoMemoUrl, vetoPollUrl, howBillsMove }) => {
+const BillActions = ({ billKey, identifier, actions = [], lawsUrl, vetoMemoUrl, vetoPollUrl, howBillsMove }) => {
   const [showMinorActions, setShowMinorActions] = useState(false);
   const [showVotes, setShowVotes] = useState(true);
+  const [loadedActions, setLoadedActions] = useState(actions);
+  const [isLoadingActions, setIsLoadingActions] = useState(!actions.length && Boolean(billKey));
   const [vetoDocuments, setVetoDocuments] = useState({ vetoMemoUrl: null, vetoPollUrl: null });
+
+  useEffect(() => {
+    let isMounted = true;
+    if (!billKey || actions.length > 0) return undefined;
+
+    const loadActions = async () => {
+      setIsLoadingActions(true);
+      const fetchedActions = await fetchBillActions(billKey);
+      if (isMounted) {
+        setLoadedActions(fetchedActions);
+        setIsLoadingActions(false);
+      }
+    };
+
+    loadActions();
+    return () => {
+      isMounted = false;
+    };
+  }, [actions.length, billKey]);
 
   useEffect(() => {
     let isMounted = true;
@@ -116,11 +136,11 @@ const BillActions = ({ identifier, actions, lawsUrl, vetoMemoUrl, vetoPollUrl, h
   ];
 
   // Sort actions by committeeHearingTime if it exists, otherwise by date
-  const sortedActions = useMemo(() => [...actions].sort((a, b) => {
+  const sortedActions = useMemo(() => [...loadedActions].sort((a, b) => {
     const dateA = a.committeeHearingTime ? new Date(a.committeeHearingTime) : new Date(a.date);
     const dateB = b.committeeHearingTime ? new Date(b.committeeHearingTime) : new Date(b.date);
     return dateA - dateB;
-  }), [actions]);
+  }), [loadedActions]);
 
   const rows = sortedActions.filter(actionFilter).map((d, i) => Action(d, showVotes, annotations));
 
@@ -128,6 +148,7 @@ const BillActions = ({ identifier, actions, lawsUrl, vetoMemoUrl, vetoPollUrl, h
     <div>
       <h3>Legislative actions</h3>
       <InfoPopup label="How bills move through the Legislature" content={howBillsMove} />
+      {isLoadingActions && <div className="note">Loading legislative actions...</div>}
       <div className="note">
         {showMinorActions ? 'Showing all recorded bill actions. ' : 'Showing major bill actions only. '}
         <button className='inline-button' onClick={toggleShowMinorActions}>

@@ -1,6 +1,5 @@
 import React from "react";
 import { css } from '@emotion/react';
-import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 
 import Layout from '../../design/Layout';

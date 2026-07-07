@@ -1,5 +1,5 @@
 import React from "react";
-import Link from 'next/link';
+import Link from '../../components/InternalLink';
 import Layout from '../../design/Layout';
 import { dateFormatWithYear, billUrl, lawmakerUrl } from '../../config/utils';
 import { getArticles, withShellData } from '../../lib/server-data';

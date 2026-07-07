@@ -1,6 +1,5 @@
 import React from "react";
 import { css } from '@emotion/react';
-import Link from "next/link";
 
 import "../../styles/base.css";
 import { embedInputContainerStyle } from '../../config/styles';
@@ -175,19 +174,18 @@ const BillCard = ({ bill }) => {
                         </div>
                         <div className="info-fiscal">
                             {fiscalNoteUrl ? (
-                                // <Link href={fiscalNoteUrl}  target="_blank">
-                                <Link href={fiscalNoteUrl} target="_blank" rel="noopener noreferrer">
+                                <a href={fiscalNoteUrl} target="_blank" rel="noopener noreferrer">
                                     <span>💵 Fiscal note</span>
-                                </Link>
+                                </a>
                             ) : (
                                 <span className="info-absent">💵 No fiscal note</span>
                             )}
                         </div>
                         <div className="info-legal">
                             {legalNoteUrl ? (
-                                <Link href={legalNoteUrl} target="_blank" rel="noopener noreferrer">
+                                <a href={legalNoteUrl} target="_blank" rel="noopener noreferrer">
                                     <span>🏛 Legal note</span>
-                                </Link>
+                                </a>
                             ) : (
                                 <span className="info-absent">🏛 No legal note</span>
                             )}

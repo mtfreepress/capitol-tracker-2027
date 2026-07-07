@@ -96,16 +96,20 @@ describe('server-data release reads', () => {
         vetoMemoUrl: 'https://example.com/veto.pdf',
       });
       expect(serverData.billTableRow(serverData.getBills()[0])).not.toHaveProperty('textUrl');
-      expect(serverData.compactBillTableRow(serverData.getBills()[0]).slice(0, 9)).toEqual([
+      expect(serverData.compactBillTableRow(serverData.getBills()[0])).toEqual([
+        2,
         'hb-1',
         'Release bill',
         'HB 1',
         null,
         null,
+        37,
+        '.....',
         null,
-        1,
-        null,
-        '/capitol-tracker-2027/fiscal-notes/HB-1/HB0001_1.pdf',
+        [
+          '/capitol-tracker-2027/fiscal-notes/HB-1/HB0001_1.pdf',
+          'https://example.com/veto.pdf',
+        ],
       ]);
       expect(serverData.getBill('hb-1').title).toBe('Release bill detail');
       expect(serverData.getBillActions('HB 1')).toEqual([

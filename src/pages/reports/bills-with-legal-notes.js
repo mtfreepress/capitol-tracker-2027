@@ -9,7 +9,7 @@ const LegalNoteBills = ({ billsWithLegalNotes }) => {
     <div>
       <Layout>
         <h1>2023 bills with legal notes</h1>
-        <BillTable bills={billsWithLegalNotes} displayLimit={1200} />
+        <BillTable bills={billsWithLegalNotes} displayLimit={100} />
         <ContactUs />
       </Layout>
     </div>

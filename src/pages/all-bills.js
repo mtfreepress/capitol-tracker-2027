@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Link from "../components/InternalLink";
 import { css } from "@emotion/react";
 import Layout from '../design/Layout';
 import BillTable from "../components/BillTable";
@@ -49,7 +49,7 @@ const AllBills = ({ billsByType, totalCount }) => {
           {billsByType.map((group, i) => (
             <span key={group.type}>
               {i !== 0 ? " • " : ""}
-              <Link href={`/all-bills#${group.type.replace(" ", "-")}`}>
+              <Link href={`/all-bills#${group.type.replace(" ", "-")}`} prefetch={false}>
                 {capitalize(group.type)}s ({group.bills.length})
               </Link>
             </span>
@@ -60,9 +60,9 @@ const AllBills = ({ billsByType, totalCount }) => {
           <div id={group.type.replace(" ", "-")} key={group.type}>
             <h2>
               {capitalize(group.type)}s ({group.bills.length}){" "}
-              {i !== 0 && <Link className="top-link" href="/all-bills">&raquo; top of page</Link>}
+              {i !== 0 && <Link className="top-link" href="/all-bills" prefetch={false}>&raquo; top of page</Link>}
             </h2>
-            <BillTable bills={group.bills} displayLimit={1200} />
+            <BillTable bills={group.bills} displayLimit={100} />
             {i === 0 && <NewsletterSignup />}
           </div>
         ))}
