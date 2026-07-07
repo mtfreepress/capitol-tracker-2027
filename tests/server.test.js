@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { createRequire } from 'module'
 import supertest from 'supertest'
-import { existsSync } from 'fs'
+import { existsSync, readdirSync } from 'fs'
 import { join } from 'path'
 
 // Load server.cjs via CJS require from ESM context
@@ -10,6 +10,17 @@ const { app } = require('../server.cjs')
 
 const BASE_PATH = '/capitol-tracker-2027'
 const BUILD_DIR = join(process.cwd(), 'build')
+
+const findFirstDataFile = () => {
+  const dataRoot = join(BUILD_DIR, '_next', 'data')
+  if (!existsSync(dataRoot)) return null
+  const buildIds = readdirSync(dataRoot)
+  for (const buildId of buildIds) {
+    const indexPath = join(dataRoot, buildId, 'index.json')
+    if (existsSync(indexPath)) return `${BASE_PATH}/_next/data/${buildId}/index.json`
+  }
+  return null
+}
 
 describe('Express static server', () => {
   it('app is created and has middleware', () => {
@@ -42,6 +53,14 @@ describe('Express static server', () => {
     const res = await supertest(app).get(`${BASE_PATH}/_next/static/nope.js`)
     // 404 is expected for a nonexistent asset, which means the route is wired up
     expect([200, 404]).toContain(res.status)
+  })
+
+  it('caches _next data JSON briefly for repeated route prefetches', async () => {
+    const dataPath = findFirstDataFile()
+    if (!dataPath) return
+    const res = await supertest(app).get(dataPath)
+    expect(res.status).toBe(200)
+    expect(res.headers['cache-control']).toBe('public, max-age=120')
   })
 
   it('does not expose files outside the build directory', async () => {

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.pipeline.deploy import build_deploy_manifest, build_manifest, diff_manifests
+from scripts.pipeline.deploy import build_deploy_manifest, build_manifest, cache_control, diff_manifests
 from scripts.pipeline.deploy_documents import build_document_manifest
 
 
@@ -60,6 +60,20 @@ class DeployManifestTest(unittest.TestCase):
             self.assertIn("amendments/HB-1/test.pdf", manifest)
             self.assertIn("document-index.json", manifest)
             self.assertNotIn("unrelated.png", manifest)
+
+    def test_next_data_uses_short_browser_cache(self) -> None:
+        self.assertEqual(
+            cache_control("_next/data/build-id/governor.json"),
+            "public,max-age=120",
+        )
+        self.assertEqual(
+            cache_control("_next/static/chunks/main.js"),
+            "public,max-age=31536000,immutable",
+        )
+        self.assertEqual(
+            cache_control("governor/index.html"),
+            "public,max-age=0,must-revalidate",
+        )
 
 
 if __name__ == "__main__":

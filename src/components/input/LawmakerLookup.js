@@ -102,7 +102,7 @@ const LawmakerEntry = ({ lawmaker }) => {
       <div css={resultItem}>
         <div css={resultLabel}>{district.key}</div>
         <div css={resultName}>
-          <Link href={`/lawmakers/${key}`}>{title} {name}</Link>
+          <Link href={`/lawmakers/${key}`} prefetch={false}>{title} {name}</Link>
           {!isActive && <span css={inactiveBadge}>Inactive</span>}
         </div>
         <div>({party} - {locale})</div>

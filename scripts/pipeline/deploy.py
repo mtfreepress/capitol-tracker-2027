@@ -101,8 +101,10 @@ def read_remote_manifest(
 
 
 def cache_control(key: str) -> str:
-    if "/releases/" in key or "/_next/static/" in key:
+    if "/releases/" in key or "_next/static/" in key:
         return "public,max-age=31536000,immutable"
+    if "_next/data/" in key and key.endswith(".json"):
+        return "public,max-age=120"
     if key.endswith((".html", "current.json", "manifest.json", ".txt")):
         return "public,max-age=0,must-revalidate"
     return "public,max-age=3600"

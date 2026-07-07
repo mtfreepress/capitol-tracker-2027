@@ -4,12 +4,13 @@ set -euo pipefail
 BUCKET="${CAPITOL_S3_BUCKET:-projects.montanafreepress.org}"
 PREFIX="${CAPITOL_DEPLOY_PREFIX:-capitol-tracker-2027}"
 DISTRIBUTION_ID="${CAPITOL_CLOUDFRONT_DISTRIBUTION_ID:-E1G7ISX2SZFY34}"
+ASSET_PREFIX="${CAPITOL_ASSET_PREFIX:-https://${BUCKET}${PREFIX:+/$PREFIX}}"
 
 if [ "${CAPITOL_SKIP_PREPARE:-0}" != "1" ]; then
   python3 scripts/pipeline/update.py --skip-acquire
 fi
 
-npm run build
+CAPITOL_ASSET_PREFIX="$ASSET_PREFIX" npm run build
 
 python3 scripts/pipeline/deploy.py \
   --bucket "$BUCKET" \

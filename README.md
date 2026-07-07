@@ -105,8 +105,12 @@ npm test
 # Start local development.
 npm run dev
 
-# Build static output.
+# Build static output for local testing, then serve it.
 npm run build
+npm run serve:build
+
+# Build static output with production asset URLs.
+npm run build:deploy
 
 # Build static output and fail if UI data reads fall back to legacy src/data.
 npm run build:strict-release
@@ -122,7 +126,7 @@ Vote acquisition writes two source streams:
 - `packages/interface/state/sessions/<sessionId>/votes/`: `bills/v1/votes/findByBillId`, primarily floor vote records.
 - `packages/interface/state/sessions/<sessionId>/executive-actions/`: `committees/v1/executiveActions/findByBillId`, committee executive-action vote records.
 
-`npm run dev` links `.documents/*` into `public/*` for local PDF testing, regenerates `public/document-index.json`, and starts Next. `npm run build` unlinks those directories before production builds so the main site deploy does not upload the PDF archive.
+`npm run dev` links `.documents/*` into `public/*` for local PDF testing, regenerates `public/document-index.json`, and starts Next. `npm run build` unlinks those directories and writes a local static export that can be tested with `npm run serve:build` at `http://localhost:3000/capitol-tracker-2027/`. Deployment builds set `CAPITOL_ASSET_PREFIX` so exported assets point at the public host; local builds leave it unset so CSS and JS load from the local server.
 
 ## Data update flow
 
@@ -315,7 +319,7 @@ scripts/pipeline/                   Update, parity, deploy, document, report scr
 5. Run a limited PDF acquisition, for example `python3 -m packages.interface.documents --bill HB-2`.
 6. Run `npm run pipeline:update`.
 7. Run `npm run pipeline:test` and `npm test`.
-8. Build locally with `npm run build`.
+8. Build locally with `npm run build` and verify the static export with `npm run serve:build`.
 9. Deploy to the `capitol-tracker-2027-next` prefix first.
 10. Compare staging against production before moving the deploy prefix.
 

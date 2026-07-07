@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 
-const isProd = process.env.NODE_ENV === 'production'
 const currentBasePath = '/capitol-tracker-2027'
+
+const normalizeAssetPrefix = value => {
+    const trimmed = value?.trim();
+    return trimmed ? trimmed.replace(/\/+$/, '') : undefined;
+};
+
+const currentAssetPrefix = normalizeAssetPrefix(process.env.CAPITOL_ASSET_PREFIX);
 
 const getReleaseId = () => {
     try {
@@ -11,16 +17,12 @@ const getReleaseId = () => {
     }
 };
 
-// TODO: Fix HTTPS issue with assetPrefix
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     output: 'export',
     generateBuildId: async () => getReleaseId(),
     distDir: 'build',
-    assetPrefix: isProd ? 'https://projects.montanafreepress.org/capitol-tracker-2027' : undefined,
-    // assetPrefix: 'http://projjects.montanafreepress.org/capitol-tracker-2027',
-    // assetPrefix: 'http://localhost:3000/capitol-tracker-2027',
+    assetPrefix: currentAssetPrefix,
     basePath: currentBasePath,
     env: {
         BASE_PATH: currentBasePath,

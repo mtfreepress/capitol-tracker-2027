@@ -131,12 +131,12 @@ export const billTableRow = bill => ({
 export const compactBillTableRow = (bill, options = {}) => {
   const row = billTableRow(bill);
   const compactRow = [
-    row.key,
-    row.title,
-    row.identifier,
-    row.chamber,
-    row.status,
-    row.explanation,
+    row.key ?? null,
+    row.title ?? null,
+    row.identifier ?? null,
+    row.chamber ?? null,
+    row.status ?? null,
+    row.explanation ?? null,
     row.hasBillText ? 1 : 0,
     row.textUrl ?? null,
     row.fiscalNoteUrl ?? null,
@@ -145,11 +145,11 @@ export const compactBillTableRow = (bill, options = {}) => {
     row.vetoMemoUrl ?? null,
     row.vetoPollUrl ?? null,
     row.numArticles ?? null,
-    row.sponsor ? [row.sponsor.name, row.sponsor.party] : null,
+    row.sponsor ? [row.sponsor.name ?? null, row.sponsor.party ?? null] : null,
     row.progress,
   ];
   if (options.includeGovernorStatusLabel) {
-    compactRow.push(row.governorStatusLabel);
+    compactRow.push(row.governorStatusLabel ?? null);
   }
   return compactRow;
 };

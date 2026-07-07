@@ -1,4 +1,4 @@
-import { getLawmaker, getLawmakers } from './server-data';
+import { compactBillTableRow, getLawmaker, getLawmakers } from './server-data';
 
 
 export const getAllLawmakerKeys = () => {
@@ -28,7 +28,7 @@ export const fetchLawmakerData = (key) => {
         keyBillVotes: lawmaker.keyBillVotes || [],
         leadershipTitle: lawmaker.leadershipTitle || null,
         votingSummary: lawmaker.votingSummary,
-        sponsoredBills: lawmaker.sponsoredBills || [],
+        sponsoredBills: (lawmaker.sponsoredBills || []).map(compactBillTableRow),
         phone: lawmaker.phone || null,
         email: lawmaker.email || null,
         articles: lawmaker.articles || [],

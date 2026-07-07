@@ -228,7 +228,7 @@ const Bill = ({ title, identifier, chamber, status, explanation, textUrl, hasBil
       <tr css={tableRowCss} key={identifier}>
 
         <td css={tableBillCell}>
-          <Link href={`/bills/${billUrl(identifier)}`}>
+          <Link href={`/bills/${billUrl(identifier)}`} prefetch={false}>
             <span css={billCss}>
               <span>📋</span> <span css={identifierCss}>{identifier}:</span> {title}
             </span>
@@ -236,7 +236,7 @@ const Bill = ({ title, identifier, chamber, status, explanation, textUrl, hasBil
           <div css={billLabelCss}>{explanation}</div>
           <div css={billInfoLineCss}>
             {sponsor && (
-              <Link href={`/lawmakers/${lawmakerUrl(sponsor.name)}`}>
+              <Link href={`/lawmakers/${lawmakerUrl(sponsor.name)}`} prefetch={false}>
                 <span css={billLinkCss}>
                   {sponsor.name} <span css={css`color: ${partyColors(sponsor.party)}; opacity: 0.8;`}>({sponsor.party})</span>
                 </span>
@@ -283,7 +283,7 @@ const Bill = ({ title, identifier, chamber, status, explanation, textUrl, hasBil
             )}
             {/* {vetoMemoUrl && <a css={billLinkCss} href={vetoMemoUrl} target="_blank" rel="noopener noreferrer">🚫 Veto memo</a>} */}
             {(numArticles > 0) && (
-              <Link href={`/bills/${billUrl(identifier)}`}>
+              <Link href={`/bills/${billUrl(identifier)}`} prefetch={false}>
                 <span css={billLinkCss}>📰 <strong>{numArticles}</strong> MTFP {pluralStory(numArticles)}</span>
               </Link>
             )}

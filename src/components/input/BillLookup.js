@@ -125,7 +125,7 @@ const BillEntry = ({ bill }) => {
     return (
         <div css={resultItem}>
             <div>
-                <Link href={`/bills/${key}`}>{identifier}:</Link> {title}
+                <Link href={`/bills/${key}`} prefetch={false}>{identifier}:</Link> {title}
             </div>
         </div>
     );

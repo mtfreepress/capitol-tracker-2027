@@ -116,13 +116,13 @@ const Row = ({ name, party, district, locale, imageSlug }) => {
             </td>
             <td css={[col2]}>
                 <div css={tableLinkStyle}>
-                    <Link href={`/lawmakers/${lawmakerUrl(name)}`}>{name}</Link>
+                    <Link href={`/lawmakers/${lawmakerUrl(name)}`} prefetch={false}>{name}</Link>
                 </div>
                 <div>{party}-{locale}</div>
             </td>
             <td>
                 {imageUrl && (
-                    <Link href={`/lawmakers/${lawmakerUrl(name)}`}>
+                    <Link href={`/lawmakers/${lawmakerUrl(name)}`} prefetch={false}>
                         <div css={{ width: '80px', height: '80px', overflow: 'hidden', position: 'relative' }}>
                             <img src={imageUrl} alt={`Portrait of ${name}`} css={{ width: '100%', height: 'auto', position: 'absolute', top: '0' }} />
                         </div>

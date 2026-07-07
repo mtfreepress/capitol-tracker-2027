@@ -21,14 +21,14 @@ const Articles = ({ articles }) => {
                                     <div style={{ flex: '1 0 150px' }}>Lawmakers:
                                         <ul>
                                             {article.lawmakerTags.map(tag => (
-                                                <li key={tag}><Link href={`/lawmakers/${lawmakerUrl(tag)}`}>{tag}</Link></li>
+                                                <li key={tag}><Link href={`/lawmakers/${lawmakerUrl(tag)}`} prefetch={false}>{tag}</Link></li>
                                             ))}
                                         </ul>
                                     </div>
                                     <div style={{ flex: '1 0 150px' }}>Bills:
                                         <ul>
                                             {article.billTags.map(tag => (
-                                                <li key={tag}><Link href={`/bills/${billUrl(tag)}`}>{tag}</Link></li>
+                                                <li key={tag}><Link href={`/bills/${billUrl(tag)}`} prefetch={false}>{tag}</Link></li>
                                             ))}
                                         </ul>
                                     </div>
