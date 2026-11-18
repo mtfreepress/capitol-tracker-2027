@@ -1,0 +1,50 @@
+---
+// Preserve the reference cascade: application globals, then design defaults.
+import '../../../../src/styles/globals.css';
+import '../../../../src/styles/base.css';
+import { Masthead } from '../components/Shell';
+import Footer from '../../../../src/design/Footer';
+import { featureImage, siteUrl, sessionYear } from '../../../../src/config/session';
+import { articleMetadata } from '../../../../src/lib/metadata';
+
+const { title: suppliedTitle, description, socialTitle, socialDescription, route, shellData } = Astro.props;
+const title = suppliedTitle || `${sessionYear} Montana Capitol Tracker | Montana Free Press`;
+const canonical = route === '/' ? `${siteUrl}/` : `${siteUrl}${route}/`;
+const image = `${siteUrl}/${featureImage}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="image" content={image} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={`${sessionYear} Capitol Tracker | Montana Free Press`} />
+    <meta property="og:title" content={socialTitle || title} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@mtfreepress" />
+    <meta name="twitter:title" content={socialTitle || title} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:description" content={socialDescription || description} />
+    <link rel="stylesheet" href="https://use.typekit.net/fsd6htq.css" />
+    <script type="application/ld+json" set:html={articleMetadata({ title, url: canonical, image })} />
+  </head>
+  <body>
+    <div style="position:relative">
+      <div style="padding:10px;padding-top:0;max-width:800px;margin:auto">
+        <Masthead shellData={shellData} />
+        <main><slot /></main>
+      </div>
+      <Footer />
+    </div>
+  </body>
+</html>

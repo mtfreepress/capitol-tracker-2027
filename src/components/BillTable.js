@@ -87,17 +87,32 @@ const billRowIdentifier = row => {
 
 const defaultBillRowSort = (a, b) => +billRowIdentifier(a).substring(3) - +billRowIdentifier(b).substring(3);
 
-const BillTable = ({ bills, suppressCount, sortFunction = DEFAULT_SORT, displayLimit = DEFAULT_DISPLAY_LIMIT }) => {
+const BillTable = ({ bills, suppressCount, sortFunction = DEFAULT_SORT, displayLimit = DEFAULT_DISPLAY_LIMIT, totalCount = bills.length, loadBills }) => {
   const [isTruncated, setIsTruncated] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const [loadError, setLoadError] = useState(null);
   const [amendmentsModal, setAmendmentsModal] = useState({
     isOpen: false,
     identifier: null,
     documents: [],
   });
 
-  const toggleDisplayLimit = useCallback(() => {
+  const toggleDisplayLimit = useCallback(async () => {
+    if (isLoading) return;
+    setLoadError(null);
+    if (isTruncated && loadBills && bills.length < totalCount) {
+      setIsLoading(true);
+      try {
+        await loadBills();
+      } catch {
+        setLoadError('Could not load the full bill list. Please try again.');
+        return;
+      } finally {
+        setIsLoading(false);
+      }
+    }
     setIsTruncated(current => !current);
-  }, []);
+  }, [bills.length, isLoading, isTruncated, loadBills, totalCount]);
 
   const handleOpenAmendmentsModal = useCallback(async (identifier) => {
     const amendmentsList = await fetchDocumentList('amendments', identifier);
@@ -141,24 +156,27 @@ const BillTable = ({ bills, suppressCount, sortFunction = DEFAULT_SORT, displayL
       onOpenAmendments={handleOpenAmendmentsModal}
     />;
   });
-  const isFadeApplied = isTruncated && (renderedBills.length < sorted.length);
+  const isFadeApplied = isTruncated && (renderedBills.length < totalCount);
 
   return (
-    <div>
+    // Give standalone SSR tables one Emotion context so sibling rows share CSS.
+    // In Astro there is no surrounding styled React layout to provide that cache.
+    <div css={css``}>
       <table className={isFadeApplied ? 'table bottomFadeCss' : 'table'}>
         <tbody>{rows}</tbody>
       </table>
       <div className='note'>
-        {!suppressCount && <span>Showing {renderedBills.length} of {bills.length}</span>}
-        {(bills.length > displayLimit) && (
+        {!suppressCount && <span>Showing {renderedBills.length} of {totalCount}</span>}
+        {(totalCount > displayLimit) && (
           <span>
             <span>. </span>
-            <button className='inline-button' onClick={toggleDisplayLimit}>
-              {isTruncated ? 'See all' : 'See fewer'}
+            <button className='inline-button' onClick={toggleDisplayLimit} disabled={isLoading} aria-busy={isLoading}>
+              {isLoading ? 'Loading bills...' : isTruncated ? 'See all' : 'See fewer'}
             </button>
           </span>
         )}
       </div>
+      {loadError && <div role="alert">{loadError}</div>}
       <DocumentModal
         isOpen={amendmentsModal.isOpen}
         onClose={handleCloseAmendmentsModal}

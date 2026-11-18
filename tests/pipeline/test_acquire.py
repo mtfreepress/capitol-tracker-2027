@@ -16,6 +16,22 @@ from packages.interface.session import SessionConfig, load_session_config
 
 
 class SessionConfigTest(unittest.TestCase):
+    def test_rejects_invalid_session_ids_dates_and_input_paths(self) -> None:
+        from packages.interface.session import DEFAULT_SESSION_CONFIG
+        data = json.loads(DEFAULT_SESSION_CONFIG.read_text())
+        for changes in (
+            {"schemaVersion": True}, {"sessionId": True}, {"sessionYear": -1},
+            {"sineDieDate": "20250430"},
+            {"inputFiles": {"lawmakerRoster": "../outside.json"}},
+            {"inputFiles": {"lawmakerRoster": "/tmp/outside.json"}},
+            {"inputFiles": {"lawmakerRoster": "src/data/lawmakers.json"}},
+        ):
+            with self.subTest(changes=changes), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "session.json"
+                path.write_text(json.dumps({**data, **changes}))
+                with self.assertRaises(ValueError):
+                    load_session_config(path)
+
     def test_loads_validated_session_config(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "session.json"

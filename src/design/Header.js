@@ -1,3 +1,4 @@
+import { sessionYear } from '../config/session';
 import React from "react";
 import { css } from '@emotion/react';
 
@@ -5,7 +6,7 @@ import Link from '../components/InternalLink';
 
 // import MTFPLogo from '../images/mtfp-logo.png';
 import MTFPLogo from '../../public/mtfp-logo.png'
-import { formatTimeLong } from '../config/utils';
+import { updateTime as formatUpdateTime } from '../lib/timestamps';
 import { useShellData } from '../lib/shell-context';
 
 import '../styles/base.css';
@@ -14,9 +15,9 @@ import '../styles/base.css';
 // import headerBackground from "../../public/cap-tracker-background.png";
 import headerBackground from "../../public/cap-tracker-background.jpg";
 
-const title = '2025 Capitol Tracker';
+const title = `${sessionYear} Capitol Tracker`;
 const subtitle = 'The lawmakers, bills and votes of the 69th Montana Legislature'; 
-const headerDonateLink = "https://montanafreepress.org/donate?utm_source=website&utm_medium=capitoltracker&utm_campaign=2025-CapitolTracker-donate-header";
+const headerDonateLink = `https://montanafreepress.org/donate?utm_source=website&utm_medium=capitoltracker&utm_campaign=${sessionYear}-CapitolTracker-donate-header`;
 
 const headerStyle = css`
   background-color: var(--tan7);
@@ -87,7 +88,7 @@ const Header = () => {
             </div>
             {updateTime && (
                 <div css={updateCss}>
-                    Last update: {formatTimeLong(new Date(updateTime))}
+                    Last update: {formatUpdateTime(updateTime)}
                 </div>
             )}
         </div>

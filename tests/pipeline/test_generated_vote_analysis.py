@@ -1,14 +1,41 @@
 from __future__ import annotations
 
 import unittest
+import json
+import tempfile
+from pathlib import Path
 
 from packages.data.generated_vote_analysis import (
     analyze_floor_votes,
+    build_vote_analysis,
     key_bill_votes,
 )
 
 
 class GeneratedVoteAnalysisTest(unittest.TestCase):
+    def test_member_without_ballots_does_not_inherit_another_members_summary(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            roster = root / "roster.json"
+            roster.write_text(json.dumps([
+                {"name": "Voting Member", "party": "R", "district": "HD 1"},
+                {"name": "New Member", "party": "D", "district": "HD 2"},
+            ]))
+            actions = root / "actions"
+            actions.mkdir()
+            (actions / "HB-1-actions.json").write_text(json.dumps([{"vote": {
+                "type": "floor", "voteChamber": "house", "motionPassed": True,
+                "votes": [{"name": "Voting Member", "party": "R", "option": "Y"}],
+            }}]))
+            analysis = build_vote_analysis(roster_path=roster, bills_path=root / "bills.json", actions_path=actions)
+            summary = analysis["New-Member"]["votingSummary"]
+            self.assertEqual(summary["name"], "New Member")
+            self.assertEqual(summary["party"], "D")
+            for field in ("numVotesCast", "numVotesPresent", "votesOnWinningSide", "fractionVotesOnWinningSide"):
+                self.assertEqual(summary[field], 0)
+            self.assertEqual(summary["averageVotesOnWinningSideGop"], 1)
+            self.assertEqual(analysis["New-Member"]["keyBillVotes"], [])
+
     def test_analyzes_floor_vote_summary(self) -> None:
         summaries = analyze_floor_votes(
             [

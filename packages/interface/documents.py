@@ -129,6 +129,12 @@ def parse_types(value: str) -> list[DocumentType]:
     return [DOCUMENT_TYPES[key] for key in keys]
 
 
+def safe_document_filename(value: str) -> str:
+    if not isinstance(value, str) or not value or value in {".", ".."} or any(character in value for character in ("/", "\\", "\0")):
+        raise ValueError(f"Unsafe document filename: {value!r}")
+    return value
+
+
 class DocumentAcquirer:
     def __init__(
         self,
@@ -137,6 +143,7 @@ class DocumentAcquirer:
         state_root: Path,
         concurrency: int = 10,
     ):
+        self.reconcile = os.environ.get("CAPITOL_ACQUISITION_MODE") == "reconcile"
         self.config = config
         self.documents_root = documents_root
         self.state_root = state_root
@@ -227,26 +234,19 @@ class DocumentAcquirer:
         document_type: DocumentType,
     ) -> None:
         bill_id = f"{bill['billType']}-{bill['billNumber']}"
+        parse_bill_filter([bill_id])
         metadata = await self.fetch_metadata(bill, document_type)
         selected = select_documents(metadata, document_type)
         metadata_path = self.metadata_root / document_type.key / f"{bill_id}.json"
-        atomic_write(
-            metadata_path,
-            json.dumps(selected, ensure_ascii=False, sort_keys=True).encode("utf-8") + b"\n",
-        )
+        previous = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else []
+        previous_ids = {item["fileName"]: item["id"] for item in previous}
+        expected_names = {safe_document_filename(document["fileName"]) for document in selected}
 
         destination = self.documents_root / document_type.key / bill_id
         destination.mkdir(parents=True, exist_ok=True)
-        expected_names = {document["fileName"] for document in selected}
-
-        if document_type.selection in {"latest", "latest-version"}:
-            for existing in destination.glob("*.pdf"):
-                if existing.name not in expected_names:
-                    existing.unlink()
-
         for document in selected:
             target = destination / document["fileName"]
-            if target.exists() and target.stat().st_size > 0:
+            if not self.reconcile and target.exists() and target.stat().st_size > 0 and previous_ids.get(target.name) == document["id"]:
                 self.unchanged += 1
                 self.documents += 1
                 continue
@@ -257,6 +257,16 @@ class DocumentAcquirer:
             atomic_write(target, contents)
             self.downloaded += 1
             self.documents += 1
+
+        # Keep the last working documents and metadata until replacements arrive.
+        if document_type.selection in {"latest", "latest-version"}:
+            for existing in destination.glob("*.pdf"):
+                if existing.name not in expected_names:
+                    existing.unlink()
+        atomic_write(
+            metadata_path,
+            json.dumps(selected, ensure_ascii=False, sort_keys=True).encode("utf-8") + b"\n",
+        )
 
     async def acquire(
         self,

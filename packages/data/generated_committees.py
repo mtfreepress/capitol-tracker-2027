@@ -12,11 +12,12 @@ from typing import Any
 
 from packages.data.release import canonical_json
 
+from packages.interface.session import configured_input
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_COMMITTEES = ROOT / "inputs" / "committees" / "committees.csv"
-DEFAULT_ROSTER = ROOT / "inputs" / "lawmakers" / "legislator-roster-2025.json"
+DEFAULT_ROSTER = configured_input("lawmakerRoster")
 DEFAULT_ACTIONS = ROOT / ".artifacts" / "generated" / "actions"
-DEFAULT_LEGACY = ROOT / "src" / "data" / "committees.json"
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "committees"
 DEFAULT_REPORT = ROOT / ".artifacts" / "committee-parity.json"
 ROLE_LABELS = {
@@ -253,9 +254,9 @@ def build_committees(
 def compare_committees(
     *,
     generated: list[dict[str, Any]],
-    legacy_path: Path = DEFAULT_LEGACY,
+    legacy_path: Path | None = None,
 ) -> dict[str, Any]:
-    legacy = read_json(legacy_path) if legacy_path.exists() else []
+    legacy = read_json(legacy_path) if legacy_path is not None and legacy_path.exists() else []
     legacy_by_key = {committee.get("key"): committee for committee in legacy if isinstance(committee, dict)}
     compared = 0
     field_matches = collections.Counter()
@@ -303,13 +304,14 @@ def build_generated_committees(
     actions_path: Path = DEFAULT_ACTIONS,
     output: Path = DEFAULT_OUTPUT,
     report: Path = DEFAULT_REPORT,
+    legacy_path: Path | None = None,
 ) -> dict[str, Any]:
     rows = read_committee_rows(committees_path)
     roster = read_json(roster_path)
     actions = load_generated_actions(actions_path)
     stats = committee_stats(actions, name_to_key=committee_name_lookup(rows))
     committees = build_committees(committee_rows=rows, roster=roster, stats=stats)
-    comparison = compare_committees(generated=committees)
+    comparison = compare_committees(generated=committees, legacy_path=legacy_path)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix=".generated-committees-", dir=output.parent))
@@ -320,6 +322,7 @@ def build_generated_committees(
     except Exception:
         shutil.rmtree(temporary, ignore_errors=True)
         raise
+    comparison["comparisonEnabled"] = legacy_path is not None
     write_json(report, comparison)
     return comparison
 
@@ -331,6 +334,7 @@ def main() -> None:
     parser.add_argument("--actions", type=Path, default=DEFAULT_ACTIONS)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument("--legacy", type=Path, help="Optional archived committees for comparison")
     arguments = parser.parse_args()
     summary = build_generated_committees(
         committees_path=arguments.committees,
@@ -338,12 +342,13 @@ def main() -> None:
         actions_path=arguments.actions,
         output=arguments.output,
         report=arguments.report,
+        legacy_path=arguments.legacy,
     )
     counts = summary["counts"]
     print(
         "Generated committee preview: "
         f"{counts['generatedCommittees']} committees; "
-        f"{counts['committeesCompared']} matched legacy keys"
+        + (f"{counts['committeesCompared']} matched legacy keys" if arguments.legacy else "legacy comparison disabled")
     )
     print(f"Committee parity report: {arguments.report}")
 

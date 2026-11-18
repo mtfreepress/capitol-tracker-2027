@@ -23,26 +23,26 @@ class LawmakerLookup extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            lawmakersFound: [],
+            lawmakersFound: [], error: false,
         };
 
         this.searchByName = this.searchByName.bind(this);
     }
 
-    searchByName(input) {
-        const lawmakers = this.props.lawmakers.map(expandLawmakerIndexRow);
+    async searchByName(input) {
+        this.latestSearch = input;
+        const sequence = this.searchSequence = (this.searchSequence || 0) + 1;
         if (input.length < 3) {
-            this.setState({
-                lawmakersFound: [],
-            });
-        } else {
-            const filterKey = standardize(input);
-            const lawmakersFound = lawmakers.filter((lawmaker) => {
-                return standardize(lawmaker.name).includes(filterKey);
-            });
-            this.setState({
-                lawmakersFound,
-            });
+            this.setState({ lawmakersFound: [], error: false });
+            return;
+        }
+        try {
+            const rows = this.props.loadLawmakers ? await this.props.loadLawmakers() : this.props.lawmakers;
+            if (sequence !== this.searchSequence) return;
+            const lawmakersFound = rows.map(expandLawmakerIndexRow).filter(lawmaker => standardize(lawmaker.name).includes(standardize(input)));
+            this.setState({ lawmakersFound, error: false });
+        } catch {
+            if (sequence === this.searchSequence) this.setState({ lawmakersFound: [], error: true });
         }
     }
 
@@ -55,6 +55,7 @@ class LawmakerLookup extends Component {
                     handleInput={this.searchByName}
                     placeholder='e.g., Matt Regier'
                 />
+                {this.state.error && <div role="alert">Search is temporarily unavailable. <button onClick={() => this.searchByName(this.latestSearch)}>Try again</button></div>}
                 <div css={resultContainer}>
                     {lawmakersFound.map((lawmaker) => (
                         <LawmakerEntry key={lawmaker.key} lawmaker={lawmaker} />

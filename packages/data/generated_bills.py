@@ -18,9 +18,9 @@ except ModuleNotFoundError:  # pragma: no cover - exercised when PyYAML is not i
     yaml = None
 
 from packages.data.action_normalizer import bill_identifier_from_state
-from packages.data.legacy.bundle.config.people import LAWMAKER_NAME_CLEANING
-from packages.data.legacy.bundle.config.overrides import MANUAL_SIGNINGS, MANUAL_VETOS
-from packages.data.legacy.bundle.config.procedure import BILL_STATUSES
+from packages.data.rules import LAWMAKER_NAME_CLEANING
+from packages.data.rules import MANUAL_SIGNINGS, MANUAL_VETOS
+from packages.data.rules import BILL_STATUSES
 from packages.data.progress import generate_progress, load_bill_type_steps
 from packages.data.release import canonical_json
 from packages.data.vote_builder import (
@@ -33,7 +33,6 @@ from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_conf
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_STATE = ROOT / "packages" / "interface" / "state"
-DEFAULT_LEGACY = ROOT / "src" / "data"
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "bills"
 DEFAULT_REPORT = ROOT / ".artifacts" / "bill-parity.json"
 DEFAULT_SUBJECT_LABELS = ROOT / "inputs" / "subjects" / "subject-labels.json"
@@ -685,9 +684,9 @@ def normalize_bill_record(
 def compare_generated_bills(
     *,
     generated: list[dict[str, Any]],
-    legacy: Path,
+    legacy: Path | None,
 ) -> dict[str, Any]:
-    legacy_bills = read_json(legacy / "bills.json")
+    legacy_bills = read_json(legacy / "bills.json") if legacy is not None else []
     legacy_by_identifier = {
         bill.get("identifier"): bill
         for bill in legacy_bills
@@ -749,7 +748,7 @@ def compare_generated_bills(
 def build_generated_bills(
     *,
     state: Path,
-    legacy: Path,
+    legacy: Path | None,
     session_id: int,
     output: Path,
     report: Path,
@@ -803,6 +802,7 @@ def build_generated_bills(
     except Exception:
         shutil.rmtree(temporary, ignore_errors=True)
         raise
+    comparison["comparisonEnabled"] = legacy is not None
     write_json(report, comparison)
     return comparison
 
@@ -810,7 +810,7 @@ def build_generated_bills(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build source-derived bill collection preview")
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE)
-    parser.add_argument("--legacy", type=Path, default=DEFAULT_LEGACY)
+    parser.add_argument("--legacy", type=Path, help="Optional archived data for comparison only")
     parser.add_argument("--session-config", type=Path, default=DEFAULT_SESSION_CONFIG)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
@@ -833,7 +833,7 @@ def main() -> None:
     print(
         "Generated bill preview: "
         f"{counts['generatedBills']} bills; "
-        f"{exact_fields}/{len(GENERATED_FIELDS)} fields match legacy exactly"
+        + (f"{exact_fields}/{len(GENERATED_FIELDS)} fields match legacy exactly" if arguments.legacy else "legacy comparison disabled")
     )
     print(f"Bill parity report: {arguments.report}")
 

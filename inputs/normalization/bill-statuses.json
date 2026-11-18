@@ -1,0 +1,163 @@
+[
+  {
+    "key": "In Drafting Process",
+    "step": "Drafting",
+    "label": "In drafting",
+    "status": "not introduced",
+    "statusAtSessionEnd": "not introduced"
+  },
+  {
+    "key": "In First House--Introduced",
+    "step": "First chamber",
+    "label": "Introduced",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In First House Committee--Nontabled",
+    "step": "First chamber",
+    "label": "In committee",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In First House Committee--Tabled",
+    "step": "First chamber",
+    "label": "Tabled in committee",
+    "status": "stalled",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In First House--Out of Committee",
+    "step": "First chamber",
+    "label": "Out of committee",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In First House--Through 2nd Reading",
+    "step": "First chamber",
+    "label": "Passed second reading vote",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In First House--Through 3rd Reading",
+    "step": "First chamber",
+    "label": "Passed chamber",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "Transmitted to Second House",
+    "step": "Second chamber",
+    "label": "Transmitted",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In Second House Committee--Nontabled",
+    "step": "Second chamber",
+    "label": "In committee",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In Second House Committee--Tabled",
+    "step": "Second chamber",
+    "label": "Tabled",
+    "status": "stalled",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In Second House--Out of Committee",
+    "step": "Second chamber",
+    "label": "On floor",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In Second House--Through 2nd Reading",
+    "step": "Second chamber",
+    "label": "Passed 2nd reading vote",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In Second House--Through 3rd Reading",
+    "step": "Second chamber",
+    "label": "Passed chamber",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "Returned to First House with Second House Amendments",
+    "step": "Reconciliation",
+    "label": "In reconciliation",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In Process to Consider Second House Amendments",
+    "step": "Reconciliation",
+    "label": "In reconciliation",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "In Conference or Free Conference Committee Process",
+    "step": "Reconciliation",
+    "label": "In reconciliation",
+    "status": "live",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "Passed By Legislature--Enrolling and Final Preparation Process",
+    "step": "Through Legislature",
+    "label": "Passed both chambers",
+    "status": "live",
+    "statusAtSessionEnd": "pending, passed legislature"
+  },
+  {
+    "key": "Transmitted to Governor",
+    "step": "Governor",
+    "label": "Before governor",
+    "status": "live",
+    "statusAtSessionEnd": "pending, passed legislature"
+  },
+  {
+    "key": "Returned With Governor's Proposed Amendments or Line Item Veto",
+    "step": "Governor",
+    "label": "Changes suggested",
+    "status": "live",
+    "statusAtSessionEnd": "pending, passed legislature"
+  },
+  {
+    "key": "In Process to Consider Governor's Proposed Amendments or Line Item Veto",
+    "step": "Governor",
+    "label": "Changes suggested",
+    "status": "live",
+    "statusAtSessionEnd": "pending, passed legislature"
+  },
+  {
+    "key": "In Process to Attempt Override of Governor 's Veto",
+    "step": "Governor",
+    "label": "Veto override attempt",
+    "status": "live",
+    "statusAtSessionEnd": "pending, passed legislature"
+  },
+  {
+    "key": "Probably Dead",
+    "label": "",
+    "step": "Failed",
+    "status": "stalled",
+    "statusAtSessionEnd": "failed"
+  },
+  {
+    "key": "Became Law",
+    "label": "",
+    "step": "Passed",
+    "status": "became-law",
+    "statusAtSessionEnd": "became law"
+  }
+]

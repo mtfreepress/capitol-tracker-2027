@@ -1,4 +1,4 @@
-[OLD LANGUAGE FROM 2023]
+*This guide was written for the 2023 legislative session.*
 
 Want to contribute your thoughts as Montana lawmakers consider laws this year? Following a bill you'd like to see passed or scuttled? Here's a quick guide to participating in the state's 2023 Legislature.
 

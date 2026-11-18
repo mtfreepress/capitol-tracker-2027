@@ -1,3 +1,4 @@
+import { sessionYear } from '../config/session';
 import React from "react";
 import Layout from '../design/Layout';
 import BillTable from '../components/BillTable';
@@ -18,10 +19,10 @@ const Index = ({ keyBills, billIndex, lawmakerIndex, keyBillCategories, processA
     <div>
       <Layout home
           relativePath='/'
-          pageTitle={"2025 Montana Capitol Tracker | Montana Free Press"}
-          pageDescription={"The lawmakers, bills and votes making Montana's laws at the 2025 Legislature."}
-          socialTitle={"2025 Montana Free Press Capitol Tracker"}
-          socialDescription={"The lawmakers, bills and votes making Montana's laws at the 2025 Legislature."}
+          pageTitle={`${sessionYear} Montana Capitol Tracker | Montana Free Press`}
+          pageDescription={`The lawmakers, bills and votes making Montana's laws at the ${sessionYear} Legislature.`}
+          socialTitle={`${sessionYear} Montana Free Press Capitol Tracker`}
+          socialDescription={`The lawmakers, bills and votes making Montana's laws at the ${sessionYear} Legislature.`}
         >
         {/* TODO: Rework "Key Bills" */}
         {/* <h2 id="key-bill-status">Key bill progress</h2>

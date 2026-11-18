@@ -1,5 +1,8 @@
 import { css } from "@emotion/react";
 import Head from 'next/head';
+import { useRouter } from 'next/router';
+import { sessionYear, featureImage as defaultFeatureImage } from '../config/session';
+import { articleMetadata } from '../lib/metadata';
 import Script from 'next/script'
 import PropTypes from "prop-types";
 
@@ -50,12 +53,18 @@ const Layout = ({
     baseUrl,
   } = metaData
 
-  const pageUrl = relativePath === '/' ? `${baseUrl}/` : `${baseUrl}${relativePath}/`
-  const featureImage = pageFeatureImage ?  `${baseUrl}/${pageFeatureImage}` : `${baseUrl}/2025-capitol-tracker-feature-image.png`
+  const router = useRouter();
+  const currentPath = relativePath ?? router.asPath.split(/[?#]/)[0];
+  pageTitle = pageTitle || `${sessionYear} Montana Capitol Tracker | Montana Free Press`;
+  const pageUrl = currentPath === '/' ? `${baseUrl}/` : `${baseUrl}${currentPath.replace(/\/$/, '')}/`
+  const featureImage = pageFeatureImage ?  `${baseUrl}/${pageFeatureImage}` : `${baseUrl}/${defaultFeatureImage}`
   return (
     <div>
       <Head>
         <meta charSet="utf-8" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: articleMetadata({ title: pageTitle, url: pageUrl, image: featureImage }),
+        }} />
         <meta name="robots" content="noindex, nofollow" />
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
@@ -64,7 +73,7 @@ const Layout = ({
         {/* OpenGraph / FB */}
         <meta property="og:url" content={pageUrl} />
         <meta property="og:locale" content="en_US" />
-        <meta property="og:site_name" content="2027 Capitol Tracker | Montana Free Press" />
+        <meta property="og:site_name" content={`${sessionYear} Capitol Tracker | Montana Free Press`} />
         <meta property="og:title" content={socialTitle || pageTitle } />
         <meta property="og:image" content={featureImage} />
         <meta property="og:image:width" content={pageFeatureImageWidth || "1920"} />
@@ -88,38 +97,6 @@ const Layout = ({
         
         gtag('config', 'G-S068DPGXET');
       `}
-      </Script>
-      {/* Parsely information */}
-      <Script id="parsely-jsonld" type="application/ld+json" strategy="afterInteractive">
-        {`
-          {
-            "@context": "http://schema.org",
-            "@type": "NewsArticle",
-            "name": "${pageTitle}",
-            "headline": "${pageTitle}",
-            "url": "${pageUrl}",
-            "thumbnailUrl": "${featureImage}",
-            "datePublished: "2025-01-013T20:38:48Z",
-            "dateModified": "${new Date().toISOString()}",
-            "articleSection": "News apps",
-            "author": [
-              {
-                  "@type": "Person",
-                  "name": "Jacob Olness"
-              },  
-              {
-                  "@type": "Person",
-                  "name": "Eric Dietrich"
-              }
-            ],
-            "creator": "Eric Dietrich and Jacob Olness"
-            "publisher": {
-                "@type": "Organization",
-                "name": "Montana Free Press",
-                "logo": "https:\/\/montanafreepress.org\/wp-content\/uploads\/2020\/05\/mtfp-logo-1.png"
-            },
-          }
-        `}
       </Script>
       <div css={bodyStyle}>
         <div css={contentStyle}>

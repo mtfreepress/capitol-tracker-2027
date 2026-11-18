@@ -11,17 +11,18 @@ from typing import Any
 from packages.data.generated_bills import read_yaml
 from packages.data.generated_committees import DEFAULT_OUTPUT as DEFAULT_GENERATED_COMMITTEES_DIR
 from packages.data.release import canonical_json
-from packages.data.legacy.bundle.config.overrides import LAWMAKER_REPLACEMENTS
+from packages.data.rules import LAWMAKER_REPLACEMENTS
+
+from packages.interface.session import configured_input
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_ROSTER = ROOT / "inputs" / "lawmakers" / "legislator-roster-2025.json"
-DEFAULT_DISTRICTS = ROOT / "inputs" / "districts" / "districts-2025.json"
+DEFAULT_ROSTER = configured_input("lawmakerRoster")
+DEFAULT_DISTRICTS = configured_input("districts")
 DEFAULT_ANNOTATIONS = ROOT / "inputs" / "annotations" / "lawmakers"
 DEFAULT_GENERATED_BILLS = ROOT / ".artifacts" / "generated" / "bills" / "bills.json"
 DEFAULT_GENERATED_ARTICLES = ROOT / ".artifacts" / "generated" / "pages" / "articles.json"
 DEFAULT_GENERATED_COMMITTEES = DEFAULT_GENERATED_COMMITTEES_DIR / "committees.json"
 DEFAULT_GENERATED_VOTE_ANALYSIS = ROOT / ".artifacts" / "generated" / "vote-analysis" / "lawmakers.json"
-DEFAULT_LEGACY = ROOT / "src" / "data" / "lawmakers.json"
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "lawmakers"
 DEFAULT_REPORT = ROOT / ".artifacts" / "lawmaker-parity.json"
 
@@ -181,10 +182,10 @@ def bills_by_sponsor(path: Path = DEFAULT_GENERATED_BILLS) -> dict[str, list[dic
 
 
 def load_vote_analysis(path: Path = DEFAULT_GENERATED_VOTE_ANALYSIS) -> dict[str, dict[str, Any]]:
-    if not path.exists():
-        return {}
     data = read_json(path)
-    return data if isinstance(data, dict) else {}
+    if not isinstance(data, dict):
+        raise ValueError(f"Generated vote analysis must be an object: {path}")
+    return data
 
 
 def build_lawmaker(
@@ -197,7 +198,6 @@ def build_lawmaker(
     committee_order: list[str],
     sponsored_bills_by_name: dict[str, list[dict[str, Any]]],
     vote_analysis_by_key: dict[str, dict[str, Any]],
-    legacy_by_key: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     name = record["name"]
     key = lawmaker_key(name)
@@ -212,9 +212,7 @@ def build_lawmaker(
         "locale": record.get("locale"),
         "district": district_key,
     }
-    legacy = legacy_by_key.get(key, {})
     vote_analysis = vote_analysis_by_key.get(key, {})
-    has_vote_analysis = key in vote_analysis_by_key
     return {
         "key": key,
         "name": name,
@@ -248,25 +246,17 @@ def build_lawmaker(
             sponsored_bill_summary(bill, summary)
             for bill in sponsored_bills_by_name.get(name, [])
         ],
-        "votingSummary": (
-            vote_analysis.get("votingSummary")
-            if has_vote_analysis
-            else legacy.get("votingSummary")
-        ),
-        "keyBillVotes": (
-            vote_analysis.get("keyBillVotes", [])
-            if has_vote_analysis
-            else legacy.get("keyBillVotes") or []
-        ),
+        "votingSummary": vote_analysis.get("votingSummary"),
+        "keyBillVotes": vote_analysis.get("keyBillVotes", []),
     }
 
 
 def compare_lawmakers(
     *,
     generated: list[dict[str, Any]],
-    legacy_path: Path = DEFAULT_LEGACY,
+    legacy_path: Path | None = None,
 ) -> dict[str, Any]:
-    legacy = read_json(legacy_path) if legacy_path.exists() else []
+    legacy = read_json(legacy_path) if legacy_path is not None and legacy_path.exists() else []
     legacy_by_key = {lawmaker.get("key"): lawmaker for lawmaker in legacy if isinstance(lawmaker, dict)}
     fields = (
         "name",
@@ -339,7 +329,7 @@ def build_generated_lawmakers(
     generated_bills: Path = DEFAULT_GENERATED_BILLS,
     generated_committees: Path = DEFAULT_GENERATED_COMMITTEES,
     generated_vote_analysis: Path = DEFAULT_GENERATED_VOTE_ANALYSIS,
-    legacy_path: Path = DEFAULT_LEGACY,
+    legacy_path: Path | None = None,
     output: Path = DEFAULT_OUTPUT,
     report: Path = DEFAULT_REPORT,
 ) -> dict[str, Any]:
@@ -350,8 +340,6 @@ def build_generated_lawmakers(
     committees_by_key, committee_order = committee_lookup(generated_committees)
     sponsored_bills_by_name = bills_by_sponsor(generated_bills)
     vote_analysis_by_key = load_vote_analysis(generated_vote_analysis)
-    legacy = read_json(legacy_path) if legacy_path.exists() else []
-    legacy_by_key = {lawmaker.get("key"): lawmaker for lawmaker in legacy if isinstance(lawmaker, dict)}
     lawmakers = [
         build_lawmaker(
             record,
@@ -362,7 +350,6 @@ def build_generated_lawmakers(
             committee_order=committee_order,
             sponsored_bills_by_name=sponsored_bills_by_name,
             vote_analysis_by_key=vote_analysis_by_key,
-            legacy_by_key=legacy_by_key,
         )
         for record in roster
     ]
@@ -377,6 +364,7 @@ def build_generated_lawmakers(
     except Exception:
         shutil.rmtree(temporary, ignore_errors=True)
         raise
+    comparison["comparisonEnabled"] = legacy_path is not None
     write_json(report, comparison)
     return comparison
 
@@ -390,7 +378,7 @@ def main() -> None:
     parser.add_argument("--generated-bills", type=Path, default=DEFAULT_GENERATED_BILLS)
     parser.add_argument("--generated-committees", type=Path, default=DEFAULT_GENERATED_COMMITTEES)
     parser.add_argument("--generated-vote-analysis", type=Path, default=DEFAULT_GENERATED_VOTE_ANALYSIS)
-    parser.add_argument("--legacy", type=Path, default=DEFAULT_LEGACY)
+    parser.add_argument("--legacy", type=Path, help="Optional archived data for comparison only")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     arguments = parser.parse_args()
@@ -411,7 +399,7 @@ def main() -> None:
     print(
         "Generated lawmaker preview: "
         f"{counts['generatedLawmakers']} lawmakers; "
-        f"{exact_fields}/{len(summary['fieldMismatches'])} fields match legacy exactly"
+        + (f"{exact_fields}/{len(summary['fieldMismatches'])} fields match legacy exactly" if arguments.legacy else "legacy comparison disabled")
     )
     print(f"Lawmaker parity report: {arguments.report}")
 

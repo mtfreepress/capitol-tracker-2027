@@ -4,13 +4,23 @@ import argparse
 import hashlib
 import json
 import mimetypes
-import shutil
+import re
 import subprocess
 import tempfile
 from pathlib import Path
+from time import monotonic
 from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def file_metadata(path: Path) -> dict[str, Any]:
+    return {
+        "sha256": sha256(path),
+        "bytes": path.stat().st_size,
+        "contentType": mimetypes.guess_type(path.name)[0] or "application/octet-stream",
+        "source": str(path),
+    }
 
 
 def sha256(path: Path) -> str:
@@ -29,23 +39,24 @@ def build_manifest(roots: Iterable[tuple[Path, str]]) -> dict[str, dict[str, Any
         for path in sorted(item for item in root.rglob("*") if item.is_file()):
             relative = path.relative_to(root).as_posix()
             key = "/".join(part.strip("/") for part in (prefix, relative) if part.strip("/"))
-            manifest[key] = {
-                "sha256": sha256(path),
-                "bytes": path.stat().st_size,
-                "contentType": mimetypes.guess_type(path.name)[0] or "application/octet-stream",
-                "source": str(path),
-            }
+            manifest[key] = file_metadata(path)
     return manifest
 
 
 def build_deploy_manifest(site: Path, artifacts: Path) -> dict[str, dict[str, Any]]:
+    if not (site / "index.html").is_file():
+        raise ValueError(f"Refusing site deployment without a built index.html: {site}")
     manifest = build_manifest(((site, ""),))
     pointer_path = artifacts / "current.json"
     if not pointer_path.exists():
-        return manifest
+        raise ValueError(f"Refusing site deployment without a release pointer: {pointer_path}")
 
     pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
     release_id = pointer["releaseId"]
+    if not isinstance(release_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", release_id):
+        raise ValueError("Invalid release ID in current.json")
+    if not (artifacts / "releases" / release_id / "manifest.json").is_file():
+        raise ValueError(f"Current release is missing its manifest: {release_id}")
     pointer_key = "data/current.json"
     manifest[pointer_key] = {
         "sha256": sha256(pointer_path),
@@ -95,13 +106,20 @@ def read_remote_manifest(
 ) -> dict[str, dict[str, Any]]:
     uri = f"s3://{bucket}/{prefix.strip('/')}/{manifest_key}"
     result = run(["aws", "s3", "cp", uri, "-"], capture=True, check=False)
-    if result.returncode != 0 or not result.stdout.strip():
-        return {}
-    return json.loads(result.stdout)
+    if result.returncode != 0:
+        # Only an absent object means this is the first deployment. Credentials,
+        # permission and transport failures must never authorize a fresh deploy.
+        if re.search(r"\((?:404|NoSuchKey)\)", result.stderr or ""):
+            return {}
+        raise RuntimeError(f"Unable to read remote deployment manifest: {result.stderr.strip()}")
+    manifest = json.loads(result.stdout)
+    if not isinstance(manifest, dict):
+        raise ValueError("Remote deployment manifest must be an object")
+    return manifest
 
 
 def cache_control(key: str) -> str:
-    if "/releases/" in key or "_next/static/" in key:
+    if "/releases/" in key or "_next/static/" in key or key.startswith("_astro/"):
         return "public,max-age=31536000,immutable"
     if "_next/data/" in key and key.endswith(".json"):
         return "public,max-age=120"
@@ -118,7 +136,8 @@ def upload_changed(
     bucket: str,
     prefix: str,
 ) -> None:
-    for key in changed:
+    # Publish the pointer only after all of the files it references are present.
+    for key in sorted(changed, key=lambda key: key == "data/current.json"):
         item = manifest[key]
         destination = f"s3://{bucket}/{prefix.strip('/')}/{key}"
         run(
@@ -213,18 +232,7 @@ def invalidate(distribution_id: str, prefix: str, changed: list[str], deleted: l
         )
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Content-addressed Capitol Tracker deployment")
-    parser.add_argument("--bucket", required=True)
-    parser.add_argument("--prefix", default="capitol-tracker-2027")
-    parser.add_argument("--site", type=Path, default=ROOT / "build")
-    parser.add_argument("--artifacts", type=Path, default=ROOT / ".artifacts")
-    parser.add_argument("--distribution-id")
-    parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--remote-manifest", type=Path)
-    parser.add_argument("--manifest-output", type=Path)
-    arguments = parser.parse_args()
-
+def deploy_site(arguments: argparse.Namespace, report: dict[str, Any]) -> None:
     local = build_deploy_manifest(arguments.site, arguments.artifacts)
     if arguments.manifest_output:
         public_manifest = {
@@ -245,13 +253,49 @@ def main() -> None:
         f"{len(changed)} changed files ({changed_bytes / 1024 / 1024:.1f} MiB), "
         f"{len(deleted)} deleted files"
     )
+    report.update({
+        "files": len(local),
+        "bytes": sum(item["bytes"] for item in local.values()),
+        "changedFiles": len(changed),
+        "changedBytes": changed_bytes,
+        "deletedFiles": len(deleted),
+    })
     if arguments.dry_run:
+        report["status"] = "planned"
         return
-    upload_changed(local, changed, arguments.bucket, arguments.prefix)
-    delete_removed(deleted, arguments.bucket, arguments.prefix)
-    upload_manifest(local, arguments.bucket, arguments.prefix)
-    if arguments.distribution_id and (changed or deleted):
-        invalidate(arguments.distribution_id, arguments.prefix, changed, deleted)
+    if changed or deleted:
+        upload_changed(local, changed, arguments.bucket, arguments.prefix)
+        delete_removed(deleted, arguments.bucket, arguments.prefix)
+        if arguments.distribution_id:
+            invalidate(arguments.distribution_id, arguments.prefix, changed, deleted)
+        upload_manifest(local, arguments.bucket, arguments.prefix)
+    report["status"] = "succeeded"
+
+
+def main() -> None:
+    started = monotonic()
+    parser = argparse.ArgumentParser(description="Content-addressed Capitol Tracker deployment")
+    parser.add_argument("--bucket", required=True)
+    parser.add_argument("--prefix", default="capitol-tracker-2027")
+    parser.add_argument("--site", type=Path, default=ROOT / "build")
+    parser.add_argument("--artifacts", type=Path, default=ROOT / ".artifacts")
+    parser.add_argument("--distribution-id")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--remote-manifest", type=Path)
+    parser.add_argument("--manifest-output", type=Path)
+    parser.add_argument("--report", type=Path, default=ROOT / ".artifacts" / "deploy-report.json")
+    arguments = parser.parse_args()
+    report = {"status": "running", "dryRun": arguments.dry_run}
+    arguments.report.parent.mkdir(parents=True, exist_ok=True)
+    arguments.report.write_text(json.dumps(report) + "\n", encoding="utf-8")
+    try:
+        deploy_site(arguments, report)
+    except BaseException as error:
+        report.update(status="failed", error=str(error))
+        raise
+    finally:
+        report["seconds"] = round(monotonic() - started, 3)
+        arguments.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

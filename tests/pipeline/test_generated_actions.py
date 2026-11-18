@@ -63,7 +63,7 @@ class GeneratedActionsTest(unittest.TestCase):
                 ],
             )
 
-            summary = build_generated_actions(state=state, legacy=legacy, session_id=2, output=output)
+            summary = build_generated_actions(state=state, session_id=2, output=output)
 
             self.assertEqual(summary["bills"], 1)
             self.assertEqual(summary["actions"], 1)
@@ -136,7 +136,7 @@ class GeneratedActionsTest(unittest.TestCase):
                 ],
             )
 
-            summary = build_generated_actions(state=state, legacy=legacy, session_id=2, output=output)
+            summary = build_generated_actions(state=state, session_id=2, output=output)
 
             self.assertEqual(summary["bills"], 1)
             self.assertEqual(summary["actions"], 2)
@@ -213,7 +213,7 @@ class GeneratedActionsTest(unittest.TestCase):
                 ],
             )
 
-            summary = build_generated_actions(state=state, legacy=legacy, session_id=2, output=output)
+            summary = build_generated_actions(state=state, session_id=2, output=output)
 
             self.assertEqual(summary["bills"], 1)
             self.assertEqual(summary["actions"], 2)

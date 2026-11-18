@@ -1,9 +1,7 @@
 import React, { useMemo } from 'react';
 import { css } from '@emotion/react';
 
-import {
-    dateFormatWithYear
-} from '../config/utils';
+import { articleDate } from '../lib/timestamps';
 
 const linkContainerStyle = css`
     display: flex;
@@ -57,7 +55,7 @@ const linkStyle = css`
 `;
 
 // Handles null dates from improperly parsed links
-const presentDate = date => date ? dateFormatWithYear(new Date(date)) : null;
+const presentDate = articleDate;
 
 const LinksList = ({ articles }) => {
     const sortedArticles = useMemo(

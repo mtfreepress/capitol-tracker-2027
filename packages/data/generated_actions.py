@@ -18,7 +18,6 @@ from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_conf
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_STATE = ROOT / "packages" / "interface" / "state"
-DEFAULT_LEGACY = ROOT / "src" / "data"
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "actions"
 
 
@@ -30,14 +29,13 @@ def write_json(path: Path, value: Any) -> None:
 def build_generated_actions(
     *,
     state: Path,
-    legacy: Path,
     session_id: int,
     output: Path,
 ) -> dict[str, Any]:
     records_root = state / "sessions" / str(session_id) / "bills" / "records"
     if not records_root.exists():
         raise FileNotFoundError(f"missing state bill records: {records_root}")
-    committee_names = load_committee_names(legacy)
+    committee_names = load_committee_names()
     vote_context = vote_build_context(state)
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix=".generated-actions-", dir=output.parent))
@@ -80,14 +78,12 @@ def build_generated_actions(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build source-derived local action files")
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE)
-    parser.add_argument("--legacy", type=Path, default=DEFAULT_LEGACY)
     parser.add_argument("--session-config", type=Path, default=DEFAULT_SESSION_CONFIG)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     arguments = parser.parse_args()
     config = load_session_config(arguments.session_config)
     summary = build_generated_actions(
         state=arguments.state,
-        legacy=arguments.legacy,
         session_id=config.session_id,
         output=arguments.output,
     )

@@ -1,22 +1,9 @@
-import { existsSync } from 'node:fs';
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 const writeJson = async (path, value) =>
   writeFile(path, `${JSON.stringify(value)}\n`, 'utf8');
-
-const getReleaseRoot = async () => {
-  try {
-    const current = await readJson('.artifacts/current.json');
-    const root = path.join('.artifacts', 'releases', current.releaseId);
-    return existsSync(root) ? root : null;
-  } catch {
-    return null;
-  }
-};
-
-const billActionsFilename = identifier => `${identifier.replace(' ', '-')}-actions.json`;
 
 const compactCount = count => {
   const result = {};
@@ -69,64 +56,29 @@ const compactAction = action => {
 const compactActions = actions => (actions || []).map(compactAction);
 
 const generateBillActions = async () => {
-  const outputDir = path.join('public', 'bill-actions');
-  await rm(outputDir, { recursive: true, force: true });
-  await mkdir(outputDir, { recursive: true });
-
-  const releaseRoot = await getReleaseRoot();
-  let count = 0;
-
-  if (releaseRoot) {
-    const billsDir = path.join(releaseRoot, 'data', 'bills');
-    const entries = await readdir(billsDir);
+  const pointer = await readJson('.artifacts/current.json');
+  if (!/^[a-f0-9]{16}$/.test(pointer.releaseId)) throw new Error('Invalid current release ID');
+  const billsDir = path.join('.artifacts', 'releases', pointer.releaseId, 'data', 'bills');
+  const entries = (await readdir(billsDir)).filter(entry => entry.endsWith('.json'));
+  if (!entries.length) throw new Error('Current release has no bill details');
+  await mkdir('public', { recursive: true });
+  const temporary = await mkdtemp(path.join('public', '.bill-actions-'));
+  try {
     for (const entry of entries) {
-      if (!entry.endsWith('.json')) continue;
       const bill = await readJson(path.join(billsDir, entry));
-      await writeJson(path.join(outputDir, `${bill.key}.json`), compactActions(bill.actions));
-      count += 1;
+      if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(bill.key) || !Array.isArray(bill.actions)) {
+        throw new Error(`Invalid release bill detail: ${entry}`);
+      }
+      await writeJson(path.join(temporary, `${bill.key}.json`), compactActions(bill.actions));
     }
-    return count;
+    const outputDir = path.join('public', 'bill-actions');
+    await rm(outputDir, { recursive: true, force: true });
+    await rename(temporary, outputDir);
+    return entries.length;
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
   }
-
-  const bills = await readJson('src/data/bills.json');
-  for (const bill of bills) {
-    const actionsPath = path.join('src', 'data', 'bills', billActionsFilename(bill.identifier));
-    const actions = existsSync(actionsPath) ? await readJson(actionsPath) : [];
-    await writeJson(path.join(outputDir, `${bill.key}.json`), compactActions(actions));
-    count += 1;
-  }
-
-  return count;
 };
-
-const lawmakers = await readJson('src/data/lawmakers.json');
-const calendar = await readJson('src/data/calendar.json');
-
-const chamberSummary = chamber => {
-  const active = lawmakers.filter(lawmaker => lawmaker.isActive && lawmaker.chamber === chamber);
-  return {
-    republicans: active.filter(lawmaker => lawmaker.party === 'R').length,
-    democrats: active.filter(lawmaker => lawmaker.party === 'D').length,
-  };
-};
-
-await writeJson('src/data/navigation.json', {
-  house: chamberSummary('house'),
-  senate: chamberSummary('senate'),
-});
-
-await writeJson('src/data/calendar-index.json', {
-  dates: calendar.dates.map(day => ({
-    key: day.key,
-    date: day.date,
-    hearings: day.hearings.length ? [1] : [],
-    floorDebates: day.floorDebates.length ? [1] : [],
-    finalVotes: day.finalVotes.length ? [1] : [],
-  })),
-  dateKeys: calendar.dateKeys,
-  mostRecentActiveDay: calendar.mostRecentActiveDay,
-});
 
 const actionFileCount = await generateBillActions();
-
-console.log(`Generated compact runtime indexes and ${actionFileCount} bill action files`);
+console.log(`Generated ${actionFileCount} compact bill action files from the current release`);

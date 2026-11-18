@@ -9,6 +9,7 @@ try:
         build_manifest,
         delete_removed,
         diff_manifests,
+        file_metadata,
         invalidate,
         read_remote_manifest,
         upload_changed,
@@ -19,6 +20,7 @@ except ModuleNotFoundError:
         build_manifest,
         delete_removed,
         diff_manifests,
+        file_metadata,
         invalidate,
         read_remote_manifest,
         upload_changed,
@@ -46,15 +48,8 @@ def build_document_manifest(
     manifest = build_manifest(roots)
     for name in ("document-index.json", "bills-with-amendments.txt"):
         path = public / name
-        if path.exists():
-            manifest.update(build_manifest(((path.parent, ""),)))
-            manifest = {
-                key: value
-                for key, value in manifest.items()
-                if key in DOCUMENT_TYPES
-                or any(key.startswith(f"{doc_type}/") for doc_type in DOCUMENT_TYPES)
-                or key in {"document-index.json", "bills-with-amendments.txt"}
-            }
+        if path.is_file():
+            manifest[name] = file_metadata(path)
     return manifest
 
 
@@ -114,19 +109,19 @@ def main() -> None:
         f"{len(changed)} changed document files "
         f"({changed_bytes / 1024 / 1024:.1f} MiB), {len(deleted)} deleted"
     )
-    if arguments.dry_run:
+    if arguments.dry_run or not (changed or deleted):
         return
 
     upload_changed(local, changed, arguments.bucket, arguments.prefix)
     delete_removed(deleted, arguments.bucket, arguments.prefix)
+    if arguments.distribution_id:
+        invalidate(arguments.distribution_id, arguments.prefix, changed, deleted)
     upload_manifest(
         local,
         arguments.bucket,
         arguments.prefix,
         manifest_key=DOCUMENT_MANIFEST_KEY,
     )
-    if arguments.distribution_id and (changed or deleted):
-        invalidate(arguments.distribution_id, arguments.prefix, changed, deleted)
 
 
 if __name__ == "__main__":

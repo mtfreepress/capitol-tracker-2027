@@ -1,3 +1,5 @@
+import { sessionYear } from '../../config/session';
+import MarkdownLink from '../common/MarkdownLink';
 import React from "react";
 import ReactMarkdown from 'react-markdown';
 
@@ -21,10 +23,10 @@ const BillPage = ({ bill, howBillsMove }) => {
   return (
     <div>
       <Layout
-        relativePath={`/${key}`}
-        pageTitle={`${identifierLong}: ${title} | 2025 MTFP Capitol Tracker`}
+        relativePath={`/bills/${key}`}
+        pageTitle={`${identifierLong}: ${title} | ${sessionYear} MTFP Capitol Tracker`}
         pageDescription={"Bill text, sponsor, details and status."}
-        socialTitle={`${identifierLong} | 2025 MTFP Capitol Tracker`}
+        socialTitle={`${identifierLong} | ${sessionYear} MTFP Capitol Tracker`}
         socialDescription={`Official short title: ${title}.`}
       >
         <h1>{identifierLong}: {title}</h1>
@@ -43,7 +45,7 @@ const BillPage = ({ bill, howBillsMove }) => {
 
         <BillInfo bill={bill} />
 
-        <ReactMarkdown>{billPageText}</ReactMarkdown>
+        <ReactMarkdown components={{ a: MarkdownLink }}>{billPageText}</ReactMarkdown>
 
         {articles.length > 0 && (
           <div>

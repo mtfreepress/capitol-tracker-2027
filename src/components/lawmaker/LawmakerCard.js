@@ -1,3 +1,4 @@
+import { sessionYear, siteUrl } from '../../config/session';
 import React from 'react';
 import { css } from '@emotion/react';
 
@@ -101,7 +102,7 @@ const lawmakerCardCss = css`
 
 `
 // TODO: Change this to projects.montanafreepress.org
-const BASE_URL = 'https://projects.montanafreepress.org/capitol-tracker-2027';
+const BASE_URL = siteUrl;
 
 const LawmakerCard = ({ lawmaker, portrait, hideEmbed = false }) => {
   const {
@@ -165,7 +166,7 @@ const LawmakerCard = ({ lawmaker, portrait, hideEmbed = false }) => {
           </div>
         </div>
         <div className="bottom-section">
-          <div className="session">2025 Legislature – {ordinalize(legislativeHistory.length)} session</div>
+          <div className="session">{sessionYear} Legislature – {ordinalize(legislativeHistory.length)} session</div>
           <div className="item">
             {committees && committees.length > 0 ? (
               <>
@@ -180,12 +181,12 @@ const LawmakerCard = ({ lawmaker, portrait, hideEmbed = false }) => {
             )}
           </div>
           <div className="item"><a href={`${BASE_URL}/lawmakers/${key}#bills-sponsored`}>📋 <strong>{sponsoredBills.length}</strong> bill(s) introduced</a></div>
-          <div className="promo"><a href={`${BASE_URL}/`}>See more</a> on MTFP&#39;s 2025 Capitol Tracker.</div>
+          <div className="promo"><a href={`${BASE_URL}/`}>See more</a> on MTFP&#39;s {sessionYear} Capitol Tracker.</div>
         </div>
       </div>
       {
         !hideEmbed && (
-          <div>
+          <div data-embed-code>
             <div>Embed code (Copy into HTML block in MTFP CMS)</div>
             <textarea rows="12" cols="80" value={embedCode} readOnly></textarea>
           </div>

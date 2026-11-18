@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Contact } from '../components/Shell';
+import Markdown from '../components/Markdown';
+import NewsletterSignup from '../../../../src/components/NewsletterSignup';
+import { getParticipation, getShellData } from '../../../../src/lib/server-data';
+import { sessionYear } from '../../../../src/config/session';
+const title = `Participate | ${sessionYear} MTFP Capitol Tracker`;
+const description = 'An archived guide to participating in the Montana Legislature.';
+const shellData = getShellData();
+---
+<Layout title={title} description={description} socialTitle={title} socialDescription={description} route="/participation" shellData={shellData}>
+  <h1 id="participation">Participating in the Legislature</h1><div class="note">Compiled by Amanda Eggert</div>
+  <Markdown text={getParticipation().text} /><NewsletterSignup /><Contact shellData={shellData} />
+</Layout>

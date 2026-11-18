@@ -1,4 +1,5 @@
 import React from 'react';
+import { sessionYear } from '../../config/session';
 import Layout from '../../design/Layout';
 import BillTable from '../../components/BillTable';
 import ContactUs from '../../components/ContactUs';
@@ -8,7 +9,7 @@ const BillsWithAmendments = ({ bills }) => {
   return (
     <div>
       <Layout>
-        <h1>2023 bills with proposed amendments</h1>
+        <h1>{sessionYear} bills with proposed amendments</h1>
         <BillTable bills={bills} displayLimit={100} />
         <ContactUs />
       </Layout>

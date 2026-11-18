@@ -1,73 +1,87 @@
 const express = require('express');
 const path = require('path');
-const fs = require('fs');
-const app = express();
+const { readFileSync, existsSync } = require('node:fs');
 const port = process.env.PORT || 3000;
 
-const basePath = process.env.BASE_PATH || '/capitol-tracker-2027';
-const buildPath = path.join(__dirname, 'build');
+const { basePath } = require('./config/site.cjs');
 const NEXT_DATA_CACHE_CONTROL = 'public, max-age=120';
 const NEXT_STATIC_CACHE_CONTROL = 'public, max-age=31536000, immutable';
 const REVALIDATE_CACHE_CONTROL = 'public, max-age=0, must-revalidate';
 
-const cacheControlForPath = (filePath) => {
-    const relativePath = path.relative(buildPath, filePath).split(path.sep).join('/');
-    if (relativePath.startsWith('_next/static/')) return NEXT_STATIC_CACHE_CONTROL;
-    if (relativePath.startsWith('_next/data/') && relativePath.endsWith('.json')) return NEXT_DATA_CACHE_CONTROL;
-    if (relativePath.startsWith('bill-actions/') && relativePath.endsWith('.json')) return NEXT_DATA_CACHE_CONTROL;
-    if (relativePath.endsWith('.html') || relativePath.endsWith('.txt') || relativePath === 'document-index.json') {
-        return REVALIDATE_CACHE_CONTROL;
+function currentDocumentIndexPath() {
+    const pointer = path.join(__dirname, '.artifacts/current.json');
+    if (!existsSync(pointer)) return undefined;
+    const { releaseId } = JSON.parse(readFileSync(pointer));
+    if (!/^[a-f0-9]{16}$/.test(releaseId)) throw new Error('Invalid current release ID');
+    return path.join(__dirname, '.artifacts/releases', releaseId, 'data/documents');
+}
+
+function createApp({ buildPath = path.join(__dirname, 'build'), fallbackBuildPath, documentsPath = path.join(__dirname, '.documents'), documentIndexPath = currentDocumentIndexPath(), prefix = basePath } = {}) {
+    const app = express();
+    const cacheControlForPath = (filePath) => {
+        const root = fallbackBuildPath && filePath.startsWith(`${fallbackBuildPath}${path.sep}`) ? fallbackBuildPath : buildPath;
+        const relativePath = path.relative(root, filePath).split(path.sep).join('/');
+        if (relativePath.startsWith('_next/static/') || relativePath.startsWith('_astro/')) return NEXT_STATIC_CACHE_CONTROL;
+        if (relativePath.startsWith('_next/data/') && relativePath.endsWith('.json')) return NEXT_DATA_CACHE_CONTROL;
+        if (relativePath.startsWith('bill-actions/') && relativePath.endsWith('.json')) return NEXT_DATA_CACHE_CONTROL;
+        if (relativePath.endsWith('.html') || relativePath.endsWith('.txt') || relativePath === 'document-index.json') {
+            return REVALIDATE_CACHE_CONTROL;
+        }
+        return null;
+    };
+
+    const staticOptions = {
+        setHeaders: (res, filePath) => {
+            const cacheControl = cacheControlForPath(filePath);
+            if (cacheControl) {
+                res.setHeader('Cache-Control', cacheControl);
+            }
+        },
+    };
+
+    // Document indexes are deployed separately and excluded by prebuild. Serve
+    // exactly these two release files for local previews, never the whole release.
+    if (documentIndexPath) {
+        for (const [route, file] of [['document-index.json', 'index.json'], ['bills-with-amendments.txt', 'bills-with-amendments.txt']]) {
+            app.get(`${prefix}/${route}`, (req, res, next) => {
+                res.set('Cache-Control', REVALIDATE_CACHE_CONTROL);
+                res.sendFile(file, { root: documentIndexPath }, error => {
+                    if (!error) return;
+                    if (error.status === 404) return next();
+                    next(error);
+                });
+            });
+        }
     }
-    return null;
-};
 
-const staticOptions = {
-    setHeaders: (res, filePath) => {
-        const cacheControl = cacheControlForPath(filePath);
-        if (cacheControl) {
-            res.setHeader('Cache-Control', cacheControl);
-        }
-    },
-};
+    // Serve static files (JS, CSS, etc.)
+    app.use(prefix || '/', express.static(buildPath, staticOptions));
+    if (fallbackBuildPath) app.use(prefix || '/', express.static(fallbackBuildPath, staticOptions));
+    for (const kind of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters']) {
+        app.use(`${prefix}/${kind}`, express.static(path.join(documentsPath, kind)));
+    }
 
-// Log requests
-app.use((req, res, next) => {
-    console.log(`Request URL: ${req.url}`);
-    next();
-});
+    if (prefix) app.get('/', (req, res) => res.redirect(`${prefix}/`));
 
-// Serve _next assets
-app.use(`${basePath}/_next`, express.static(path.join(buildPath, '_next'), staticOptions));
-
-// Serve static files (JS, CSS, etc.)
-app.use(basePath, express.static(buildPath, staticOptions));
-
-app.get('/', (req, res) => {
-    res.redirect(`${basePath}/`);
-});
-
-// Fallback route — Express 5 requires named wildcards (*path instead of *)
-app.get(`${basePath}/*path`, (req, res) => {
-    // Remove basePath from URL
-    const relativePath = req.path.replace(basePath, '') || '/';
-    const filePath = path.join(buildPath, relativePath);
-
-    // Try to serve a file directly
-    fs.stat(filePath, (err, stats) => {
-        if (!err && stats.isFile()) {
-            res.sendFile(filePath);
-        } else {
-            // Fallback to index.html for client-side routing
-            res.sendFile(path.join(buildPath, 'index.html'));
-        }
+    app.use((req, res, next) => {
+        res.status(404).set('Cache-Control', 'no-store');
+        const errorRoot = existsSync(path.join(buildPath, '404.html')) ? buildPath : (fallbackBuildPath || buildPath);
+        res.sendFile(path.join(errorRoot, '404.html'), (error) => {
+            if (!error) return;
+            if (res.headersSent) return next(error);
+            res.type('text').send('Not found');
+        });
     });
-});
+    return app;
+}
+
+const app = createApp();
 
 // Only start listening when run directly, not when imported for testing
 if (require.main === module) {
-    app.listen(port, () => {
+    app.listen(port, '127.0.0.1', () => {
         console.log(`Server running at http://localhost:${port}${basePath}/`);
     });
 }
 
-module.exports = { app };
+module.exports = { app, createApp };

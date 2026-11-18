@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import { css } from '@emotion/react';
@@ -19,10 +19,13 @@ const embedContainerCss = css`
 export default function LawmakerCardPage({ lawmaker }) {
   const router = useRouter();
   
-  // Check if this is in embed mode - either via URL query or hash
-  const isEmbed = router.query.embed === 'true' || 
-                  (typeof window !== 'undefined' && window.location.hash === '#embed');
-  
+  // Match the static server render first, then apply the reader's URL mode.
+  const [isEmbed, setIsEmbed] = useState(false);
+  useEffect(() => {
+    if (!router.isReady) return;
+    setIsEmbed(router.query.embed === 'true' || window.location.hash === '#embed');
+  }, [router.isReady, router.query.embed]);
+
   if (!lawmaker) {
     return <div>Loading...</div>;
   }
@@ -31,7 +34,7 @@ export default function LawmakerCardPage({ lawmaker }) {
     <>
       <Head>
         {isEmbed && (
-          <style jsx global>{`
+          <style>{`
             html, body {
               margin: 0;
               padding: 0;

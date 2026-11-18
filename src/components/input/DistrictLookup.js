@@ -93,13 +93,18 @@ class DistrictLookup extends Component {
         this.setState({ value: event.target.value });
     }
 
-    handleSubmit(event) {
+    async handleSubmit(event) {
         event.preventDefault();
-        this.districtMatcher.matchAddressToLawmakers(this.state.value, this.handleResult, this.handleFailedSubmit);
+        try {
+            if (this.props.loadLawmakers) this.loadedLawmakers = await this.props.loadLawmakers();
+            await this.districtMatcher.matchAddressToLawmakers(this.state.value, this.handleResult, this.handleFailedSubmit);
+        } catch {
+            this.handleFailedSubmit();
+        }
     }
 
     handleResult({ hd, sd, location }) {
-        const lawmakers = this.props.lawmakers.map(expandLawmakerIndexRow);
+        const lawmakers = (this.loadedLawmakers || this.props.lawmakers).map(expandLawmakerIndexRow);
         const representative = lawmakers.find(lawmaker => lawmaker.district === hd);
         const senator = lawmakers.find(lawmaker => lawmaker.district === sd);
         this.setState({

@@ -1,3 +1,4 @@
+import { sessionYear } from '../config/session';
 import React from 'react';
 import { css } from '@emotion/react';
 import Link from '../components/InternalLink';
@@ -35,10 +36,10 @@ const House = ({ representatives, committees, houseData }) => {
   return (
     <Layout
       relativePath='/house'
-      pageTitle={"Montana House | 2025 MTFP Capitol Tracker"}
-      pageDescription={"The lawmakers of the 2025 Montana House."}
-      socialTitle={"Montana House | 2025 MTFP Capitol Tracker"}
-      socialDescription={"The lawmakers of the 2025 Montana House."}
+      pageTitle={`Montana House | ${sessionYear} MTFP Capitol Tracker`}
+      pageDescription={`The lawmakers of the ${sessionYear} Montana House.`}
+      socialTitle={`Montana House | ${sessionYear} MTFP Capitol Tracker`}
+      socialDescription={`The lawmakers of the ${sessionYear} Montana House.`}
     >
       
       <h1>The Montana House</h1>
@@ -65,6 +66,7 @@ const House = ({ representatives, committees, houseData }) => {
             </h4>
             <CommitteeSummary
               {...committeeProps}
+              committeeKey={key}
               name={name}
               members={members}
               billCount={committee.bills.length}

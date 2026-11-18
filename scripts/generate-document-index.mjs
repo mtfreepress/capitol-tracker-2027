@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import site from '../config/site.cjs';
 
 const documentTypes = ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters'];
 const documentDir = path.join(process.cwd(), '.documents');
@@ -20,7 +21,7 @@ const encodePathSegment = (value) =>
     );
 
 const documentUrl = (type, billDir, file) =>
-    `/capitol-tracker-2027/${type}/${encodePathSegment(billDir)}/${encodePathSegment(file)}`;
+    `${site.basePath}/${type}/${encodePathSegment(billDir)}/${encodePathSegment(file)}`;
 
 const isBillTextAlias = (billDir, file) => {
     const escaped = billDir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

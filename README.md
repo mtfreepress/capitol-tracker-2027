@@ -6,18 +6,20 @@ This repository builds and deploys Montana Free Press’ public Capitol Tracker 
 - `packages/data/`: builds validated, immutable data releases consumed by the site.
 - `src/`: the public UI. The UI and routes should remain stable while the internals are replaced.
 
-The current transition state still has one explicit bridge: `packages.interface.legacy_normalized` fetches legacy normalized UI JSON from `legislative-interface-2027` until the source-to-UI transformer is fully ported into this repository. `refresh-inputs.sh` remains as a compatibility wrapper. The pipeline reports when that bridge is used so it is visible in CI.
+The default pipeline now acquires and generates data within this repository. Rendering and runtime action generation require a validated immutable release. The legacy normalized bridge and archived `src/data` remain available only for explicitly requested migration comparisons; normal updates do not fetch or read them.
 
 Live staging/prod prefixes are controlled by workflow environment variables. The default public URL is:
 
 https://projects.montanafreepress.org/capitol-tracker-2027/
+
+For a complete local walkthrough, see [run-local.md](run-local.md). Optional mixed-renderer S3 staging is documented in [deployment.md](deployment.md).
 
 ## Requirements
 
 - Node.js 22 for the current Next.js toolchain.
 - Python 3.13+.
 - AWS credentials for deploys.
-- `GITHUB_TOKEN` for authenticated GitHub raw downloads during the temporary legacy bridge.
+- `GITHUB_TOKEN` only when explicitly refreshing the archived legacy comparison data.
 
 Install dependencies:
 
@@ -31,7 +33,7 @@ For day-to-day local work, `npm install` is also fine if you are not reproducing
 ## Common commands
 
 ```bash
-# Fetch/update data, build indexes, build the immutable release, validate, and run parity checks.
+# Acquire source JSON/PDFs, generate canonical data, validate, and promote a local release.
 npm run pipeline:update
 
 # Same preparation, but without network acquisition/fetching.
@@ -96,7 +98,7 @@ npm run pipeline:votes:inventory
 # Run Python pipeline tests.
 npm run pipeline:test
 
-# Validate the normalized src/data and public document-index inputs directly.
+# Optional: validate the archived legacy src/data inputs directly.
 npm run pipeline:validate:inputs
 
 # Run JS/Vitest tests.
@@ -112,11 +114,24 @@ npm run serve:build
 # Build static output with production asset URLs.
 npm run build:deploy
 
-# Build static output and fail if UI data reads fall back to legacy src/data.
+# Compatibility alias for a release-only build; all builds now require a release.
 npm run build:strict-release
 
-# Offline single-repo E2E gate: regenerate local data/release, then build with strict release reads.
+# Strict build and offline page checks, with timing/size in .artifacts/build-report.json.
+npm run build:measured
+
+# Offline E2E gate: regenerate local data/release, then build.
 npm run pipeline:e2e:strict
+
+# Prove generation/rendering work without src/data, copied legacy code, or existing releases.
+npm run pipeline:e2e:isolated
+
+# Optional diagnostics against the archived src/data snapshot.
+npm run pipeline:compare:legacy
+
+# Restore the previous validated LOCAL release, then render it without regenerating data.
+npm run pipeline:rollback
+npm run build:measured
 ```
 
 Vote acquisition is resumable. Successful bill files are written as the command progresses; if the state API or local DNS fails mid-run, rerun the same command. The HTTP cache retries transient failures and falls back to cached data for previously acquired responses.
@@ -136,33 +151,20 @@ The main local/CI update command is:
 npm run pipeline:update
 ```
 
-That currently runs:
+That runs these phases, stopping on the first failure:
 
-1. `packages.interface.acquire --no-parity`: fetches a raw Montana API bill snapshot into `packages/interface/state/`.
-2. `packages.interface.people`: fetches legislator source records used by vote enrichment.
-3. `packages.interface.votes`: fetches floor vote records and committee executive-action vote records.
-4. `packages.interface.legacy_normalized`: temporary bridge that refreshes legacy normalized UI files in `src/data/`.
-5. `packages.data.source_inventory`: reports how much current legacy UI data can be traced to acquired local source state.
-6. `packages.data.action_normalizer`: compares locally normalized bill actions against current legacy action files.
-7. `packages.data.generated_actions`: builds source-derived action files with generated vote objects and workflow flags under `.artifacts/generated/actions/`.
-8. `packages.data.generated_calendar`: builds source-derived calendar page data under `.artifacts/generated/calendar/calendar.json`.
-9. `packages.data.generated_bills`: builds the source-derived bill collection under `.artifacts/generated/bills/`, including document URLs, progress/status, requester labels, calendar flags, and editorial annotations.
-10. `packages.data.generated_articles`: builds source-derived MTFP article page data under `.artifacts/generated/pages/articles.json`.
-11. `packages.data.generated_governor`: builds source-derived governor page data under `.artifacts/generated/pages/governor.json`.
-12. `packages.data.generated_chambers`: builds source-derived House/Senate summary page data under `.artifacts/generated/pages/house.json` and `.artifacts/generated/pages/senate.json`.
-13. `packages.data.generated_static_pages`: builds source-derived static page/component data under `.artifacts/generated/pages/`.
-14. `packages.data.generated_committees`: builds source-derived committee collection data under `.artifacts/generated/committees/committees.json`.
-15. `packages.data.generated_vote_analysis`: builds source-derived lawmaker voting summaries and key-bill vote fields under `.artifacts/generated/vote-analysis/lawmakers.json`.
-16. `packages.data.generated_lawmakers`: builds source-derived lawmaker collection data under `.artifacts/generated/lawmakers/lawmakers.json`.
-17. `packages.data.vote_inventory`: reports legacy vote-attached actions and acquired local vote records.
-18. `scripts/generate-runtime-indexes.mjs`: creates compact UI indexes used by navigation/calendar pages.
-19. `scripts/generate-document-index.mjs`: rebuilds document lookup files, including bill text, amendments, fiscal notes, legal notes, and veto letters/polls.
-20. `packages.data.normalized`: validates the normalized UI inputs after runtime/document indexes are present.
-21. `packages.data.release`: builds an immutable release under `.artifacts/releases/<releaseId>/`. Generated action files, generated page data, generated committee/lawmaker/calendar collections, and the generated bill collection are required release inputs. The release no longer uses legacy `src/data/bills.json` as the bill base object.
-22. `packages.data.validate`: validates the release contract, including generated action/vote shape.
-23. `scripts/pipeline/parity.py`: runs a legacy UI-data smoke check against the release for identity/shape fields that should not drift during the transition.
+1. Acquire Montana API bills, legislators, floor votes, committee executive-action votes, and all configured document types into ignored local state and `.documents/`.
+2. Validate that every bill has its source record, vote/committee-action snapshots, document metadata, and the PDFs referenced by that metadata. Empty vote/document results are valid; missing acquisition is an error.
+3. Generate actions, calendar, bills, articles, governor/chamber/static pages, committees, vote analysis, lawmakers, and the header from owned inputs and acquired source records.
+4. Build the document index, then assemble and validate a candidate immutable release. Invalid candidates leave the active release untouched.
+5. Atomically update `.artifacts/current.json` and retain its prior value in `.artifacts/previous.json`. Identical content leaves both pointers unchanged.
+6. Generate compact browser action files from the newly promoted release.
 
-The command writes `.artifacts/pipeline-report.json`, `.artifacts/source-coverage.json`, `.artifacts/action-parity.json`, `.artifacts/bill-parity.json`, `.artifacts/static-pages-parity.json`, `.artifacts/committee-parity.json`, `.artifacts/vote-analysis-parity.json`, `.artifacts/lawmaker-parity.json`, `.artifacts/calendar-parity.json`, and `.artifacts/vote-coverage.json`. To print a Markdown summary:
+This command does not render or deploy the site. Use `npm run build:measured` to render locally. Source-backed header timestamps use the last content-change time in the JSON HTTP cache; identical responses preserve that timestamp. Existing cache entries use their stored fetch timestamp until their first content change.
+
+`--skip-acquire` runs the same local generation and validation using existing source snapshots and documents. `--compare-legacy` adds optional archived comparisons. `--refresh-legacy` explicitly refreshes the deprecated comparison archive; it is never enabled by default.
+
+The command writes `.artifacts/pipeline-report.json` and generator reports. Legacy comparison reports indicate whether comparison was enabled; source/action/vote inventory reports are refreshed only with `--compare-legacy`. The diagnostic paths include `.artifacts/source-coverage.json`, `.artifacts/action-parity.json`, `.artifacts/bill-parity.json`, `.artifacts/static-pages-parity.json`, `.artifacts/committee-parity.json`, `.artifacts/vote-analysis-parity.json`, `.artifacts/lawmaker-parity.json`, `.artifacts/calendar-parity.json`, and `.artifacts/vote-coverage.json`. To print a Markdown summary:
 
 ```bash
 npm run pipeline:report
@@ -183,7 +185,7 @@ Current transition behavior:
 - `.documents/` is the local source of truth for acquired PDFs.
 - `public/bill-texts`, `public/amendments`, `public/fiscal-notes`, `public/legal-notes`, and `public/veto-letters` are local symlinks created by `scripts/pipeline/link_documents.py`.
 - `public/document-index.json` is generated from the files actually present under `.documents/`, including `veto-letters`.
-- Bill text links in legacy `src/data/*.json` may be stale because they were shaped around the previous state-site filename scheme. The UI now prefers the generated `document-index.json` bill-text URL when one exists and falls back to the legacy `textUrl` otherwise.
+- UI bill/document URLs are generated from the local document archive and consumed through the immutable release. The UI no longer falls back to archived `src/data` records.
 - If amendments work in local dev but bill text does not, check whether `document-index.json` contains `bill-texts` entries and whether `.documents/bill-texts` has PDFs. `npm run dev` prints local PDF counts at startup.
 - Veto PDFs are intentionally stored as separate documents when the state exposes both files. Governor veto letters are exposed as `vetoMemoUrl`; legislative veto-override mail-poll PDFs are exposed as `vetoPollUrl`. The bill UI displays the governor veto, poll send, and poll outcome as separate veto-progress steps.
 
@@ -234,6 +236,62 @@ CAPITOL_CLOUDFRONT_DISTRIBUTION_ID=E1G7ISX2SZFY34 \
 
 If `CAPITOL_S3_BUCKET` is not set, the script acquires documents and rebuilds document indexes without deploying.
 
+## Local prefixes and rollback
+
+`config/session.json` owns the default `siteBasePath`. To test an alternate prefix locally, use the same override for preparation, build, and server:
+
+```bash
+CAPITOL_BASE_PATH=/capitol-local npm run pipeline:e2e:isolated
+CAPITOL_BASE_PATH=/capitol-local npm run build:measured
+CAPITOL_BASE_PATH=/capitol-local npm run serve:build
+```
+
+An empty `CAPITOL_BASE_PATH` supports root hosting. Next routing, document indexes, and the local server share the same validated setting. Do not switch prefixes between preparation and rendering because the document index is part of the release. The isolated gate renders in a temporary directory; run `build:measured` afterward to preview that release in the main checkout.
+
+`npm run pipeline:rollback` validates the prior local release and swaps the current/previous pointers. Run `npm run build:measured` afterward to render it. Re-running data generation instead will select the release matching the current source inputs. This is a local data rollback, not an atomic deployed-site rollback.
+
+Release validation checks sponsor/member/voter identities, committee and bill references, unique action IDs, vote totals, calendar action/vote copies, local document URLs, and agreement between collections, search indexes, and entity routes. It also checks that a voting summary belongs to its lawmaker. These checks run before promotion and when selecting a rollback target; an older release with invalid relationships is rejected.
+
+Vote generation resolves source names through `inputs/lawmakers/name-aliases.json` and the configured roster. Identical repeated ballots for a source legislator count once; conflicting ballots stop generation. Missing vote summaries retain chamber averages and zero personal totals.
+
+## Local page checks and migration snapshots
+
+`npm run build:measured` fails on broken rendered URLs or invalid JSON-LD. `npm run pages:check` checks an existing build. The offline checker covers HTML `href`, `src`, `srcset`, and `poster` URLs, canonical/social metadata, fragment IDs, and every PDF URL in the document index. It resolves documents against `.documents/` without copying PDFs into the export. External destinations, CSS URLs, and links created only after JavaScript interaction are outside this check. Reports are written to `.artifacts/page-check-report.json`.
+
+`npm run pages:parity` compares the route inventory and 16 representative pages with `tests/fixtures/pages/canonical.json`. Snapshots preserve titles, headings, main text, links, and images while ignoring framework markup and local prefixes. They require the same data release and a successful measured build. After intentional content/data changes, use `npm run pages:capture` and review the fixture diff before accepting the new baseline. Capture is never part of the normal build. These are local semantic snapshots; they do not substitute for browser interaction or desktop/mobile visual regression.
+
+## Complete local Astro renderer
+
+Astro now renders all 3,996 HTML routes from canonical release files: bills, lawmakers, committees, calendars, primary landing/search pages, six reports, 1,910 card/embed routes, participation and compatible error pages. `serve:astro` has no Next fallback. Rendering/data acquisition remain separate: no UI reads source caches or either legacy repository. Next is retained as the reference and default deployment renderer pending staging/cutover gates.
+
+```sh
+npm run build:measured
+npm run build:astro
+npm run pages:parity
+npm run astro:parity
+npm run test:browser:astro
+npm run serve:astro
+```
+
+Open `http://127.0.0.1:3001/capitol-tracker-2027/`. Restart older preview processes after this continuation. `build-astro/` is complete and contains no `_next` assets. The local server separately serves the current release's document indexes and `.documents/` PDFs. The six reports retain populated initial rows; progress/articles are static, while bill-list reports use the established data-loading/retry controls. Bill cards hydrate only their indexed PDF control, and lawmaker cards use a small initial-URL embed script rather than React hydration. Both query/hash embed modes, dimensions and readonly embed code remain available. Participation remains explicitly archived.
+
+`build:astro` now checks all standalone routes, metadata, fragments and PDF targets as part of its measured build, with preparation/render/check timings separated. A deterministic compatibility step retains the custom `/404/index.html` alongside generic `404.html`; a generated catch-all path preserves `/_not-found/`. These outputs are rendered by Astro, never copied from Next.
+
+`astro:parity` compares the entire route inventory and semantic content against Next, including card body text, links, image bytes and textarea embed code outside `<main>`. It independently checks Astro without overlaying reference files, rejects Next payloads, validates generated-data hashes and checks island counts/styles with a 16 KiB props cap (largest 12,121 bytes). The 16 reviewed snapshots remain unchanged. Reports live in `.artifacts/astro-build-report.json` and `.artifacts/astro-parity-report.json`.
+
+Browser tests start ephemeral loopback servers for the two complete exports. They cover desktop/mobile interaction and visual comparisons across all route families, including generated-data failure/retry, stale searches, stubbed address lookup, long report tables, PDFs, iframe embeds, query/hash modes, and real 404 responses. Long reports use viewport screenshots plus complete semantic/row comparisons. External requests are blocked and fallback fonts match; live fonts, geocoding and analytics remain outside this local gate. Next's hash-embed hydration mismatch was corrected by applying URL mode after hydration. Astro continues to omit analytics pending integration/cutover work.
+
+For a fair loading comparison, use `npm run serve:build` (port 3000) against `serve:astro` (port 3001), on the same route with matching cache/browser/network conditions. `npm run dev` includes Next development overhead. Browser artifacts now retain navigation timings/HTML bytes and resource lists alongside screenshots; individual local observations are not a CDN benchmark.
+
+The current complete Astro export is about 186 MB, versus about 203 MB for Next, excluding PDFs. Full-site HTML plus route-data savings are about 15.6 MB; shared assets are measured separately. Both measured commands include local preparation and route/link checks; Astro additionally validates the release and copies a separate public-assets directory. Full reports and exact workstation timings are recorded in `docs/migration-review.md`. Generated indexes/lists are included in output measurements, and initial views remain populated before data loads.
+
+`npm run package:preview` validates the complete site and copies only Astro into `.deploy-stage/mixed-preview/` (the historical path is retained for command compatibility). The package contains no Next assets/reference pages. Document deployment remains independent. See [run-local.md](run-local.md) and [deployment.md](deployment.md). No remote deployment is part of these commands.
+
+
+`npm run serve:build` listens on loopback, serves archived PDFs, and returns 404 for unknown pages/assets. It supports both configured prefixes and root hosting.
+
+Active UI labels use `sessionYear` from `config/session.json`; `siteYear` remains available for deployment/campaign metadata. The social image filename is also configured independently. Historical election dates and editorial material keep their original years. The participation guide is explicitly archived from 2023 and still needs an editorial update before publication.
+
 ## Deployment
 
 The staging workflow is `.github/workflows/pipeline-v2.yml`.
@@ -244,9 +302,8 @@ It runs on schedule and by manual dispatch:
 2. Installs Node/Python dependencies.
 3. Runs `npm run pipeline:update`.
 4. Runs `npm run pipeline:test`.
-5. Runs `npm run build:strict-release` to prove UI reads come from the immutable release.
-6. Builds and deploys changed site files with `build-and-deploy.sh`.
-7. Publishes a Markdown pipeline summary.
+5. Builds once with strict release reads and deploys changed site files with `build-and-deploy.sh`.
+6. Publishes a Markdown pipeline summary.
 
 Manual site deploy:
 
@@ -271,6 +328,28 @@ Deploy behavior:
 - It invalidates only HTML/current-data paths that need CloudFront refresh.
 - The site deploy manifest is `.deploy-manifest.json` in the S3 prefix.
 - The document deploy manifest is `.document-deploy-manifest.json` in the S3 prefix.
+- Identical manifests cause no uploads, deletions, or invalidations, including the manifest itself.
+- Site deployment requires a built `index.html`, a release pointer, and its release manifest. Remote manifest failures stop deployment unless the object is explicitly absent (404/NoSuchKey).
+- The current-data pointer uploads after the release files. The deployment manifest uploads after invalidation succeeds so a failed invalidation can be retried.
+
+Benchmark reports live in ignored `.artifacts/`: `pipeline-report.json` records phase timing and failure status; `build-report.json` records strict-build duration, file count, and output bytes; `deploy-report.json` records the planned changed files/bytes, deletions, duration, and result. Deployment bytes exclude the small deployment manifest itself. Failed uploads may have partially completed; changed bytes describe the plan, not confirmed transferred bytes.
+
+The pipeline report also counts source JSON HTTP attempts (including retries), downloaded bytes, 304 responses, and stale-cache fallbacks from `HttpArtifactCache`. Legacy bridge downloads and the separate PDF acquisition command are outside this counter. Offline runs report zero requests. Raw counters are collected in `pipeline-report.http.jsonl`; reports describe the most recent invocation of each command.
+
+To check a repeated build locally without AWS access:
+
+```bash
+npm run pipeline:update:offline
+npm run build:measured
+python3 scripts/pipeline/deploy.py --bucket local-benchmark --dry-run \
+  --manifest-output .artifacts/baseline-deploy-manifest.json
+npm run pipeline:update:offline
+npm run build:measured
+python3 scripts/pipeline/deploy.py --bucket local-benchmark --dry-run \
+  --remote-manifest .artifacts/baseline-deploy-manifest.json
+```
+
+The final comparison should report zero changed and deleted files. This requires local source snapshots; it does not yet prove the clean-checkout acquisition gate in the migration plan.
 
 Legacy workflows:
 
@@ -313,7 +392,7 @@ scripts/pipeline/                   Update, parity, deploy, document, report scr
    - `sessionYear`
    - `siteYear`
    - `sineDieDate`
-2. Update session display/config references in `process/config/session.js` and `src/config*` files as needed.
+2. Update `inputFiles` in the same configuration for the roster, official roster, districts, and manual overrides. Review remaining editorial session labels in `src/config*` and annotations; those are not all parameterized yet.
 3. Refresh or replace lawmaker, committee, district, procedure, and annotation inputs under `inputs/`. Bill progress steps are configured in `inputs/procedure/bill-types.json`.
 4. Run `npm run pipeline:acquire:bills` to verify the Montana API bill search endpoint.
 5. Run a limited PDF acquisition, for example `python3 -m packages.interface.documents --bill HB-2`.
@@ -330,7 +409,7 @@ Current completed migration pieces:
 - The repository now has explicit interface, data, contract, pipeline, and UI boundaries.
 - The main deploy path uses content-hash manifests and uploads changed files instead of blindly syncing the whole static output.
 - PDF acquisition/storage/deploy is separated from the main site deploy through `.documents/` and `scripts/pipeline/deploy_documents.py`.
-- The legacy normalized-data bridge is inside `packages.interface.legacy_normalized`; `refresh-inputs.sh` is only a compatibility wrapper.
+- The legacy normalized-data bridge is inside `packages.interface.legacy_normalized` and is opt-in for archived comparisons; `refresh-inputs.sh` remains a deprecated compatibility wrapper.
 - Pipeline validation now checks normalized UI inputs, immutable release artifacts, source coverage, action-normalization smoke reports, vote coverage, and release-vs-legacy smoke parity. Current Montana Legislature source data is authoritative when it conflicts with the archived 2025 tracker.
 - Current local source coverage is complete for bills: `1759/1759` current legacy bills match acquired Montana API bill state, with `0` missing legacy action files.
 - Source-derived bill collection generation is active in `packages.data.generated_bills`. It writes `.artifacts/generated/bills/bills.json` and `.artifacts/bill-parity.json`; the immutable release now uses this generated collection directly instead of using legacy `src/data/bills.json` as a base. The generator assembles state bill metadata, configurable progress, requester labels, document URLs (`textUrl`, `fiscalNoteUrl`, `legalNoteUrl`, `amendmentsUrl`), calendar flags, editorial bill annotations from `inputs/annotations/bills/`, article links from `inputs/coverage/articles.json`, governor-veto memo URLs, veto-poll URLs, and generated veto-progress steps. The latest generated set has `1759` bill text URLs, `829` fiscal-note URLs, `26` legal-note URLs, `860` amendment URLs, `1759` requester labels, and `1756` bills marked on the calendar. Bill parity is now diagnostic; current Montana Legislature source data is authoritative where it differs from the archived 2025 tracker.
@@ -352,8 +431,8 @@ Current completed migration pieces:
 - Generated source-derived action files are built under `.artifacts/generated/actions/` and now feed the immutable release. The latest generated set has `57056` actions for `1759` bills and `8568` actions with generated vote objects. The generator preserves committee executive-action rows to match the legacy UI, while dropping exact duplicate no-vote display rows with the same date, description, holder, committee, and drafting flag. Generated actions now also carry workflow flags needed for progress/status generation.
 - Veto override mail polls are modeled separately from governor vetoes. The UI can now show the governor veto letter, veto mail-poll PDF, and the veto-progress sequence of governor veto, poll, and poll outcome. Local state records inspected so far do not expose vote totals on veto-override mail-poll status rows; if totals are needed later, they should be added from a separate source rather than inferred.
 - UI page and shell data access now runs through immutable release/read-model reads in `src/lib/server-data.js`. Layout pages pass `shellData` through `withShellData()`, `_app.js` provides it with `ShellDataProvider`, and shared client shell components (`Header`, `Nav`, and `ContactUs`) consume it from context instead of importing `src/data` directly. The immutable release now includes `navigation.json` as page data for that shell path.
-- Strict generated-release mode is active. Set `CAPITOL_TRACKER_STRICT_RELEASE=1` or run `npm run build:strict-release` to fail if any UI read falls back to legacy `src/data`. `npm run pipeline:e2e:strict` runs the offline single-repo E2E gate by regenerating local artifacts/releases and then building in strict mode.
-- The latest generated-action/generated-bill/generated-page/generated-static-page/generated-committee/generated-vote-analysis/generated-lawmaker/generated-calendar release is `89.8 MiB` (`c0289cae8a4673b4`), down from the previous legacy-action release size of roughly `132.9 MiB`.
+- Release-only UI reads are mandatory, including in local development. `npm run pipeline:e2e:isolated` regenerates and renders in a temporary checkout without `src/data`, either copied legacy adapter directory, or existing releases. It checks all entity routes and configured homepage navigation against the generated release. It uses local source/PDF snapshots and does not test network acquisition.
+- Normalization rules now live under `inputs/normalization`; session-specific roster, district, and override paths are validated through `config/session.json`. Header data comes from source acquisition provenance. Current measurements and limitations are recorded in `docs/migration-review.md`.
 
 Remaining migration work before deleting the legacy bridge:
 
@@ -366,11 +445,11 @@ Remaining migration work before deleting the legacy bridge:
 
 The UI/functionality should remain unchanged for users while these internals are replaced:
 
-- Port or replace the remaining legacy source-to-UI transformer responsibilities so `packages.interface.legacy_normalized` and the `refresh-inputs.sh` compatibility wrapper can be deleted.
-- Remove remaining runtime reliance on `src/data`; page-level and shared shell UI reads now use immutable release artifacts/read models, and release generation now requires generated artifacts, including generated bills.
+- Prove full live acquisition in a clean checkout, then retire the optional legacy comparison bridge after preserving representative parity fixtures.
+- Retain the Next reference until hosted comparisons, live fonts/analytics and staging gates pass. Local comparisons now cover every migrated route family.
 - Keep PDFs out of the main static deploy and deploy them through the document manifest path.
 - Continue reducing shared client payloads and generated static size.
-- Consider an Astro/static renderer migration after the canonical data boundary is complete.
+- Complete live acquisition/persistence, repeated staging comparisons and deployed rollback design before switching the default deployment renderer or retiring legacy code.
 
 ## Troubleshooting
 
@@ -380,8 +459,30 @@ The UI/functionality should remain unchanged for users while these internals are
 - Missing PDFs locally: run `npm run pipeline:acquire:documents`, then `python3 scripts/pipeline/link_documents.py`.
 - PDF deploy refuses to run: `.documents/` is empty; restore/acquire documents or pass `--allow-empty` only if remote deletion is intentional.
 - Unexpected large site deploy: run `python3 scripts/pipeline/deploy.py --dry-run ...` and inspect whether static build files or data release files changed.
-- Parity failures: compare `.artifacts/releases/<releaseId>/` with `src/data/`; the release builder should not silently diverge from current UI data during the transition.
+- Page parity failures: inspect `.artifacts/page-check-report.json` and the reviewed fixture. Data-release changes require a new reviewed snapshot; renderer-only changes should preserve page semantics and routes. Archived data comparisons are diagnostic and include intentional voting corrections.
 
 ## License
 
 New BSD License (“3-clause”). See [LICENSE](LICENSE).
+
+## Full source reconciliation
+
+Run `npm run pipeline:reconcile` for a live full reconciliation. It runs the normal
+acquisition, source validation, canonical generation and release-validation phases,
+but refetches JSON without ETag/Last-Modified validators, rejects stale-cache
+fallback after request failures, and re-downloads every selected PDF even when its
+source ID and filename are unchanged. Routine `npm run pipeline:update` retains
+conditional JSON requests, stale fallback counters and unchanged-PDF skips.
+
+The report at `.artifacts/pipeline-report.json` records `acquisitionMode` as
+`incremental`, `reconcile` or `offline`. Reconciliation cannot be combined with
+`--skip-acquire` or `--skip-state-acquire`. Acquisition errors stop the pipeline
+before canonical generation and release promotion. Source files already fetched
+before an error remain locally updated; source acquisition is not transactional.
+A failed PDF replacement preserves the prior file and metadata for that bill/type.
+
+This command performs network acquisition and local release preparation; it does
+not deploy. It has unit-test coverage but has not yet passed a live full run.
+Nightly scheduling, persistent S3 source/PDF state, real incremental-versus-full
+comparisons and hosted validation remain pending. JSON HTTP counters still exclude
+document requests.

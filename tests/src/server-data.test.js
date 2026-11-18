@@ -138,7 +138,7 @@ describe('server-data release reads', () => {
     }
   });
 
-  it('keeps legacy fallback behavior when strict release mode is disabled', async () => {
+  it('requires release data even when the old strict flag is absent', async () => {
     const workspace = makeWorkspace();
     try {
       seedLegacy(workspace);
@@ -147,9 +147,9 @@ describe('server-data release reads', () => {
 
       const serverData = await importServerData();
 
-      expect(serverData.getContact().text).toBe('Contact from legacy');
-      expect(serverData.getBills()[0].title).toBe('Legacy bill');
-      expect(serverData.getCalendarDay('01-01-2025').hearings).toEqual(['legacy']);
+      expect(() => serverData.getContact()).toThrow(/Strict release read failed/);
+      expect(() => serverData.getBills()).toThrow(/Strict release read failed/);
+      expect(() => serverData.getCalendarDay('01-01-2025')).toThrow(/Strict release read failed/);
     } finally {
       rmSync(workspace, { recursive: true, force: true });
     }

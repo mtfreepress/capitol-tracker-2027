@@ -20,6 +20,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       CAPITOL_S3_BUCKET: projects.montanafreepress.org
       CAPITOL_DEPLOY_PREFIX: capitol-tracker-2027-next
+      CAPITOL_BASE_PATH: /capitol-tracker-2027-next
       CAPITOL_CLOUDFRONT_DISTRIBUTION_ID: E1G7ISX2SZFY34
 
     steps:
@@ -46,9 +47,6 @@ jobs:
       - name: Test pipeline contracts
         run: npm run pipeline:test
 
-      - name: Build with strict release reads
-        run: npm run build:strict-release
-
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -56,7 +54,7 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-west-2
 
-      - name: Build, validate, compare, and deploy changed files
+      - name: Build with strict release reads and deploy changed files
         env:
           CAPITOL_SKIP_PREPARE: "1"
         run: ./build-and-deploy.sh

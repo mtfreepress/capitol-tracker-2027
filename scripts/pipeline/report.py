@@ -12,6 +12,8 @@ DEFAULT_SOURCE_COVERAGE = ROOT / ".artifacts" / "source-coverage.json"
 DEFAULT_BILL_PARITY = ROOT / ".artifacts" / "bill-parity.json"
 DEFAULT_ACTION_PARITY = ROOT / ".artifacts" / "action-parity.json"
 DEFAULT_VOTE_COVERAGE = ROOT / ".artifacts" / "vote-coverage.json"
+DEFAULT_BUILD_REPORT = ROOT / ".artifacts" / "build-report.json"
+DEFAULT_DEPLOY_REPORT = ROOT / ".artifacts" / "deploy-report.json"
 
 
 def read_json(path: Path) -> Any | None:
@@ -61,6 +63,8 @@ def build_summary(
     bill_parity: Path = DEFAULT_BILL_PARITY,
     action_parity: Path = DEFAULT_ACTION_PARITY,
     vote_coverage: Path = DEFAULT_VOTE_COVERAGE,
+    build_report: Path = DEFAULT_BUILD_REPORT,
+    deploy_report: Path = DEFAULT_DEPLOY_REPORT,
 ) -> str:
     pipeline = read_json(pipeline_report) or {}
     release = read_json(current_release) or {}
@@ -68,6 +72,10 @@ def build_summary(
     bills = read_json(bill_parity) or {}
     actions = read_json(action_parity) or {}
     votes = read_json(vote_coverage) or {}
+    if pipeline.get("comparedLegacy") is False:
+        coverage, bills, actions, votes = {}, {}, {}, {}
+    build = read_json(build_report) or {}
+    deploy = read_json(deploy_report) or {}
     release_id = release.get("releaseId", "n/a")
     release_root = (
         ROOT / ".artifacts" / "releases" / release_id
@@ -84,6 +92,8 @@ def build_summary(
         "### Capitol Tracker pipeline",
         "",
         f"- Release: `{release_id}`",
+        f"- Pipeline status: {pipeline.get('status', 'n/a')}",
+        f"- Legacy comparisons: {format_bool(pipeline.get('comparedLegacy'))}",
         f"- Pipeline time: {format_seconds(pipeline.get('seconds'))}",
         f"- State acquisition: {format_bool(pipeline.get('acquiredState'))}",
         (
@@ -92,7 +102,19 @@ def build_summary(
         ),
         f"- Current release artifact size: {format_bytes(directory_size(release_root) if release_root else None)}",
         f"- Static build size: {format_bytes(directory_size(ROOT / 'build'))}",
+        f"- Static build: {build.get('status', 'n/a')} in {format_seconds(build.get('seconds'))}",
+        f"- Deploy status: {deploy.get('status', 'n/a')}",
+        f"- Changed deploy files: {deploy.get('changedFiles', 'n/a')} ({format_bytes(deploy.get('changedBytes'))})",
+        f"- Deleted deploy files: {deploy.get('deletedFiles', 'n/a')}",
     ]
+    source_http = pipeline.get("sourceHttp")
+    if isinstance(source_http, dict):
+        lines.extend([
+            f"- Source JSON HTTP requests (including retries): {source_http.get('requests', 'n/a')}",
+            f"- Source JSON downloaded: {format_bytes(source_http.get('downloadedBytes'))}",
+            f"- Source JSON not-modified responses: {source_http.get('notModified', 'n/a')}",
+            f"- Source JSON stale-cache fallbacks: {source_http.get('staleFallbacks', 'n/a')}",
+        ])
     manifest_counts = manifest.get("counts") if isinstance(manifest, dict) else None
     if isinstance(manifest_counts, dict):
         lines.extend(
@@ -229,6 +251,9 @@ def build_summary(
                 f"| {phase.get('name', 'unknown')} | "
                 f"{format_seconds(phase.get('seconds'))} |"
             )
+        for phase in phases:
+            if isinstance(phase, dict) and phase.get("status") == "failed":
+                lines.append(f"\nFailed phase: {phase.get('name', 'unknown')}")
 
     return "\n".join(lines) + "\n"
 
@@ -241,6 +266,8 @@ def main() -> None:
     parser.add_argument("--bill-parity", type=Path, default=DEFAULT_BILL_PARITY)
     parser.add_argument("--action-parity", type=Path, default=DEFAULT_ACTION_PARITY)
     parser.add_argument("--vote-coverage", type=Path, default=DEFAULT_VOTE_COVERAGE)
+    parser.add_argument("--build-report", type=Path, default=DEFAULT_BUILD_REPORT)
+    parser.add_argument("--deploy-report", type=Path, default=DEFAULT_DEPLOY_REPORT)
     parser.add_argument("--output", type=Path)
     arguments = parser.parse_args()
 
@@ -251,6 +278,8 @@ def main() -> None:
         bill_parity=arguments.bill_parity,
         action_parity=arguments.action_parity,
         vote_coverage=arguments.vote_coverage,
+        build_report=arguments.build_report,
+        deploy_report=arguments.deploy_report,
     )
     if arguments.output:
         arguments.output.parent.mkdir(parents=True, exist_ok=True)

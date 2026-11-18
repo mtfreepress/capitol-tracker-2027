@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from packages.data.legacy.bundle.config.procedure import ACTIONS
+from packages.data.rules import ACTIONS
 from packages.data.vote_builder import VoteBuildContext, source_vote_index, vote_build_context
 from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_config
 
@@ -121,8 +121,8 @@ def clean_input_committee_title(title: str) -> str:
     return title
 
 
-def load_committee_names(legacy: Path, committee_inputs: Path = DEFAULT_COMMITTEE_INPUTS) -> dict[int, str]:
-    path = legacy / "committees.json"
+def load_committee_names(legacy: Path | None = None, committee_inputs: Path = DEFAULT_COMMITTEE_INPUTS) -> dict[int, str]:
+    path = legacy / "committees.json" if legacy is not None else None
     names: dict[int, str] = {}
     if committee_inputs.exists():
         for committee in read_json(committee_inputs):
@@ -134,7 +134,7 @@ def load_committee_names(legacy: Path, committee_inputs: Path = DEFAULT_COMMITTE
             if isinstance(title, str):
                 names.setdefault(committee_id, clean_input_committee_title(title))
 
-    if not path.exists():
+    if path is None or not path.exists():
         return {**names, **COMMITTEE_ALIASES}
     for committee in read_json(path):
         if (

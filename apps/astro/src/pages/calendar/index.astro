@@ -1,0 +1,21 @@
+---
+import { getCalendarIndex } from '../../../../../src/lib/server-data';
+import { basePath } from '../../../../../src/config/session';
+const index = getCalendarIndex();
+const target = index.mostRecentActiveDay ? `${basePath}/calendar/${index.mostRecentActiveDay}/` : null;
+// When no active day exists, preserve the reference's reader-local today/nearest
+// selection instead of freezing it to the day the static export was built.
+const selection = { mostRecentActiveDay: index.mostRecentActiveDay,
+  dateKeys: target ? [] : index.dateKeys };
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" />
+  {target && <meta http-equiv="refresh" content={`0;url=${target}`} />}
+</head><body>
+  <div hidden data-calendar-redirect={JSON.stringify(selection)} data-base-path={basePath}></div>
+  <script>
+    import { calendarRedirect } from '../../../../../src/lib/calendar-navigation';
+    const element = document.querySelector('[data-calendar-redirect]');
+    const key = calendarRedirect(JSON.parse(element.dataset.calendarRedirect));
+    if (key) window.location.replace(`${element.dataset.basePath}/calendar/${key}/`);
+  </script>
+</body></html>

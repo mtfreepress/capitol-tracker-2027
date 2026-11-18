@@ -1,3 +1,4 @@
+import { sessionYear } from '../config/session';
 import React from "react";
 import Link from "../components/InternalLink";
 import { css } from "@emotion/react";
@@ -36,12 +37,12 @@ const AllBills = ({ billsByType, totalCount }) => {
     <div css={allBillsPageStyle}>
       <Layout
         relativePath='/all-bills'
-        pageTitle={"All Introduced Bills | 2025 MTFP Capitol Tracker"}
-        pageDescription={"The lawmakers, bills and votes making Montana's laws at the 2025 Legislature."}
-        socialTitle={"All Introduced Bills | 2025 MTFP Capitol Tracker"}
-        socialDescription={"The lawmakers, bills and votes making Montana's laws at the 2025 Legislature."}
+        pageTitle={`All Introduced Bills | ${sessionYear} MTFP Capitol Tracker`}
+        pageDescription={`The lawmakers, bills and votes making Montana's laws at the ${sessionYear} Legislature.`}
+        socialTitle={`All Introduced Bills | ${sessionYear} MTFP Capitol Tracker`}
+        socialDescription={`The lawmakers, bills and votes making Montana's laws at the ${sessionYear} Legislature.`}
       >
-        <h1>All 2025 bills</h1>
+        <h1>All {sessionYear} bills</h1>
         <div className="note">
           <strong>{numberFormat(totalCount)}</strong> total bills, resolutions, and other measures introduced
         </div>
@@ -94,8 +95,8 @@ import Head from "next/head";
 
 export const SeoHead = () => (
   <Head>
-    <title>All 2025 bills</title>
-    <meta name="description" content="Page for all 2025 bills" />
+    <title>All {sessionYear} bills</title>
+    <meta name="description" content={`Page for all ${sessionYear} bills`} />
   </Head>
 );
 

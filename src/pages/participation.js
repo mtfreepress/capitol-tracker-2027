@@ -1,3 +1,4 @@
+import { sessionYear } from '../config/session';
 import React from "react"
 import ReactMarkdown from 'react-markdown'
 import Layout from '../design/Layout'
@@ -10,12 +11,12 @@ const Participate = ({ text }) => {
         <div>
             <Layout
                  relativePath='/participation'
-                 pageTitle={"Participate | 2025 MTFP Capitol Tracker"}
-                 pageDescription={"How to participate in the 2025 Montana Legislature."}
-                 socialTitle={"Participate | 2025 MTFP Capitol Tracker"}
-                 socialDescription={"How to participate in the 2025 Montana Legislature."}
+                 pageTitle={`Participate | ${sessionYear} MTFP Capitol Tracker`}
+                 pageDescription="An archived guide to participating in the Montana Legislature."
+                 socialTitle={`Participate | ${sessionYear} MTFP Capitol Tracker`}
+                 socialDescription="An archived guide to participating in the Montana Legislature."
             >
-                <h1 id="participation">Participating in the 2021 Legislature</h1>
+                <h1 id="participation">Participating in the Legislature</h1>
                 <div className="note">Compiled by Amanda Eggert</div>
                 <ReactMarkdown>{text}</ReactMarkdown>
                 <NewsletterSignup />

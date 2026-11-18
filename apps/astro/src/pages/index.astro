@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Contact } from '../components/Shell';
+import InfoPopup from '../../../../src/components/InfoPopup';
+import NewsletterSignup from '../../../../src/components/NewsletterSignup';
+import Lookup from '../../../../src/components/landing/Lookup';
+import BillList from '../components/BillList.astro';
+import { getHomeData } from '../../../../src/lib/landing';
+import { getShellData } from '../../../../src/lib/server-data';
+import { sessionYear } from '../../../../src/config/session';
+import { urlize } from '../../../../src/config/utils';
+const data = getHomeData();
+const title = `${sessionYear} Montana Capitol Tracker | Montana Free Press`;
+const description = `The lawmakers, bills and votes making Montana's laws at the ${sessionYear} Legislature.`;
+const shellData = getShellData();
+---
+<Layout title={title} description={description} socialTitle={`${sessionYear} Montana Free Press Capitol Tracker`}
+  socialDescription={description} route="/" shellData={shellData}>
+  <InfoPopup label="How bills move through the Legislature" content={data.howBillsMove} client:load />
+  {data.categories.map(category => <div id={urlize(category.category)}>
+    <h4>{category.category}</h4><div class="note">{category.description}</div><BillList table={category.table} />
+  </div>)}
+  <h2 id="find-bill">Find a bill</h2>
+  <Lookup kind="bill" url={data.billIndexUrl} client:load />
+  <h2 id="find-lawmaker">Find a lawmaker</h2>
+  <Lookup kind="lawmaker" url={data.lawmakerIndexUrl} client:load />
+  <NewsletterSignup />
+  <h2 id="find-district">Find your district</h2>
+  <Lookup kind="district" url={data.lawmakerIndexUrl} client:load />
+  <Contact shellData={shellData} />
+</Layout>

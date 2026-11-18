@@ -4,7 +4,7 @@ import Link from './InternalLink';
 
 import { partyColors } from '../config/config';
 import { lawmakerUrl } from '../config/utils';
-import { fetchPortraitImage } from '@/lib/portrait';
+import { fetchPortraitImage } from '../lib/portrait';
 
 const lawmakerTableCss = css`
     max-width: 95vw;

@@ -5,8 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from packages.data.release import build_release
+from packages.data.release import build_release, promote_release
 from packages.data.validate import validate_release
+from scripts.pipeline.deploy import build_deploy_manifest, diff_manifests
 
 
 class ReleaseBuilderTest(unittest.TestCase):
@@ -50,7 +51,7 @@ class ReleaseBuilderTest(unittest.TestCase):
             "dateKeys": ["01-01-2027"],
             "dateMap": {"01-01-2027": {"billsInvolved": ["HB 1"]}},
         })
-        self.write("header.json", {"updateTime": "2027-01-01T00:00:00Z"})
+        self.write_generated_page("header.json", {"updateTime": "2027-01-01T00:00:00Z"})
         self.write("bills/HB-1-actions.json", [{"description": "Introduced"}])
         self.write_generated_action("HB-1-actions.json", [{"description": "Generated introduced"}])
         self.write_generated_bills(
@@ -158,7 +159,7 @@ class ReleaseBuilderTest(unittest.TestCase):
             "generated_calendar": self.generated_calendar,
         }
         defaults.update(kwargs)
-        return build_release(self.source, self.public, self.output, **defaults)
+        return build_release(self.public, self.output, **defaults)
 
     def tearDown(self) -> None:
         self.temporary.cleanup()
@@ -174,6 +175,12 @@ class ReleaseBuilderTest(unittest.TestCase):
         path.write_text(json.dumps(value), encoding="utf-8")
 
     def write_generated_action(self, relative: str, value: object) -> None:
+        if isinstance(value, list):
+            value = [
+                {"id": f"HB1-{index:04d}", "bill": "HB 1", **action}
+                if isinstance(action, dict) else action
+                for index, action in enumerate(value, 1)
+            ]
         path = self.generated_actions / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(value), encoding="utf-8")
@@ -207,6 +214,46 @@ class ReleaseBuilderTest(unittest.TestCase):
         self.generated_calendar.parent.mkdir(parents=True, exist_ok=True)
         self.generated_calendar.write_text(json.dumps(value), encoding="utf-8")
 
+    def test_failed_candidate_preserves_active_release(self) -> None:
+        self.build_release()
+        before = (self.output / "current.json").read_bytes()
+        self.write_generated_action("HB-1-actions.json", [{"vote": {"votes": "bad"}}])
+        with self.assertRaisesRegex(ValueError, "vote.votes"):
+            self.build_release()
+        self.assertEqual((self.output / "current.json").read_bytes(), before)
+        self.assertEqual(validate_release(self.output), [])
+
+    def test_local_rollback_validates_and_retains_previous_pointer(self) -> None:
+        first = self.build_release()
+        self.write_generated_action("HB-1-actions.json", [{"description": "Changed"}])
+        second = self.build_release()
+        self.assertNotEqual(first["releaseId"], second["releaseId"])
+        self.assertEqual(json.loads((self.output / "previous.json").read_text())["releaseId"], first["releaseId"])
+        promote_release(self.output, first["releaseId"])
+        self.assertEqual(json.loads((self.output / "current.json").read_text())["releaseId"], first["releaseId"])
+        self.assertEqual(json.loads((self.output / "previous.json").read_text())["releaseId"], second["releaseId"])
+        (self.output / "releases" / second["releaseId"] / "data/bills/hb-1.json").write_text("{}")
+        with self.assertRaises(ValueError):
+            promote_release(self.output, second["releaseId"])
+        self.assertEqual(json.loads((self.output / "current.json").read_text())["releaseId"], first["releaseId"])
+
+    def test_invalid_relationship_preserves_active_release(self) -> None:
+        self.build_release()
+        before = (self.output / "current.json").read_bytes()
+        bills = json.loads(self.generated_bills.read_text())
+        bills[0]["sponsor"] = {"name": "Unknown Sponsor"}
+        self.write_generated_bills(bills)
+        with self.assertRaisesRegex(ValueError, "unknown lawmaker 'Unknown Sponsor'"):
+            self.build_release()
+        self.assertEqual((self.output / "current.json").read_bytes(), before)
+        self.assertEqual(validate_release(self.output), [])
+
+    def test_rejects_entity_keys_that_escape_release_directories(self) -> None:
+        self.write_generated_committees([{"key": "../../../outside", "name": "Unsafe"}])
+        with self.assertRaisesRegex(ValueError, "Unsafe entity key"):
+            self.build_release()
+        self.assertFalse((self.output / "current.json").exists())
+
     def test_release_is_entity_scoped_and_valid(self) -> None:
         manifest = self.build_release()
         release = self.output / "releases" / manifest["releaseId"]
@@ -216,9 +263,14 @@ class ReleaseBuilderTest(unittest.TestCase):
         self.assertEqual(validate_release(self.output), [])
 
     def test_release_id_is_content_deterministic(self) -> None:
+        site = self.root / "site"
+        site.mkdir()
+        (site / "index.html").write_text("Stable HTML")
         first = self.build_release()
+        remote = build_deploy_manifest(site, self.output)
         second = self.build_release()
         self.assertEqual(first["releaseId"], second["releaseId"])
+        self.assertEqual(diff_manifests(build_deploy_manifest(site, self.output), remote), ([], []))
 
     def test_timestamp_only_change_does_not_create_release(self) -> None:
         first = self.build_release()
@@ -244,13 +296,9 @@ class ReleaseBuilderTest(unittest.TestCase):
         self.write_public_json("document-index.json", {"amendments": []})
         (self.public / "bills-with-amendments.txt").write_text("HB-1\n", encoding="utf-8")
 
-        self.build_release()
-        errors = validate_release(self.output)
-
-        self.assertTrue(any("document index missing keys" in error for error in errors))
-        self.assertTrue(
-            any("document index amendments is not an object" in error for error in errors)
-        )
+        with self.assertRaisesRegex(ValueError, "document index missing keys"):
+            self.build_release()
+        self.assertFalse((self.output / "current.json").exists())
 
     def test_prefers_generated_actions_when_available(self) -> None:
         self.write_generated_action("HB-1-actions.json", [{"description": "Generated action"}])
@@ -259,7 +307,7 @@ class ReleaseBuilderTest(unittest.TestCase):
         release = self.output / "releases" / manifest["releaseId"]
         bill = json.loads((release / "data/bills/hb-1.json").read_text())
 
-        self.assertEqual(bill["actions"], [{"description": "Generated action"}])
+        self.assertEqual(bill["actions"], [{"id": "HB1-0001", "bill": "HB 1", "description": "Generated action"}])
         self.assertEqual(manifest["counts"]["generatedActionFiles"], 1)
         self.assertEqual(manifest["counts"]["actions"], 1)
 
@@ -283,7 +331,7 @@ class ReleaseBuilderTest(unittest.TestCase):
                         "statusAtSessionEnd": "became law",
                     },
                     "hasBeenSentToGovernor": True,
-                    "sponsor": {"name": "Generated Sponsor"},
+                    "sponsor": {"name": "Generated Lawmaker"},
                     "requestor": "Generated Requestor",
                     "subjects": ["Appropriations  (see also: State Finance)"],
                     "tags": ["generated-tag"],
@@ -366,7 +414,7 @@ class ReleaseBuilderTest(unittest.TestCase):
         self.assertEqual(detail["progress"][0]["statusLabel"], "Introduced")
         self.assertEqual(detail["vetoMemoUrl"], "/veto-letters/HB-1/HB0001GovVeto.pdf")
         self.assertEqual(detail["vetoPollUrl"], "/veto-letters/HB-1/HB-1-Veto-Poll.pdf")
-        self.assertEqual(detail["actions"], [{"description": "Generated introduced"}])
+        self.assertEqual(detail["actions"], [{"id": "HB1-0001", "bill": "HB 1", "description": "Generated introduced"}])
         self.assertEqual(manifest["counts"]["generatedBillRecords"], 1)
         self.assertEqual(manifest["counts"]["generatedBillOverlays"], 1)
 
@@ -539,7 +587,12 @@ class ReleaseBuilderTest(unittest.TestCase):
     def test_release_validates_action_vote_shape(self) -> None:
         self.write_generated_action(
             "HB-1-actions.json",
-            [{"description": "Generated action", "vote": {"votes": [{"name": "Jane Doe"}]}}],
+            [{"description": "Generated action", "vote": {
+                "action": "HB1-0001", "bill": "HB 1",
+                "votes": [{"name": "Generated Lawmaker", "option": "Y", "party": "I"}],
+                "count": {"Y": 1, "N": 0},
+                "gopCount": {"Y": 0, "N": 0}, "demCount": {"Y": 0, "N": 0},
+            }}],
         )
 
         self.build_release(generated_actions=self.generated_actions)
@@ -552,10 +605,9 @@ class ReleaseBuilderTest(unittest.TestCase):
             [{"description": "Generated action", "vote": {"votes": "bad"}}],
         )
 
-        self.build_release(generated_actions=self.generated_actions)
-        errors = validate_release(self.output)
-
-        self.assertTrue(any("vote.votes is not an array" in error for error in errors))
+        with self.assertRaisesRegex(ValueError, "vote.votes is not an array"):
+            self.build_release(generated_actions=self.generated_actions)
+        self.assertFalse((self.output / "current.json").exists())
 
 
 if __name__ == "__main__":

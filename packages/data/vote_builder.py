@@ -5,9 +5,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from packages.interface.session import configured_input
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_STATE = ROOT / "packages" / "interface" / "state"
-DEFAULT_ROSTER = ROOT / "inputs" / "lawmakers" / "legislator-roster-2025.json"
+DEFAULT_ROSTER = configured_input("lawmakerRoster")
 DEFAULT_NAME_ALIASES = ROOT / "inputs" / "lawmakers" / "name-aliases.json"
 
 
@@ -125,7 +127,7 @@ def enrich_legislator_vote(
     roster_entry = roster.get(roster_key(first_name, last_name), {})
     return {
         "option": option,
-        "name": legislator.get("name") or f"{first_name} {last_name}".strip(),
+        "name": roster_entry.get("name") or normalize_name(legislator.get("name") or f"{first_name} {last_name}"),
         "lastName": last_name,
         "party": legislator.get("party"),
         "locale": roster_entry.get("locale"),
@@ -178,11 +180,18 @@ def build_vote_object(
     roster: dict[tuple[str, str], dict[str, Any]],
 ) -> dict[str, Any] | None:
     raw_votes = source.get("legislatorVotes") or []
-    enriched = [
-        enriched_vote
-        for vote in raw_votes
-        if (enriched_vote := enrich_legislator_vote(vote, legislators=legislators, roster=roster))
-    ]
+    ballots_by_id = {}
+    for vote in raw_votes:
+        ballot = enrich_legislator_vote(vote, legislators=legislators, roster=roster)
+        if ballot is None:
+            continue
+        legislator_id = str(vote.get("legislatorId") or (vote.get("membership") or {}).get("legislatorId"))
+        previous = ballots_by_id.get(legislator_id)
+        if previous and previous != ballot:
+            raise ValueError(f"Conflicting ballots for legislator {legislator_id}: {bill}, status {status.get('id')}")
+        # Some source committee records repeat an identical member/ballot.
+        ballots_by_id[legislator_id] = ballot
+    enriched = list(ballots_by_id.values())
     if not enriched:
         return None
     count, gop, dem = vote_counts(enriched)

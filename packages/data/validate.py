@@ -11,15 +11,24 @@ from packages.contracts.release import (
     REQUIRED_RELEASE_KEYS,
     SCHEMA_VERSION,
 )
-from packages.data.release import DEFAULT_OUTPUT
+from packages.data.integrity import validate_relationships
+
+DEFAULT_OUTPUT = Path(__file__).resolve().parents[2] / ".artifacts"
 
 DOCUMENT_INDEX_TYPES = ("bill-texts", "amendments", "fiscal-notes", "legal-notes", "veto-letters")
 
 
 def validate_release(artifacts: Path) -> list[str]:
-    errors: list[str] = []
     pointer = json.loads((artifacts / "current.json").read_text(encoding="utf-8"))
+    if not isinstance(pointer.get("releaseId"), str) or not pointer["releaseId"].isalnum():
+        return ["invalid release ID in current.json"]
     release_root = artifacts / "releases" / pointer["releaseId"]
+    return validate_release_root(release_root)
+
+
+def validate_release_root(release_root: Path) -> list[str]:
+    """Validate a candidate without changing the active release pointer."""
+    errors: list[str] = []
     manifest = json.loads((release_root / "manifest.json").read_text(encoding="utf-8"))
 
     missing_manifest_keys = REQUIRED_RELEASE_KEYS - manifest.keys()
@@ -30,6 +39,9 @@ def validate_release(artifacts: Path) -> list[str]:
 
     for relative, expected in manifest.get("files", {}).items():
         path = release_root / relative
+        if Path(relative).is_absolute() or ".." in Path(relative).parts or not path.resolve().is_relative_to(release_root.resolve()):
+            errors.append(f"unsafe release path: {relative}")
+            continue
         if not path.exists():
             errors.append(f"missing release file: {relative}")
             continue
@@ -100,9 +112,8 @@ def validate_release(artifacts: Path) -> list[str]:
                 if document_type in documents and not isinstance(documents[document_type], dict):
                     errors.append(f"document index {document_type} is not an object")
 
-    amendments = release_root / "data/documents/bills-with-amendments.txt"
-    if amendments.exists() and not amendments.read_text(encoding="utf-8").strip():
-        errors.append("bills-with-amendments.txt is empty")
+    # A session with no amendments legitimately has an empty amendment list.
+    errors.extend(validate_relationships(release_root))
     return errors
 
 

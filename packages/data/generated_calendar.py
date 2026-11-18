@@ -13,7 +13,6 @@ from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_conf
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ACTIONS = ROOT / ".artifacts" / "generated" / "actions"
-DEFAULT_LEGACY = ROOT / "src" / "data" / "calendar.json"
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "calendar" / "calendar.json"
 DEFAULT_REPORT = ROOT / ".artifacts" / "calendar-parity.json"
 
@@ -196,8 +195,8 @@ def build_calendar(
     }
 
 
-def compare_calendar(generated: dict[str, Any], legacy_path: Path = DEFAULT_LEGACY) -> dict[str, Any]:
-    legacy = read_json(legacy_path) if legacy_path.exists() else {}
+def compare_calendar(generated: dict[str, Any], legacy_path: Path | None = None) -> dict[str, Any]:
+    legacy = read_json(legacy_path) if legacy_path is not None and legacy_path.exists() else {}
     fields = (
         "dateKeys",
         "billsOnCalendar",
@@ -253,13 +252,14 @@ def build_generated_calendar(
     actions: Path = DEFAULT_ACTIONS,
     output: Path = DEFAULT_OUTPUT,
     report: Path = DEFAULT_REPORT,
-    legacy: Path = DEFAULT_LEGACY,
+    legacy: Path | None = None,
     session_config: Path = DEFAULT_SESSION_CONFIG,
 ) -> dict[str, Any]:
     config = load_session_config(session_config)
     calendar = build_calendar(load_generated_actions(actions), end_date=config.sine_die_date)
     comparison = compare_calendar(calendar, legacy)
     write_json(output, calendar)
+    comparison["comparisonEnabled"] = legacy is not None
     write_json(report, comparison)
     return comparison
 
@@ -269,7 +269,7 @@ def main() -> None:
     parser.add_argument("--actions", type=Path, default=DEFAULT_ACTIONS)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
-    parser.add_argument("--legacy", type=Path, default=DEFAULT_LEGACY)
+    parser.add_argument("--legacy", type=Path, help="Optional archived data for comparison only")
     parser.add_argument("--session-config", type=Path, default=DEFAULT_SESSION_CONFIG)
     arguments = parser.parse_args()
     summary = build_generated_calendar(

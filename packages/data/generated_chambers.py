@@ -7,9 +7,11 @@ from typing import Any
 
 from packages.data.release import canonical_json
 
+from packages.interface.session import configured_input
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ANNOTATIONS = ROOT / "inputs" / "annotations" / "pages"
-DEFAULT_ROSTER = ROOT / "inputs" / "lawmakers" / "official-roster-2025.csv"
+DEFAULT_ROSTER = configured_input("officialRoster")
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "pages"
 
 PARTY_LABELS = {

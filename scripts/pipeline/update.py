@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -21,109 +22,52 @@ class Phase:
 def build_phases(
     *,
     acquire_state: bool,
-    refresh_legacy_normalized_data: bool,
+    refresh_legacy_normalized_data: bool = False,
+    compare_legacy: bool = False,
 ) -> list[Phase]:
+    def module(name: str, *arguments: str) -> tuple[str, ...]:
+        return (sys.executable, "-m", name, *arguments)
+
     phases = []
     if acquire_state:
-        phases.append(
-            Phase(
-                "Acquire Montana API source snapshot",
-                (sys.executable, "-m", "packages.interface.acquire", "--no-parity"),
-            )
-        )
-        phases.append(
-            Phase(
-                "Acquire Montana API legislator source",
-                (sys.executable, "-m", "packages.interface.people"),
-            )
-        )
-        phases.append(
-            Phase(
-                "Acquire Montana API vote source",
-                (sys.executable, "-m", "packages.interface.votes"),
-            )
-        )
+        phases.extend([
+            Phase("Acquire Montana API source snapshot", module("packages.interface.acquire", "--no-parity")),
+            Phase("Acquire Montana API legislator source", module("packages.interface.people")),
+            Phase("Acquire Montana API vote source", module("packages.interface.votes")),
+            Phase("Acquire legislative documents", module("packages.interface.documents")),
+        ])
     if refresh_legacy_normalized_data:
-        phases.append(
-            Phase(
-                "Refresh legacy normalized UI data",
-                (sys.executable, "-m", "packages.interface.legacy_normalized"),
-            )
-        )
-    phases.extend(
-        (
-            Phase(
-                "Report local source coverage",
-                (sys.executable, "-m", "packages.data.source_inventory"),
-            ),
-            Phase(
-                "Compare local action normalization",
-                (sys.executable, "-m", "packages.data.action_normalizer"),
-            ),
-            Phase(
-                "Build generated local actions",
-                (sys.executable, "-m", "packages.data.generated_actions"),
-            ),
-            Phase(
-                "Build generated calendar",
-                (sys.executable, "-m", "packages.data.generated_calendar"),
-            ),
-            Phase(
-                "Build generated bill preview",
-                (sys.executable, "-m", "packages.data.generated_bills"),
-            ),
-            Phase(
-                "Build generated article page data",
-                (sys.executable, "-m", "packages.data.generated_articles"),
-            ),
-            Phase(
-                "Build generated governor page data",
-                (sys.executable, "-m", "packages.data.generated_governor"),
-            ),
-            Phase(
-                "Build generated chamber page data",
-                (sys.executable, "-m", "packages.data.generated_chambers"),
-            ),
-            Phase(
-                "Build generated static page data",
-                (sys.executable, "-m", "packages.data.generated_static_pages"),
-            ),
-            Phase(
-                "Build generated committee collection preview",
-                (sys.executable, "-m", "packages.data.generated_committees"),
-            ),
-            Phase(
-                "Build generated vote analysis",
-                (sys.executable, "-m", "packages.data.generated_vote_analysis"),
-            ),
-            Phase(
-                "Build generated lawmaker collection preview",
-                (sys.executable, "-m", "packages.data.generated_lawmakers"),
-            ),
-            Phase(
-                "Report vote coverage",
-                (sys.executable, "-m", "packages.data.vote_inventory"),
-            ),
-            Phase(
-                "Build compact runtime indexes",
-                ("node", "scripts/generate-runtime-indexes.mjs"),
-            ),
-            Phase(
-                "Build document indexes",
-                ("node", "scripts/generate-document-index.mjs"),
-            ),
-            Phase(
-                "Validate normalized UI inputs",
-                (sys.executable, "-m", "packages.data.normalized"),
-            ),
-            Phase("Build immutable data release", (sys.executable, "-m", "packages.data.release")),
-            Phase("Validate data release", (sys.executable, "-m", "packages.data.validate")),
-            Phase(
-                "Compare release with local UI data",
-                (sys.executable, "scripts/pipeline/parity.py"),
-            ),
-        )
-    )
+        phases.append(Phase("Refresh legacy normalized UI data", module("packages.interface.legacy_normalized")))
+    phases.append(Phase("Validate source acquisition", module("packages.data.source_validate")))
+    generators = [
+        ("actions", "Build generated local actions", None),
+        ("calendar", "Build generated calendar", "src/data/calendar.json"),
+        ("bills", "Build generated bills", "src/data"),
+        ("articles", "Build generated article page data", None),
+        ("governor", "Build generated governor page data", None),
+        ("chambers", "Build generated chamber page data", None),
+        ("static_pages", "Build generated static page data", "src/data"),
+        ("committees", "Build generated committee collection", "src/data/committees.json"),
+        ("vote_analysis", "Build generated vote analysis", "src/data/lawmakers.json"),
+        ("lawmakers", "Build generated lawmaker collection", "src/data/lawmakers.json"),
+        ("header", "Build source-provenance header", None),
+    ]
+    for name, label, legacy in generators:
+        arguments = ("--legacy", legacy) if compare_legacy and legacy else ()
+        phases.append(Phase(label, module(f"packages.data.generated_{name}", *arguments)))
+    phases.extend([
+        Phase("Build document indexes", ("node", "scripts/generate-document-index.mjs")),
+        Phase("Build and validate immutable data release", module("packages.data.release")),
+        Phase("Validate data release", module("packages.data.validate")),
+        Phase("Build compact runtime indexes", ("node", "scripts/generate-runtime-indexes.mjs")),
+    ])
+    if compare_legacy:
+        phases.extend([
+            Phase("Report local source coverage", module("packages.data.source_inventory")),
+            Phase("Compare local action normalization", module("packages.data.action_normalizer")),
+            Phase("Report vote coverage", module("packages.data.vote_inventory")),
+            Phase("Compare release with local UI data", (sys.executable, "scripts/pipeline/parity.py")),
+        ])
     return phases
 
 
@@ -146,37 +90,71 @@ def display_path(path: Path) -> str:
 def run_pipeline(
     *,
     acquire_state: bool,
-    refresh_legacy_normalized_data: bool,
+    refresh_legacy_normalized_data: bool = False,
+    compare_legacy: bool = False,
     report_path: Path = DEFAULT_REPORT,
+    reconcile: bool = False,
 ) -> None:
+    if reconcile and not acquire_state:
+        raise ValueError("Reconciliation requires live acquisition; remove --skip-acquire/--skip-state-acquire")
     started = monotonic()
     phases = build_phases(
         acquire_state=acquire_state,
         refresh_legacy_normalized_data=refresh_legacy_normalized_data,
+        compare_legacy=compare_legacy,
     )
     report: dict[str, object] = {
+        "status": "running",
         "phases": [],
         "acquiredState": acquire_state,
+        "acquisitionMode": "reconcile" if reconcile else ("incremental" if acquire_state else "offline"),
         "refreshedLegacyNormalizedData": refresh_legacy_normalized_data,
+        "comparedLegacy": compare_legacy,
     }
-
-    for position, phase in enumerate(phases, start=1):
-        phase_started = monotonic()
-        print(f"\n[{position}/{len(phases)}] {phase.name}", flush=True)
-        subprocess.run(phase.command, cwd=ROOT, check=True)
-        elapsed = monotonic() - phase_started
-        print(f"Completed in {elapsed:.1f}s", flush=True)
-        report["phases"].append(
-            {
+    metrics_path = report_path.resolve().with_suffix(".http.jsonl")
+    metrics_path.parent.mkdir(parents=True, exist_ok=True)
+    metrics_path.write_text("", encoding="utf-8")
+    environment = {
+        **os.environ,
+        "CAPITOL_HTTP_METRICS": str(metrics_path),
+        "CAPITOL_ACQUISITION_MODE": "reconcile" if reconcile else "incremental",
+    }
+    write_report(report_path, report)
+    try:
+        for position, phase in enumerate(phases, start=1):
+            phase_started = monotonic()
+            print(f"\n[{position}/{len(phases)}] {phase.name}", flush=True)
+            entry = {
                 "name": phase.name,
                 "command": list(phase.command),
-                "seconds": round(elapsed, 3),
+                "status": "running",
             }
-        )
+            report["phases"].append(entry)
+            write_report(report_path, report)
+            try:
+                subprocess.run(phase.command, cwd=ROOT, check=True, env=environment)
+                entry["status"] = "succeeded"
+            except BaseException as error:
+                entry["status"] = "failed"
+                entry["error"] = str(error)
+                raise
+            finally:
+                entry["seconds"] = round(monotonic() - phase_started, 3)
+            print(f"Completed in {entry['seconds']:.1f}s", flush=True)
+        report["status"] = "succeeded"
+    except BaseException:
+        report["status"] = "failed"
+        raise
+    finally:
+        metrics = {"requests": 0, "downloadedBytes": 0, "notModified": 0, "staleFallbacks": 0}
+        for line in metrics_path.read_text(encoding="utf-8").splitlines():
+            for key, value in json.loads(line).items():
+                metrics[key] = metrics.get(key, 0) + value
+        report["sourceHttp"] = metrics
+        report["seconds"] = round(monotonic() - started, 3)
+        write_report(report_path, report)
 
     total = monotonic() - started
-    report["seconds"] = round(total, 3)
-    write_report(report_path, report)
     print(f"\nLocal data update completed in {total:.1f}s")
     print(f"Pipeline report: {display_path(report_path)}")
     print("Start the site with: npm run dev")
@@ -189,7 +167,7 @@ def main() -> None:
     parser.add_argument(
         "--skip-acquire",
         action="store_true",
-        help="Use existing local data; equivalent to --skip-state-acquire --skip-legacy-refresh",
+        help="Use existing local source snapshots and documents without network acquisition",
     )
     parser.add_argument(
         "--skip-state-acquire",
@@ -207,13 +185,23 @@ def main() -> None:
         default=DEFAULT_REPORT,
         help="Write a JSON timing report for CI summaries and handoff diagnostics",
     )
+    parser.add_argument("--compare-legacy", action="store_true", help="Run optional diagnostics against archived src/data")
+    parser.add_argument("--refresh-legacy", action="store_true", help="Explicitly refresh the deprecated comparison archive")
+    parser.add_argument(
+        "--reconcile", action="store_true",
+        help="Refetch all source JSON and selected PDFs, bypass HTTP validators and reject stale cache fallback",
+    )
     arguments = parser.parse_args()
+    if arguments.reconcile and (arguments.skip_acquire or arguments.skip_state_acquire):
+        parser.error("--reconcile requires live acquisition")
     run_pipeline(
         acquire_state=not (arguments.skip_acquire or arguments.skip_state_acquire),
-        refresh_legacy_normalized_data=not (
+        refresh_legacy_normalized_data=arguments.refresh_legacy and not (
             arguments.skip_acquire or arguments.skip_legacy_refresh
         ),
+        compare_legacy=arguments.compare_legacy,
         report_path=arguments.report,
+        reconcile=arguments.reconcile,
     )
 
 

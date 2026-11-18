@@ -9,6 +9,10 @@ node_modules/
 # build output
 .next/
 build/
+build-astro/
+.astro/
+test-results/
+playwright-report/
 
 # static exports
 out/

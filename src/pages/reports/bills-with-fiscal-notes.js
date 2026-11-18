@@ -1,3 +1,4 @@
+import { sessionYear } from '../../config/session';
 import React from 'react';
 import Layout from '../../design/Layout';
 import BillTable from '../../components/BillTable';
@@ -8,7 +9,7 @@ const FiscalNoteBills = ({ bills }) => {
   return (
     <div>
       <Layout>
-        <h1>2025 bills with fiscal notes</h1>
+        <h1>{sessionYear} bills with fiscal notes</h1>
         <BillTable bills={bills} displayLimit={100} />
         <ContactUs />
       </Layout>

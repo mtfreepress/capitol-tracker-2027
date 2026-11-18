@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
@@ -17,6 +17,7 @@ class SessionConfig:
     session_year: int
     site_year: int
     sine_die_date: date
+    input_files: dict[str, Path] = field(default_factory=dict)
 
 
 def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
@@ -33,13 +34,13 @@ def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
     missing = required - data.keys()
     if missing:
         raise ValueError(f"session config missing keys: {sorted(missing)}")
-    if data["schemaVersion"] != 1:
+    if type(data["schemaVersion"]) is not int or data["schemaVersion"] != 1:
         raise ValueError(f"unsupported session config schema: {data['schemaVersion']}")
 
     numeric = required - {"schemaVersion", "sineDieDate"}
-    invalid = sorted(key for key in numeric if not isinstance(data[key], int))
+    invalid = sorted(key for key in numeric if type(data[key]) is not int or data[key] < 1)
     if invalid:
-        raise ValueError(f"session config values must be integers: {invalid}")
+        raise ValueError(f"session config values must be positive integers: {invalid}")
 
     if not isinstance(data["sineDieDate"], str):
         raise ValueError("session config sineDieDate must be a YYYY-MM-DD string")
@@ -47,6 +48,21 @@ def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
         sine_die_date = date.fromisoformat(data["sineDieDate"])
     except ValueError as error:
         raise ValueError("session config sineDieDate must be a YYYY-MM-DD string") from error
+    if sine_die_date.isoformat() != data["sineDieDate"]:
+        raise ValueError("session config sineDieDate must be a YYYY-MM-DD string")
+
+    input_files = data.get("inputFiles", {})
+    if not isinstance(input_files, dict):
+        raise ValueError("session config inputFiles must be an object")
+    resolved_inputs = {}
+    input_root = path.resolve().parent.parent / "inputs"
+    for name, value in input_files.items():
+        if not isinstance(value, str) or Path(value).is_absolute() or ".." in Path(value).parts:
+            raise ValueError(f"Invalid configured input path: {name}")
+        resolved = (path.resolve().parent.parent / value).resolve()
+        if not resolved.is_relative_to(input_root.resolve()):
+            raise ValueError(f"Configured input must be under inputs/: {name}")
+        resolved_inputs[name] = resolved
 
     return SessionConfig(
         session_id=data["sessionId"],
@@ -55,4 +71,15 @@ def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
         session_year=data["sessionYear"],
         site_year=data["siteYear"],
         sine_die_date=sine_die_date,
+        input_files=resolved_inputs,
     )
+
+
+def configured_input(name: str, path: Path = DEFAULT_SESSION_CONFIG) -> Path:
+    config = load_session_config(path)
+    if name not in config.input_files:
+        raise ValueError(f"session config inputFiles missing {name}")
+    result = config.input_files[name]
+    if not result.is_file():
+        raise FileNotFoundError(f"Configured input is missing: {name}: {result}")
+    return result

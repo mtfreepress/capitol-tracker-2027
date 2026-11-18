@@ -14,7 +14,6 @@ DEFAULT_BILL_ANNOTATIONS = ROOT / "inputs" / "annotations" / "bills"
 DEFAULT_CONTACT = ROOT / "inputs" / "annotations" / "components" / "about.md"
 DEFAULT_PARTICIPATION = ROOT / "inputs" / "annotations" / "pages" / "participation.md"
 DEFAULT_PROCESS_NOTES = ROOT / "inputs" / "annotations" / "process-notes.yml"
-DEFAULT_LEGACY = ROOT / "src" / "data"
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "pages"
 DEFAULT_REPORT = ROOT / ".artifacts" / "static-pages-parity.json"
 
@@ -148,14 +147,14 @@ def build_static_pages(
 
 def compare_static_pages(
     generated: dict[str, Any],
-    legacy: Path = DEFAULT_LEGACY,
+    legacy: Path | None = None,
 ) -> dict[str, Any]:
     matches = collections.Counter()
     mismatches = collections.Counter()
     examples: list[dict[str, Any]] = []
     for name, value in generated.items():
-        legacy_path = legacy / name
-        old = read_json(legacy_path) if legacy_path.exists() else None
+        legacy_path = legacy / name if legacy is not None else None
+        old = read_json(legacy_path) if legacy_path is not None and legacy_path.exists() else None
         if value == old:
             matches[name] += 1
         else:
@@ -170,7 +169,7 @@ def compare_static_pages(
     return {
         "counts": {
             "generatedFiles": len(generated),
-            "legacyFilesCompared": sum(1 for name in generated if (legacy / name).exists()),
+            "legacyFilesCompared": sum(1 for name in generated if legacy is not None and (legacy / name).exists()),
         },
         "fileMatches": {name: matches[name] for name in generated},
         "fileMismatches": {name: mismatches[name] for name in generated},
@@ -184,7 +183,7 @@ def build_generated_static_pages(
     contact: Path = DEFAULT_CONTACT,
     participation: Path = DEFAULT_PARTICIPATION,
     process_notes: Path = DEFAULT_PROCESS_NOTES,
-    legacy: Path = DEFAULT_LEGACY,
+    legacy: Path | None = None,
     output: Path = DEFAULT_OUTPUT,
     report: Path = DEFAULT_REPORT,
 ) -> dict[str, Any]:
@@ -197,6 +196,7 @@ def build_generated_static_pages(
     for name, value in generated.items():
         write_json(output / name, value)
     comparison = compare_static_pages(generated, legacy)
+    comparison["comparisonEnabled"] = legacy is not None
     write_json(report, comparison)
     return comparison
 
@@ -207,7 +207,7 @@ def main() -> None:
     parser.add_argument("--contact", type=Path, default=DEFAULT_CONTACT)
     parser.add_argument("--participation", type=Path, default=DEFAULT_PARTICIPATION)
     parser.add_argument("--process-notes", type=Path, default=DEFAULT_PROCESS_NOTES)
-    parser.add_argument("--legacy", type=Path, default=DEFAULT_LEGACY)
+    parser.add_argument("--legacy", type=Path, help="Optional archived data for comparison only")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     arguments = parser.parse_args()
@@ -223,7 +223,7 @@ def main() -> None:
     exact = sum(1 for value in summary["fileMismatches"].values() if value == 0)
     print(
         "Generated static page data: "
-        f"{exact}/{summary['counts']['generatedFiles']} files match legacy exactly"
+        + (f"{exact}/{summary['counts']['generatedFiles']} files match legacy exactly" if arguments.legacy else f"{summary['counts']['generatedFiles']} files; legacy comparison disabled")
     )
     print(f"Static page parity report: {arguments.report}")
 

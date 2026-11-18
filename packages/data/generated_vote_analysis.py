@@ -8,11 +8,12 @@ from typing import Any
 
 from packages.data.release import canonical_json
 
+from packages.interface.session import configured_input
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ACTIONS = ROOT / ".artifacts" / "generated" / "actions"
 DEFAULT_BILLS = ROOT / ".artifacts" / "generated" / "bills" / "bills.json"
-DEFAULT_ROSTER = ROOT / "inputs" / "lawmakers" / "legislator-roster-2025.json"
-DEFAULT_LEGACY = ROOT / "src" / "data" / "lawmakers.json"
+DEFAULT_ROSTER = configured_input("lawmakerRoster")
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "vote-analysis" / "lawmakers.json"
 DEFAULT_REPORT = ROOT / ".artifacts" / "vote-analysis-parity.json"
 
@@ -136,7 +137,9 @@ def empty_voting_summary(name: str, party: str | None, averages: dict[str, Any] 
         "fractionVotesWithGopCaucus": 0,
         "votesWithDemCaucus": 0,
         "fractionVotesWithDemCaucus": 0,
-        **(averages or {}),
+        # The chamber sample also contains one member's identity and totals.
+        # Only aggregate fields belong in another member's empty summary.
+        **{field: value for field, value in (averages or {}).items() if field.startswith("average")},
     }
 
 
@@ -246,9 +249,9 @@ def build_vote_analysis(
 
 def compare_vote_analysis(
     generated: dict[str, dict[str, Any]],
-    legacy_path: Path = DEFAULT_LEGACY,
+    legacy_path: Path | None = None,
 ) -> dict[str, Any]:
-    legacy = read_json(legacy_path) if legacy_path.exists() else []
+    legacy = read_json(legacy_path) if legacy_path is not None and legacy_path.exists() else []
     legacy_by_key = {item.get("key"): item for item in legacy if isinstance(item, dict)}
     fields = ("votingSummary", "keyBillVotes")
     field_matches = collections.Counter()
@@ -294,7 +297,7 @@ def build_generated_vote_analysis(
     roster_path: Path = DEFAULT_ROSTER,
     bills_path: Path = DEFAULT_BILLS,
     actions_path: Path = DEFAULT_ACTIONS,
-    legacy_path: Path = DEFAULT_LEGACY,
+    legacy_path: Path | None = None,
     output: Path = DEFAULT_OUTPUT,
     report: Path = DEFAULT_REPORT,
 ) -> dict[str, Any]:
@@ -305,6 +308,7 @@ def build_generated_vote_analysis(
     )
     comparison = compare_vote_analysis(analysis, legacy_path)
     write_json(output, analysis)
+    comparison["comparisonEnabled"] = legacy_path is not None
     write_json(report, comparison)
     return comparison
 
@@ -314,7 +318,7 @@ def main() -> None:
     parser.add_argument("--roster", type=Path, default=DEFAULT_ROSTER)
     parser.add_argument("--bills", type=Path, default=DEFAULT_BILLS)
     parser.add_argument("--actions", type=Path, default=DEFAULT_ACTIONS)
-    parser.add_argument("--legacy", type=Path, default=DEFAULT_LEGACY)
+    parser.add_argument("--legacy", type=Path, help="Optional archived data for comparison only")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     arguments = parser.parse_args()

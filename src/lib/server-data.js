@@ -1,10 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { basePath } from '../config/session';
 
-const legacyRoot = path.join(process.cwd(), 'src', 'data');
 const artifactsRoot = path.join(process.cwd(), '.artifacts');
-const strictReleaseReads = process.env.CAPITOL_TRACKER_STRICT_RELEASE === '1';
-const basePath = process.env.BASE_PATH ?? '/capitol-tracker-2027';
 const cacheServerData = process.env.NODE_ENV === 'production';
 const jsonCache = new Map();
 let releaseRootCache;
@@ -23,29 +21,31 @@ const readJson = filePath => {
 
 const releaseReadError = (relativePath, reason) => new Error(
   `Strict release read failed for ${relativePath}: ${reason}. ` +
-  'Run npm run pipeline:update:offline or disable CAPITOL_TRACKER_STRICT_RELEASE.'
+  'Run npm run pipeline:update:offline to prepare a validated release.'
 );
 
 const releaseRoot = () => {
   if (cacheServerData && releaseRootCache !== undefined) return releaseRootCache;
   const pointerPath = path.join(artifactsRoot, 'current.json');
   if (!existsSync(pointerPath)) {
-    if (strictReleaseReads) throw releaseReadError('current.json', 'missing .artifacts/current.json');
-    if (cacheServerData) releaseRootCache = null;
-    return null;
+    throw releaseReadError('current.json', 'missing .artifacts/current.json');
   }
   const pointer = readJson(pointerPath);
+  requireKey(pointer.releaseId);
   const root = path.join(artifactsRoot, 'releases', pointer.releaseId);
   if (!existsSync(root)) {
-    if (strictReleaseReads) throw releaseReadError(pointer.releaseId, 'current release directory is missing');
-    if (cacheServerData) releaseRootCache = null;
-    return null;
+    throw releaseReadError(pointer.releaseId, 'current release directory is missing');
   }
   if (cacheServerData) releaseRootCache = root;
   return root;
 };
 
-const readLegacy = relativePath => readJson(path.join(legacyRoot, relativePath));
+const requireKey = key => {
+  if (typeof key !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(key)) {
+    throw new Error(`Invalid release entity key: ${key}`);
+  }
+  return key;
+};
 
 const publicPath = value => {
   if (!value || typeof value !== 'string') return value ?? null;
@@ -68,33 +68,19 @@ const billTextRowFields = bill => {
   return { hasBillText: true, textUrl };
 };
 
-const readRelease = (relativePath, fallbackPath) => {
-  const root = releaseRoot();
-  const releasePath = root && path.join(root, relativePath);
-  if (releasePath && existsSync(releasePath)) return readJson(releasePath);
-  if (strictReleaseReads) {
-    throw releaseReadError(relativePath, 'release file is missing');
-  }
-  return readLegacy(fallbackPath);
-};
-
-const readReleaseDetail = (relativePath, fallback) => {
-  const root = releaseRoot();
-  const releasePath = root && path.join(root, relativePath);
-  if (releasePath && existsSync(releasePath)) return readJson(releasePath);
-  if (strictReleaseReads) {
-    throw releaseReadError(relativePath, 'release detail file is missing');
-  }
-  return fallback();
+const readRelease = relativePath => {
+  const releasePath = path.join(releaseRoot(), relativePath);
+  if (!existsSync(releasePath)) throw releaseReadError(relativePath, 'release file is missing');
+  return readJson(releasePath);
 };
 
 export const getReleaseRoot = releaseRoot;
 
 export const getPageData = name =>
-  readRelease(`data/pages/${name}.json`, `${name}.json`);
+  readRelease(`data/pages/${requireKey(name)}.json`);
 
 export const getBills = () =>
-  readRelease('data/collections/bills.json', 'bills.json');
+  readRelease('data/collections/bills.json');
 
 const BILL_TABLE_PROGRESS_STEPS = ['first committee', 'first chamber', 'second chamber', 'reconciliation', 'governor'];
 const COMPACT_BILL_ROW_VERSION = 2;
@@ -248,13 +234,13 @@ export const getHouse = () =>
   getPageData('house');
 
 export const getLawmakers = () =>
-  readRelease('data/collections/lawmakers.json', 'lawmakers.json');
+  readRelease('data/collections/lawmakers.json');
 
 export const getCommittees = () =>
-  readRelease('data/collections/committees.json', 'committees.json');
+  readRelease('data/collections/committees.json');
 
 export const getNavigation = () =>
-  readRelease('data/pages/navigation.json', 'navigation.json');
+  readRelease('data/pages/navigation.json');
 
 export const getParticipation = () =>
   getPageData('participation');
@@ -277,45 +263,23 @@ export const withShellData = (props = {}) => ({
 });
 
 export const getCalendar = () =>
-  readRelease('data/calendar/index.json', 'calendar-index.json');
+  readRelease('data/calendar/index.json');
 
 export const getCalendarIndex = getCalendar;
 
-export const getBill = key => {
-  return readReleaseDetail(
-    path.join('data', 'bills', `${key}.json`),
-    () => getBills().find(item => item.key === key),
-  );
-};
+export const getBill = key => readRelease(`data/bills/${requireKey(key)}.json`);
 
-export const getLawmaker = key => {
-  return readReleaseDetail(
-    path.join('data', 'lawmakers', `${key}.json`),
-    () => getLawmakers().find(item => item.key === key),
-  );
-};
+export const getLawmaker = key => readRelease(`data/lawmakers/${requireKey(key)}.json`);
 
-export const getCommittee = key => {
-  return readReleaseDetail(
-    path.join('data', 'committees', `${key}.json`),
-    () => getCommittees().find(item => item.key === key),
-  );
-};
+export const getCommittee = key => readRelease(`data/committees/${requireKey(key)}.json`);
 
-export const getCalendarDay = key => {
-  return readReleaseDetail(
-    path.join('data', 'calendar', 'days', `${key}.json`),
-    () => readLegacy('calendar.json').dateMap[key],
-  );
-};
+export const getCalendarDay = key => readRelease(`data/calendar/days/${requireKey(key)}.json`);
 
 export const getBillActions = identifier => {
   const billKey = identifier.replace(' ', '-').toLowerCase();
   const bill = getBill(billKey);
-  if (Array.isArray(bill.actions)) return bill.actions;
-  if (strictReleaseReads) {
+  if (!Array.isArray(bill.actions)) {
     throw releaseReadError(`data/bills/${billKey}.json#actions`, 'release bill detail has no actions array');
   }
-  const normalized = identifier.replace(' ', '-');
-  return readLegacy(path.join('bills', `${normalized}-actions.json`));
+  return bill.actions;
 };

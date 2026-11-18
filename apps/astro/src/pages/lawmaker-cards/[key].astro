@@ -1,0 +1,29 @@
+---
+import CardLayout from '../../layouts/Card.astro';
+import LawmakerCard from '../../../../../src/components/lawmaker/LawmakerCard';
+import { fetchLawmakerData, fetchLawmakerPaths } from '../../../../../src/lib/lawmaker';
+import { fetchPortraitImage } from '../../../../../src/lib/portrait';
+export function getStaticPaths() { return fetchLawmakerPaths(); }
+const lawmaker = fetchLawmakerData(Astro.params.key);
+const portrait = lawmaker.portrait ? fetchPortraitImage(lawmaker.portrait) : null;
+---
+<CardLayout title={`${lawmaker.title} ${lawmaker.name} | Capitol Tracker`}>
+  <div data-card-wrapper><LawmakerCard lawmaker={lawmaker} portrait={portrait} /></div>
+</CardLayout>
+<script>
+  const panel = document.querySelector('[data-embed-code]');
+  const parent = panel.parentElement;
+  const original = [document.documentElement, document.body].map(element => ({ element, margin: element.style.margin, padding: element.style.padding, overflow: element.style.overflow }));
+  function updateEmbed() {
+    const values = new URL(window.location.href).searchParams.getAll('embed');
+    const embedded = (values.length === 1 && values[0] === 'true') || window.location.hash === '#embed';
+    if (embedded) panel.remove();
+    else if (!panel.isConnected) parent.append(panel);
+    for (const saved of original) {
+      saved.element.style.margin = embedded ? '0px' : saved.margin;
+      saved.element.style.padding = embedded ? '0px' : saved.padding;
+      saved.element.style.overflow = embedded ? 'hidden' : saved.overflow;
+    }
+  }
+  updateEmbed();
+</script>

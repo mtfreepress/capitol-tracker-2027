@@ -1,0 +1,76 @@
+"""Build the local Astro migrated routes alongside the Next reference export."""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from time import monotonic
+
+ROOT = Path(__file__).resolve().parents[2]
+
+sys.path.insert(0, str(ROOT))
+from scripts.pipeline.verify_pages import check_pages, configured_base_path, release_document_index
+
+
+def finish_compatibility_routes(output):
+    # Astro reserves /404 for 404.html. Keep the pre-existing custom /404/
+    # index too, using only Astro-rendered output (never the Next reference).
+    source = output / 'compat-errors/custom-404/index.html'
+    if not source.is_file():
+        raise ValueError('Missing Astro custom 404 compatibility output')
+    target = output / '404/index.html'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    source.replace(target)
+    shutil.rmtree(output / 'compat-errors')
+
+
+def main():
+    started = monotonic()
+    artifacts = ROOT / '.artifacts'
+    report_path = artifacts / 'astro-build-report.json'
+    report = {'status': 'running', 'scope': 'full-site', 'deployed': False}
+    artifacts.mkdir(exist_ok=True)
+    report_path.write_text(json.dumps(report) + '\n')
+    (artifacts / 'astro-parity-report.json').unlink(missing_ok=True)
+    try:
+        report['releaseId'] = json.loads((artifacts / 'current.json').read_text())['releaseId']
+        subprocess.run([sys.executable, '-m', 'packages.data.validate'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'scripts/generate-runtime-indexes.mjs'], cwd=ROOT, check=True)
+        public = artifacts / 'astro-public'
+        shutil.rmtree(public, ignore_errors=True)
+        excluded = {'bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters',
+                    'document-index.json', 'bills-with-amendments.txt', '.DS_Store'}
+        shutil.copytree(ROOT / 'public', public, ignore=lambda directory, names: {
+            name for name in names if name in excluded or (Path(directory) / name).is_symlink()
+        })
+        render_started = monotonic()
+        report['preparationSeconds'] = round(render_started - started, 3)
+        subprocess.run(['npm', 'exec', '--', 'astro', 'build'], cwd=ROOT, check=True,
+                       env={**os.environ, 'ASTRO_TELEMETRY_DISABLED': '1'})
+        finish_compatibility_routes(ROOT / 'build-astro')
+        report['renderSeconds'] = round(monotonic() - render_started, 3)
+        checks_started = monotonic()
+        with tempfile.TemporaryDirectory(prefix='astro-build-check-', dir=artifacts) as directory:
+            temporary = Path(directory)
+            (temporary / 'build').symlink_to(ROOT / 'build-astro', target_is_directory=True)
+            (temporary / '.documents').symlink_to(ROOT / '.documents', target_is_directory=True)
+            report['pageChecks'], _ = check_pages(temporary, configured_base_path(ROOT), release_document_index(ROOT))
+            if report['pageChecks']['errors']:
+                raise ValueError('Standalone Astro page checks failed: ' + json.dumps(report['pageChecks']['errors'][:10]))
+        report['checkSeconds'] = round(monotonic() - checks_started, 3)
+        files = [path for path in (ROOT / 'build-astro').rglob('*') if path.is_file()]
+        report.update(status='succeeded', bytes=sum(path.stat().st_size for path in files), files=len(files))
+    except BaseException as error:
+        report.update(status='failed', error=str(error))
+        raise
+    finally:
+        report['seconds'] = round(monotonic() - started, 3)
+        report_path.write_text(json.dumps(report, indent=2) + '\n')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,6 @@
+---
+import GenericNotFound from '../components/GenericNotFound.astro';
+// Astro reserves underscore-prefixed page names; retain Next's exported alias.
+export function getStaticPaths() { return [{ params: { compat: '_not-found' } }]; }
+---
+<GenericNotFound />

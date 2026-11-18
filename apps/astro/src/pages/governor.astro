@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Contact } from '../components/Shell';
+import Markdown from '../components/Markdown';
+import BillList from '../components/BillList.astro';
+import NewsletterSignup from '../../../../src/components/NewsletterSignup';
+import LinksList from '../../../../src/components/LinksList';
+import { getGovernorData } from '../../../../src/lib/landing';
+import { getShellData } from '../../../../src/lib/server-data';
+import { sessionYear } from '../../../../src/config/session';
+import { numberFormat } from '../../../../src/config/utils';
+const { text, articles, transmittedCount, pendingCount, groups: g } = getGovernorData();
+const shellData = getShellData();
+const title = `Gov. Greg Gianforte | ${sessionYear} MTFP Capitol Tracker`;
+const description = `Montana Gov. Greg Gianforte's ${sessionYear} bill signatures and vetoes.`;
+---
+<Layout title={title} description={description} socialTitle={title} socialDescription={`${description}.`} route="/governor" shellData={shellData}>
+  <h1>Gov. Greg Gianforte</h1><Markdown text={text} />
+  <div><strong style="font-size:1.8em">{numberFormat(transmittedCount)}</strong> {sessionYear} bill{transmittedCount !== 1 ? 's' : ''} have been transmitted to Gov. Gianforte for his signature.</div>
+  <div>Another <strong style="font-size:1.8em">{numberFormat(pendingCount)}</strong> bills have been passed by both chambers of the Legislature but haven't yet been transmitted to the governor.</div>
+  <h4>Awaiting action ({numberFormat(g.awaiting.bills.length)})</h4><BillList table={g.awaiting} />
+  <h4>Vetoed ({numberFormat(g.vetoed.bills.length)})</h4>
+  <div class="note">Vetos can be overridden by two-thirds majorities in the House and Senate.</div><BillList table={g.vetoed} />
+  {g.overridesPending.bills.length > 0 && <><h4>Pending veto override efforts ({numberFormat(g.overridesPending.bills.length)})</h4><BillList table={g.overridesPending} /></>}
+  {g.amendments.bills.length > 0 && <><h4>Returned with suggested amendment ({numberFormat(g.amendments.bills.length)})</h4><BillList table={g.amendments} /></>}
+  {g.overridden.bills.length > 0 && <><h4>Vetoes overridden by Legislature ({numberFormat(g.overridden.bills.length)})</h4><BillList table={g.overridden} /></>}
+  {g.lineItems.bills.length > 0 && <><h4>Became law with line-item vetoes ({numberFormat(g.lineItems.bills.length)})</h4>
+    <div class="note">These bills became law after the session ended, with the Governor's line-item vetoes taking effect automatically.</div><BillList table={g.lineItems} /></>}
+  <h4>Signed into law ({numberFormat(g.signed.bills.length)})</h4><BillList table={g.signed} />
+  {g.pending.bills.length > 0 && <><h4>Passed the Legislature but not yet sent to governor ({numberFormat(g.pending.bills.length)})</h4><BillList table={g.pending} /></>}
+  <h4>Became law without signature</h4>
+  <div class="note">Bills that have become law without the governor's signature after the governor chooses not to issue a signature or a veto by the 10-day deadline specified in the Montana Constitution.</div>
+  <BillList table={g.unsigned} />
+  <NewsletterSignup /><h3>Montana Free Press coverage</h3><div>{sessionYear} legislative stories involving the Governor's Office.</div><LinksList articles={articles} />
+  <Contact shellData={shellData} />
+</Layout>

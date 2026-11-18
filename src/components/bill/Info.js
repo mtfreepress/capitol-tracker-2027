@@ -1,3 +1,4 @@
+import Link from '../InternalLink';
 import React, { useState, useEffect } from 'react';
 import { css } from '@emotion/react';
 import { fetchDocumentList, fetchBillsWithAmendments, fetchVetoDocuments } from '../../config/utils';
@@ -128,9 +129,9 @@ const BillInfo = ({ bill }) => {
                         </div>
                         <div css={infoColContentCss}>
                             {fiscalNoteUrl ? (
-                                <a href={fiscalNoteUrl} target="_blank" rel="noopener noreferrer">
+                                <Link href={fiscalNoteUrl} target="_blank" rel="noopener noreferrer">
                                     <span>Available here</span>
-                                </a>
+                                </Link>
                             ) : (
                                 <em>None on file</em>
                             )}
@@ -144,9 +145,9 @@ const BillInfo = ({ bill }) => {
                         <div css={infoColContentCss}>
                             {legalNoteUrl ? (
                                 <span>
-                                    <a href={legalNoteUrl} target="_blank" rel="noopener noreferrer">
+                                    <Link href={legalNoteUrl} target="_blank" rel="noopener noreferrer">
                                         <span>Available here</span>
-                                    </a>
+                                    </Link>
                                 </span>
                             ) : (
                                 <em>None on file</em>
@@ -161,7 +162,7 @@ const BillInfo = ({ bill }) => {
                         <div css={infoColContentCss}>
                             {hasAmendments ? (
                                 <span>
-                                    <a
+                                    <Link
                                         href="#"
                                         onClick={(e) => {
                                             e.preventDefault();
@@ -169,7 +170,7 @@ const BillInfo = ({ bill }) => {
                                         }}
                                     >
                                         Available here
-                                    </a>
+                                    </Link>
                                 </span>
                             ) : (
                                 <em>None on file</em>
@@ -185,7 +186,7 @@ const BillInfo = ({ bill }) => {
                             <div css={infoColContentCss}>
                                 {vetoMemoUrl ? (
                                     <span>
-                                        <a href={vetoMemoUrl} target="_blank" rel="noopener noreferrer">Available here</a>
+                                        <Link href={vetoMemoUrl} target="_blank" rel="noopener noreferrer">Available here</Link>
                                     </span>
                                 ) : (
                                     <em>None on file</em>
@@ -201,7 +202,7 @@ const BillInfo = ({ bill }) => {
                             </div>
                             <div css={infoColContentCss}>
                                 <span>
-                                    <a href={vetoPollUrl} target="_blank" rel="noopener noreferrer">Available here</a>
+                                    <Link href={vetoPollUrl} target="_blank" rel="noopener noreferrer">Available here</Link>
                                 </span>
                             </div>
                         </div>
@@ -209,7 +210,7 @@ const BillInfo = ({ bill }) => {
                 </div>
 
                 <div className="note">
-                    See also: The <a href={lawsUrl} target="_blank" rel="noopener noreferrer">official bill page</a>.
+                    See also: The <Link href={lawsUrl} target="_blank" rel="noopener noreferrer">official bill page</Link>.
                 </div>
 
                 <div className="note">

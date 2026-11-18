@@ -1,0 +1,1098 @@
+[
+  {
+    "key": "Introduced",
+    "isMajor": true,
+    "isHighlight": true,
+    "introduction": true
+  },
+  {
+    "key": "Hearing",
+    "isMajor": true,
+    "hearing": true
+  },
+  {
+    "key": "Tabled in Committee",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "secondChamberAction": true,
+    "failed": true,
+    "tabled": true
+  },
+  {
+    "key": "Taken from Table in Committee",
+    "isMajor": true,
+    "committeeAction": true,
+    "secondChamberAction": true
+  },
+  {
+    "key": "Committee Vote Failed; Remains in Committee",
+    "isMajor": true,
+    "committeeAction": true,
+    "secondChamberAction": true
+  },
+  {
+    "key": "Reconsidered Previous Action; Remains in Committee",
+    "isMajor": true,
+    "committeeAction": true,
+    "secondChamberAction": true
+  },
+  {
+    "key": "Committee Executive Action--Resolution Adopted",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "secondChamberAction": true,
+    "advanced": true
+  },
+  {
+    "key": "Committee Executive Action--Resolution Adopted as Amended",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "secondChamberAction": true,
+    "advanced": true,
+    "amended": true
+  },
+  {
+    "key": "Committee Executive Action--Resolution Not Adopted",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "Committee Executive Action--Resolution Not Adopted as Amended",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "Committee Executive Action--Bill Passed",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "advanced": true
+  },
+  {
+    "key": "Committee Executive Action--Bill Passed as Amended",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "advanced": true,
+    "amended": true
+  },
+  {
+    "key": "Committee Executive Action--Bill Not Passed",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "failed": true
+  },
+  {
+    "key": "Committee Executive Action--Bill Not Passed as Amended",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "failed": true
+  },
+  {
+    "key": "Committee Report--Bill Passed",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "advanced": true
+  },
+  {
+    "key": "Committee Executive Action--Bill Concurred",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "advanced": true
+  },
+  {
+    "key": "Committee Executive Action--Bill Concurred as Amended",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "advanced": true,
+    "amended": true
+  },
+  {
+    "key": "Committee Executive Action--Bill Not Concurred",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "Committee Executive Action--Bill Not Concurred as Amended",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "Taken from Committee; Placed on 2nd Reading",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "secondChamberAction": true,
+    "advanced": true,
+    "blasted": true
+  },
+  {
+    "key": "2nd Reading Passed",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "floorDebate": true,
+    "preliminaryPassage": true
+  },
+  {
+    "key": "2nd Reading Not Passed",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "secondChamberAction": true,
+    "floorDebate": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Not Passed as Amended",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "floorDebate": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Not Passed; 3rd Reading Vote Required",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "floorDebate": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Pass as Amended Motion Failed",
+    "isMajor": true,
+    "firstChamberFloorAction": true,
+    "floorDebate": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Pass Motion Failed",
+    "isMajor": true,
+    "firstChamberFloorAction": true,
+    "floorDebate": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Passed as Amended",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "floorDebate": true,
+    "preliminaryPassage": true,
+    "amended": true
+  },
+  {
+    "key": "3rd Reading Passed",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "advanced": true,
+    "finalPassage": true
+  },
+  {
+    "key": "Resolution Adopted",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "floorDebate": true,
+    "secondChamberAction": true,
+    "finalPassage": true
+  },
+  {
+    "key": "Resolution Not Adopted",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "floorDebate": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "Resolution Failed",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "floorDebate": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "Adverse Committee Report Adopted",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Pass Motion Failed; 3rd Reading Vote Required",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "floorDebate": true,
+    "advanced": true
+  },
+  {
+    "key": "3rd Reading Failed; 2nd House Vote Required",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "advanced": true,
+    "finalPassage": true
+  },
+  {
+    "key": "2nd Reading Passed as Amended on Voice Vote",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "amended": true,
+    "preliminaryPassage": true
+  },
+  {
+    "key": "2nd Reading Passed on Voice Vote",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "preliminaryPassage": true
+  },
+  {
+    "key": "Placed on Consent Calendar",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true
+  },
+  {
+    "key": "2nd Reading Concurred",
+    "isMajor": true,
+    "isHighlight": true,
+    "secondChamberAction": true,
+    "floorDebate": true,
+    "preliminaryPassage": true
+  },
+  {
+    "key": "2nd Reading Not Concurred",
+    "isMajor": true,
+    "isHighlight": true,
+    "secondChamberAction": true,
+    "floorDebate": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Concurred as Amended",
+    "isMajor": true,
+    "isHighlight": true,
+    "secondChamberAction": true,
+    "floorDebate": true,
+    "preliminaryPassage": true,
+    "amended": true
+  },
+  {
+    "key": "2nd Reading Senate Amendments Not Concur Motion Failed",
+    "isMajor": true,
+    "isHighlight": true,
+    "floorDebate": true,
+    "secondChamberAction": true
+  },
+  {
+    "key": "2nd Reading Not Concurred as Amended",
+    "isMajor": true,
+    "isHighlight": true,
+    "secondChamberAction": true,
+    "floorDebate": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Concur Motion Failed",
+    "isMajor": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Concur as Amended Motion Failed",
+    "isMajor": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "3rd Reading Concurred",
+    "isMajor": true,
+    "isHighlight": true,
+    "secondChamberAction": true,
+    "advanced": true,
+    "finalPassage": true
+  },
+  {
+    "key": "2nd Reading Motion to Amend Carried",
+    "isMajor": true,
+    "amended": true
+  },
+  {
+    "key": "2nd Reading Motion to Amend Failed",
+    "isMajor": true
+  },
+  {
+    "key": "2nd Reading Concurred on Voice Vote",
+    "isMajor": true,
+    "isHighlight": true,
+    "secondChamberAction": true,
+    "preliminaryPassage": true
+  },
+  {
+    "key": "2nd Reading Concurred as Amended on Voice Vote",
+    "isMajor": true,
+    "isHighlight": true,
+    "secondChamberAction": true,
+    "preliminaryPassage": true,
+    "amended": true
+  },
+  {
+    "key": "3rd Reading Failed",
+    "isMajor": true,
+    "isHighlight": true,
+    "firstChamberFloorAction": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Indefinitely Postponed",
+    "isMajor": true,
+    "firstChamberFloorAction": true,
+    "secondChamberAction": true,
+    "failed": true
+  },
+  {
+    "key": "2nd Reading Senate Amendments Concurred",
+    "isMajor": true,
+    "isHighlight": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading Senate Amendments Not Concurred",
+    "isMajor": true,
+    "isHighlight": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading House Amendments Concurred",
+    "isMajor": true,
+    "isHighlight": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading House Amendments Not Concurred",
+    "isMajor": true,
+    "isHighlight": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading House Amendments Concur Motion Failed",
+    "isMajor": true,
+    "isHighlight": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading House Amendments Not Concur Motion Failed",
+    "isMajor": true,
+    "isHighlight": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading Concur Motion Failed; 3rd Reading Vote Required",
+    "isMajor": true,
+    "isHighlight": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading Conference Committee Report Adopted",
+    "isMajor": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading Free Conference Committee Report Adopted",
+    "isMajor": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading Conference Committee Report Rejected",
+    "isMajor": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading Free Conference Committee Report Rejected",
+    "isMajor": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading Governor's Proposed Amendments Adopt Motion Failed",
+    "isMajor": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading Governor's Proposed Amendments Adopted",
+    "isMajor": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading Governor's Proposed Amendments Not Adopted",
+    "isMajor": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "2nd Reading Governor's Proposed Amendments Not Adopt Motion Failed",
+    "isMajor": true,
+    "floorDebate": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "3rd Reading Passed as Amended by House",
+    "isMajor": true,
+    "isHighlight": true,
+    "reconciliationAction": true,
+    "advanced": true
+  },
+  {
+    "key": "3rd Reading Not Passed as Amended by House",
+    "isMajor": true,
+    "isHighlight": true,
+    "reconciliationAction": true,
+    "failed": true
+  },
+  {
+    "key": "3rd Reading Passed as Amended by Senate",
+    "isMajor": true,
+    "isHighlight": true,
+    "reconciliationAction": true,
+    "advanced": true
+  },
+  {
+    "key": "3rd Reading Not Passed as Amended by Senate",
+    "isMajor": true,
+    "isHighlight": true,
+    "reconciliationAction": true,
+    "failed": true
+  },
+  {
+    "key": "3rd Reading Conference Committee Report Adopted",
+    "isMajor": true,
+    "reconciliationAction": true,
+    "advanced": true
+  },
+  {
+    "key": "3rd Reading Conference Committee Report Rejected",
+    "isMajor": true,
+    "reconciliationAction": true
+  },
+  {
+    "key": "3rd Reading Free Conference Committee Report Adopted",
+    "isMajor": true,
+    "reconciliationAction": true,
+    "advanced": true
+  },
+  {
+    "key": "3rd Reading Governor's Proposed Amendments Adopted",
+    "isMajor": true,
+    "reconciliationAction": true,
+    "advanced": true
+  },
+  {
+    "key": "Vetoed by Governor",
+    "isMajor": true,
+    "isHighlight": true,
+    "governorAction": true,
+    "failed": true,
+    "vetoed": true
+  },
+  {
+    "key": "Signed by Governor",
+    "isMajor": true,
+    "isHighlight": true,
+    "governorAction": true,
+    "signed": true
+  },
+  {
+    "key": "Returned with Governor's Proposed Amendments",
+    "isMajor": true,
+    "isHighlight": true,
+    "governorAction": true,
+    "amendmentSuggested": true
+  },
+  {
+    "key": "Returned with Governor's Line-item Veto",
+    "isMajor": true,
+    "isHighlight": true,
+    "governorAction": true,
+    "lineItemVetoed": true
+  },
+  {
+    "key": "Veto Overridden in Senate",
+    "isMajor": true,
+    "isHighlight": true,
+    "governorAction": true,
+    "vetoed": true,
+    "vetoOverriddenSenate": true
+  },
+  {
+    "key": "Veto Overridden in House",
+    "isMajor": true,
+    "isHighlight": true,
+    "governorAction": true,
+    "vetoed": true,
+    "vetoOverriddenHouse": true
+  },
+  {
+    "key": "Veto Overridden by Legislature",
+    "isMajor": true,
+    "isHighlight": true,
+    "governorAction": true,
+    "vetoed": true,
+    "vetoOverridden": true
+  },
+  {
+    "key": "Veto Override Vote Mail Poll in Progress",
+    "isMajor": true,
+    "governorAction": true,
+    "failed": true,
+    "vetoed": true,
+    "vetoOverridePending": true
+  },
+  {
+    "key": "Veto Override Failed in Legislature",
+    "isMajor": true,
+    "governorAction": true,
+    "failed": true,
+    "vetoed": true,
+    "vetoOverrideFailed": true
+  },
+  {
+    "key": "Veto Override Motion Failed in House",
+    "isMajor": true,
+    "governorAction": true,
+    "failed": true,
+    "vetoed": true,
+    "vetoOverrideFailed": true
+  },
+  {
+    "key": "Veto Override Motion Failed in Senate",
+    "isMajor": true,
+    "governorAction": true,
+    "failed": true,
+    "vetoed": true,
+    "vetoOverrideFailed": true
+  },
+  {
+    "key": "Line-item Veto Override Failed",
+    "isMajor": true,
+    "governorAction": true,
+    "failed": true,
+    "vetoed": true,
+    "vetoOverrideFailed": true
+  },
+  {
+    "key": "Motion Carried",
+    "isMajor": true
+  },
+  {
+    "key": "Motion Failed",
+    "isMajor": true
+  },
+  {
+    "key": "Motion to Reconsider Failed",
+    "isMajor": true
+  },
+  {
+    "key": "On Motion Rules Suspended",
+    "isMajor": true
+  },
+  {
+    "key": "Reconsidered Previous Action; Placed on 2nd Reading",
+    "isMajor": true
+  },
+  {
+    "key": "Reconsidered Previous Action; Remains in 2nd Reading Process",
+    "isMajor": true
+  },
+  {
+    "key": "Reconsidered Previous Action; Remains in 3rd Reading Process",
+    "isMajor": true
+  },
+  {
+    "key": "Reconsidered Previous Act; Remains in 2nd Reading FCC Process",
+    "isMajor": true
+  },
+  {
+    "key": "Rules Suspended to Accept Late Return of Amended Bill",
+    "isMajor": true
+  },
+  {
+    "key": "Segregated from Committee of the Whole Report",
+    "isMajor": true
+  },
+  {
+    "key": "Transmitted to House",
+    "isMajor": true
+  },
+  {
+    "key": "Transmitted to Senate",
+    "isMajor": true
+  },
+  {
+    "key": "Transmitted to Governor",
+    "isMajor": true,
+    "transmittedToGovernor": true
+  },
+  {
+    "key": "Referred to Committee",
+    "isMajor": true,
+    "committeeReferral": true
+  },
+  {
+    "key": "Rereferred to Committee",
+    "isMajor": true,
+    "committeeReferral": true,
+    "committeeSubsequentReferral": true
+  },
+  {
+    "key": "Taken from 2nd Reading; Rereferred to Committee",
+    "isMajor": true,
+    "committeeReferral": true
+  },
+  {
+    "key": "First Reading",
+    "isMajor": true,
+    "introduction": true
+  },
+  {
+    "key": "Bill Not Heard at Sponsor's Request",
+    "isMajor": true,
+    "committeeAction": true,
+    "withdrawn": true
+  },
+  {
+    "key": "Bill Withdrawn per House Rule H30-50(3)(b)",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "withdrawn": true
+  },
+  {
+    "key": "Bill Withdrawn",
+    "isMajor": true,
+    "isHighlight": true,
+    "committeeAction": true,
+    "withdrawn": true
+  },
+  {
+    "key": "Taken from 3rd Reading; Placed on 2nd Reading",
+    "isMajor": true
+  },
+  {
+    "key": "Returned to House",
+    "isMajor": true
+  },
+  {
+    "key": "Returned to Senate",
+    "isMajor": true
+  },
+  {
+    "key": "Returned to House with Amendments",
+    "isMajor": true
+  },
+  {
+    "key": "Returned to Senate with Amendments",
+    "isMajor": true
+  },
+  {
+    "key": "Transmitted to Senate for Consideration of Governor's Proposed Amendments",
+    "isMajor": true
+  },
+  {
+    "key": "Transmitted to House for Consideration of Governor's Proposed Amendments",
+    "isMajor": true
+  },
+  {
+    "key": "Returned to Senate Concurred in Governor's Proposed Amendments",
+    "isMajor": true
+  },
+  {
+    "key": "Returned to Senate Not Concurred in Governor's Proposed Amendments",
+    "isMajor": true
+  },
+  {
+    "key": "Returned to House Concurred in Governor's Proposed Amendments",
+    "isMajor": true
+  },
+  {
+    "key": "Returned to House Not Concurred in Governor's Proposed Amendments",
+    "isMajor": true
+  },
+  {
+    "key": "Rules Suspended to Accept Late Transmittal of Bill",
+    "isMajor": true
+  },
+  {
+    "key": "Missed Deadline for General Bill Transmittal",
+    "isMajor": true,
+    "committeeAction": true,
+    "failed": true,
+    "missedDeadline": true
+  },
+  {
+    "key": "Missed Deadline for Revenue Bill Transmittal",
+    "isMajor": true,
+    "committeeAction": true,
+    "failed": true,
+    "missedDeadline": true
+  },
+  {
+    "key": "Missed Deadline for Appropriation Bill Transmittal",
+    "isMajor": true,
+    "committeeAction": true,
+    "failed": true,
+    "missedDeadline": true
+  },
+  {
+    "key": "Missed Deadline for Referendum Proposal Transmittal",
+    "isMajor": true,
+    "committeeAction": true,
+    "failed": true,
+    "missedDeadline": true
+  },
+  {
+    "key": "Missed Deadline for Revenue Estimating Resolution Transmittal",
+    "isMajor": true,
+    "committeeAction": true,
+    "failed": true,
+    "missedDeadline": true
+  },
+  {
+    "key": "Died in Standing Committee",
+    "isMajor": true,
+    "ultimatelyFailed": true
+  },
+  {
+    "key": "Died in Process",
+    "isMajor": true,
+    "firstChamberFloorAction": true,
+    "ultimatelyFailed": true
+  },
+  {
+    "key": "Chapter Number Assigned",
+    "isMajor": true,
+    "ultimatelyPassed": true,
+    "secretaryOfStateAction": true
+  },
+  {
+    "key": "Filed with Secretary of State",
+    "isMajor": true,
+    "ultimatelyPassed": true
+  },
+  {
+    "key": "Free Conference Committee Appointed",
+    "isMajor": true
+  },
+  {
+    "key": "Free Conference Committee Report Received",
+    "isMajor": true
+  },
+  {
+    "key": "Conference Committee Appointed",
+    "isMajor": true
+  },
+  {
+    "key": "Conference Committee Report Received",
+    "isMajor": true
+  },
+  {
+    "key": "2nd Reading Free Conference Committee Report Adopt Motion Failed",
+    "isMajor": true
+  },
+  {
+    "key": "Drafter Assigned",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft Request Received",
+    "inDrafting": true,
+    "draftRequest": true
+  },
+  {
+    "key": "Bill Draft Text Available Electronically",
+    "inDrafting": true,
+    "draftReady": true
+  },
+  {
+    "key": "Draft Back for Redo",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft Back for Requester Changes",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft On Hold",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft Ready for Delivery",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft Taken Off Hold",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft Taken by Drafter",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft in Assembly",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft in Edit",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft in Final Drafter Review",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft in Input/Proofing",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft in Legal Review",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft to Drafter - Edit Review",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft to Drafter - Edit Review [CMD]",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft to Drafter - Edit Review [KWK]",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft to Drafter - Edit Review [SMH]",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft to Requester for Review",
+    "inDrafting": true
+  },
+  {
+    "key": "Executive Director Final Review",
+    "inDrafting": true
+  },
+  {
+    "key": "Executive Director Review",
+    "inDrafting": true
+  },
+  {
+    "key": "Draft Delivered to Requester",
+    "draftToSponsor": true
+  },
+  {
+    "key": "Fiscal Note Printed"
+  },
+  {
+    "key": "Fiscal Note Probable"
+  },
+  {
+    "key": "Fiscal Note Received"
+  },
+  {
+    "key": "Fiscal Note Requested"
+  },
+  {
+    "key": "Fiscal Note Requested (Local Government Fiscal Impact)"
+  },
+  {
+    "key": "Fiscal Note Received (Local Government Fiscal Impact)"
+  },
+  {
+    "key": "Fiscal Note Signed (Local Government Fiscal Impact)"
+  },
+  {
+    "key": "Fiscal Note Printed (Local Government Fiscal Impact)"
+  },
+  {
+    "key": "Fiscal Note Signed"
+  },
+  {
+    "key": "Fiscal Note Unsigned"
+  },
+  {
+    "key": "Pre-Introduction Letter Sent"
+  },
+  {
+    "key": "Printed - Enrolled Version Available"
+  },
+  {
+    "key": "Printed - New Version Available"
+  },
+  {
+    "key": "Returned from Enrolling"
+  },
+  {
+    "key": "Revised Fiscal Note Printed"
+  },
+  {
+    "key": "Revised Fiscal Note Printed (Local Government Fiscal Impact)"
+  },
+  {
+    "key": "Revised Fiscal Note Received"
+  },
+  {
+    "key": "Revised Fiscal Note Requested"
+  },
+  {
+    "key": "Revised Fiscal Note Signed"
+  },
+  {
+    "key": "Fiscal Impact Unchanged"
+  },
+  {
+    "key": "Scheduled for 2nd Reading",
+    "scheduledForFloorDebate": true
+  },
+  {
+    "key": "2nd Reading Pass Consideration"
+  },
+  {
+    "key": "2nd Reading Indefinitely Postpone Motion Failed"
+  },
+  {
+    "key": "Scheduled for 3rd Reading",
+    "scheduledForFinalVote": true
+  },
+  {
+    "key": "3rd Reading Pass Consideration"
+  },
+  {
+    "key": "Scheduled for Executive Action"
+  },
+  {
+    "key": "Sent to Enrolling"
+  },
+  {
+    "key": "Signed by Speaker"
+  },
+  {
+    "key": "Signed by President"
+  },
+  {
+    "key": "Sponsor List Modified"
+  },
+  {
+    "key": "Sponsor Rebuttal to Fiscal Note Printed"
+  },
+  {
+    "key": "Sponsor Rebuttal to Fiscal Note Received"
+  },
+  {
+    "key": "Sponsor Rebuttal to Fiscal Note Requested"
+  },
+  {
+    "key": "Sponsor Rebuttal to Fiscal Note Signed"
+  },
+  {
+    "key": "Sponsors Engrossed"
+  },
+  {
+    "key": "Legal Review Note"
+  },
+  {
+    "key": "Introduced Bill Text Available Electronically"
+  },
+  {
+    "key": "Clerical Corrections Made - New Version Available"
+  },
+  {
+    "key": "Veto Override Vote Mail Poll Letter Being Prepared"
+  },
+  {
+    "key": "Conference Committee Dissolved"
+  },
+  {
+    "key": "Free Conference Committee Dissolved"
+  },
+  {
+    "key": "Special Note"
+  },
+  {
+    "key": "Hearing Canceled"
+  },
+  {
+    "key": "Amendments Available"
+  },
+  {
+    "key": "Draft Canceled"
+  },
+  {
+    "key": "Committee Report--Resolution Adopted"
+  },
+  {
+    "key": "Committee Report--Bill Not Passed"
+  },
+  {
+    "key": "Committee Report--Bill Not Concurred"
+  },
+  {
+    "key": "Committee Report--Bill Passed"
+  },
+  {
+    "key": "Committee Report--Bill Passed as Amended"
+  },
+  {
+    "key": "Committee Report--Bill Concurred as Amended"
+  },
+  {
+    "key": "Committee Report--Bill Concurred"
+  },
+  {
+    "key": "Committee Report--Resolution Adopted as Amended"
+  },
+  {
+    "key": "Committee Report--Resolution Not Adopted"
+  }
+]

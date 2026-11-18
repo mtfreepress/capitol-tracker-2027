@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import tempfile
 from datetime import datetime, timezone
@@ -11,9 +12,9 @@ from pathlib import Path
 from typing import Any
 
 from packages.contracts.release import SCHEMA_VERSION
+from packages.data.validate import validate_release_root
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SOURCE = ROOT / "src" / "data"
 DEFAULT_PUBLIC = ROOT / "public"
 DEFAULT_OUTPUT = ROOT / ".artifacts"
 DEFAULT_GENERATED_ACTIONS = DEFAULT_OUTPUT / "generated" / "actions"
@@ -45,6 +46,51 @@ def write_json(path: Path, value: Any) -> None:
     path.write_bytes(canonical_json(value))
 
 
+def atomic_write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    try:
+        with os.fdopen(descriptor, "wb") as output:
+            output.write(canonical_json(value))
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
+def require_entity_key(value: str) -> str:
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", value):
+        raise ValueError(f"Unsafe entity key: {value!r}")
+    return value
+
+
+def promote_release(output: Path, release_id: str) -> dict[str, Any]:
+    """Validate and atomically switch the local pointer, retaining its predecessor."""
+    require_entity_key(release_id)
+    root = output / "releases" / release_id
+    manifest = read_json(root / "manifest.json")
+    if manifest.get("releaseId") != release_id:
+        raise ValueError("Release directory and manifest IDs do not match")
+    errors = validate_release_root(root)
+    if errors:
+        raise ValueError("Release validation failed: " + "; ".join(errors[:20]))
+    current = output / "current.json"
+    prior = read_json(current) if current.exists() else None
+    if prior and prior.get("releaseId") == release_id:
+        return manifest
+    pointer = {
+        "schemaVersion": SCHEMA_VERSION,
+        "releaseId": release_id,
+        "generatedAt": manifest["generatedAt"],
+        "manifest": f"releases/{release_id}/manifest.json",
+    }
+    if prior:
+        atomic_write_json(output / "previous.json", prior)
+    atomic_write_json(current, pointer)
+    return manifest
+
+
 def file_digest(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as source:
@@ -62,18 +108,6 @@ def tree_fingerprint(root: Path) -> str:
         digest.update(file_digest(path).encode("ascii"))
         digest.update(b"\n")
     return digest.hexdigest()
-
-
-def previous_release(output: Path) -> tuple[dict[str, Any], Path] | None:
-    pointer_path = output / "current.json"
-    if not pointer_path.exists():
-        return None
-    pointer = read_json(pointer_path)
-    root = output / "releases" / pointer["releaseId"]
-    manifest_path = root / "manifest.json"
-    if not manifest_path.exists():
-        return None
-    return read_json(manifest_path), root
 
 
 def bill_search_record(bill: dict[str, Any]) -> dict[str, Any]:
@@ -118,7 +152,7 @@ def lawmaker_search_record(lawmaker: dict[str, Any]) -> dict[str, Any]:
 
 
 def generated_action_file(generated_actions: Path, identifier: str) -> Path:
-    return generated_actions / f"{identifier.replace(' ', '-')}-actions.json"
+    return generated_actions / f"{require_entity_key(identifier.replace(' ', '-'))}-actions.json"
 
 
 def require_path(path: Path, label: str) -> Path:
@@ -160,7 +194,6 @@ def navigation_summary(lawmakers: list[dict[str, Any]]) -> dict[str, dict[str, i
 
 
 def build_release(
-    source: Path,
     public: Path,
     output: Path,
     generated_actions: Path | None = None,
@@ -185,6 +218,7 @@ def build_release(
     lawmakers = read_json(require_path(generated_lawmakers, "lawmakers"))
     committees = read_json(require_path(generated_committees, "committees"))
     calendar = read_json(require_path(generated_calendar, "calendar"))
+    header = read_json(require_path(generated_pages / "header.json", "header"))
 
     temporary_root = Path(tempfile.mkdtemp(prefix="capitol-release-", dir=output))
     release_root = temporary_root / "release"
@@ -215,13 +249,13 @@ def build_release(
             detail["actions"] = read_json(generated_actions_path)
             action_count += len(detail["actions"])
             actions_with_votes += sum(1 for action in detail["actions"] if action.get("vote"))
-            write_json(release_root / f"data/bills/{bill['key']}.json", detail)
+            write_json(release_root / f"data/bills/{require_entity_key(bill['key'])}.json", detail)
 
         for lawmaker in lawmakers:
-            write_json(release_root / f"data/lawmakers/{lawmaker['key']}.json", lawmaker)
+            write_json(release_root / f"data/lawmakers/{require_entity_key(lawmaker['key'])}.json", lawmaker)
 
         for committee in committees:
-            write_json(release_root / f"data/committees/{committee['key']}.json", committee)
+            write_json(release_root / f"data/committees/{require_entity_key(committee['key'])}.json", committee)
 
         calendar_meta = {
             key: value
@@ -245,7 +279,7 @@ def build_release(
         ]
         write_json(release_root / "data/calendar/index.json", calendar_meta)
         for date_key, day in calendar.get("dateMap", {}).items():
-            write_json(release_root / f"data/calendar/days/{date_key}.json", day)
+            write_json(release_root / f"data/calendar/days/{require_entity_key(date_key)}.json", day)
 
         passthrough = (
             "bill-categories.json",
@@ -289,19 +323,8 @@ def build_release(
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(amendments.read_text(encoding="utf-8"), encoding="utf-8")
 
-        source_fingerprint = tree_fingerprint(release_root)
-        prior = previous_release(output)
-        prior_manifest, prior_root = prior if prior else ({}, Path())
-        prior_header = prior_root / "data/pages/header.json" if prior else None
-        if (
-            prior_header
-            and prior_header.exists()
-            and prior_manifest.get("sourceFingerprint") == source_fingerprint
-        ):
-            header = read_json(prior_header)
-        else:
-            header = read_json(source / "header.json")
         write_json(release_root / "data/pages/header.json", header)
+        source_fingerprint = tree_fingerprint(release_root)
 
         files = {}
         release_hash = hashlib.sha256()
@@ -335,6 +358,9 @@ def build_release(
             "files": files,
         }
         write_json(release_root / "manifest.json", manifest)
+        errors = validate_release_root(release_root)
+        if errors:
+            raise ValueError("Release validation failed: " + "; ".join(errors[:20]))
 
         releases = output / "releases"
         releases.mkdir(parents=True, exist_ok=True)
@@ -345,19 +371,7 @@ def build_release(
             os.replace(release_root, final_release)
             shutil.rmtree(temporary_root)
 
-        prior_pointer = read_json(output / "current.json") if (output / "current.json").exists() else {}
-        pointer = (
-            prior_pointer
-            if prior_pointer.get("releaseId") == release_id
-            else {
-                "schemaVersion": SCHEMA_VERSION,
-                "releaseId": release_id,
-                "generatedAt": generated_at,
-                "manifest": f"releases/{release_id}/manifest.json",
-            }
-        )
-        write_json(output / "current.json", pointer)
-        return manifest
+        return promote_release(output, release_id)
     except Exception:
         shutil.rmtree(temporary_root, ignore_errors=True)
         raise
@@ -365,7 +379,6 @@ def build_release(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build an immutable Capitol Tracker data release")
-    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--public", type=Path, default=DEFAULT_PUBLIC)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--generated-actions", type=Path, default=DEFAULT_GENERATED_ACTIONS)
@@ -379,7 +392,6 @@ def main() -> None:
     arguments = parser.parse_args()
     arguments.output.mkdir(parents=True, exist_ok=True)
     manifest = build_release(
-        arguments.source,
         arguments.public,
         arguments.output,
         arguments.generated_actions,

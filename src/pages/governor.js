@@ -1,3 +1,4 @@
+import { sessionYear } from '../config/session';
 import React, { useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import Head from 'next/head'; // For SEO
@@ -84,17 +85,17 @@ const Governor = ({ billsTransmittedToGovernor, passedBothChambersNotSent, gover
     <div>
       <Layout
         relativePath='/governor'
-        pageTitle={"Gov. Greg Gianforte | 2025 MTFP Capitol Tracker"}
-        pageDescription={"Montana Gov. Greg Gianforte's 2025 bill signatures and vetoes."}
-        socialTitle={"Gov. Greg Gianforte | 2025 MTFP Capitol Tracker"}
-        socialDescription={"Montana Gov. Greg Gianforte's 2025 bill signatures and vetoes.."}
+        pageTitle={`Gov. Greg Gianforte | ${sessionYear} MTFP Capitol Tracker`}
+        pageDescription={`Montana Gov. Greg Gianforte's ${sessionYear} bill signatures and vetoes.`}
+        socialTitle={`Gov. Greg Gianforte | ${sessionYear} MTFP Capitol Tracker`}
+        socialDescription={`Montana Gov. Greg Gianforte's ${sessionYear} bill signatures and vetoes..`}
       >
 
         <h1>Gov. Greg Gianforte</h1>
         <ReactMarkdown>{text}</ReactMarkdown>
 
         <div>
-          <strong style={{ fontSize: '1.8em' }}>{numberFormat(transmittedToGovernor.length)}</strong> 2025 bill{plural(transmittedToGovernor.length)} have been transmitted to Gov. Gianforte for his signature.
+          <strong style={{ fontSize: '1.8em' }}>{numberFormat(transmittedToGovernor.length)}</strong> {sessionYear} bill{plural(transmittedToGovernor.length)} have been transmitted to Gov. Gianforte for his signature.
         </div>
 
         <div>
@@ -160,7 +161,7 @@ const Governor = ({ billsTransmittedToGovernor, passedBothChambersNotSent, gover
         <NewsletterSignup />
 
         <h3>Montana Free Press coverage</h3>
-        <div>2025 legislative stories involving the Governor&#39;s Office.</div>
+        <div>{sessionYear} legislative stories involving the Governor&#39;s Office.</div>
         <LinksList articles={articles} />
 
         <ContactUs />

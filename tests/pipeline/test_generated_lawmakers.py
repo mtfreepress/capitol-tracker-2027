@@ -56,7 +56,6 @@ class GeneratedLawmakersTest(unittest.TestCase):
                     "keyBillVotes": [{"key": "hb-2"}],
                 }
             },
-            legacy_by_key={"Jane-Doe": {"votingSummary": {"votes": 1}, "keyBillVotes": [{"key": "hb-1"}]}},
         )
 
         self.assertEqual(lawmaker["key"], "Jane-Doe")

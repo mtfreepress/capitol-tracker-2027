@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import atexit
 import json
 import os
 import tempfile
@@ -21,6 +22,7 @@ class CacheRecord:
     sha256: str
     bytes: int
     fetched_at: str
+    changed_at: str | None = None
     etag: str | None = None
     last_modified: str | None = None
     source_url: str | None = None
@@ -30,12 +32,25 @@ class HttpArtifactCache:
     """Persistent conditional-HTTP cache for source API artifacts."""
 
     def __init__(self, root: Path):
+        self.reconcile = os.environ.get("CAPITOL_ACQUISITION_MODE") == "reconcile"
         self.root = root
         self.objects = root / "objects"
         self.index_path = root / "index.json"
         self.objects.mkdir(parents=True, exist_ok=True)
         self._index = self._read_index()
         self._lock = threading.RLock()
+        self.metrics = {"requests": 0, "downloadedBytes": 0, "notModified": 0, "staleFallbacks": 0}
+        self._metrics_path = os.environ.get("CAPITOL_HTTP_METRICS")
+        if self._metrics_path:
+            atexit.register(self._write_metrics)
+
+    def _write_metrics(self) -> None:
+        with Path(self._metrics_path).open("a", encoding="utf-8") as output:
+            output.write(json.dumps(self.metrics, sort_keys=True) + "\n")
+
+    def _count(self, name: str, amount: int = 1) -> None:
+        with self._lock:
+            self.metrics[name] += amount
 
     def fetch_json(
         self,
@@ -48,6 +63,8 @@ class HttpArtifactCache:
         timeout: int = 60,
         attempts: int = 4,
     ) -> tuple[Any, bool]:
+        if attempts < 1:
+            raise ValueError("attempts must be at least one")
         body = None
         request_headers = {
             "Accept": "application/json",
@@ -60,9 +77,9 @@ class HttpArtifactCache:
 
         with self._lock:
             previous = self._index.get(key)
-        if previous and previous.get("etag"):
+        if previous and not self.reconcile and previous.get("etag"):
             request_headers["If-None-Match"] = previous["etag"]
-        if previous and previous.get("last_modified"):
+        if previous and not self.reconcile and previous.get("last_modified"):
             request_headers["If-Modified-Since"] = previous["last_modified"]
 
         last_error: BaseException | None = None
@@ -74,8 +91,13 @@ class HttpArtifactCache:
                 headers=request_headers,
             )
             try:
+                self._count("requests")
                 with urllib.request.urlopen(request, timeout=timeout) as response:
                     raw = response.read()
+                    self._count("downloadedBytes", len(raw))
+                    # Do not replace the last good object with an HTML error page
+                    # or a truncated JSON response returned with HTTP 200.
+                    value = json.loads(raw)
                     record = self._store(
                         key,
                         raw,
@@ -83,9 +105,11 @@ class HttpArtifactCache:
                         etag=response.headers.get("ETag"),
                         last_modified=response.headers.get("Last-Modified"),
                     )
-                    return json.loads(raw), not previous or record.sha256 != previous["sha256"]
+                    return value, not previous or record.sha256 != previous["sha256"]
             except urllib.error.HTTPError as error:
-                if error.code == 304 and previous:
+                error.close()
+                if error.code == 304 and previous and not self.reconcile:
+                    self._count("notModified")
                     return self.read_json(key), False
                 if error.code < 500:
                     raise
@@ -96,7 +120,8 @@ class HttpArtifactCache:
             if attempt < attempts:
                 time.sleep(min(2 ** (attempt - 1), 8))
 
-        if previous:
+        if previous and not self.reconcile:
+            self._count("staleFallbacks")
             return self.read_json(key), False
         raise RuntimeError(f"request failed after {attempts} attempts: {url}: {last_error}")
 
@@ -130,6 +155,11 @@ class HttpArtifactCache:
                 sha256=digest,
                 bytes=len(raw),
                 fetched_at=datetime.now(timezone.utc).isoformat(),
+                changed_at=(
+                    self._index[key].get("changed_at") or self._index[key]["fetched_at"]
+                    if key in self._index and self._index[key]["sha256"] == digest
+                    else datetime.now(timezone.utc).isoformat()
+                ),
                 etag=etag,
                 last_modified=last_modified,
                 source_url=source_url,

@@ -26,9 +26,11 @@ class PipelineReportTest(unittest.TestCase):
                 json.dumps(
                     {
                         "seconds": 12.345,
+                        "status": "failed",
+                        "sourceHttp": {"requests": 9, "downloadedBytes": 1024, "notModified": 3, "staleFallbacks": 1},
                         "acquiredState": True,
                         "refreshedLegacyNormalizedData": False,
-                        "phases": [{"name": "Validate", "seconds": 1.2}],
+                        "phases": [{"name": "Validate", "seconds": 1.2, "status": "failed"}],
                     }
                 ),
                 encoding="utf-8",
@@ -112,6 +114,10 @@ class PipelineReportTest(unittest.TestCase):
             )
 
             self.assertIn("Release: `abc123`", summary)
+            self.assertIn("Pipeline status: failed", summary)
+            self.assertIn("Failed phase: Validate", summary)
+            self.assertIn("Source JSON HTTP requests (including retries): 9", summary)
+            self.assertIn("Source JSON downloaded: 1.0 KiB", summary)
             self.assertIn("State acquisition: yes", summary)
             self.assertIn("Legacy normalized-data bridge: no", summary)
             self.assertIn("Source coverage: 10/12 legacy bills matched", summary)

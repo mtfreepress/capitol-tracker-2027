@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
+import site from './config/site.cjs';
 
-const currentBasePath = '/capitol-tracker-2027'
+const currentBasePath = site.basePath;
 
 const normalizeAssetPrefix = value => {
     const trimmed = value?.trim();

@@ -1,0 +1,9 @@
+---
+import BillTable from '../../../../src/components/BillTable';
+import DeferredBillTable from '../../../../src/components/DeferredBillTable';
+const { table } = Astro.props;
+const { bills, displayLimit, suppressCount, url } = table;
+---
+{bills.length ? <DeferredBillTable initialBills={bills.slice(0, displayLimit)} totalCount={bills.length}
+  displayLimit={displayLimit} suppressCount={suppressCount}
+  url={bills.length > displayLimit ? url : null} client:load /> : <BillTable bills={[]} />}
