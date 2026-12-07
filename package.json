@@ -65,7 +65,7 @@
     "pipeline:parity": "python3 scripts/pipeline/parity.py",
     "pipeline:report": "python3 scripts/pipeline/report.py",
     "pipeline:test": "python3 -m unittest discover -s tests/pipeline -p 'test_*.py'",
-    "pipeline:elections": "python3 -m packages.data.election_results"
+    "pipeline:elections": "python3 -m packages.data.election_results --session-config config/session-2027.json"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

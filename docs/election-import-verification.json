@@ -136,7 +136,8 @@
     "escapedRequests": []
   },
   "cleanCheckoutTests": {
-    "checks": [
+    "status": "succeededAfterRetry",
+    "firstAttempt": [
       {
         "name": "python",
         "exitCode": 0
@@ -145,6 +146,12 @@
         "name": "javascript",
         "exitCode": 1
       }
-    ]
+    ],
+    "retry": {
+      "name": "javascript",
+      "exitCode": 0,
+      "testsPassed": 156
+    },
+    "note": "First clean-checkout JavaScript run had one unexpected HTTP 401 from a localhost preview request (155/156 passed). The full unchanged JavaScript suite passed on rerun; cause not established. Python passed 232/232 on the first clean-checkout run."
   }
 }
