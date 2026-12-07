@@ -270,5 +270,19 @@
         ]
       }
     }
+  },
+  "cleanCheckoutTests": {
+    "status": "succeeded",
+    "checks": [
+      {
+        "name": "python",
+        "exitCode": 0
+      },
+      {
+        "name": "javascript",
+        "exitCode": 0
+      }
+    ],
+    "source": "git archive of committed implementation; no generated sources/releases/workstation files"
   }
 }

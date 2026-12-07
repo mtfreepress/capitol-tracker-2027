@@ -46,7 +46,8 @@ survive refreshes in [session-3.json](inputs/session-overrides/session-3.json).
 - Source snapshot restored all 1,176 tested files byte for byte. Document tests
   covered addition, replacement under the same filename, unchanged no-op and retaining
   a removed document for existing references. The final deployment added new real PDFs.
-- 227 Python tests and 156 JavaScript tests pass. The latest build checked 622 HTML
+- 227 Python tests and 156 JavaScript tests pass, including a clean committed
+  archive with no generated state/releases or workstation files. The latest build checked 622 HTML
   pages and 1,884 internal URLs with no errors. Hosted browser checks passed all 52
   desktop/mobile checks: routes, search failure/retry, lawmaker lookup, live address
   lookup, deferred tables, PDFs, card embeds/fonts, crawler rules and real 404s.
