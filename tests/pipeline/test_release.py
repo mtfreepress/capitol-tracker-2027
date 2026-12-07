@@ -11,6 +11,16 @@ from scripts.pipeline.deploy import build_deploy_manifest, diff_manifests
 
 
 class ReleaseBuilderTest(unittest.TestCase):
+    def test_fresh_output_directories_produce_identical_manifest_and_pointer_bytes(self):
+        first = self.build_release()
+        manifest = (self.output / "releases" / first["releaseId"] / "manifest.json").read_bytes()
+        pointer = (self.output / "current.json").read_bytes()
+        self.output = self.root / "fresh-artifacts"
+        second = self.build_release()
+        self.assertEqual(second["releaseId"], first["releaseId"])
+        self.assertEqual((self.output / "releases" / second["releaseId"] / "manifest.json").read_bytes(), manifest)
+        self.assertEqual((self.output / "current.json").read_bytes(), pointer)
+
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name)

@@ -338,7 +338,9 @@ def build_release(
             release_hash.update(b"\n")
 
         release_id = release_hash.hexdigest()[:16]
-        generated_at = datetime.now(timezone.utc).isoformat()
+        # A fresh CI checkout must emit the same manifest/pointer bytes for the
+        # same content. Build wall-clock time belongs in the run report.
+        generated_at = header["updateTime"]
         manifest = {
             "schemaVersion": SCHEMA_VERSION,
             "releaseId": release_id,
