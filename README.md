@@ -35,6 +35,10 @@ https://projects.montanafreepress.org/capitol-tracker-2027/
 For archived renderer comparisons, see [run-local.md](run-local.md). The supported
 2027 staging workflow is documented in [deployment.md](deployment.md).
 
+The 2027 profile imports the final 2026 SOS general canvass from `inputs/raw-results`
+into district election totals during each run. Older raw canvasses remain archived
+without being selected. See [the election import guide](inputs/raw-results/README.md).
+
 ## Requirements
 
 - Node.js 22 for the current Next.js toolchain.

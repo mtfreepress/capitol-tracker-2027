@@ -64,7 +64,8 @@
     "pipeline:deploy:documents": "node scripts/generate-document-index.mjs && python3 scripts/pipeline/deploy_documents.py",
     "pipeline:parity": "python3 scripts/pipeline/parity.py",
     "pipeline:report": "python3 scripts/pipeline/report.py",
-    "pipeline:test": "python3 -m unittest discover -s tests/pipeline -p 'test_*.py'"
+    "pipeline:test": "python3 -m unittest discover -s tests/pipeline -p 'test_*.py'",
+    "pipeline:elections": "python3 -m packages.data.election_results"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

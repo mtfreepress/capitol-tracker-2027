@@ -112,13 +112,17 @@ account, database or server needs provisioning.
 
 ### 2. Supply or identify current election data and editorial content
 
-The current district input contains 2024 election results. District geometry remains
-valid for the decade, but recent legislative results need 2026 updates, respecting
-staggered Senate elections. Historical presidential/governor results should retain
-correct year labels. Send the official results file/feed or point me to your existing
-processed election data; you do not need to hand-build the JSON. Once identified,
-I can prepare `inputs/districts/districts-2027.json` and select it in
-[config/session-2027.json](config/session-2027.json).
+The final 2026 Montana SOS canvass is now imported from
+[inputs/raw-results/2026-general.csv](inputs/raw-results/2026-general.csv). The
+2027 profile regenerates district totals automatically: 100 House races, 25 Senate
+races, with the other 25 Senate seats outside the 2026 cycle. The 2022/2024 raw files
+are retained for possible later use but are not imported. No additional general-election
+file or hand-built JSON is needed from you.
+
+Only 2026 legislative general results are displayed. The file contains no primary or
+governor results, so those charts are omitted. Holdover senators retain their correct
+2024 cycle label but show no historical results. Supply a 2026 primary canvass only if
+you want primary results added later. See [the import guide](inputs/raw-results/README.md).
 
 Review the deliberately separate 2027 content under
 [inputs/sessions/2027](inputs/sessions/2027): home/House/Senate/governor/participation
@@ -126,7 +130,7 @@ copy, bill and lawmaker annotations, featured bills/categories, article associat
 and appointments/replacement notes. The starting annotation/article/manual-correction
 files are empty so 2025 bill numbers cannot accidentally inherit editorial content.
 The current feature image is the existing MTFP logo; provide a session image if desired.
-Tell me **“the election source and 2027 editorial inputs are ready”** when available;
+Tell me **“the 2027 editorial inputs are ready”** when available;
 I can import them and run another staging review.
 
 ### 3. Review official source gaps after the state's cleanup

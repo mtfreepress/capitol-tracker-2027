@@ -47,6 +47,8 @@ def build_phases(
     # Alias creation must precede URL selection in bill normalization on both
     # fresh acquisition and restored/offline runs.
     phases.append(Phase("Build document indexes", ("node", "scripts/generate-document-index.mjs")))
+    if "electionResults" in configuration.get("inputFiles", {}):
+        phases.append(Phase("Import selected final election canvass", module("packages.data.election_results")))
     generators = [
         ("actions", "Build generated local actions", None),
         ("calendar", "Build generated calendar", "src/data/calendar.json"),

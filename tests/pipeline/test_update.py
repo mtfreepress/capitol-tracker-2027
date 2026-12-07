@@ -12,6 +12,16 @@ from scripts.pipeline.update import Phase, build_phases, run_pipeline
 
 
 class UpdatePipelineTest(unittest.TestCase):
+    def test_selected_canvass_is_refreshed_before_lawmaker_generation_even_offline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "config").mkdir()
+            (root / "config/session.json").write_text(json.dumps({"inputFiles": {"electionResults": "inputs/raw-results/2026-general.csv"}}))
+            with patch("scripts.pipeline.update.ROOT", root):
+                commands = [phase.command for phase in build_phases(acquire_state=False)]
+            imported = commands.index((sys.executable, "-m", "packages.data.election_results"))
+            self.assertLess(imported, commands.index((sys.executable, "-m", "packages.data.generated_lawmakers")))
+
     def test_failed_phase_retains_timing_and_http_metrics(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             report = Path(directory) / "report.json"

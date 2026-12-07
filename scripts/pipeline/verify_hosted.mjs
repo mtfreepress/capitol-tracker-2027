@@ -62,6 +62,16 @@ try {
       await expect(page.locator('[data-table-ready="false"]')).toHaveCount(0);
       return { rows: await page.locator('tbody tr').count() };
     });
+    await check(`${name}: 2026 election results and holdover Senate seat`, async () => {
+      await page.goto(origin + prefix + '/lawmakers/Shannon-Maness/', { waitUntil: 'networkidle' });
+      await expect(page.getByRole('heading', { name: 'General election vote, 2026', exact: true })).toBeVisible();
+      await expect(page.getByText('(R) SHANNON MANESS', { exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /Party primary vote|Governor vote in district/ })).toHaveCount(0);
+      await page.goto(origin + prefix + '/lawmakers/Dave-Fern/', { waitUntil: 'networkidle' });
+      await expect(page.getByText('This district had no legislative general-election race in 2026.', { exact: true })).toBeVisible();
+      await expect(page.getByText('Ran unopposed', { exact: true })).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: /General election vote,/ })).toHaveCount(0);
+    });
     await check(`${name}: bill actions and PDF`, async () => {
       await page.goto(origin + prefix + '/bills/hb-16/', { waitUntil: 'networkidle' });
       await expect(page.locator('main tbody tr').first()).toBeVisible();

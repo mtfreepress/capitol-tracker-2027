@@ -29,7 +29,7 @@ Hosted staging: https://projects.montanafreepress.org/capitol-tracker-2027-next/
 - A controlled identical-input hosted replay finished in 11.8 seconds with zero source snapshot, recovery-object, PDF or site upload bytes. This is a no-change benchmark, not a prediction for a full-session update.
 - Desktop/mobile hosted checks passed 52 checks, including live address lookup, PDFs, deferred JSON, cards, fonts, search retry, crawler rules and real 404s. The final pass after recovery and reconciliation also passed; staging analytics were verified absent.
 - Acquisition/normalization/build/partial-upload failure checks and remote rollback passed. All 1,466 final hosted site/data objects matched retained checksums. Final reconciliation took 94 seconds, with 12.7 MB site/data and 1.83 MB document/index deltas.
-- User-dependent boxes remain open: GitHub deployment credentials/manual dispatch/schedule activation; current election/editorial inputs; late-December state-data review; and production approval/cutover. See `handoff.md` for exact files and steps.
+- User-dependent boxes remain open: GitHub deployment credentials/manual dispatch/schedule activation; current editorial inputs; late-December state-data review; and production approval/cutover. See `handoff.md` for exact files and steps.
 
 ## 1. Finish the session configuration and input connections
 
@@ -38,7 +38,7 @@ Hosted staging: https://projects.montanafreepress.org/capitol-tracker-2027-next/
 - [x] Support a null/unknown adjournment date throughout validation, calendar generation and bill progress. Use the actual end date once available; do not substitute the 2025 end date or an invented date.
 - [x] Connect generated roster, official leadership CSV, committee metadata/IDs, assignments and legislator lookup to the main update command. Remove remaining fixed input paths that prevent selecting a complete session.
 - [x] Keep state-derived fields refreshable and manual additions separate in the session override file.
-- [ ] **Needs your data/editorial review:** select updated 2026 district election results. Isolation of 2027 annotations, articles and manual corrections is complete; current districts retain historical 2024 results until replaced.
+- [x] Select updated 2026 district election results and isolate 2027 editorial inputs. The final SOS canvass now generates 100 House and 25 Senate district totals; the other 25 Senate seats have no 2026 race. Only 2026 results are imported; older raw files are retained. Editorial copy/annotations still need the separate review below.
 - [x] Verify that valid preseason conditions work: unnumbered drafts, empty votes/hearings, no nonstanding committees and incomplete optional contact details.
 
 ## 2. Connect one end-to-end runner

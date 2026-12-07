@@ -52,12 +52,15 @@ def district_number(district: str | None) -> int | None:
 
 
 def district_record(district: dict[str, Any] | None) -> dict[str, Any]:
-    return {
+    record = {
         "last_election": district.get("last_election") if district else None,
         "pri_elex": district.get("pri_elex") if district else None,
         "gen_elex": district.get("gen_elex") if district else None,
         "replacementNote": replacement_note(district.get("key") if district else None),
     }
+    if district and "results_year" in district:
+        record["results_year"] = district["results_year"]
+    return record
 
 
 def replacement_note(district_key: str | None) -> str | None:
