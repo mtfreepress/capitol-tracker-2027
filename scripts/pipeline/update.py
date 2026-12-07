@@ -44,6 +44,9 @@ def build_phases(
         phases.append(Phase("Refresh legacy normalized UI data", module("packages.interface.legacy_normalized")))
     phases.append(Phase("Validate source acquisition", module("packages.data.source_validate")))
     phases.append(Phase("Validate source normalization vocabulary", module("packages.data.source_normalization")))
+    # Alias creation must precede URL selection in bill normalization on both
+    # fresh acquisition and restored/offline runs.
+    phases.append(Phase("Build document indexes", ("node", "scripts/generate-document-index.mjs")))
     generators = [
         ("actions", "Build generated local actions", None),
         ("calendar", "Build generated calendar", "src/data/calendar.json"),
@@ -61,7 +64,6 @@ def build_phases(
         arguments = ("--legacy", legacy) if compare_legacy and legacy else ()
         phases.append(Phase(label, module(f"packages.data.generated_{name}", *arguments)))
     phases.extend([
-        Phase("Build document indexes", ("node", "scripts/generate-document-index.mjs")),
         Phase("Build and validate immutable data release", module("packages.data.release")),
         Phase("Validate data release", module("packages.data.validate")),
         Phase("Build compact runtime indexes", ("node", "scripts/generate-runtime-indexes.mjs")),

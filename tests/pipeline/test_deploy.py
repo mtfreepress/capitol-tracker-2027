@@ -43,12 +43,13 @@ class DeployManifestTest(unittest.TestCase):
     def test_pointer_upload_follows_release_files(self) -> None:
         manifest = {
             key: {"source": key, "contentType": "application/json"}
-            for key in ("data/current.json", "data/releases/abc/manifest.json", "index.html")
+            for key in ("data/current.json", "data/releases/abc/manifest.json", "index.html", "page-bills/abc.json")
         }
         with patch.object(deploy, "run") as run:
             upload_changed(manifest, list(manifest), "bucket", "prefix")
         destinations = [call.args[0][4] for call in run.call_args_list]
         self.assertEqual(destinations[-1], "s3://bucket/prefix/data/current.json")
+        self.assertLess(destinations.index("s3://bucket/prefix/page-bills/abc.json"), destinations.index("s3://bucket/prefix/index.html"))
 
     def test_unchanged_site_performs_no_remote_mutations(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

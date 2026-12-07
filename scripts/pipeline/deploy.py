@@ -167,8 +167,13 @@ def upload_changed(
             ]
         )
     regular = [key for key in sorted(changed) if key != "data/current.json"]
+    dependencies = [key for key in regular if not key.endswith(".html")]
+    pages = [key for key in regular if key.endswith(".html")]
     with ThreadPoolExecutor(max_workers=8) as pool:
-        list(pool.map(upload, regular))
+        # Every immutable script/JSON dependency must exist before HTML can
+        # reference it, including while CloudFront serves a mixed generation.
+        list(pool.map(upload, dependencies))
+        list(pool.map(upload, pages))
     if "data/current.json" in changed:
         upload("data/current.json")
 
