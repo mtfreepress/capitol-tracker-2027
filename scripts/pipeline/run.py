@@ -72,6 +72,7 @@ def run(args):
         finally:
             entry["seconds"] = round(monotonic() - before, 3)
             write()
+    write()
     configuration = json.loads(args.session_config.read_text())
     config = load_session_config(args.session_config)
     expected_prefix = "capitol-tracker-2027" if args.environment == "production" else "capitol-tracker-2027-next"
@@ -87,6 +88,7 @@ def run(args):
         status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         if status.strip():
             raise ValueError("Commit the tested code before hosted deployment so its exact revision can be retained")
+    revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     if args.offline and (args.reconcile or not args.seed_state or not args.seed_documents):
         raise ValueError("Offline mode requires --seed-state and --seed-documents and cannot reconcile")
     if args.rollback and not args.deploy:
@@ -97,7 +99,8 @@ def run(args):
     runs.mkdir(parents=True, exist_ok=True)
     workspace = Path(tempfile.mkdtemp(prefix=f"session-{config.session_id}-", dir=runs)) / "workspace"
     phase("Prepare isolated code/configuration", lambda: copy_workspace(ROOT, workspace, configuration))
-    report.update(workspace=str(workspace), sessionId=config.session_id, destination=f"s3://{args.bucket}/{args.prefix}")
+    report.update(workspace=str(workspace), sessionId=config.session_id, codeRevision=revision,
+                  destination=f"s3://{args.bucket}/{args.prefix}")
     environment = {**os.environ, "CAPITOL_BASE_PATH": "/" + args.prefix, "BASE_PATH": "/" + args.prefix,
                    "CAPITOL_SDK_UPLOADS": "1",
                    "CAPITOL_DEPLOY_ENV": args.environment, "CAPITOL_ACQUISITION_MODE": "reconcile" if args.reconcile else "incremental"}
@@ -147,7 +150,12 @@ def run(args):
         empty = workspace / ".artifacts/empty-remote-manifest.json"
         empty.parent.mkdir(parents=True, exist_ok=True)
         empty.write_text('{}\n')
-        deploy_documents(restored / "documents", tree, force=True)
+        public = recovery / "public"
+        public.mkdir()
+        for name in ("document-index.json", "bills-with-amendments.txt"):
+            if (tree / name).exists():
+                (tree / name).rename(public / name)
+        deploy_documents(restored / "documents", public, force=True)
         deploy_site(tree, tree / "data", force=True)
         return {"restoredVersion": version["versionId"]}
     try:
@@ -186,6 +194,8 @@ def run(args):
             raise RuntimeError("Injected acquisition failure before public mutations")
         phase("Acquire, normalize and validate canonical release", lambda: command(sys.executable, "scripts/pipeline/update.py",
               *(["--skip-acquire"] if args.offline else []), *(["--reconcile"] if args.reconcile else [])))
+        configuration = json.loads((workspace / "config/session.json").read_text())
+        report["effectiveSessionEndDate"] = configuration.get("sineDieDate")
         if store:
             phase("Persist complete acquisition before rendering", persist)
         mutation_started = args.deploy
@@ -197,7 +207,6 @@ def run(args):
         phase("Build and check standalone Astro", lambda: command(sys.executable, "scripts/pipeline/build_astro.py"))
         version = None
         if versions:
-            revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
             version = phase("Retain recoverable hosted content", lambda: site_versions.save(versions, workspace,
                             configuration=configuration, source_snapshot=source_snapshot, revision=revision))
         phase("Deploy changed site files", deploy_site)
@@ -206,7 +215,11 @@ def run(args):
         report.update(status="succeeded", deployed=args.deploy)
     except BaseException as error:
         report.update(status="failed", error=str(error))
-        if store and source_snapshot is None:
+        data_report_path = workspace / ".artifacts/pipeline-report.json"
+        acquisition_validated = data_report_path.exists() and any(
+            p["name"] == "Validate source acquisition" and p["status"] == "succeeded"
+            for p in json.loads(data_report_path.read_text()).get("phases", []))
+        if store and source_snapshot is None and acquisition_validated:
             try:
                 phase("Preserve complete acquisition after failure", persist)
             except Exception as persistence_error:
@@ -254,7 +267,18 @@ def main():
     parser.add_argument("--source-prefix")
     parser.add_argument("--distribution", default=os.environ.get("CAPITOL_CLOUDFRONT_DISTRIBUTION_ID", "E1G7ISX2SZFY34"))
     parser.add_argument("--report", type=Path, default=ROOT / ".artifacts/runner-report.json")
-    run(parser.parse_args())
+    args = parser.parse_args()
+    try:
+        result = run(args)
+        if result["status"] != "succeeded":
+            raise RuntimeError(result.get("lockReleaseError", "Pipeline did not finish successfully"))
+    except Exception as error:
+        report = json.loads(args.report.read_text()) if args.report.exists() else {}
+        if report.get("status") != "failed":
+            report.update(status="failed", error=str(error))
+            args.report.parent.mkdir(parents=True, exist_ok=True)
+            args.report.write_text(json.dumps(report, indent=2) + "\n")
+        raise
 
 
 if __name__ == "__main__":

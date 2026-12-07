@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+from datetime import date
 from pathlib import Path
 
 from packages.interface.acquire import atomic_write_json
@@ -35,7 +36,15 @@ def setup(*, offline=False):
     actual_end = (metadata.get("sineDieDate") or "")[:10] or None
     configured_end = config.sine_die_date.isoformat() if config.sine_die_date else None
     if actual_end != configured_end:
-        raise ValueError(f"Session end date changed upstream: {actual_end!r}; update the reviewed configuration")
+        if configured_end is None and actual_end is not None:
+            if date.fromisoformat(actual_end) < date.fromisoformat(metadata["startDate"][:10]):
+                raise ValueError("Official session end date precedes its start date")
+            configuration_path = ROOT / "config/session.json"
+            effective = json.loads(configuration_path.read_text())
+            effective["sineDieDate"] = actual_end
+            atomic_write_json(configuration_path, effective)
+        else:
+            raise ValueError(f"Session end date changed upstream: {actual_end!r}; review the explicit date override")
     for name, value in sources.items():
         atomic_write_json(saved / f"{name}.json", value)
     target = source_root / "legislators"
