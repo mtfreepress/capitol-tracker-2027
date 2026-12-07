@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import mimetypes
+import os
 import re
 import subprocess
 import tempfile
@@ -138,9 +139,19 @@ def upload_changed(
     prefix: str,
 ) -> None:
     # Publish the pointer only after all of the files it references are present.
+    client = transfer = None
+    if os.environ.get("CAPITOL_SDK_UPLOADS") == "1":
+        import boto3
+        from boto3.s3.transfer import TransferConfig
+        client = boto3.client("s3")
+        transfer = TransferConfig(use_threads=False)
     def upload(key):
         item = manifest[key]
         destination = f"s3://{bucket}/{prefix.strip('/')}/{key}"
+        if client is not None:
+            client.upload_file(item["source"], bucket, f"{prefix.strip('/')}/{key}",
+                               ExtraArgs={"ContentType": item["contentType"], "CacheControl": cache_control(key), "ServerSideEncryption": "AES256"}, Config=transfer)
+            return
         run(
             [
                 "aws",

@@ -241,7 +241,7 @@ def sponsor_record(
     }
 
 
-def requestor_name(record: dict[str, Any], sponsor: dict[str, Any] | None) -> str | None:
+def requestor_name(record: dict[str, Any], sponsor: dict[str, Any] | None, references: dict | None = None) -> str | None:
     """Return the best available requester label from local state data.
 
     The current state bill records do not expose the old interface's requester
@@ -259,6 +259,9 @@ def requestor_name(record: dict[str, Any], sponsor: dict[str, Any] | None) -> st
                 name = value.get(name_key)
                 if isinstance(name, str) and name.strip():
                     return name.strip()
+    draft = record.get("draft") or {}
+    if references is not None and draft.get("requesterType") and draft.get("requesterId") is not None:
+        return references.get("requesters", {}).get(draft["requesterType"], {}).get(str(draft["requesterId"]))
     if sponsor and isinstance(sponsor.get("name"), str):
         return sponsor["name"]
     return None
@@ -593,6 +596,7 @@ def normalize_bill_record(
     veto_document_urls: dict[str, dict[str, str | None]],
     document_urls: dict[str, dict[str, str | None]],
     bills_on_calendar: set[str],
+    references: dict | None = None,
 ) -> dict[str, Any]:
     identifier = bill_identifier_from_state(record)
     bill_type = record.get("billType") or {}
@@ -650,7 +654,7 @@ def normalize_bill_record(
         "progress": progress,
         "hasBeenSentToGovernor": has_been_sent_to_governor(record),
         "sponsor": sponsor,
-        "requestor": requestor_name(record, sponsor),
+        "requestor": requestor_name(record, sponsor, references),
         "subjects": subject_descriptions,
         "tags": tag_names(annotation),
         "isMajorBill": annotation.get("isKeyBill"),
@@ -669,9 +673,9 @@ def normalize_bill_record(
             if draft_number
             else None
         ),
-        "deadlineCategory": "undefined",
-        "transmittalDeadline": "undefined",
-        "secondHouseReturnIfAmendedDeadline": "undefined",
+        **({key: (references.get("deadlines", {}).get(str(record.get("deadlineCodeId"))) or {}).get(key)
+             for key in ("deadlineCategory", "transmittalDeadline", "secondHouseReturnIfAmendedDeadline")}
+           if references is not None else {"deadlineCategory": "undefined", "transmittalDeadline": "undefined", "secondHouseReturnIfAmendedDeadline": "undefined"}),
         "textUrl": local_documents.get("textUrl"),
         "fiscalNoteUrl": local_documents.get("fiscalNoteUrl"),
         "amendmentsUrl": local_documents.get("amendmentsUrl"),
@@ -770,6 +774,8 @@ def build_generated_bills(
     veto_document_urls = load_veto_document_urls(documents)
     document_urls = load_document_urls(documents)
     bills_on_calendar = load_bills_on_calendar(calendar)
+    reference_path = state / "sessions" / str(session_id) / "references.json"
+    references = read_json(reference_path) if reference_path.exists() else None
     bills = [
         normalize_bill_record(
             record := read_json(path),
@@ -785,11 +791,19 @@ def build_generated_bills(
             veto_document_urls=veto_document_urls,
             document_urls=document_urls,
             bills_on_calendar=bills_on_calendar,
+            references=references,
         )
         for path in sorted(records_root.glob("*.json"))
     ]
     bills.sort(key=lambda bill: bill["identifier"])
     comparison = compare_generated_bills(generated=bills, legacy=legacy)
+    if references is not None:
+        comparison["sourceReferenceGaps"] = {
+            "requesters": [bill["identifier"] for bill in bills if not bill.get("requestor")],
+            "deadlineCategories": [bill["identifier"] for bill in bills if not bill.get("deadlineCategory")],
+            "deadlineDates": [bill["identifier"] for bill in bills if bill.get("deadlineCategory") and
+                              (not bill.get("transmittalDeadline") or not bill.get("secondHouseReturnIfAmendedDeadline"))],
+        }
 
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix=".generated-bills-", dir=output.parent))

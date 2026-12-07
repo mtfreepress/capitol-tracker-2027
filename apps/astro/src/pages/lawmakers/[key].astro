@@ -17,8 +17,8 @@ export function getStaticPaths() {
 const data = fetchLawmakerData(Astro.params.key);
 const lawmaker = { ...data, portrait: fetchPortraitImage(data.portrait) };
 const { key, title, name, party, locale, district } = lawmaker;
-const pageTitle = `${title} ${name}, ${party}-${locale} | ${sessionYear} MTFP Capitol Tracker`;
-const description = `Election history, sponsored bills, committee assignments and more for ${title} ${name}, ${party}-${locale}.`;
+const pageTitle = `${title} ${name}, ${party}-${locale || district} | ${sessionYear} MTFP Capitol Tracker`;
+const description = `Election history, sponsored bills, committee assignments and more for ${title} ${name}, ${party}-${locale || district}.`;
 const shellData = getShellData();
 ---
 <Layout title={pageTitle} description={description} socialTitle={pageTitle}

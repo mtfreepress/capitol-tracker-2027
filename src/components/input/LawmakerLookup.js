@@ -119,9 +119,9 @@ const LawmakerEntry = ({ lawmaker }) => {
           <Link href={`/lawmakers/${key}`} prefetch={false}>{title} {name}</Link>
           {!isActive && <span css={inactiveBadge}>Inactive</span>}
         </div>
-        <div>({party} - {locale})</div>
-        <div><a href={`tel:${cleanPhoneString(phone)}`}>{phone}</a></div>
-        <div><a href={`mailto:${email}`}>{email}</a></div>
+        <div>({party}{locale ? ` - ${locale}` : ''})</div>
+        {phone && <div><a href={`tel:${cleanPhoneString(phone)}`}>{phone}</a></div>}
+        {email && <div><a href={`mailto:${email}`}>{email}</a></div>}
       </div>
     );
   };

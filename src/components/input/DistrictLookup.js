@@ -160,9 +160,11 @@ const LawmakerEntry = ({ lawmaker, subtitle }) => {
             <div css={resultName}>
                 <Link href={`/lawmakers/${key}`} prefetch={false}>{title} {name}</Link>
             </div>
-            <div>({party} - {locale})</div>
+            <div>({party}{locale ? ` - ${locale}` : ''})</div>
             <div>
-                <a href={`tel:${cleanPhoneString(phone)}`}>{phone}</a> • <a href={`mailto:${email}`}>{email}</a>
+                {phone && <a href={`tel:${cleanPhoneString(phone)}`}>{phone}</a>}
+                {phone && email && ' • '}
+                {email && <a href={`mailto:${email}`}>{email}</a>}
             </div>
         </div>
     );

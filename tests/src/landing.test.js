@@ -12,6 +12,7 @@ vi.mock('../../src/lib/server-data', () => ({
 vi.mock('../../src/components/BillTable', () => ({ expandBillRow: row => ({ governorStatusLabel: row[10]?.g }) }));
 vi.mock('../../src/config/session', () => ({ basePath: '/preview' }));
 import { getHomeData, getAllBillsData, getGovernorData, getChamberData, getLandingFiles } from '../../src/lib/landing';
+import { loadGeneratedRows } from '../../src/lib/generated-rows';
 
 const progress = ['first chamber', 'second chamber', 'reconciliation'].map(step => ({ step, status: 'passed' }));
 function setup() {
@@ -24,6 +25,17 @@ function setup() {
 }
 
 describe('landing read models', () => {
+  it('keeps preseason lawmakers with absent city/phone data usable by the search loader', async () => {
+    setup();
+    fixtures.lawmakers[0].locale = null;
+    fixtures.lawmakers[0].phone = null;
+    const data = getHomeData();
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => JSON.parse(JSON.stringify(data.lawmakerIndex)) })));
+    try {
+      const rows = await loadGeneratedRows(data.lawmakerIndexUrl, 'lookup-lawmakers');
+      expect(rows[0][2]).toBe('Member');
+    } finally { vi.unstubAllGlobals(); }
+  });
   it('preserves visible categories and complete scoped indexes, with content-derived URLs', () => {
     setup();
     const before = getHomeData();

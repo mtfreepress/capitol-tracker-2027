@@ -14,7 +14,7 @@ const table = (id, rows, displayLimit = 5, suppressCount = false) => {
 export function getHomeData() {
   const bills = getBills(), lawmakers = getLawmakers();
   const billIndex = bills.map(({ key, identifier, title }) => [key, identifier, title]);
-  const lawmakerIndex = lawmakers.map(({ key, title, name, party, district, locale, phone, email, isActive }) => [key, title, name, party, district, locale, phone, email, isActive ? 1 : 0]);
+  const lawmakerIndex = lawmakers.map(({ key, title, name, party, district, locale, phone, email, isActive }) => [key, title, name, party, district, locale || '', phone, email, isActive ? 1 : 0]);
   return { billIndex, lawmakerIndex, billIndexUrl: dataUrl('lookup-data', billIndex), lawmakerIndexUrl: dataUrl('lookup-data', lawmakerIndex),
     howBillsMove: getProcessAnnotations().find(item => item.key === 'howBillsMove')?.content || null,
     categories: getBillCategories().filter(item => item.show).sort((a, b) => a.order - b.order).map(category => ({ ...category,

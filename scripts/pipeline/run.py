@@ -95,6 +95,7 @@ def run(args):
     phase("Prepare isolated code/configuration", lambda: copy_workspace(ROOT, workspace, configuration))
     report.update(workspace=str(workspace), sessionId=config.session_id, destination=f"s3://{args.bucket}/{args.prefix}")
     environment = {**os.environ, "CAPITOL_BASE_PATH": "/" + args.prefix, "BASE_PATH": "/" + args.prefix,
+                   "CAPITOL_SDK_UPLOADS": "1",
                    "CAPITOL_DEPLOY_ENV": "staging", "CAPITOL_ACQUISITION_MODE": "reconcile" if args.reconcile else "incremental"}
     environment.pop("CAPITOL_ASSET_PREFIX", None)
     environment.pop("PYTHONPATH", None)
@@ -223,7 +224,8 @@ def run(args):
                 report.update(status="failed", lockReleaseError=str(lock_error))
         for key, path in {"data": ".artifacts/pipeline-report.json", "documents": ".artifacts/document-deploy-report.json",
                           "build": ".artifacts/astro-build-report.json", "site": ".artifacts/deploy-report.json",
-                          "inputReview": "inputs/generated/session-3/session-inputs-report.json"}.items():
+                          "referenceReview": ".artifacts/bill-parity.json",
+                          "inputReview": f"inputs/generated/session-{config.session_id}/session-inputs-report.json"}.items():
             if (workspace / path).is_file():
                 report[key] = json.loads((workspace / path).read_text())
         report["sourceSnapshot"] = source_snapshot

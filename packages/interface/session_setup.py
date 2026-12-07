@@ -9,6 +9,7 @@ from pathlib import Path
 from packages.interface.acquire import atomic_write_json
 from packages.interface.session import load_session_config
 from packages.interface.session_inputs import ROOT, SOURCE_NAMES, export_inputs, fetch_sources
+from packages.interface.references import acquire as acquire_references, build_lookup
 
 
 def setup(*, offline=False):
@@ -41,6 +42,13 @@ def setup(*, offline=False):
     target.mkdir(parents=True, exist_ok=True)
     for name in ("list.json", "lookup.json"):
         shutil.copyfile(output / "state/legislators" / name, target / name)
+    roster = json.loads((output / "legislator-roster.json").read_text())
+    if offline:
+        reference_sources = saved.parent / "reference-sources.json"
+        if reference_sources.exists():
+            atomic_write_json(saved.parent / "references.json", build_lookup({**sources, **json.loads(reference_sources.read_text())}, roster, config.session_id))
+    else:
+        acquire_references(source_root, config, sources, roster)
     print(f"Prepared session inputs: {report['legislators']} lawmakers, {report['standingCommittees']} committees")
 
 
