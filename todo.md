@@ -1,21 +1,117 @@
-# Capitol Tracker migration TODOs
+# Capitol Tracker 2027: remaining work
 
-The active end-to-end checklist is now [../todo.md](../todo.md), alongside
-`plan.md`. The notes below are retained from the earlier migration; source gaps
-are carried into that checklist, and payload tasks should be reassessed against
-the completed Astro renderer rather than assumed to describe its current output.
+Updated December 7, 2026. This is the active execution checklist; the parent workspace plan.md
+contains implementation history and evidence. This file is the application-repository copy of the parent workspace checklist.
+See [handoff.md](handoff.md) for evidence, exact inputs and user-dependent steps.
 
-## State-source gaps to investigate
+Goal: one repository restores saved state, acquires official data, normalizes and
+validates it, uploads new/changed PDFs separately, builds Astro, then uploads only
+changed site files. Finish and test this machinery before the state's late-December
+data cleanup so the final review can concentrate on source data.
 
-- Requester/requestor source: generated bills currently populate `requestor` from explicit requester-like fields if present, but the current local Montana bill records do not expose the legacy requester object. Until a state source is found, generated `requestor` falls back to sponsor name so the UI remains populated. Investigate whether requester data moved to another API endpoint.
-- Deadline category source: generated bills currently preserve the legacy UI placeholder value `"undefined"` for `deadlineCategory`, `transmittalDeadline`, and `secondHouseReturnIfAmendedDeadline`. The current local bill records expose `deadlineCodeId`, but we do not yet have the lookup table/date mapping needed to recreate the old fields from state source.
-- Requester/org labels from legacy: some legacy requesters were agencies, interim committees, legislative committees, or “Unknown Requester Type” labels rather than lawmakers. If editorially important for 2027, find the authoritative requester endpoint and map those labels explicitly.
-- Bill parity mismatches are diagnostic now, not release blockers. Current Montana Legislature data should remain the source of truth where it differs from the archived 2025 tracker.
+## Already available
 
-## Payload optimization follow-ups
+- [x] In-repository acquisition, normalization, canonical releases and release-only UI reads.
+- [x] Complete standalone Astro renderer, with PDFs excluded from site output.
+- [x] Independent PDF and site uploaders that compare file checksums.
+- [x] Source/PDF snapshot persistence implementation and reconciliation command.
+- [x] Automated roster/committee import from saved JSON or live production APIs.
+- [x] Session-3 acquisition tested: 150 legislators, 40 standing committees and 555 assignments.
+- [x] Current baseline: 227 Python pipeline tests pass; hosted evidence is recorded below and in handoff.md.
 
-- Audit list pages after the first bill-row projection pass and keep shrinking page props to the fields actually rendered.
-- Split large calendar day props. Some calendar day pages still serialize large action wrappers and repeated bill rows.
-- Split committee page props. Committee pages currently embed committee detail plus all relevant bill rows; these should use compact bill-table rows and possibly precomputed buckets.
-- Evaluate whether bill detail pages need full action data in initial page props or can lazy-load heavy secondary sections.
-- Check image sizes only after JSON payloads are under control. Current build warnings point first to page-data JSON, not images.
+## Evidence and remaining dependencies
+
+Hosted staging: https://projects.montanafreepress.org/capitol-tracker-2027-next/
+
+- The unified runner defaults to staging and restores complete source/PDF state from S3. Production has not been deployed.
+- Live runs acquired 150 legislators, 40 committees, 555 assignments and initially 115, then 124, finally 133 numbered bills as the state published more.
+- Source-state restore verified all 1,176 files byte for byte. Separate PDF tests proved addition, same-filename replacement, unchanged no-op and retention.
+- A controlled identical-input hosted replay finished in 11.8 seconds with zero source snapshot, recovery-object, PDF or site upload bytes. This is a no-change benchmark, not a prediction for a full-session update.
+- Desktop/mobile hosted checks passed 52 checks, including live address lookup, PDFs, deferred JSON, cards, fonts, search retry, crawler rules and real 404s. The final pass after recovery and reconciliation also passed; staging analytics were verified absent.
+- Acquisition/normalization/build/partial-upload failure checks and remote rollback passed. All 1,466 final hosted site/data objects matched retained checksums. Final reconciliation took 94 seconds, with 12.7 MB site/data and 1.83 MB document/index deltas.
+- User-dependent boxes remain open: GitHub deployment credentials/manual dispatch/schedule activation; current election/editorial inputs; late-December state-data review; and production approval/cutover. See `handoff.md` for exact files and steps.
+
+## 1. Finish the session configuration and input connections
+
+- [x] Select one validated configuration for the whole run; propagate it to every acquisition, generation, build and persistence step.
+- [x] Configure session ID `3`, session ordinal `20271`, legislature ID `3`, legislature ordinal `70` and session year `2027` from verified state metadata. Keep session and legislature IDs distinct concepts.
+- [x] Support a null/unknown adjournment date throughout validation, calendar generation and bill progress. Use the actual end date once available; do not substitute the 2025 end date or an invented date.
+- [x] Connect generated roster, official leadership CSV, committee metadata/IDs, assignments and legislator lookup to the main update command. Remove remaining fixed input paths that prevent selecting a complete session.
+- [x] Keep state-derived fields refreshable and manual additions separate in the session override file.
+- [ ] **Needs your data/editorial review:** select updated 2026 district election results. Isolation of 2027 annotations, articles and manual corrections is complete; current districts retain historical 2024 results until replaced.
+- [x] Verify that valid preseason conditions work: unnumbered drafts, empty votes/hearings, no nonstanding committees and incomplete optional contact details.
+
+## 2. Connect one end-to-end runner
+
+- [x] Add one documented command for restore → acquire → normalize/validate → PDF upload → Astro build/check → changed-site upload → run report.
+- [x] Acquire session roster/committee sources along with bills, actions, votes and document metadata/PDFs; reapply manual additions on each refresh.
+- [x] Configure AWS credentials before restoration. Restore sources, HTTP cache and PDFs on a fresh runner; distinguish a genuinely missing first snapshot from an access/network failure.
+- [x] Persist complete acquired snapshots with session identity/checksum validation and unchanged-object deduplication. Define when snapshots are saved if normalization or rendering fails.
+- [x] Test the S3 publish → fresh restore → source/PDF comparison round trip, then repeat it and verify zero unchanged-object uploads.
+- [x] Invoke independent PDF deployment before the site build. Upload added/replaced PDFs and matching indexes; keep PDFs out of Astro output and the site upload manifest.
+- [x] Prevent document cleanup from deleting PDFs still referenced by the served site or retained rollback version, especially if a later build fails.
+- [x] Switch the integrated build/deploy path from Next to standalone Astro. Keep archived renderer comparisons available for diagnostics without requiring two builds on every routine update.
+- [x] Stop deployment on invalid/incomplete sources or a failed build; report the failed phase and preserve the last usable hosted site.
+- [x] Report acquisition requests/cache hits/stale fallback, timings, release ID, changed/deleted file counts and actual PDF/site/source-state upload bytes separately.
+
+## 3. Finish GitHub Actions
+
+- [x] Commit the tested implementation so a clean checkout and GitHub Actions can run it.
+- [x] Replace the current staging workflow's separate update/Next build path with the unified runner.
+- [x] Configure an explicit staging destination, source-state prefix, base path, AWS region and CDN distribution. Keep production and archived 2025 destinations separate.
+- [x] Serialize writers to the same source snapshot/deployment destination; avoid canceling a run halfway through publication.
+- [ ] **Needs your GitHub/AWS setup:** run ordinary incremental updates and strict nightly reconciliation through manual Actions dispatch first, then enable the schedule. Workflow code is complete; no repository or usable organization secrets were configured during this check.
+- [x] Add useful failure notifications and retain reports/artifacts for diagnosis.
+- [x] Measure the complete fresh-runner duration, including restoring the PDF archive; adjust timeout/scheduling using those measurements.
+
+## 4. Prepare a public staging deployment
+
+Publicly accessible staging is acceptable. Login, private hosting and access-control
+setup are not prerequisites. Discourage discovery using crawler rules and no sitemap.
+
+- [x] Use a separate staging prefix/hostname and compile its actual base path into routes, asset URLs, deferred JSON requests and PDF links.
+- [x] Configure and verify crawler rules at the hostname's root `/robots.txt`: `Disallow: /` for a dedicated staging hostname, or disallow the staging prefix on a shared hostname without blocking unrelated live projects. A robots file only inside the staging prefix is insufficient.
+- [x] Keep staging HTML marked `noindex, nofollow` and verify the deployed result.
+- [x] Exclude `sitemap.xml`, `sitemap-*.xml` and any other sitemap outputs from the staging build/package. Remove staged sitemap objects left by earlier deployments and omit staging sitemap declarations from robots rules.
+- [x] Verify the package contains no copied production crawler metadata or `_next` assets. Existing `public/` sitemap files currently need explicit exclusion.
+- [x] Verify AWS website/CDN directory-index routing, HTTPS, cache headers and real 404 responses under the staging prefix.
+- [x] Generate and inspect site/PDF upload plans, then perform the first actual staging deployment.
+
+## 5. Prove operation on hosted staging
+
+- [x] Test a fresh-checkout run using only configured inputs, remote source state and the state APIs—no sibling interface repository or hidden workstation files.
+- [x] Check homepage/search, bill/lawmaker/committee pages, leadership, reports, calendar, card/embed routes and deferred table expansion on desktop and mobile.
+- [x] Check deployed fonts, live district/address lookup and the intended analytics behavior; local browser tests currently stub/block external services.
+- [x] Verify document downloads/indexes and all asset/data requests remain under the intended staging destination.
+- [x] Repeat an unchanged run: confirm zero PDF uploads, stable generated content and zero unnecessary site/source-state uploads. Investigate timestamps or other nondeterministic output.
+- [x] Exercise added and replaced PDFs; confirm only changed documents upload and no PDF bytes enter the site build/upload.
+- [ ] **Partly proved; needs actual 2027 events:** new bills and updated draft content propagate through source/data/HTML/JSON/CDN. First real 2027 vote/action changes still need a hosted spot-check when the state publishes them; do not mark that coverage complete from empty preseason feeds.
+- [x] Inject acquisition/normalization/build/upload failures and verify subsequent recovery, preserved hosted content and useful failure reports.
+- [x] Retain a matching prior code/data/site/document version and test remote recovery/rollback. The existing local release-pointer rollback is not a hosted site rollback.
+- [x] Complete at least five successful hosted updates and run the strict nightly-reconciliation command; compare source content/counts against full acquisition. Ten publications passed (five live, five controlled replays), including two manual strict reconciliations. Final source and normalized counts both contain 133 bills; the earlier 124 records were unchanged and nine newly published bills were added. Actual Actions cron remains pending account setup.
+- [x] Record routine upload bytes and runtime. Treat the under-25-MB changed-page target and under-10-minute incremental target as measurements to prove, not promises.
+
+## 6. Review state data in late December
+
+The current state website/API is authoritative. Differences from the frozen 2025
+tracker are diagnostic and do not themselves block a release. Preserve distinct
+events and derive final status/progress from the complete current history.
+
+- [ ] **Needs your late-December review:** refresh official session-3 data and review the generated missing-data/conflict report. Automated refresh and reports already work.
+- [ ] Resolve duplicate majority-leader roles if still present: the current source names two in each chamber. Confirm membership, chairs/vice chairs and any new committees.
+- [ ] Fill or source missing city, phone and portrait fields; confirm portrait assets exist. Apply tracker-specific fiscal/policy committee classifications and review meeting defaults as the state fills them in.
+- [ ] Review district/election results, appointments/replacement notes, leadership annotations, homepage/chamber copy, participation content and featured bills/articles.
+- [x] Start session-specific manual signing/veto corrections empty; add only justified current-session corrections.
+- [x] Verify requester/requestor entities, including agencies/committees. Investigate the existing sponsor fallback and replace it where authoritative requester data is available.
+- [x] Resolve `deadlineCodeId` lookup/date mapping and replace legacy `"undefined"` deadline placeholders where supported by the source.
+- [ ] Spot-check statuses, progress, reconsideration, committee results and vote thresholds against the current state site/documents, as 2027 events appear. HB 10/HB 176 historical cases have already been verified against a fresh official 2025 response, preserving the distinct HB 10 committee outcomes and HB 176 final death.
+- [ ] Recheck actual hearings/calendar acquisition when 2027 schedules become available. Committee meeting defaults alone do not prove hearing coverage.
+
+## 7. Production cutover and cleanup
+
+- [ ] Confirm the full staging acceptance checks pass with current 2027 inputs.
+- [ ] Select production destinations and deliberately switch crawler metadata: remove staging `noindex`/disallow behavior and generate the intended production sitemap/canonical URLs.
+- [ ] Deploy production, verify representative pages/PDFs and monitor scheduled updates.
+- [ ] Keep a tested rollback version through the initial operating window.
+- [ ] Disable superseded workflows and retire legacy runtime paths after the rollback window. Preserve the archived 2025 site as intended.
+- [x] Measure before further payload/image work: observed incremental site transfers are below 25 MB and live runs below two minutes for current preseason data. No additional optimization blocks staging; remeasure during the session.

@@ -38,6 +38,7 @@ try {
         expect(await page.locator('meta[name="robots"]').getAttribute('content')).toContain('noindex');
         expect((await page.locator('body').innerText()).trim().length).toBeGreaterThan(0);
         expect(await page.locator('script[src*="/_next/"]').count()).toBe(0);
+        expect(await page.locator('script[src*="googletagmanager.com"], script[src*="parsely.com"]').count()).toBe(0);
         return { cacheControl: response.headers()['cache-control'] };
       });
     }
@@ -101,7 +102,8 @@ try {
   await context.close();
 } finally {
   await browser.close();
-  report.status = report.checks.every(check => check.status === 'succeeded') && report.pageErrors.length === 0 && report.escapedRequests.length === 0 ? 'succeeded' : 'failed';
+  report.status = report.checks.every(check => check.status === 'succeeded') &&
+    [report.pageErrors, report.escapedRequests, report.firstPartyFailures, report.externalFailures].every(items => items.length === 0) ? 'succeeded' : 'failed';
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
   console.log(`${report.status}: ${report.checks.length} hosted checks; report ${output}`);

@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-07",
+  "stagingUrl": "https://projects.montanafreepress.org/capitol-tracker-2027-next/",
+  "productionDeployed": false,
+  "actionsDispatched": false,
+  "tests": {
+    "python": 227,
+    "javascript": 156
+  },
+  "successfulHostedPublications": 10,
+  "liveAcquisitions": 5,
+  "controlledReplays": 5,
+  "strictReconciliations": 2,
+  "latestReleaseId": "91b8e19a13a980c0",
+  "latestCounts": {
+    "actions": 1265,
+    "actionsWithVotes": 0,
+    "bills": 133,
+    "calendarDays": 0,
+    "committees": 40,
+    "generatedActionFiles": 133,
+    "generatedBillOverlays": 133,
+    "generatedBillRecords": 133,
+    "lawmakers": 150
+  },
+  "latestLiveRun": {
+    "status": "succeeded",
+    "seconds": 94.041,
+    "site": {
+      "bytes": 73008098,
+      "changedBytes": 12686717,
+      "changedFiles": 782,
+      "deletedFiles": 0,
+      "dryRun": false,
+      "files": 1800,
+      "seconds": 12.057,
+      "status": "succeeded"
+    },
+    "documents": {
+      "changedBytes": 1833731,
+      "changedFiles": 19,
+      "deletedFiles": 0,
+      "files": 266,
+      "seconds": 1.962,
+      "status": "succeeded"
+    },
+    "sourceSnapshot": "1b23f66562cb14cacd1b3b7495eb39c5d6099be1fd69a62ddc4cf7a1e62bf725"
+  },
+  "unchangedRun": {
+    "status": "succeeded",
+    "seconds": 11.778,
+    "site": {
+      "bytes": 78189075,
+      "changedBytes": 0,
+      "changedFiles": 0,
+      "deletedFiles": 0,
+      "dryRun": false,
+      "files": 2747,
+      "seconds": 0.832,
+      "status": "succeeded"
+    },
+    "documents": {
+      "changedBytes": 0,
+      "changedFiles": 0,
+      "deletedFiles": 0,
+      "files": 248,
+      "seconds": 0.0,
+      "status": "succeeded"
+    },
+    "sourceSnapshot": "a3ac331077b50a3299f12b0e27d2df92d42c2299d3dc4ee81a6d365c4ffcaa75"
+  },
+  "unchangedSourceAndRecovery": [
+    {
+      "dryRun": false,
+      "files": 1393,
+      "snapshotId": "a3ac331077b50a3299f12b0e27d2df92d42c2299d3dc4ee81a6d365c4ffcaa75",
+      "unchanged": true,
+      "uploadBytes": 0,
+      "uploadObjects": 0
+    },
+    {
+      "uploadBytes": 0,
+      "uploadObjects": 0,
+      "versionId": "c9c4a4c09870609943c95ffa67388dca2dfe26857706ab62f8b42ae4dd624aa9"
+    }
+  ],
+  "reconciliationComparison": {
+    "priorRecords": 124,
+    "reconciledRecords": 133,
+    "normalizedBills": 133,
+    "newRecords": [
+      "SB-55.json",
+      "SB-56.json",
+      "SB-57.json",
+      "SB-58.json",
+      "SB-59.json",
+      "SB-60.json",
+      "SB-61.json",
+      "SB-62.json",
+      "SB-63.json"
+    ],
+    "removedRecords": [],
+    "changedExistingRecords": []
+  },
+  "browser": {
+    "status": "succeeded",
+    "checks": 52,
+    "pageErrors": [],
+    "firstPartyFailures": [],
+    "externalFailures": [],
+    "escapedRequests": [],
+    "analyticsDisabledChecked": true
+  },
+  "buildLinks": {
+    "checkedUrls": 1884,
+    "errors": [],
+    "externalUrlsSkipped": 305,
+    "pages": 622
+  },
+  "hostedVersionReadback": {
+    "status": "succeeded",
+    "versionId": "13ae031f44850efed91d7fa9261f8d49da7f8492ae172d395a16aae15ded0cbc",
+    "checkedFiles": 1466,
+    "checkedBytes": 71064352,
+    "mismatches": []
+  },
+  "sourceRoundTrip": {
+    "snapshotId": "947b9d053dd3024c3062cf45025e5f9bc539205260191df18658b51c6b135efa",
+    "files": 1176,
+    "allFilesByteIdentical": true
+  },
+  "documents": {
+    "prefix": "capitol-tracker-2027-next/_verification/documents-4042e1bd9a16483f9c386f213bcd88e3",
+    "checks": [
+      {
+        "name": "initial PDF",
+        "status": "succeeded",
+        "files": 1,
+        "changedFiles": 1,
+        "changedBytes": 148629,
+        "deletedFiles": 0,
+        "seconds": 0.939
+      },
+      {
+        "name": "unchanged repeat",
+        "status": "succeeded",
+        "files": 1,
+        "changedFiles": 0,
+        "changedBytes": 0,
+        "deletedFiles": 0,
+        "seconds": 0.0
+      },
+      {
+        "name": "replacement at unchanged filename",
+        "status": "succeeded",
+        "files": 1,
+        "changedFiles": 1,
+        "changedBytes": 75314,
+        "deletedFiles": 0,
+        "seconds": 0.922
+      },
+      {
+        "name": "additional PDF",
+        "status": "succeeded",
+        "files": 2,
+        "changedFiles": 1,
+        "changedBytes": 148629,
+        "deletedFiles": 0,
+        "seconds": 0.969
+      },
+      {
+        "name": "retain removed PDF for existing references",
+        "status": "succeeded",
+        "files": 2,
+        "changedFiles": 0,
+        "changedBytes": 0,
+        "deletedFiles": 0,
+        "seconds": 0.0
+      }
+    ],
+    "status": "succeeded",
+    "temporaryObjectsRemoved": 3
+  },
+  "headerOnlyChange": {
+    "status": "succeeded",
+    "changedSiteFiles": 0,
+    "examples": [],
+    "publicWrites": false
+  },
+  "failureRecovery": [
+    {
+      "phase": "acquisition",
+      "expectedFailure": true,
+      "homePagePreserved": true,
+      "recovery": null,
+      "status": "succeeded"
+    },
+    {
+      "phase": "normalization",
+      "expectedFailure": true,
+      "homePagePreserved": true,
+      "recovery": null,
+      "status": "succeeded"
+    },
+    {
+      "phase": "build",
+      "expectedFailure": true,
+      "homePagePreserved": true,
+      "recovery": {
+        "restoredVersion": "c9c4a4c09870609943c95ffa67388dca2dfe26857706ab62f8b42ae4dd624aa9"
+      },
+      "status": "succeeded"
+    },
+    {
+      "phase": "site-upload",
+      "expectedFailure": true,
+      "homePagePreserved": true,
+      "recovery": {
+        "restoredVersion": "c9c4a4c09870609943c95ffa67388dca2dfe26857706ab62f8b42ae4dd624aa9"
+      },
+      "status": "succeeded"
+    }
+  ],
+  "rollback": {
+    "status": "succeeded",
+    "seconds": 47.652
+  },
+  "sourceReferenceGaps": {
+    "deadlineCategories": [],
+    "deadlineDates": [],
+    "requesters": []
+  },
+  "historicalStatusChecks": {
+    "status": "succeeded",
+    "source": "https://api.legmt.gov/bills/v1/bills/search",
+    "sessionId": 2,
+    "bills": {
+      "HB 10": {
+        "finalStatus": "Became Law",
+        "evidence": [
+          {
+            "date": "2025-04-16T10:23:08",
+            "name": "(S) Committee Executive Action",
+            "result": "BILL_CONCURRED_AS_AMENDED",
+            "normalized": "(S) Committee Executive Action--Bill Concurred as Amended"
+          },
+          {
+            "date": "2025-04-17T15:33:00",
+            "name": "(S) Committee Report",
+            "result": "BILL_NOT_CONCURRED_AS_AMENDED",
+            "normalized": "(S) Committee Report--Bill Not Concurred as Amended"
+          }
+        ]
+      },
+      "HB 176": {
+        "finalStatus": "Probably Dead",
+        "evidence": [
+          {
+            "date": "2025-04-01T16:08:00",
+            "name": "(S) Reconsidered Previous Action",
+            "result": "NO_REVOTE_ON_PREVIOUS_ACTION",
+            "normalized": "(S) Motion to Reconsider Failed"
+          },
+          {
+            "date": "2025-05-22T14:39:14",
+            "name": "(H) Died in Process",
+            "result": null,
+            "normalized": "(H) Died in Process"
+          }
+        ]
+      }
+    }
+  }
+}

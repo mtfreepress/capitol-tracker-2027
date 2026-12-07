@@ -1,6 +1,8 @@
 # Run and review the tracker locally
 
-This is the recommended way to test the repository consolidation and Astro migration. No AWS credentials, public bucket, or sibling `legislative-interface-2027` checkout is needed for a local preview. You do need an existing canonical release and PDF archive, or the source snapshots needed to generate them.
+For the current 2027 pipeline, start with `npm run pipeline:run` and [deployment.md](deployment.md). The runner writes an isolated workspace path to `.artifacts/runner-report.json`; run `npm run serve:astro` from that workspace for a preview. The instructions below retain the archived session and dual-renderer comparison workflow.
+
+This is the way to test the repository consolidation and Astro migration against the archived renderer. No AWS credentials, public bucket, or sibling `legislative-interface-2027` checkout is needed for a local preview. You do need an existing canonical release and PDF archive, or the source snapshots needed to generate them.
 
 Run commands **inside `capitol-tracker-2027/`**, the repository containing `package.json`. From the parent directory that contains `plan.md`:
 

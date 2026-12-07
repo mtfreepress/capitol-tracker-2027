@@ -14,9 +14,11 @@ acquisition; `--rollback` restores the preceding successful hosted site/data/PDF
 Omit `--deploy` to acquire/build and produce local upload plans without AWS writes.
 `build-and-deploy.sh` now invokes this same staging runner.
 
-The runner selects `config/session-2027.json` and permits publication only beneath
-`capitol-tracker-2027-next`. It does not change the archived local default session
-or production. See [deployment.md](deployment.md) for operation and CI setup.
+The runner selects `config/session-2027.json` and defaults to publication beneath
+`capitol-tracker-2027-next`. Production requires an explicit environment selection
+and a separate cutover review. See [handoff.md](handoff.md) for current evidence and
+the remaining account/data decisions, [todo.md](todo.md) for the checklist, and
+[deployment.md](deployment.md) for operation and CI setup.
 
 This repository builds and deploys Montana Free Press’ public Capitol Tracker site. The long-term architecture is a single repository with separated layers:
 
@@ -30,7 +32,8 @@ Live staging/prod prefixes are controlled by workflow environment variables. The
 
 https://projects.montanafreepress.org/capitol-tracker-2027/
 
-For a complete local walkthrough, see [run-local.md](run-local.md). Optional mixed-renderer S3 staging is documented in [deployment.md](deployment.md).
+For archived renderer comparisons, see [run-local.md](run-local.md). The supported
+2027 staging workflow is documented in [deployment.md](deployment.md).
 
 ## Requirements
 
@@ -170,9 +173,9 @@ python3 -m packages.data.source_normalization --session-id 3 --state .pipeline-c
 
 The raw response retains unnumbered drafts; the bill list and individual records
 contain only numbered bills. The preflight above checks those numbered records.
-`--session-id` overrides bill acquisition only. A full 2027 release still requires
-the 2027 roster, assignments, session dates, document ordinals and session-specific
-annotations/manual overrides to be prepared together in `config/session.json`.
+`--session-id` overrides bill acquisition only. For the complete connected 2027
+profile, use `npm run pipeline:run`; its isolated workspace receives the selected
+configuration and automatically generated session inputs.
 Vocabulary recognition does not resolve the source-result discrepancies described
 in [the normalization notes](inputs/normalization/README.md).
 
@@ -484,22 +487,12 @@ scripts/pipeline/                   Update, parity, deploy, document, report scr
 
 ## Updating for a new session
 
-1. Update `config/session.json` with the Montana API session identifiers:
-   - `sessionId`
-   - `sessionOrdinal`
-   - `legislatureOrdinal`
-   - `sessionYear`
-   - `siteYear`
-   - `sineDieDate`
-2. Update `inputFiles` in the same configuration for the roster, official roster, districts, and manual overrides. Review remaining editorial session labels in `src/config*` and annotations; those are not all parameterized yet.
-3. Refresh or replace lawmaker, committee, district, procedure, and annotation inputs under `inputs/`. Bill progress steps are configured in `inputs/procedure/bill-types.json`.
-4. Run `npm run pipeline:acquire:bills` to verify the Montana API bill search endpoint.
-5. Run a limited PDF acquisition, for example `python3 -m packages.interface.documents --bill HB-2`.
-6. Run `npm run pipeline:update`.
-7. Run `npm run pipeline:test` and `npm test`.
-8. Build locally with `npm run build` and verify the static export with `npm run serve:build`.
-9. Deploy to the `capitol-tracker-2027-next` prefix first.
-10. Compare staging against production before moving the deploy prefix.
+1. Create a validated session profile based on `config/session-2027.json`. Keep session ID, legislature ID, ordinals, year and paths explicit; do not infer one identifier from another.
+2. Use official metadata for session dates. Leave `sineDieDate` null until known; automatic session setup adopts a valid official end date when available.
+3. Create separate editorial annotations, election inputs and manual corrections for that session. Raw roster/committee refreshes preserve additions from `inputs/session-overrides/session-<id>.json`.
+4. Run `npm run pipeline:run -- --session-config config/session-2027.json` to acquire, validate and build without publishing.
+5. Test on the explicit staging destination with `--deploy`; use `--reconcile` for a strict refresh. Follow [deployment.md](deployment.md) for credentials and environment selection.
+6. Review source-data reports and hosted checks before approving production cutover. Reusing an archived tracker is diagnostic; the current state API remains authoritative.
 
 ## Migration status
 

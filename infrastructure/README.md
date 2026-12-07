@@ -1,18 +1,27 @@
-# AWS deployment
+# AWS deployment configuration
 
-The new pipeline intentionally reuses the existing
-`projects.montanafreepress.org` S3 bucket and CloudFront distribution.
+The pipeline reuses S3 bucket `projects.montanafreepress.org` and CloudFront
+`E1G7ISX2SZFY34` in AWS account `842675975767`; region is `us-west-2`.
+No request-time compute or database is required.
 
-Required GitHub secrets:
+For GitHub Actions, supply a dedicated deployment principal using repository secrets
+`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. If the organization prefers OIDC,
+supply the approved role ARN/trust policy and switch the credential step accordingly.
+Do not put credentials in source files or chat. This work did not create a principal
+or copy the developer's local credentials into GitHub.
 
-- `AWS_ACCESS_KEY_ID`
-- `AWS_SECRET_ACCESS_KEY`
+[staging-policy.json](staging-policy.json) is the reviewable staging policy template:
 
-The IAM principal needs only:
+- Bucket listing/object-existence checks.
+- Get/put/delete objects only under `capitol-tracker-2027-next/*` and
+  `_pipeline/capitol-tracker-2027/session-3/*`.
+- CloudFront invalidation on the specified distribution.
 
-- `s3:GetObject`, `s3:PutObject`, and `s3:DeleteObject` beneath the selected
-  Capitol Tracker prefix.
-- `cloudfront:CreateInvalidation` on distribution `E1G7ISX2SZFY34`.
+Production uses website prefix `capitol-tracker-2027` and state prefix
+`_pipeline/capitol-tracker-2027/production/session-3`; it needs a separately reviewed
+policy. Routine staging permissions exclude production and root `/robots.txt` writes.
+The one-time staging crawler setup is already complete.
 
-Staging uses `capitol-tracker-2027-next`; production uses
-`capitol-tracker-2027`. No request-time compute or database is required.
+After credentials and default-branch workflow are ready, perform both manual dispatches
+before setting `CAPITOL_STAGING_ENABLED=true`. See [deployment.md](../deployment.md)
+for schedule, lock recovery, reports and rollback instructions.

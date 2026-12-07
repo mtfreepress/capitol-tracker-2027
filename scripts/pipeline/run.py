@@ -77,7 +77,7 @@ def run(args):
     config = load_session_config(args.session_config)
     expected_prefix = "capitol-tracker-2027" if args.environment == "production" else "capitol-tracker-2027-next"
     args.prefix = args.prefix or expected_prefix
-    args.source_prefix = args.source_prefix or f"_pipeline/capitol-tracker-2027/session-{config.session_id}" + ("/production" if args.environment == "production" else "")
+    args.source_prefix = args.source_prefix or "_pipeline/capitol-tracker-2027/" + ("production/" if args.environment == "production" else "") + f"session-{config.session_id}"
     if not re.fullmatch(r"[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*", args.prefix):
         raise ValueError("Use an explicit safe deployment prefix")
     if args.deploy and args.prefix != expected_prefix:
