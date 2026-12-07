@@ -58,6 +58,7 @@ async def acquire_votes(
     session_id: int,
     bills: list[dict[str, Any]],
     concurrency: int,
+    include_hearings: bool = False,
 ) -> dict[str, int]:
     client = MontanaLegislatureClient(state / "http")
     votes_output = state / "sessions" / str(session_id) / "votes"
@@ -71,10 +72,15 @@ async def acquire_votes(
     executive_actions = 0
     executive_actions_with_votes = 0
     failures: list[str] = []
+    hearings_output = state / "sessions" / str(session_id) / "hearings"
+    if include_hearings:
+        hearings_output.mkdir(parents=True, exist_ok=True)
+        atomic_write_json(hearings_output.parent / "source-features.json", {"hearings": True})
 
     async def fetch_one(bill: dict[str, Any]) -> None:
         nonlocal fetched, changed, votes, executive_actions, executive_actions_with_votes
         bill_key = bill_file_key(bill)
+        hearing_did_change = False
         try:
             async with semaphore:
                 vote_result, vote_did_change = await asyncio.to_thread(
@@ -87,6 +93,11 @@ async def acquire_votes(
                     session_id,
                     str(bill["id"]),
                 )
+                if include_hearings:
+                    hearing_result, hearing_did_change = await asyncio.to_thread(client.fetch_hearings, session_id, str(bill["id"]))
+                    if not isinstance(hearing_result, list):
+                        raise ValueError("hearings response must be an array")
+                    atomic_write_json(hearings_output / f"{bill_key}.json", hearing_result)
         except Exception as error:
             failures.append(f"{bill_key}: {error}")
             return
@@ -102,7 +113,7 @@ async def acquire_votes(
             executive_action_result,
         )
         fetched += 1
-        changed += int(vote_did_change) + int(executive_action_did_change)
+        changed += int(vote_did_change) + int(executive_action_did_change) + int(hearing_did_change)
         votes += len(vote_result)
         executive_actions += len(executive_action_result)
         executive_actions_with_votes += sum(
@@ -147,6 +158,7 @@ async def main_async(arguments: argparse.Namespace) -> None:
         session_id=config.session_id,
         bills=bills,
         concurrency=arguments.concurrency,
+        include_hearings=arguments.include_hearings,
     )
     print(
         "Vote acquisition complete: "
@@ -164,6 +176,7 @@ def main() -> None:
     parser.add_argument("--bill", action="append", default=[])
     parser.add_argument("--limit", type=int)
     parser.add_argument("--concurrency", type=int, default=10)
+    parser.add_argument("--include-hearings", action="store_true")
     arguments = parser.parse_args()
     if arguments.concurrency < 1 or arguments.concurrency > 32:
         parser.error("--concurrency must be between 1 and 32")

@@ -37,7 +37,7 @@ def build_phases(
         phases.extend([
             Phase("Acquire Montana API source snapshot", module("packages.interface.acquire", "--no-parity")),
             *([] if automated_inputs else [Phase("Acquire Montana API legislator source", module("packages.interface.people"))]),
-            Phase("Acquire Montana API vote source", module("packages.interface.votes")),
+            Phase("Acquire Montana API vote source", module("packages.interface.votes", *(["--include-hearings"] if automated_inputs else []))),
             Phase("Acquire legislative documents", module("packages.interface.documents")),
         ])
     if refresh_legacy_normalized_data:

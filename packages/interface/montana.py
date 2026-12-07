@@ -53,6 +53,11 @@ class MontanaLegislatureClient:
             f"{self.API_ROOT}/committees/v1/executiveActions/findByBillId?billId={bill_id}",
         )
 
+    def fetch_hearings(self, session_id: int, bill_id: str):
+        return self.cache.fetch_json(
+            f"sessions/{session_id}/hearings/{bill_id}",
+            f"{self.API_ROOT}/committees/v1/standingCommitteeMeetingBillHearings/findByBillId?billId={bill_id}")
+
     def fetch_bill_versions(
         self,
         session_id: int,

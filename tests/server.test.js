@@ -42,6 +42,16 @@ describe.each(['/capitol-local', ''])('static preview at %s', prefix => {
     expect(bill.text).toContain('HB 1');
   });
 
+  it('serves only an explicitly selected release pointer for the live update timestamp', async () => {
+    const pointer = join(root, 'current.json');
+    writeFileSync(pointer, JSON.stringify({ releaseId: 'abc', generatedAt: '2027-01-01T00:00:00Z' }));
+    const preview = createApp({ prefix, buildPath: join(root, 'build'), releasePointerPath: pointer });
+    const response = await supertest(preview).get(`${prefix}/data/current.json`);
+    expect(response.status).toBe(200);
+    expect(response.body.releaseId).toBe('abc');
+    expect((await supertest(preview).get(`${prefix}/data/private.json`)).status).toBe(404);
+  });
+
   it.each(['/missing/', '/_next/static/missing.js', '/bill-texts/HB-2/missing.pdf'])('returns a real 404 for %s', async route => {
     const response = await supertest(app).get(`${prefix}${route}`);
     expect(response.status).toBe(404);

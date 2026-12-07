@@ -7,6 +7,7 @@ import json
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from packages.data.release import canonical_json
 from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_config
@@ -27,13 +28,18 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def parse_date(value: str) -> date:
+    if len(value) >= 10 and value[4] == "-" and value[7] == "-":
+        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if moment.tzinfo:
+            moment = moment.astimezone(ZoneInfo("America/Denver"))
+        return moment.date()
     if len(value) == 10 and value[2] == "/" and value[5] == "/":
         return date(int(value[6:10]), int(value[0:2]), int(value[3:5]))
     return datetime.strptime(value, "%m/%d/%Y").date()
 
 
 def date_key(value: str) -> str:
-    return value.replace("/", "-")
+    return parse_date(value).strftime("%m-%d-%Y")
 
 
 def date_label(key: str) -> str:

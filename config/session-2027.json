@@ -7,6 +7,7 @@
   "siteYear": 2027,
   "featureImage": "mtfp-logo.png",
   "sineDieDate": null,
+  "liveHeader": true,
   "siteBasePath": "/capitol-tracker-2027",
   "inputFiles": {
     "lawmakerRoster": "inputs/generated/session-3/legislator-roster.json",

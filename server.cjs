@@ -16,7 +16,7 @@ function currentDocumentIndexPath() {
     return path.join(__dirname, '.artifacts/releases', releaseId, 'data/documents');
 }
 
-function createApp({ buildPath = path.join(__dirname, 'build'), fallbackBuildPath, documentsPath = path.join(__dirname, '.documents'), documentIndexPath = currentDocumentIndexPath(), prefix = basePath } = {}) {
+function createApp({ buildPath = path.join(__dirname, 'build'), fallbackBuildPath, documentsPath = path.join(__dirname, '.documents'), documentIndexPath = currentDocumentIndexPath(), releasePointerPath, prefix = basePath } = {}) {
     const app = express();
     const cacheControlForPath = (filePath) => {
         const root = fallbackBuildPath && filePath.startsWith(`${fallbackBuildPath}${path.sep}`) ? fallbackBuildPath : buildPath;
@@ -55,6 +55,12 @@ function createApp({ buildPath = path.join(__dirname, 'build'), fallbackBuildPat
     }
 
     // Serve static files (JS, CSS, etc.)
+    if (releasePointerPath) {
+        app.get(`${prefix}/data/current.json`, (req, res, next) => {
+            res.set('Cache-Control', REVALIDATE_CACHE_CONTROL);
+            res.sendFile(path.resolve(releasePointerPath), error => { if (error) next(error); });
+        });
+    }
     app.use(prefix || '/', express.static(buildPath, staticOptions));
     if (fallbackBuildPath) app.use(prefix || '/', express.static(fallbackBuildPath, staticOptions));
     for (const kind of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters']) {

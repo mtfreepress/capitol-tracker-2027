@@ -4,13 +4,15 @@ import '../../../../src/styles/globals.css';
 import '../../../../src/styles/base.css';
 import { Masthead } from '../components/Shell';
 import Footer from '../../../../src/design/Footer';
-import { featureImage, siteUrl, sessionYear } from '../../../../src/config/session';
+import { featureImage, siteUrl, sessionYear, liveHeader } from '../../../../src/config/session';
 import { articleMetadata } from '../../../../src/lib/metadata';
 
 const { title: suppliedTitle, description, socialTitle, socialDescription, route, shellData } = Astro.props;
 const title = suppliedTitle || `${sessionYear} Montana Capitol Tracker | Montana Free Press`;
 const canonical = route === '/' ? `${siteUrl}/` : `${siteUrl}${route}/`;
 const image = `${siteUrl}/${featureImage}`;
+const presentationShell = liveHeader ? { ...shellData, header: { live: true } } : shellData;
+const production = process.env.CAPITOL_DEPLOY_ENV === 'production';
 ---
 <!doctype html>
 <html lang="en">
@@ -37,14 +39,36 @@ const image = `${siteUrl}/${featureImage}`;
     <meta name="twitter:description" content={socialDescription || description} />
     <link rel="stylesheet" href="https://use.typekit.net/fsd6htq.css" />
     <script type="application/ld+json" set:html={articleMetadata({ title, url: canonical, image })} />
+    {production && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET"></script>}
+    {production && <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-S068DPGXET');
+    </script>}
   </head>
   <body>
     <div style="position:relative">
       <div style="padding:10px;padding-top:0;max-width:800px;margin:auto">
-        <Masthead shellData={shellData} />
+        <Masthead shellData={presentationShell} />
         <main><slot /></main>
       </div>
       <Footer />
+      {production && <script is:inline defer src="https://cdn.parsely.com/keys/montanafreepress.org/p.js"></script>}
     </div>
   </body>
 </html>
+<script>
+  import { updateTime } from '../../../../src/lib/timestamps';
+  const time = document.querySelector('[data-live-update-url]');
+  if (time) {
+    fetch(time.dataset.liveUpdateUrl, { cache: 'no-cache' })
+      .then(response => { if (!response.ok) throw new Error('Update time unavailable'); return response.json(); })
+      .then(pointer => {
+        if (typeof pointer.generatedAt !== 'string' || Number.isNaN(Date.parse(pointer.generatedAt))) return;
+        time.textContent = updateTime(pointer.generatedAt);
+        time.setAttribute('datetime', pointer.generatedAt);
+        time.closest('[data-live-update-container]').hidden = false;
+      }).catch(() => {});
+  }
+</script>

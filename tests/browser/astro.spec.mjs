@@ -355,9 +355,9 @@ for (const route of ['/', '/all-bills/', '/house/', '/senate/', '/governor/']) {
     await context.route('**/*', request => origins.includes(new URL(request.request().url()).origin) ? request.continue() : request.abort());
     // Exercise the existing geocoder integration with fixed local responses; no
     // real address or external service is contacted by this test.
-    await context.route('https://39tcu96a0k.execute-api.us-west-2.amazonaws.com/prod/**', request => {
+    await context.route(/https:\/\/(?:39tcu96a0k\.execute-api\.us-west-2\.amazonaws\.com\/prod|gisservice\.mt\.gov\/arcgis\/rest\/services)\/.*/, request => {
       const url = new URL(request.request().url());
-      const body = url.pathname.endsWith('/geocode')
+      const body = (url.pathname.endsWith('/geocode') || url.pathname.endsWith('/findAddressCandidates'))
         ? { candidates: url.searchParams.get('SingleLine') === 'No match' ? [] : [{ address: 'Test address, Montana', location: { x: 1, y: 2 } }] }
         : { features: [{ attributes: { District: '1' } }] };
       return request.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });

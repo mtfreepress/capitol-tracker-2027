@@ -1,4 +1,4 @@
-import { sessionYear } from '../config/session';
+import { sessionYear, legislatureOrdinal, basePath } from '../config/session';
 import React from "react";
 import { css } from '@emotion/react';
 
@@ -16,7 +16,9 @@ import '../styles/base.css';
 import headerBackground from "../../public/cap-tracker-background.jpg";
 
 const title = `${sessionYear} Capitol Tracker`;
-const subtitle = 'The lawmakers, bills and votes of the 69th Montana Legislature'; 
+const ordinalSuffix = legislatureOrdinal % 100 >= 11 && legislatureOrdinal % 100 <= 13 ? 'th'
+    : ({ 1: 'st', 2: 'nd', 3: 'rd' }[legislatureOrdinal % 10] || 'th');
+const subtitle = `The lawmakers, bills and votes of the ${legislatureOrdinal}${ordinalSuffix} Montana Legislature`;
 const headerDonateLink = `https://montanafreepress.org/donate?utm_source=website&utm_medium=capitoltracker&utm_campaign=${sessionYear}-CapitolTracker-donate-header`;
 
 const headerStyle = css`
@@ -91,6 +93,9 @@ const Header = () => {
                     Last update: {formatUpdateTime(updateTime)}
                 </div>
             )}
+            {header.live && <div css={updateCss} hidden data-live-update-container>
+                Last update: <time data-live-update-url={`${basePath}/data/current.json`} />
+            </div>}
         </div>
     );
 }

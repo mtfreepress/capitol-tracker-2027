@@ -74,11 +74,15 @@ def run(args):
             write()
     configuration = json.loads(args.session_config.read_text())
     config = load_session_config(args.session_config)
-    args.source_prefix = args.source_prefix or f"_pipeline/capitol-tracker-2027/session-{config.session_id}"
+    expected_prefix = "capitol-tracker-2027" if args.environment == "production" else "capitol-tracker-2027-next"
+    args.prefix = args.prefix or expected_prefix
+    args.source_prefix = args.source_prefix or f"_pipeline/capitol-tracker-2027/session-{config.session_id}" + ("/production" if args.environment == "production" else "")
     if not re.fullmatch(r"[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*", args.prefix):
         raise ValueError("Use an explicit safe deployment prefix")
-    if args.deploy and args.prefix != "capitol-tracker-2027-next":
-        raise ValueError("This runner currently permits writes only to the reviewed staging prefix capitol-tracker-2027-next")
+    if args.deploy and args.prefix != expected_prefix:
+        raise ValueError("Deployment prefix does not match the explicitly selected environment")
+    if args.fail_phase and args.environment != "staging":
+        raise ValueError("Failure injection is restricted to staging")
     if args.deploy:
         status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         if status.strip():
@@ -96,7 +100,7 @@ def run(args):
     report.update(workspace=str(workspace), sessionId=config.session_id, destination=f"s3://{args.bucket}/{args.prefix}")
     environment = {**os.environ, "CAPITOL_BASE_PATH": "/" + args.prefix, "BASE_PATH": "/" + args.prefix,
                    "CAPITOL_SDK_UPLOADS": "1",
-                   "CAPITOL_DEPLOY_ENV": "staging", "CAPITOL_ACQUISITION_MODE": "reconcile" if args.reconcile else "incremental"}
+                   "CAPITOL_DEPLOY_ENV": args.environment, "CAPITOL_ACQUISITION_MODE": "reconcile" if args.reconcile else "incremental"}
     environment.pop("CAPITOL_ASSET_PREFIX", None)
     environment.pop("PYTHONPATH", None)
     state = workspace / "packages/interface/state"
@@ -185,7 +189,7 @@ def run(args):
         if store:
             phase("Persist complete acquisition before rendering", persist)
         mutation_started = args.deploy
-        if store:
+        if store and args.environment == "staging":
             phase("Remove obsolete staging sitemaps", lambda: remove_remote_sitemaps(store.client, args.bucket, args.prefix))
         phase("Upload added/replaced PDFs independently", deploy_documents)
         if args.fail_phase == "build":
@@ -238,6 +242,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--session-config", type=Path, default=ROOT / "config/session-2027.json")
     parser.add_argument("--deploy", action="store_true", help="Publish to the explicitly configured staging destination")
+    parser.add_argument("--environment", choices=["staging", "production"], default="staging")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--reconcile", action="store_true")
     parser.add_argument("--rollback", action="store_true", help="Restore the preceding successful hosted staging version")
@@ -245,7 +250,7 @@ def main():
     parser.add_argument("--seed-state", type=Path)
     parser.add_argument("--seed-documents", type=Path)
     parser.add_argument("--bucket", default=os.environ.get("CAPITOL_S3_BUCKET", "projects.montanafreepress.org"))
-    parser.add_argument("--prefix", default=os.environ.get("CAPITOL_DEPLOY_PREFIX", "capitol-tracker-2027-next"))
+    parser.add_argument("--prefix", default=os.environ.get("CAPITOL_DEPLOY_PREFIX"))
     parser.add_argument("--source-prefix")
     parser.add_argument("--distribution", default=os.environ.get("CAPITOL_CLOUDFRONT_DISTRIBUTION_ID", "E1G7ISX2SZFY34"))
     parser.add_argument("--report", type=Path, default=ROOT / ".artifacts/runner-report.json")

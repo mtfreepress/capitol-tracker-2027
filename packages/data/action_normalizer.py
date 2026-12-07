@@ -11,6 +11,7 @@ from typing import Any
 
 from packages.data.rules import ACTIONS
 from packages.data.source_status import action_name
+from packages.data.hearings import merge_hearings
 from packages.data.vote_builder import VoteBuildContext, source_vote_index, vote_build_context
 from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_config, configured_input
 
@@ -239,6 +240,7 @@ def drop_duplicate_display_actions(actions: list[dict[str, Any]]) -> list[dict[s
             action.get("billHolder"),
             action.get("committee"),
             bool(action.get("inDrafting")),
+            action.get("committeeHearingTime"),
         )
         if key in seen:
             continue
@@ -311,6 +313,9 @@ def normalize_actions_for_bill(
                 vote.setdefault("voteUrl", None)
                 action["vote"] = vote
         actions = drop_unvoted_duplicate_committee_actions(actions)
+        hearings_path = state / "sessions" / str(session_id) / "hearings" / f"{bill_key}.json"
+        if hearings_path.exists():
+            actions = merge_hearings(actions, sorted_statuses, read_json(hearings_path), record, session_id, committee_names)
     actions = drop_duplicate_display_actions(actions)
     return actions
 

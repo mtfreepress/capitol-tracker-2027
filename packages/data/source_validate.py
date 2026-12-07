@@ -16,6 +16,8 @@ def validate_sources(state: Path, documents: Path, session_id: int) -> list[str]
     if not bills:
         return ["Acquired bill list is empty"]
     session = state / "sessions" / str(session_id)
+    features_path = session / "source-features.json"
+    require_hearings = features_path.exists() and json.loads(features_path.read_text()).get("hearings") is True
     if not (state / "legislators/lookup.json").is_file():
         errors.append("Missing acquired legislator lookup")
     for bill in bills:
@@ -23,7 +25,7 @@ def validate_sources(state: Path, documents: Path, session_id: int) -> list[str]
         parse_bill_filter([key])
         if not (session / "bills/records" / f"{key}.json").is_file():
             errors.append(f"Missing source bill: {key}")
-        for stream in ("votes", "executive-actions"):
+        for stream in ("votes", "executive-actions", *(["hearings"] if require_hearings else [])):
             path = session / stream / f"{key}.json"
             if not path.is_file() or not isinstance(json.loads(path.read_text()), list):
                 errors.append(f"Missing or invalid {stream} snapshot: {key}")
