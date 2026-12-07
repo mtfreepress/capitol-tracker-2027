@@ -29,7 +29,7 @@ survive refreshes in [session-3.json](inputs/session-overrides/session-3.json).
 
 ## What has actually been proved
 
-- Ten successful staging publications: five live API acquisitions, including two
+- Eleven successful staging publications: six live API acquisitions, including two
   strict reconciliations, plus five controlled replays. These were run locally
   against hosted AWS staging; GitHub Actions dispatch and cron are still pending.
 - Latest live acquisition: 133 numbered bills, 150 legislators, 40 committees and
@@ -46,9 +46,9 @@ survive refreshes in [session-3.json](inputs/session-overrides/session-3.json).
 - Source snapshot restored all 1,176 tested files byte for byte. Document tests
   covered addition, replacement under the same filename, unchanged no-op and retaining
   a removed document for existing references. The final deployment added new real PDFs.
-- 227 Python tests and 156 JavaScript tests pass, including a clean committed
+- 232 Python tests and 156 JavaScript tests pass, including a clean committed
   archive with no generated state/releases or workstation files. The latest build checked 622 HTML
-  pages and 1,884 internal URLs with no errors. Hosted browser checks passed all 52
+  pages and 1,884 internal URLs with no errors. Hosted browser checks passed all 54
   desktop/mobile checks: routes, search failure/retry, lawmaker lookup, live address
   lookup, deferred tables, PDFs, card embeds/fonts, crawler rules and real 404s.
   No browser errors, failed HTTP requests or requests escaping the staging prefix
@@ -81,6 +81,16 @@ and 2024–2033 House district layer directly; the shared older proxy was not ch
 The replacement service is documented in the
 [State Library migration notice](https://www.msl.mt.gov/geoinfo/GISWebServiceChanges).
 
+## 2026 canvass integration follow-up
+
+The final SOS import is connected and deployed to staging. All 150 lawmaker pages
+were checked: 125 show 2026 legislative results and 25 correctly omit results for
+seats outside the 2026 cycle. The supplied 2022/2024 files remain archived and
+unselected. A fresh live staging run took 82 seconds, uploaded 6.37 MB of site/data
+changes and zero PDF bytes. All 54 hosted checks passed, including new election and
+holdover-seat checks. The updated 232 Python and 156 JS tests also pass from a clean
+committed archive. See [docs/election-import-verification.json](docs/election-import-verification.json).
+
 ## What I need from you
 
 ### 1. Enable GitHub deployment credentials and review the branch
@@ -110,7 +120,7 @@ own approved deployment identity.
 This is the immediate dependency for unattended deployment testing. No new hosting
 account, database or server needs provisioning.
 
-### 2. Supply or identify current election data and editorial content
+### 2. Review 2027 editorial content; general-election data is connected
 
 The final 2026 Montana SOS canvass is now imported from
 [inputs/raw-results/2026-general.csv](inputs/raw-results/2026-general.csv). The

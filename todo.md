@@ -17,7 +17,7 @@ data cleanup so the final review can concentrate on source data.
 - [x] Source/PDF snapshot persistence implementation and reconciliation command.
 - [x] Automated roster/committee import from saved JSON or live production APIs.
 - [x] Session-3 acquisition tested: 150 legislators, 40 standing committees and 555 assignments.
-- [x] Current baseline: 227 Python pipeline tests pass; hosted evidence is recorded below and in handoff.md.
+- [x] Current baseline: 232 Python pipeline tests pass; hosted evidence is recorded below and in handoff.md.
 
 ## Evidence and remaining dependencies
 

@@ -103,5 +103,48 @@
     "errors": [],
     "externalUrlsSkipped": 305,
     "pages": 622
+  },
+  "hostedDeployment": {
+    "status": "succeeded",
+    "seconds": 82.473,
+    "site": {
+      "bytes": 74519729,
+      "changedBytes": 6367938,
+      "changedFiles": 496,
+      "deletedFiles": 0,
+      "dryRun": false,
+      "files": 2143,
+      "seconds": 8.796,
+      "status": "succeeded"
+    },
+    "documents": {
+      "changedBytes": 0,
+      "changedFiles": 0,
+      "deletedFiles": 0,
+      "files": 266,
+      "seconds": 0.0,
+      "status": "succeeded"
+    },
+    "sourceSnapshot": "c8e35d65ad8c42b4f2a5c970f530f1a1d7e2b31124749de0791286e2625265ab"
+  },
+  "hostedBrowser": {
+    "status": "succeeded",
+    "checks": 54,
+    "pageErrors": [],
+    "firstPartyFailures": [],
+    "externalFailures": [],
+    "escapedRequests": []
+  },
+  "cleanCheckoutTests": {
+    "checks": [
+      {
+        "name": "python",
+        "exitCode": 0
+      },
+      {
+        "name": "javascript",
+        "exitCode": 1
+      }
+    ]
   }
 }
