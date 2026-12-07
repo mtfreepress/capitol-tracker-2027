@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -29,6 +31,27 @@ def finish_compatibility_routes(output):
     shutil.rmtree(output / 'compat-errors')
 
 
+def stabilize_islands(output):
+    """Give React islands page-local identifiers independent of SSR task order."""
+    for path in output.rglob('*.html'):
+        text = path.read_text()
+        prefixes = {}
+        def island(match):
+            tag = match[0]
+            prefix = re.search(r'prefix="(r\d+)"', tag)
+            if prefix:
+                old = prefix[1]
+                new = prefixes.setdefault(old, f'r{len(prefixes)}')
+                tag = tag.replace(f'prefix="{old}"', f'prefix="{new}"')
+            tag = re.sub(r' uid="[^"]*"', '', tag)
+            identity = hashlib.sha256(tag.encode()).hexdigest()[:16]
+            return tag.replace('<astro-island', f'<astro-island uid="{identity}"', 1)
+        text = re.sub(r'<astro-island\b[^>]*>', island, text)
+        # React useId output, if present, must agree with the hydration prefix.
+        text = re.sub(r'([_:])(r\d+)(?=R)', lambda m: m[1] + prefixes.get(m[2], m[2]), text)
+        path.write_text(text)
+
+
 def main():
     started = monotonic()
     artifacts = ROOT / '.artifacts'
@@ -53,6 +76,7 @@ def main():
         subprocess.run(['npm', 'exec', '--', 'astro', 'build'], cwd=ROOT, check=True,
                        env={**os.environ, 'ASTRO_TELEMETRY_DISABLED': '1'})
         finish_compatibility_routes(ROOT / 'build-astro')
+        stabilize_islands(ROOT / 'build-astro')
         report['crawlers'] = prepare_crawlers(ROOT / 'build-astro', configured_base_path(ROOT),
                                              production=os.environ.get('CAPITOL_DEPLOY_ENV') == 'production')
         report['renderSeconds'] = round(monotonic() - render_started, 3)
