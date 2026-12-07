@@ -3,6 +3,65 @@
 The canonical pipeline now generates and renders the complete local site without `src/data`, copied legacy adapters, or an existing release. Both the default prefix and `/capitol-local` pass an isolated build. Existing source snapshots and PDFs are still required for the offline gate; fresh network acquisition and deployment remain untested in this local-only continuation.
 
 
+## Source persistence and live acquisition — November 18, 2026
+
+Added `packages/interface/persistence.py` and `npm run pipeline:source-state` for
+source/PDF snapshots, independent of public deployment. Objects use SHA-256 keys;
+immutable, checksum-verified manifests publish before the current pointer. Prior
+snapshots are retained. Unchanged publication performs zero writes; restore rejects
+existing destinations, verifies all bytes and source completeness in a temporary
+tree, then exposes both roots through one directory rename. A bounded boto3 pool
+handles transfers, with AES256 encryption requested on uploads. Operation requires
+one publisher and quiescent local sources. This is not public-site rollback or a
+distributed lock; bucket access policies are unchanged.
+
+A read-only S3 dry run against
+`s3://projects.montanafreepress.org/_pipeline/capitol-tracker-2027/session-2/`
+planned 25,834 files, 18,360 distinct objects and 1,787,360,451 bytes. Automatic
+approval review rejected the upload pending explicit approval of this payload and
+destination. An approval question is pending; no remote writes or remote round-trip
+claims are made. README and run-local describe commands, restoration and limits.
+
+Fresh acquisition into `.pipeline-cache/live-acquisition` succeeded for 4,495 API
+bill records / 1,759 numbered bills, 238 legislators, 5,570 floor vote records and
+5,078 executive actions with votes across all bills. All 5,940 selected PDFs have now been freshly acquired and complete source validation
+passes. The incremental check re-read the full bill/legislator lists and HB 2, HB 76
+and SB 437 streams: all 20,016 normalized source/PDF files remain identical, all 234
+selected PDFs were skipped, and no vote/action streams changed (56.78 seconds).
+Strict reconciliation of full bill/legislator lists plus HB 1 streams re-downloaded
+all four selected PDFs, skipped none and retained identical content across 20,016
+files (49.67 seconds). Both checks recorded zero stale JSON fallbacks. The incremental
+sample made eight JSON requests and downloaded 42,767,734 bytes; the upstream did
+not return HTTP 304s. Document traffic remains outside these counters. These are
+representative checks, not whole-session repeated reconciliation.
+Comparison with the old archive reports 3,459 changed JSON files, the HB 831 fiscal
+note replacement and 1,759 redundant stable bill-text aliases absent from the fresh
+archive; no common-path PDF bytes changed. The working archive is unchanged. Crucially, live upstream status vocabulary has
+drifted: new generic action labels now carry separate `result` values, and status
+categories have changed. Examples include `2nd Reading` with `BILL_PASSED`, and
+`Progress Stopped` replacing the old terminal-category wording. Current legislator
+lookup data also differs from the saved archive; session-specific input rosters
+must remain authoritative for historical rendering.
+
+Added a normalization preflight before canonical generation. It recognizes the
+saved archive and rejects the new unmapped live vocabulary, emitting evidence in
+`.artifacts/live-source-normalization-report.json`. The source-comparison command
+compares complete source JSON/PDF content while ignoring HTTP cache metadata. A
+separate `.artifacts/live-source-json-comparison.json` captures JSON-only differences
+before the PDF acquisition completed; the complete comparison is now in
+`.artifacts/live-full-source-comparison.json`. No snapshots were recaptured or live data
+promoted. Next normalize the changed API vocabulary using source IDs/results and
+review status/progress/vote parity before claiming live release readiness.
+
+All 191 Python tests pass, including persistence round trips, zero-write repeats,
+failed uploads, corrupt objects/manifests, missing source streams, unsafe paths,
+session mismatches, SDK errors/encryption and the normalization gate. The YAML
+process-note test now includes its intended terminal newline so PyYAML and the
+fallback reader agree. Offline pipeline preparation passes in 21.0 seconds and
+retains release `9e210743c9329e8d`. No renderer or deployed workflow changed.
+Remote round-trip validation, full incremental/reconciliation comparisons, nightly
+scheduling and repeated hosted validation remain open.
+
 ## Acquisition reconciliation continuation — November 18, 2026
 
 `npm run pipeline:reconcile` now performs the acquisition/generation pipeline with

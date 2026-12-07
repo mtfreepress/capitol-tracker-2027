@@ -41,7 +41,7 @@ const releaseRoot = () => {
 };
 
 const requireKey = key => {
-  if (typeof key !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(key)) {
+  if (typeof key !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_'-]*$/.test(key)) {
     throw new Error(`Invalid release entity key: ${key}`);
   }
   return key;

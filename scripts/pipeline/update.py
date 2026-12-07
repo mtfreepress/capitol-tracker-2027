@@ -29,16 +29,21 @@ def build_phases(
         return (sys.executable, "-m", name, *arguments)
 
     phases = []
+    configuration = json.loads((ROOT / "config/session.json").read_text())
+    automated_inputs = configuration.get("automatedSessionInputs", False)
+    if automated_inputs:
+        phases.append(Phase("Prepare official session inputs", module("packages.interface.session_setup", *(() if acquire_state else ("--offline",)))))
     if acquire_state:
         phases.extend([
             Phase("Acquire Montana API source snapshot", module("packages.interface.acquire", "--no-parity")),
-            Phase("Acquire Montana API legislator source", module("packages.interface.people")),
+            *([] if automated_inputs else [Phase("Acquire Montana API legislator source", module("packages.interface.people"))]),
             Phase("Acquire Montana API vote source", module("packages.interface.votes")),
             Phase("Acquire legislative documents", module("packages.interface.documents")),
         ])
     if refresh_legacy_normalized_data:
         phases.append(Phase("Refresh legacy normalized UI data", module("packages.interface.legacy_normalized")))
     phases.append(Phase("Validate source acquisition", module("packages.data.source_validate")))
+    phases.append(Phase("Validate source normalization vocabulary", module("packages.data.source_normalization")))
     generators = [
         ("actions", "Build generated local actions", None),
         ("calendar", "Build generated calendar", "src/data/calendar.json"),

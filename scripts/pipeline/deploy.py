@@ -7,6 +7,7 @@ import mimetypes
 import re
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import monotonic
 from typing import Any, Iterable
@@ -137,7 +138,7 @@ def upload_changed(
     prefix: str,
 ) -> None:
     # Publish the pointer only after all of the files it references are present.
-    for key in sorted(changed, key=lambda key: key == "data/current.json"):
+    def upload(key):
         item = manifest[key]
         destination = f"s3://{bucket}/{prefix.strip('/')}/{key}"
         run(
@@ -154,6 +155,11 @@ def upload_changed(
                 cache_control(key),
             ]
         )
+    regular = [key for key in sorted(changed) if key != "data/current.json"]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(upload, regular))
+    if "data/current.json" in changed:
+        upload("data/current.json")
 
 
 def delete_removed(keys: list[str], bucket: str, prefix: str) -> None:
@@ -216,8 +222,13 @@ def invalidate(distribution_id: str, prefix: str, changed: list[str], deleted: l
             for key in changed + deleted
             if key.endswith((".html", "current.json", "manifest.json", ".txt"))
             or key == "document-index.json"
+            or key.lower().endswith(".pdf")
         }
     )
+    # Website origins cache the requested directory URL, not just index.html.
+    paths = sorted(set(paths) | {path[:-10] for path in paths if path.endswith("index.html")})
+    if len(paths) > 100:
+        paths = [f"/{prefix.strip('/')}/*"]
     for start in range(0, len(paths), 1000):
         run(
             [
@@ -248,6 +259,9 @@ def deploy_site(arguments: argparse.Namespace, report: dict[str, Any]) -> None:
     else:
         remote = {} if arguments.dry_run else read_remote_manifest(arguments.bucket, arguments.prefix)
     changed, deleted = diff_manifests(local, remote)
+    if getattr(arguments, "retain_removed", False):
+        local = {**remote, **local}
+        deleted = []
     changed_bytes = sum(local[key]["bytes"] for key in changed)
     print(
         f"{len(changed)} changed files ({changed_bytes / 1024 / 1024:.1f} MiB), "
@@ -281,6 +295,7 @@ def main() -> None:
     parser.add_argument("--artifacts", type=Path, default=ROOT / ".artifacts")
     parser.add_argument("--distribution-id")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--retain-removed", action="store_true", help="Retain old routes/assets/releases needed for recovery")
     parser.add_argument("--remote-manifest", type=Path)
     parser.add_argument("--manifest-output", type=Path)
     parser.add_argument("--report", type=Path, default=ROOT / ".artifacts" / "deploy-report.json")

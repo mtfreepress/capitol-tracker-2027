@@ -2,63 +2,77 @@ name: Staging monorepo pipeline
 
 on:
   workflow_dispatch:
+    inputs:
+      reconcile:
+        description: Refetch sources and PDFs without stale cache fallback
+        type: boolean
+        default: false
   schedule:
     - cron: "10 12-23,0-5 * * *"
+    - cron: "40 6 * * *"
 
 concurrency:
   group: capitol-tracker-2027-staging
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   update-build-deploy:
+    if: github.event_name == 'workflow_dispatch' || vars.CAPITOL_STAGING_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       CAPITOL_S3_BUCKET: projects.montanafreepress.org
       CAPITOL_DEPLOY_PREFIX: capitol-tracker-2027-next
-      CAPITOL_BASE_PATH: /capitol-tracker-2027-next
       CAPITOL_CLOUDFRONT_DISTRIBUTION_ID: E1G7ISX2SZFY34
+      AWS_DEFAULT_REGION: us-west-2
 
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
           cache: pip
-
       - name: Install dependencies
         run: |
           npm ci
           python -m pip install -e .
-
-      - name: Update local data
-        run: npm run pipeline:update
-
       - name: Test pipeline contracts
         run: npm run pipeline:test
-
-      - name: Configure AWS credentials
+      - name: Configure AWS credentials before restoring source state
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-west-2
-
-      - name: Build with strict release reads and deploy changed files
+      - name: Restore, acquire, validate, deploy PDFs, build Astro and deploy changed site files
         env:
-          CAPITOL_SKIP_PREPARE: "1"
-        run: ./build-and-deploy.sh
-
-      - name: Publish job summary
+          RECONCILE: ${{ inputs.reconcile || github.event.schedule == '40 6 * * *' }}
+        shell: bash
+        run: |
+          args=(--deploy)
+          if [[ "$RECONCILE" == "true" ]]; then args+=(--reconcile); fi
+          npm run pipeline:run -- "${args[@]}"
+      - name: Publish run summary
         if: always()
-        run: python3 scripts/pipeline/report.py >> "$GITHUB_STEP_SUMMARY"
+        run: python3 scripts/pipeline/run_summary.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-pipeline-reports-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            .artifacts/runner-report.json
+            .pipeline-cache/runs/**/.artifacts/*report*.json
+            .pipeline-cache/runs/**/inputs/generated/**/session-inputs-report.json
+      - name: Surface failed run
+        if: failure()
+        run: echo '::error::Staging pipeline failed. See the run summary and retained reports; automatic recovery results are included when applicable.'

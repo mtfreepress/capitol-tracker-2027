@@ -15,7 +15,7 @@ from packages.data.release import canonical_json
 from packages.interface.session import configured_input
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_COMMITTEES = ROOT / "inputs" / "committees" / "committees.csv"
+DEFAULT_COMMITTEES = configured_input("committees", default=ROOT / "inputs/committees/committees.csv")
 DEFAULT_ROSTER = configured_input("lawmakerRoster")
 DEFAULT_ACTIONS = ROOT / ".artifacts" / "generated" / "actions"
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "committees"

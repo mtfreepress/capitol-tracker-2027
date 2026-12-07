@@ -18,6 +18,7 @@ except ModuleNotFoundError:  # pragma: no cover - exercised when PyYAML is not i
     yaml = None
 
 from packages.data.action_normalizer import bill_identifier_from_state
+from packages.data.source_status import bill_status_key
 from packages.data.rules import LAWMAKER_NAME_CLEANING
 from packages.data.rules import MANUAL_SIGNINGS, MANUAL_VETOS
 from packages.data.rules import BILL_STATUSES
@@ -29,7 +30,7 @@ from packages.data.vote_builder import (
     roster_key,
     roster_lookup,
 )
-from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_config
+from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_config, configured_input
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_STATE = ROOT / "packages" / "interface" / "state"
@@ -37,8 +38,8 @@ DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "bills"
 DEFAULT_REPORT = ROOT / ".artifacts" / "bill-parity.json"
 DEFAULT_SUBJECT_LABELS = ROOT / "inputs" / "subjects" / "subject-labels.json"
 DEFAULT_GENERATED_ACTIONS = ROOT / ".artifacts" / "generated" / "actions"
-DEFAULT_BILL_ANNOTATIONS = ROOT / "inputs" / "annotations" / "bills"
-DEFAULT_ARTICLES = ROOT / "inputs" / "coverage" / "articles.json"
+DEFAULT_BILL_ANNOTATIONS = configured_input("billAnnotations", default=ROOT / "inputs/annotations/bills")
+DEFAULT_ARTICLES = configured_input("articles", default=ROOT / "inputs/coverage/articles.json")
 DEFAULT_DOCUMENTS = ROOT / ".documents"
 DEFAULT_GENERATED_CALENDAR = ROOT / ".artifacts" / "generated" / "calendar" / "calendar.json"
 LOCAL_TIMEZONE = ZoneInfo("America/Denver")
@@ -292,9 +293,7 @@ def bill_status(record: dict[str, Any], identifier: str) -> dict[str, Any] | Non
         return STATUS_BY_KEY.get("Became Law")
     if identifier in MANUAL_VETOS:
         return STATUS_BY_KEY.get("Probably Dead")
-    status_code = latest_status(record).get("billStatusCode") or {}
-    category = status_code.get("billProgressCategory") or {}
-    key = category.get("description")
+    key = bill_status_key(record)
     return STATUS_BY_KEY.get(key)
 
 
@@ -587,7 +586,7 @@ def normalize_bill_record(
     roster: dict[tuple[str, str], dict[str, Any]],
     subject_labels: dict[str, str],
     actions: list[dict[str, Any]],
-    sine_die_date: date,
+    sine_die_date: date | None,
     bill_type_steps: dict[str, list[str]],
     annotations: dict[str, dict[str, Any]],
     articles_by_bill: dict[str, list[dict[str, Any]]],
@@ -771,7 +770,6 @@ def build_generated_bills(
     veto_document_urls = load_veto_document_urls(documents)
     document_urls = load_document_urls(documents)
     bills_on_calendar = load_bills_on_calendar(calendar)
-    sine_die_date = sine_die_date or date.today()
     bills = [
         normalize_bill_record(
             record := read_json(path),

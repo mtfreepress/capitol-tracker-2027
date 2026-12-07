@@ -11,6 +11,11 @@ const selection = { mostRecentActiveDay: index.mostRecentActiveDay,
 <!doctype html><html lang="en"><head><meta charset="utf-8" />
   {target && <meta http-equiv="refresh" content={`0;url=${target}`} />}
 </head><body>
+  {index.dateKeys.length === 0 && <main>
+    <h1>Legislative calendar</h1>
+    <p>No hearings or floor votes are available yet.</p>
+    <a href={`${basePath}/`}>Return to Capitol Tracker</a>
+  </main>}
   <div hidden data-calendar-redirect={JSON.stringify(selection)} data-base-path={basePath}></div>
   <script>
     import { calendarRedirect } from '../../../../../src/lib/calendar-navigation';

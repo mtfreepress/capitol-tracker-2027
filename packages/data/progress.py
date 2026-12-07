@@ -135,13 +135,13 @@ def generate_progress(
     bill_type: str,
     first_chamber: str,
     actions: list[dict[str, Any]],
-    sine_die_date: date,
+    sine_die_date: date | None,
     bill_type_steps: dict[str, list[str]] | None = None,
     evaluation_date: date | None = None,
 ) -> list[dict[str, Any]]:
     bill_type_steps = bill_type_steps or load_bill_type_steps()
     evaluation_date = evaluation_date or date.today()
-    is_post_session = evaluation_date > sine_die_date
+    is_post_session = sine_die_date is not None and evaluation_date > sine_die_date
     steps = bill_type_steps.get(bill_type)
     if not steps:
         raise ValueError(f'Unhandled bill type "{bill_type}"')

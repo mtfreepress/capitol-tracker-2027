@@ -5,6 +5,7 @@ import json
 import os
 import shutil
 import tempfile
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -163,6 +164,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Acquire Montana Legislature source data")
     parser.add_argument("--session-config", type=Path, default=DEFAULT_SESSION_CONFIG)
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE)
+    parser.add_argument("--session-id", type=int, help="Override the source session for isolated bill acquisition only")
     parser.add_argument("--parity-source", type=Path, default=DEFAULT_PARITY_SOURCE)
     parser.add_argument(
         "--no-parity",
@@ -172,6 +174,10 @@ def main() -> None:
     arguments = parser.parse_args()
 
     config = load_session_config(arguments.session_config)
+    if arguments.session_id is not None:
+        if arguments.session_id < 1:
+            parser.error("--session-id must be positive")
+        config = replace(config, session_id=arguments.session_id)
     summary = acquire_bills(
         config,
         arguments.state,

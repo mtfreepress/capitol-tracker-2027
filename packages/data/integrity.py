@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-KEY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\Z")
+KEY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_'-]*\Z")
 OPTIONS = {"Y", "N", "A", "E", "O"}
 
 

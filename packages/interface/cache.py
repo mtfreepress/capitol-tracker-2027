@@ -154,7 +154,10 @@ class HttpArtifactCache:
                 path=str(object_path.relative_to(self.root)),
                 sha256=digest,
                 bytes=len(raw),
-                fetched_at=datetime.now(timezone.utc).isoformat(),
+                # Persist provenance of the content, not validation-time noise.
+                # Request counts/bytes are recorded separately in run metrics.
+                fetched_at=(self._index[key]["fetched_at"] if key in self._index and self._index[key]["sha256"] == digest
+                            else datetime.now(timezone.utc).isoformat()),
                 changed_at=(
                     self._index[key].get("changed_at") or self._index[key]["fetched_at"]
                     if key in self._index and self._index[key]["sha256"] == digest

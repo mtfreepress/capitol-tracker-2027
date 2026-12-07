@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from time import monotonic
 
 try:
     from scripts.pipeline.deploy import (
@@ -61,6 +62,8 @@ def main() -> None:
     parser.add_argument("--public", type=Path, default=DEFAULT_PUBLIC)
     parser.add_argument("--distribution-id")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--retain-removed", action="store_true", help="Do not delete PDFs referenced by previously served releases")
+    parser.add_argument("--report", type=Path, default=ROOT / ".artifacts/document-deploy-report.json")
     parser.add_argument(
         "--allow-empty",
         action="store_true",
@@ -104,24 +107,33 @@ def main() -> None:
         )
 
     changed, deleted = diff_manifests(local, remote)
+    if arguments.retain_removed:
+        local = {**remote, **local}
+        deleted = []
     changed_bytes = sum(local[key]["bytes"] for key in changed)
     print(
         f"{len(changed)} changed document files "
         f"({changed_bytes / 1024 / 1024:.1f} MiB), {len(deleted)} deleted"
     )
-    if arguments.dry_run or not (changed or deleted):
-        return
-
-    upload_changed(local, changed, arguments.bucket, arguments.prefix)
-    delete_removed(deleted, arguments.bucket, arguments.prefix)
-    if arguments.distribution_id:
-        invalidate(arguments.distribution_id, arguments.prefix, changed, deleted)
-    upload_manifest(
-        local,
-        arguments.bucket,
-        arguments.prefix,
-        manifest_key=DOCUMENT_MANIFEST_KEY,
-    )
+    started = monotonic()
+    report = {"status": "planned" if arguments.dry_run else "running", "files": len(local),
+              "changedFiles": len(changed), "changedBytes": changed_bytes, "deletedFiles": len(deleted)}
+    try:
+        if not arguments.dry_run:
+            if changed or deleted:
+                upload_changed(local, changed, arguments.bucket, arguments.prefix)
+                delete_removed(deleted, arguments.bucket, arguments.prefix)
+                if arguments.distribution_id:
+                    invalidate(arguments.distribution_id, arguments.prefix, changed, deleted)
+                upload_manifest(local, arguments.bucket, arguments.prefix, manifest_key=DOCUMENT_MANIFEST_KEY)
+            report["status"] = "succeeded"
+    except BaseException as error:
+        report.update(status="failed", error=str(error))
+        raise
+    finally:
+        report["seconds"] = round(monotonic() - started, 3)
+        arguments.report.parent.mkdir(parents=True, exist_ok=True)
+        arguments.report.write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

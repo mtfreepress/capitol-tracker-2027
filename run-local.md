@@ -6,7 +6,12 @@ Run commands **inside `capitol-tracker-2027/`**, the repository containing `pack
 
 ```sh
 cd capitol-tracker-2027
+source .venv/bin/activate
 ```
+
+On a fresh checkout, first create the environment with `python3 -m venv .venv`,
+then activate it and run `python3 -m pip install -e .`. Keep it activated when
+running npm pipeline commands: those commands invoke `python3` from your PATH.
 
 ## 1. Quick start on this existing checkout
 
@@ -312,3 +317,13 @@ not deploy. It has unit-test coverage but has not yet passed a live full run.
 Nightly scheduling, persistent S3 source/PDF state, real incremental-versus-full
 comparisons and hosted validation remain pending. JSON HTTP counters still exclude
 document requests.
+
+## Persistent source state
+
+See README's “Persistent source/PDF snapshots” for publish, dry-run and restore
+commands. Install Python dependencies first; persistence uses boto3. Restore into
+an absent `.pipeline-cache/restored-source` directory and verify its `state/` and
+`documents/` contents before adopting them in a fresh checkout. Existing local
+archives are never overwritten by restoration. Source-state publishing is separate
+from the site deployer and needs its own bucket/prefix and serialized writer.
+Reports are written to `.artifacts/source-state-report.json` (or `--report`).

@@ -11,9 +11,10 @@ from packages.data.generated_articles import (
 )
 from packages.data.generated_bills import DEFAULT_ARTICLES
 from packages.data.release import canonical_json
+from packages.interface.session import configured_input
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_TEXT = ROOT / "inputs" / "annotations" / "pages" / "governor.md"
+DEFAULT_TEXT = configured_input("governorText", default=ROOT / "inputs/annotations/pages/governor.md")
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "pages" / "governor.json"
 DEFAULT_GOVERNOR_NAME = "Greg Gianforte"
 

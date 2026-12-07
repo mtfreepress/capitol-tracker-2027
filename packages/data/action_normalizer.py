@@ -10,14 +10,15 @@ from pathlib import Path
 from typing import Any
 
 from packages.data.rules import ACTIONS
+from packages.data.source_status import action_name
 from packages.data.vote_builder import VoteBuildContext, source_vote_index, vote_build_context
-from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_config
+from packages.interface.session import DEFAULT_SESSION_CONFIG, load_session_config, configured_input
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_STATE = ROOT / "packages" / "interface" / "state"
 DEFAULT_LEGACY = ROOT / "src" / "data"
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "action-parity.json"
-DEFAULT_COMMITTEE_INPUTS = ROOT / "inputs" / "committees" / "committees.json"
+DEFAULT_COMMITTEE_INPUTS = configured_input("committeeDirectory", default=ROOT / "inputs/committees/committees.json")
 GOVERNOR_ACTIONS = {
     "Transmitted to Governor",
     "Signed by Governor",
@@ -162,8 +163,7 @@ def normalize_action(
     status: dict[str, Any],
     committee_names: dict[int, str],
 ) -> dict[str, Any]:
-    status_code = status.get("billStatusCode") or {}
-    raw_name = status_code.get("name") or ""
+    raw_name = action_name(status)
     prefix, description = clean_status_name(raw_name)
     committee_id = status.get("standingCommitteeId")
     committee = committee_names.get(committee_id) if isinstance(committee_id, int) else None

@@ -57,6 +57,9 @@ class UpdatePipelineTest(unittest.TestCase):
         commands = [phase.command for phase in phases]
         self.assertIn((sys.executable, "-m", "packages.interface.documents"), commands)
         self.assertFalse(any("legacy" in " ".join(command) for command in commands))
+        normalization = next(i for i, command in enumerate(commands) if "packages.data.source_normalization" in command)
+        actions = next(i for i, command in enumerate(commands) if "packages.data.generated_actions" in command)
+        self.assertLess(normalization, actions)
         release = next(i for i, command in enumerate(commands) if "packages.data.release" in command)
         runtime = next(i for i, command in enumerate(commands) if "scripts/generate-runtime-indexes.mjs" in command)
         self.assertLess(release, runtime)

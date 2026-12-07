@@ -23,6 +23,7 @@ out/
 .env.*.local
 venv/
 .venv/
+*.egg-info/
 
 # Pipeline runtime state and generated release artifacts
 .artifacts/
@@ -30,6 +31,7 @@ venv/
 .pipeline-cache/
 .deploy-stage/
 packages/interface/state/
+inputs/generated/
 src/data/navigation.json
 src/data/calendar-index.json
 

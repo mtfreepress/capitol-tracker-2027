@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import argparse
+import atexit
 import asyncio
 import json
 import os
 import re
 import tempfile
 import time
+import threading
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -21,6 +23,10 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DOCUMENTS = ROOT / ".documents"
 API_ROOT = "https://api.legmt.gov"
 USER_AGENT = "MTFP-Legislative-Scraper/2.0 (+https://montanafreepress.org/contact/)"
+
+
+class DocumentFolderNotFound(RuntimeError):
+    """The state explicitly reports that this document folder is not published."""
 
 
 @dataclass(frozen=True)
@@ -155,6 +161,15 @@ class DocumentAcquirer:
         self.downloaded = 0
         self.unchanged = 0
         self.documents = 0
+        self.missing_folders = set()
+        self.http_metrics = {"requests": 0, "downloadedBytes": 0, "notModified": 0, "staleFallbacks": 0}
+        self.metrics_lock = threading.Lock()
+        if os.environ.get("CAPITOL_HTTP_METRICS"):
+            atexit.register(self.write_http_metrics)
+
+    def write_http_metrics(self):
+        with Path(os.environ["CAPITOL_HTTP_METRICS"]).open("a") as output:
+            output.write(json.dumps(self.http_metrics) + "\n")
 
     def request_sync(
         self,
@@ -171,13 +186,36 @@ class DocumentAcquirer:
                     method=method,
                     headers={"User-Agent": USER_AGENT},
                 )
+                with self.metrics_lock:
+                    self.http_metrics["requests"] += 1
                 with urllib.request.urlopen(request, timeout=60) as response:
                     contents = response.read()
+                with self.metrics_lock:
+                    self.http_metrics["downloadedBytes"] += len(contents)
                 if response_type == "json":
                     return json.loads(contents)
                 if response_type == "text":
                     return contents.decode("utf-8").strip()
                 return contents
+            except urllib.error.HTTPError as error:
+                body = error.read()
+                error.close()
+                with self.metrics_lock:
+                    self.http_metrics["downloadedBytes"] += len(body)
+                try:
+                    failure = json.loads(body)
+                except (ValueError, UnicodeDecodeError):
+                    failure = {}
+                if (error.code == 404 and response_type == "json" and method == "GET"
+                        and "/docs/v1/documents/getBill" in url
+                        and isinstance(failure, dict)
+                        and failure.get("className") == "gov.legmt.logicaldoc.exception.FolderNotFoundException"):
+                    raise DocumentFolderNotFound(failure.get("message", url)) from error
+                if error.code < 500:
+                    raise
+                last_error = error
+                if attempt < 3:
+                    time.sleep(attempt)
             except (urllib.error.URLError, TimeoutError) as error:
                 last_error = error
                 if attempt < 3:
@@ -206,11 +244,12 @@ class DocumentAcquirer:
                 "billNumber": bill["billNumber"],
             }
         )
-        documents = await self.request(
-            "GET",
-            f"{API_ROOT}/docs/v1/documents/{document_type.endpoint}?{query}",
-            response_type="json",
-        )
+        try:
+            documents = await self.request(
+                "GET", f"{API_ROOT}/docs/v1/documents/{document_type.endpoint}?{query}", response_type="json")
+        except DocumentFolderNotFound:
+            self.missing_folders.add((bill["billType"], bill["billNumber"], document_type.key))
+            return []
         if not isinstance(documents, list):
             raise ValueError(
                 f"{document_type.endpoint} returned non-array data for "
@@ -239,6 +278,8 @@ class DocumentAcquirer:
         selected = select_documents(metadata, document_type)
         metadata_path = self.metadata_root / document_type.key / f"{bill_id}.json"
         previous = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else []
+        if previous and (bill["billType"], bill["billNumber"], document_type.key) in self.missing_folders:
+            raise ValueError(f"Previously published document folder disappeared: {bill_id}/{document_type.key}")
         previous_ids = {item["fileName"]: item["id"] for item in previous}
         expected_names = {safe_document_filename(document["fileName"]) for document in selected}
 
@@ -311,6 +352,7 @@ class DocumentAcquirer:
             "documents": self.documents,
             "downloaded": self.downloaded,
             "unchanged": self.unchanged,
+            "unpublishedFolders": len(self.missing_folders),
         }
 
 

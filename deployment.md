@@ -1,4 +1,80 @@
-# Optional S3 review deployment
+# Staging deployment
+
+The supported end-to-end entry point is now `npm run pipeline:run -- --deploy`.
+The detailed manual packaging recipe below is retained for renderer diagnostics;
+normal staging runs build Astro once and do not require Next parity on every run.
+
+## Unified runner
+
+```sh
+source .venv/bin/activate
+npm run pipeline:run -- --deploy
+npm run pipeline:run -- --deploy --reconcile
+npm run pipeline:run -- --deploy --rollback
+```
+
+Publication requires a committed working tree, working AWS credentials and the
+reviewed staging destination `s3://projects.montanafreepress.org/capitol-tracker-2027-next`.
+Source state and hosted recovery objects live separately under
+`_pipeline/capitol-tracker-2027/session-3/`. The public base path is compiled into
+all routes, data requests and documents. Other deployment prefixes are rejected
+until production cutover is explicitly implemented/reviewed.
+
+The runner copies source code into a fresh ignored workspace, omitting secrets,
+legacy adapters/data, source archives and previous builds. It selects the 2027
+profile there and restores sources/PDFs from S3. The original local release and
+archived configuration are untouched. Each run's workspace and phase results are
+recorded in `.artifacts/runner-report.json`.
+
+A complete acquired snapshot is saved before rendering; a complete acquisition
+can also be saved after a normalization failure, so upstream problems can be
+reproduced. Partial acquisition is never published as complete. An actual missing
+first snapshot permits cold acquisition; permission/network failures do not.
+Unchanged cached content retains stable provenance to avoid timestamp-only writes.
+
+PDFs and their indexes deploy separately before the website build. Superseded
+documents/routes/assets are retained for recovery, not immediately garbage-collected.
+Large invalidation batches use a staging-prefix wildcard; directory URLs are also
+invalidated when their index.html changes. A single-writer S3 lock serializes manual
+and CI publishers. An interrupted process that cannot release its lock requires an
+operator to confirm no writer remains before removing `writer-lock.json` under the
+source prefix; locks are never silently stolen.
+
+Hosted content is retained by checksum with its code revision, exact configuration
+and matching immutable source/PDF snapshot. Publication activates a hosted version
+only after successful upload. If a subsequent build/upload fails, the runner attempts
+to restore the previously successful website/data/PDF version and reports recovery
+failures explicitly. This is recovery from mutable static-object publication, not
+an atomic multi-object cutover; a failed upload can briefly expose mixed content.
+
+Staging exports have no sitemap and every HTML route, including cards/redirects,
+has `noindex, nofollow`. Shared-host root crawler rules are installed once with
+`python3 scripts/pipeline/staging_robots.py --apply`, which adds only the staging
+path and preserves unrelated rules. That script requires root robots permissions
+that are deliberately excluded from the routine CI policy.
+
+The state sometimes returns an explicit `FolderNotFoundException` before publishing
+a document. This is recorded as an empty/unpublished folder only when no prior
+documents exist; unrelated 404s, missing PDF downloads and disappearance of a
+previously published folder remain failures.
+
+## GitHub setup
+
+The workflow `.github/workflows/pipeline-v2.yml` uses this runner. Configure repository
+secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` (or replace the credential step
+with your preferred OIDC role). A reviewable permissions template is in
+`infrastructure/staging-policy.json`. This session found no repository secrets and
+does not copy workstation credentials into GitHub.
+
+Manual dispatch works without enabling schedules. After manual incremental and
+reconciliation dispatches pass, set repository variable `CAPITOL_STAGING_ENABLED=true`
+to enable hourly runs during the existing active-hours window plus daily reconciliation
+at 06:40 UTC. Concurrency waits for an active publisher instead of canceling it.
+The timeout is 45 minutes; reports are retained for 14 days and failures surface in
+the job summary/error annotations. GitHub's normal run notifications follow your
+account/repository notification preferences.
+
+## Archived manual review recipe
 
 Use [run-local.md](run-local.md) first. The supported default deployment still builds Next; Astro now has a complete local renderer, with all 3,996 HTML routes validated without Next fallback. This guide packages the standalone Astro export for a **dedicated review bucket/prefix** without changing production or the scheduled workflow.
 

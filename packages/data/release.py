@@ -60,7 +60,7 @@ def atomic_write_json(path: Path, value: Any) -> None:
 
 
 def require_entity_key(value: str) -> str:
-    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_'-]*", value):
         raise ValueError(f"Unsafe entity key: {value!r}")
     return value
 

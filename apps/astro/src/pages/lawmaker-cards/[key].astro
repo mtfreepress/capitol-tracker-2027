@@ -5,7 +5,7 @@ import { fetchLawmakerData, fetchLawmakerPaths } from '../../../../../src/lib/la
 import { fetchPortraitImage } from '../../../../../src/lib/portrait';
 export function getStaticPaths() { return fetchLawmakerPaths(); }
 const lawmaker = fetchLawmakerData(Astro.params.key);
-const portrait = lawmaker.portrait ? fetchPortraitImage(lawmaker.portrait) : null;
+const portrait = fetchPortraitImage(lawmaker.portrait);
 ---
 <CardLayout title={`${lawmaker.title} ${lawmaker.name} | Capitol Tracker`}>
   <div data-card-wrapper><LawmakerCard lawmaker={lawmaker} portrait={portrait} /></div>

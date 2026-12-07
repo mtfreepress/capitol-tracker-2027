@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def build_header(state: Path, session_id: int) -> dict[str, str]:
-    index = json.loads((state / "http" / "index.json").read_text(encoding="utf-8"))
+    index = {}
+    for path in sorted((state / "http").rglob("index.json")):
+        index.update(json.loads(path.read_text(encoding="utf-8")))
     timestamps = []
     for key, record in index.items():
         if key == "legislators/list" or key.startswith(f"sessions/{session_id}/"):

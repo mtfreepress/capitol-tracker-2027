@@ -1,5 +1,23 @@
 # Montana Free Press Capitol Tracker
 
+For the complete **2027 staging pipeline**, activate `.venv` and run:
+
+```sh
+npm run pipeline:run -- --deploy
+```
+
+The runner restores saved sources into an isolated workspace, refreshes official
+session inputs, acquires/normalizes/validates data, persists complete source state,
+uploads changed PDFs independently, builds/checks Astro, retains a recoverable
+hosted version, and uploads changed site files. `--reconcile` performs strict full
+acquisition; `--rollback` restores the preceding successful hosted site/data/PDFs.
+Omit `--deploy` to acquire/build and produce local upload plans without AWS writes.
+`build-and-deploy.sh` now invokes this same staging runner.
+
+The runner selects `config/session-2027.json` and permits publication only beneath
+`capitol-tracker-2027-next`. It does not change the archived local default session
+or production. See [deployment.md](deployment.md) for operation and CI setup.
+
 This repository builds and deploys Montana Free Press’ public Capitol Tracker site. The long-term architecture is a single repository with separated layers:
 
 - `packages/interface/`: acquires raw Montana Legislature API data and document PDFs.
@@ -25,6 +43,8 @@ Install dependencies:
 
 ```bash
 npm ci
+python3 -m venv .venv
+source .venv/bin/activate
 python3 -m pip install -e .
 ```
 
@@ -135,6 +155,85 @@ npm run build:measured
 ```
 
 Vote acquisition is resumable. Successful bill files are written as the command progresses; if the state API or local DNS fails mid-run, rerun the same command. The HTTP cache retries transient failures and falls back to cached data for previously acquired responses.
+
+### Isolated 2027 bill acquisition
+
+The production API remains `https://api.legmt.gov`. Session `3` is 2027; the
+current Bill Explorer frontend uses `bearbeta.legmt.gov` while testing changes.
+With the Python environment activated, test production bill metadata without
+changing the archived working session or current release:
+
+```sh
+npm run pipeline:acquire:bills -- --session-id 3 --no-parity --state .pipeline-cache/session-3/state
+python3 -m packages.data.source_normalization --session-id 3 --state .pipeline-cache/session-3/state --report .artifacts/session-3-normalization-report.json
+```
+
+The raw response retains unnumbered drafts; the bill list and individual records
+contain only numbered bills. The preflight above checks those numbered records.
+`--session-id` overrides bill acquisition only. A full 2027 release still requires
+the 2027 roster, assignments, session dates, document ordinals and session-specific
+annotations/manual overrides to be prepared together in `config/session.json`.
+Vocabulary recognition does not resolve the source-result discrepancies described
+in [the normalization notes](inputs/normalization/README.md).
+
+### Generate session rosters and committee inputs
+
+With `.venv` activated, acquire official session inputs directly:
+
+```sh
+npm run pipeline:session-inputs -- --session-id 3 --fetch
+```
+
+This defaults to `https://api.legmt.gov`. To deliberately test the beta host, add
+`--api-root https://bearbeta.legmt.gov`; hosts have separate HTTP caches. Requests
+use JSON payloads and the scraper user agent, without browser-specific headers.
+The nonstanding-committee request derives its **legislature ID** from the selected
+session metadata rather than assuming it equals the session ID.
+
+To use the supplied saved responses without network access:
+
+```sh
+npm run pipeline:session-inputs -- --session-id 3 \
+  --legislators ../legislator-raw-test-2027.json \
+  --standing ../standing-committees-2027-raw.json \
+  --nonstanding ../committee-details-raw-2027.json \
+  --types ../committee-types-raw.json \
+  --directory ../committees-raw.json
+```
+
+Only `--legislators` and `--standing` are required for file import. An empty
+committee response is recorded explicitly; memberships from a previous session
+are never substituted. The mixed website directory is matched by `lawsSessionId`
+and `lawsId`; its WordPress `id` is not the API committee ID.
+
+Output goes to `.pipeline-cache/session-3/session-inputs/`, or `--output PATH`:
+
+- `legislator-roster.json` and `official-roster.csv`: tracker-compatible roster and leadership inputs.
+- `committees.csv`, `committees.json`, and `committee-assignments.csv`: committee metadata, source IDs, website links, meeting defaults and member roles.
+- `state/legislators/`: the source list and ID lookup used by canonical vote/bill generation.
+- `session-metadata.json`: source session/legislature IDs, document ordinals, start date and actual adjournment date, which may be null.
+- `raw/`, `applied-overrides.json`, and `session-inputs-report.json`: source snapshots, applied manual additions, provenance/checksums and remaining data gaps.
+
+Manual additions belong in [inputs/session-overrides/session-3.json](inputs/session-overrides/session-3.json),
+keyed by state IDs; see [the override guide](inputs/session-overrides/README.md).
+Refreshes reapply these additions. Do not edit generated files directly.
+Incomplete pagination, wrong sessions, duplicate identities and unresolved member
+IDs stop generation and preserve the previous bundle. Failed network requests may
+not publish stale fallback as a successful refresh.
+
+The December 7 files and production acquisition both generate 150 legislators,
+40 standing committees and 555 assignments, with identical generated input files.
+Phone/city/portrait data is missing for all 150 people; the source supplies two
+conflicting singular majority-leader roles, so those titles are withheld for review.
+Historical session memberships lack historical chambers; the roster emits only
+the selected session and keeps all source memberships in `raw/`.
+
+This is a separately runnable acquisition/import pipeline. It does not select a
+new default session, promote a release, deploy a site, or overwrite the archived
+inputs. Full rollover still needs district/election data, editorial annotations,
+fiscal/policy committee classifications and support for an unknown session end
+date. Meeting defaults are not the actual hearing/calendar schedule, which remains
+part of action/calendar acquisition and generation.
 
 Vote acquisition writes two source streams:
 
@@ -486,3 +585,79 @@ not deploy. It has unit-test coverage but has not yet passed a live full run.
 Nightly scheduling, persistent S3 source/PDF state, real incremental-versus-full
 comparisons and hosted validation remain pending. JSON HTTP counters still exclude
 document requests.
+
+## Persistent source/PDF snapshots
+
+Install the Python dependencies (`python3 -m pip install -e .`) before using
+`npm run pipeline:source-state`. Source snapshots have their own S3 prefix;
+never point this command at a site or document deployment prefix.
+
+```sh
+# Read the remote pointer and plan uploads without mutating S3.
+npm run pipeline:source-state -- publish \
+  --bucket projects.montanafreepress.org \
+  --prefix _pipeline/capitol-tracker-2027/session-2 --dry-run
+
+# Persist a validated, quiescent source archive after a successful data update.
+npm run pipeline:source-state -- publish \
+  --bucket projects.montanafreepress.org \
+  --prefix _pipeline/capitol-tracker-2027/session-2
+
+# Restore into a new directory; existing destinations are rejected.
+npm run pipeline:source-state -- restore \
+  --bucket projects.montanafreepress.org \
+  --prefix _pipeline/capitol-tracker-2027/session-2 \
+  --destination .pipeline-cache/restored-source
+```
+
+A restored directory contains `state/` (HTTP cache and normalized source snapshots)
+and `documents/` (PDF archive). On a fresh checkout, move these to
+`packages/interface/state/` and `.documents/`, respectively, only while those paths
+are absent. Then run `npm run pipeline:update` for incremental acquisition or
+`npm run pipeline:reconcile` for full acquisition. Fresh acquisition can also start
+without a persisted snapshot. Missing snapshots fail restoration; permission,
+transport, session mismatch and corruption errors also fail rather than silently
+starting over. The report is `.artifacts/source-state-report.json`; use `--report`
+to retain separate publish/restore results.
+
+Objects use SHA-256 keys and uploads request AES256 server-side encryption. Files
+with identical content share one object. A validated immutable manifest is uploaded
+after all new objects; `current.json` is published last and retains the previous
+snapshot ID. An unchanged snapshot performs no writes. Prior manifests/objects
+are retained; this command does not delete or garbage-collect them. Storage and
+request costs accumulate until a separate retention policy is implemented.
+Encryption does not change the bucket access policy; this prefix has no special
+privacy guarantee beyond that policy.
+
+Restoration verifies the manifest, session identity, object checksums/sizes and
+source completeness in a temporary directory, then renames the complete tree into
+place. It never merges over an existing archive. Use a single publisher and do not
+run acquisition concurrently with snapshot publishing; source directories are
+mutable and this is not a distributed locking protocol. Source snapshots are
+independent of public site deployment and do not provide atomic site rollback.
+
+The staging workflow has not been changed to restore/publish snapshots or schedule
+nightly reconciliation yet. Complete the remote round trip and live incremental/full
+comparison first; keep a serialized writer when wiring those steps into CI.
+
+Compare two complete acquired archives (including JSON content and PDF bytes) with:
+
+```sh
+python3 -m scripts.pipeline.compare_sources \
+  --left-state packages/interface/state --left-documents .documents \
+  --right-state .pipeline-cache/live-acquisition/state \
+  --right-documents .pipeline-cache/live-acquisition/documents
+```
+
+The command validates both archives first, ignores HTTP cache/provenance files,
+normalizes JSON object formatting, reports added/removed/changed paths, and exits
+nonzero on differences. It writes `.artifacts/source-comparison.json`. This source
+comparison does not substitute for canonical-release, rendered-page or hosted-site
+comparisons. HTTP cache metadata is still persisted in source snapshots so restored
+incremental acquisition retains ETags and content-change timestamps.
+
+The update pipeline now checks source status vocabulary before generating canonical
+entities. Unknown action labels or latest bill-status categories stop the pipeline
+and write `.artifacts/source-normalization-report.json`. Review source IDs and
+`result` values and update normalization with regression coverage before retrying;
+do not treat successful HTTP acquisition as semantic release readiness.

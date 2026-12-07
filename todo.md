@@ -1,5 +1,10 @@
 # Capitol Tracker migration TODOs
 
+The active end-to-end checklist is now [../todo.md](../todo.md), alongside
+`plan.md`. The notes below are retained from the earlier migration; source gaps
+are carried into that checklist, and payload tasks should be reassessed against
+the completed Astro renderer rather than assumed to describe its current output.
+
 ## State-source gaps to investigate
 
 - Requester/requestor source: generated bills currently populate `requestor` from explicit requester-like fields if present, but the current local Montana bill records do not expose the legacy requester object. Until a state source is found, generated `requestor` falls back to sponsor name so the UI remains populated. Investigate whether requester data moved to another API endpoint.

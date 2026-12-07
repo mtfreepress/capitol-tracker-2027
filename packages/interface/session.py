@@ -16,8 +16,9 @@ class SessionConfig:
     legislature_ordinal: int
     session_year: int
     site_year: int
-    sine_die_date: date
+    sine_die_date: date | None
     input_files: dict[str, Path] = field(default_factory=dict)
+    legislature_id: int | None = None
 
 
 def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
@@ -42,14 +43,18 @@ def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
     if invalid:
         raise ValueError(f"session config values must be positive integers: {invalid}")
 
-    if not isinstance(data["sineDieDate"], str):
-        raise ValueError("session config sineDieDate must be a YYYY-MM-DD string")
-    try:
-        sine_die_date = date.fromisoformat(data["sineDieDate"])
-    except ValueError as error:
-        raise ValueError("session config sineDieDate must be a YYYY-MM-DD string") from error
-    if sine_die_date.isoformat() != data["sineDieDate"]:
-        raise ValueError("session config sineDieDate must be a YYYY-MM-DD string")
+    sine_die_date = None
+    if data["sineDieDate"] is not None:
+        if not isinstance(data["sineDieDate"], str):
+            raise ValueError("session config sineDieDate must be null or a YYYY-MM-DD string")
+        try:
+            sine_die_date = date.fromisoformat(data["sineDieDate"])
+        except ValueError as error:
+            raise ValueError("session config sineDieDate must be null or a YYYY-MM-DD string") from error
+        if sine_die_date.isoformat() != data["sineDieDate"]:
+            raise ValueError("session config sineDieDate must be null or a YYYY-MM-DD string")
+    if "legislatureId" in data and (type(data["legislatureId"]) is not int or data["legislatureId"] < 1):
+        raise ValueError("legislatureId must be a positive integer")
 
     input_files = data.get("inputFiles", {})
     if not isinstance(input_files, dict):
@@ -72,14 +77,18 @@ def load_session_config(path: Path = DEFAULT_SESSION_CONFIG) -> SessionConfig:
         site_year=data["siteYear"],
         sine_die_date=sine_die_date,
         input_files=resolved_inputs,
+        legislature_id=data.get("legislatureId"),
     )
 
 
-def configured_input(name: str, path: Path = DEFAULT_SESSION_CONFIG) -> Path:
+def configured_input(name: str, path: Path = DEFAULT_SESSION_CONFIG, *, default: Path | None = None) -> Path:
     config = load_session_config(path)
     if name not in config.input_files:
+        if default is not None:
+            return default
         raise ValueError(f"session config inputFiles missing {name}")
     result = config.input_files[name]
-    if not result.is_file():
+    directory_input = name in {"billAnnotations", "lawmakerAnnotations", "pageAnnotations"}
+    if not (result.is_dir() if directory_input else result.is_file()):
         raise FileNotFoundError(f"Configured input is missing: {name}: {result}")
     return result

@@ -10,7 +10,7 @@ from packages.data.release import canonical_json
 from packages.interface.session import configured_input
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_ANNOTATIONS = ROOT / "inputs" / "annotations" / "pages"
+DEFAULT_ANNOTATIONS = configured_input("pageAnnotations", default=ROOT / "inputs/annotations/pages")
 DEFAULT_ROSTER = configured_input("officialRoster")
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "pages"
 

@@ -1094,5 +1094,19 @@
   },
   {
     "key": "Committee Report--Resolution Not Adopted"
+  },
+  {
+    "key": "Reconsidered Previous Action",
+    "isMajor": true
+  },
+  {
+    "key": "Take from Committee Motion Failed",
+    "isMajor": true
+  },
+  {
+    "key": "Committee Report--Bill Not Concurred as Amended",
+    "isMajor": true,
+    "committeeAction": true,
+    "failed": true
   }
 ]

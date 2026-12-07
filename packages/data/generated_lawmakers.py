@@ -18,7 +18,7 @@ from packages.interface.session import configured_input
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ROSTER = configured_input("lawmakerRoster")
 DEFAULT_DISTRICTS = configured_input("districts")
-DEFAULT_ANNOTATIONS = ROOT / "inputs" / "annotations" / "lawmakers"
+DEFAULT_ANNOTATIONS = configured_input("lawmakerAnnotations", default=ROOT / "inputs/annotations/lawmakers")
 DEFAULT_GENERATED_BILLS = ROOT / ".artifacts" / "generated" / "bills" / "bills.json"
 DEFAULT_GENERATED_ARTICLES = ROOT / ".artifacts" / "generated" / "pages" / "articles.json"
 DEFAULT_GENERATED_COMMITTEES = DEFAULT_GENERATED_COMMITTEES_DIR / "committees.json"
@@ -234,7 +234,7 @@ def build_lawmaker(
             committees_by_key=committees_by_key,
             committee_order=committee_order,
         ),
-        "leadershipTitle": annotation_text(annotation.get("leadershipRole")),
+        "leadershipTitle": annotation_text(annotation.get("leadershipRole")) or record.get("leadership_title"),
         "legislativeHistory": [
             {"year": session.get("year"), "chamber": session.get("chamber")}
             for session in record.get("sessions") or []

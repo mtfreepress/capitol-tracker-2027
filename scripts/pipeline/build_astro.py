@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 sys.path.insert(0, str(ROOT))
 from scripts.pipeline.verify_pages import check_pages, configured_base_path, release_document_index
+from scripts.pipeline.crawlers import prepare as prepare_crawlers
 
 
 def finish_compatibility_routes(output):
@@ -52,6 +53,8 @@ def main():
         subprocess.run(['npm', 'exec', '--', 'astro', 'build'], cwd=ROOT, check=True,
                        env={**os.environ, 'ASTRO_TELEMETRY_DISABLED': '1'})
         finish_compatibility_routes(ROOT / 'build-astro')
+        report['crawlers'] = prepare_crawlers(ROOT / 'build-astro', configured_base_path(ROOT),
+                                             production=os.environ.get('CAPITOL_DEPLOY_ENV') == 'production')
         report['renderSeconds'] = round(monotonic() - render_started, 3)
         checks_started = monotonic()
         with tempfile.TemporaryDirectory(prefix='astro-build-check-', dir=artifacts) as directory:

@@ -73,7 +73,7 @@ class GeneratedStaticPagesTest(unittest.TestCase):
                         "---",
                         "- key: howBillsMove",
                         "  content: |",
-                        "    Bills move.",
+                        "    Bills move.\n",
                     ]
                 ),
                 encoding="utf-8",

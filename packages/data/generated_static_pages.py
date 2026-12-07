@@ -8,11 +8,12 @@ from typing import Any
 
 from packages.data.generated_bills import read_yaml
 from packages.data.release import canonical_json
+from packages.interface.session import configured_input
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_BILL_ANNOTATIONS = ROOT / "inputs" / "annotations" / "bills"
+DEFAULT_BILL_ANNOTATIONS = configured_input("billAnnotations", default=ROOT / "inputs/annotations/bills")
 DEFAULT_CONTACT = ROOT / "inputs" / "annotations" / "components" / "about.md"
-DEFAULT_PARTICIPATION = ROOT / "inputs" / "annotations" / "pages" / "participation.md"
+DEFAULT_PARTICIPATION = configured_input("participationText", default=ROOT / "inputs/annotations/pages/participation.md")
 DEFAULT_PROCESS_NOTES = ROOT / "inputs" / "annotations" / "process-notes.yml"
 DEFAULT_OUTPUT = ROOT / ".artifacts" / "generated" / "pages"
 DEFAULT_REPORT = ROOT / ".artifacts" / "static-pages-parity.json"

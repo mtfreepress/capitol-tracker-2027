@@ -1,0 +1,54 @@
+"""Refresh or rebuild session-owned roster inputs before canonical imports."""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+from pathlib import Path
+
+from packages.interface.acquire import atomic_write_json
+from packages.interface.session import load_session_config
+from packages.interface.session_inputs import ROOT, SOURCE_NAMES, export_inputs, fetch_sources
+
+
+def setup(*, offline=False):
+    config = load_session_config()
+    source_root = ROOT / "packages/interface/state"
+    saved = source_root / "sessions" / str(config.session_id) / "session-inputs"
+    if offline:
+        sources = {name: json.loads((saved / f"{name}.json").read_text()) for name in SOURCE_NAMES}
+        provenance = {name: "restored session source" for name in sources}
+    else:
+        sources, provenance = fetch_sources(config.session_id, "https://api.legmt.gov", source_root / "http")
+    output = config.input_files["lawmakerRoster"].parent
+    overrides_path = ROOT / "inputs/session-overrides" / f"session-{config.session_id}.json"
+    overrides = json.loads(overrides_path.read_text()) if overrides_path.exists() else {}
+    report = export_inputs(sources, config.session_id, output, overrides, provenance)
+    metadata = report["session"]
+    expected = {"sessionOrdinal": config.session_ordinal, "sessionYear": config.session_year,
+                "legislatureOrdinal": config.legislature_ordinal}
+    if config.legislature_id is not None:
+        expected["legislatureId"] = config.legislature_id
+    if any(metadata[key] != value for key, value in expected.items()):
+        raise ValueError("Source session identity differs from configured identity")
+    actual_end = (metadata.get("sineDieDate") or "")[:10] or None
+    configured_end = config.sine_die_date.isoformat() if config.sine_die_date else None
+    if actual_end != configured_end:
+        raise ValueError(f"Session end date changed upstream: {actual_end!r}; update the reviewed configuration")
+    for name, value in sources.items():
+        atomic_write_json(saved / f"{name}.json", value)
+    target = source_root / "legislators"
+    target.mkdir(parents=True, exist_ok=True)
+    for name in ("list.json", "lookup.json"):
+        shutil.copyfile(output / "state/legislators" / name, target / name)
+    print(f"Prepared session inputs: {report['legislators']} lawmakers, {report['standingCommittees']} committees")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true")
+    setup(offline=parser.parse_args().offline)
+
+
+if __name__ == "__main__":
+    main()
