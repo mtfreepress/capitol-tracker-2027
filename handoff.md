@@ -27,7 +27,9 @@ direct PDF downloads and a bounded connection pool. Superseded HTTP blobs are pr
 from the current working snapshot while remote historical snapshots remain intact.
 For the same 161 bills/PDF cache, acquisition fell from 1,288 to 649 requests and
 33.8 to 10.8 seconds. Historical nonempty data and all five document kinds were checked.
-A full live local run completed in 40.7 seconds with no AWS writes.
+A full live local run completed in 40.7 seconds with no AWS writes. Hosted staging
+also passed an 85-second update, 54 browser checks and a checksum-verified restore
+of the new 1,795-file source/PDF snapshot. Current suites pass 246 Python and 161 JS tests.
 See [the architecture/audit](docs/data-pipeline-architecture.md) and
 [verification evidence](docs/api-efficiency-verification.json). Larger model changes
 are optional follow-ups, not prerequisites for the current staging pipeline.

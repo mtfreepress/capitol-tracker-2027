@@ -17,7 +17,7 @@ data cleanup so the final review can concentrate on source data.
 - [x] Source/PDF snapshot persistence implementation and reconciliation command.
 - [x] Automated roster/committee import from saved JSON or live production APIs.
 - [x] Session-3 acquisition tested: 150 legislators, 40 standing committees and 555 assignments.
-- [x] Current baseline: 245 Python pipeline tests pass; hosted evidence is recorded below and in handoff.md.
+- [x] Current baseline: 246 Python pipeline tests pass; hosted evidence is recorded below and in handoff.md.
 
 ## Evidence and remaining dependencies
 
@@ -125,11 +125,11 @@ events and derive final status/progress from the complete current history.
 - [ ] Disable superseded workflows and retire legacy runtime paths after the rollback window. Preserve the archived 2025 site as intended.
 - [x] Measure before further payload/image work: observed incremental site transfers are below 25 MB and live runs below two minutes for current preseason data. No additional optimization blocks staging; remeasure during the session.
 
-## API audit and optional model improvements — December 9
+## API audit and next model priorities — December 9
 
 - [x] Audit all four supplied Swagger exports and validate active endpoints. Implement and measure supported bulk vote/action/hearing reads, direct PDF download, shared metadata and pooled connections; retain per-bill output compatibility.
 - [x] Prevent superseded HTTP response blobs and obsolete bulk-query indices from accumulating in the latest source snapshot; retain remote history and expose cleanup/request metrics.
-- [ ] Share canonical entity objects by content hash across releases, with version-aware validation/rollback. Optional efficiency work; the current pipeline already meets preseason targets.
+- [ ] Share canonical entity objects by content hash across releases, with version-aware validation/rollback. High-priority follow-up for the full-session upload budget: the archived 2025 canonical release is 94.2 MB and unchanged files get new public paths on each release. Current preseason measurements do not prove the full-session target.
 - [ ] Introduce stable source IDs and normalized bill/action/vote/ballot/membership/document relationships internally while retaining compact UI projections. Profile full-session data before selecting an internal database/cache.
 - [ ] Add dependency-aware generation and an explicit retention policy after current-session measurements identify worthwhile savings.
 

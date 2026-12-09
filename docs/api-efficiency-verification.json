@@ -384,7 +384,7 @@
     "pages": 678
   },
   "tests": {
-    "python": 245,
+    "python": 246,
     "javascript": 161
   },
   "sessionEndpointAlternatives": [
@@ -444,5 +444,87 @@
       "withDraft": 0,
       "withSessionMemberships": 150
     }
-  ]
+  ],
+  "historicalCanonicalSize": {
+    "releaseId": "9e210743c9329e8d",
+    "counts": {
+      "actions": 57056,
+      "actionsWithVotes": 8568,
+      "bills": 1759,
+      "calendarDays": 120,
+      "committees": 40,
+      "generatedActionFiles": 1759,
+      "generatedBillOverlays": 1759,
+      "generatedBillRecords": 1759,
+      "lawmakers": 151
+    },
+    "bytes": 94176225,
+    "byNamespace": {
+      "data/bills": 73288102,
+      "data/calendar": 10041864,
+      "data/collections": 5715313,
+      "data/committees": 99814,
+      "data/documents": 787201,
+      "data/indexes": 1692207,
+      "data/lawmakers": 2414484,
+      "data/pages": 137240
+    }
+  },
+  "stagingRun": {
+    "status": "succeeded",
+    "seconds": 84.958,
+    "deployed": true,
+    "voteReview": {
+      "bills": 161,
+      "changed": 84,
+      "executiveActions": 0,
+      "executiveActionsWithVotes": 0,
+      "mode": "bulk",
+      "sourceRequests": 5,
+      "votes": 0
+    },
+    "cacheReview": {
+      "removedBytes": 54595556,
+      "removedObjects": 16
+    },
+    "documents": {
+      "changedBytes": 4935566,
+      "changedFiles": 57,
+      "deletedFiles": 0,
+      "files": 322,
+      "seconds": 2.574,
+      "status": "succeeded"
+    },
+    "site": {
+      "bytes": 77842398,
+      "changedBytes": 13398325,
+      "changedFiles": 809,
+      "deletedFiles": 0,
+      "dryRun": false,
+      "files": 2603,
+      "seconds": 13.025,
+      "status": "succeeded"
+    },
+    "sourceSnapshot": "87f963979e580e2945c873505b2ec5353672a10935a10415fd609318817b28d1"
+  },
+  "stagingSourceHttp": {
+    "downloadedBytes": 10245589,
+    "notModified": 0,
+    "requests": 688,
+    "staleFallbacks": 0
+  },
+  "hostedChecks": {
+    "status": "succeeded",
+    "checks": 54,
+    "pageErrors": [],
+    "firstPartyFailures": [],
+    "externalFailures": [],
+    "escapedRequests": []
+  },
+  "persistedSnapshotRestore": {
+    "snapshotId": "87f963979e580e2945c873505b2ec5353672a10935a10415fd609318817b28d1",
+    "files": 1795,
+    "noSupersededHttpBlobs": true,
+    "status": "succeeded"
+  }
 }

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import unittest
+import json
+import tempfile
+from pathlib import Path
 
 from packages.data.generated_vote_analysis import analyze_floor_votes, key_bill_votes
 from packages.data.vote_builder import build_vote_object, enrich_legislator_vote, roster_lookup
@@ -29,6 +32,19 @@ class VoteBuilderTest(unittest.TestCase):
                     bills=[{"key": "hb-1", "identifier": "HB 1", "isMajorBill": True}],
                     actions_by_bill={"HB-1": [{"vote": vote}]})
                 self.assertEqual(votes[0]["lawmakerVote"], "Y")
+
+    def test_floor_vote_joins_status_when_deprecated_bill_status_field_is_absent(self):
+        from packages.data.vote_builder import source_vote_index, VoteBuildContext
+        with tempfile.TemporaryDirectory() as directory:
+            state = Path(directory)
+            path = state / 'sessions/3/votes/HB-1.json'; path.parent.mkdir(parents=True)
+            path.write_text(json.dumps([{'id': 7, 'sessionId': 3, 'legislatorVotes': [{'legislatorId': 1, 'voteType': 'YES'}]}]))
+            result = source_vote_index(state=state, session_id=3, bill_key='HB-1', bill='HB 1',
+                status_by_id={123: {'id': 123, 'vote': {'id': 7}, 'billStatusCode': {'chamber': 'HOUSE'}}},
+                action_descriptions_by_status_id={123: '2nd Reading Passed'}, action_dates_by_status_id={123: '01/04/2027'},
+                context=VoteBuildContext({'1': {'name': 'Jane Doe', 'party': 'D'}}, {}))
+            self.assertEqual(result[123]['count']['Y'], 1)
+            self.assertEqual(result[123]['votes'][0]['name'], 'Jane Doe')
 
     def build(self, votes):
         return build_vote_object(

@@ -107,6 +107,16 @@ the existing single scoped searches; the searches retain explicit completeness c
 No separate ballot/member-detail calls were added because vote/action responses already
 contain the required roll-call data.
 
+The hosted staging smoke test subsequently passed in 85.0 seconds with 688 source
+requests, 13.4 MB of site/data changes and 4.94 MB of document/index changes (new
+bills were acquired from the older hosted snapshot). All 54 desktop/mobile checks
+passed. The newly persisted source/PDF snapshot restored and checksum-verified all
+1,795 files, with no superseded HTTP blobs left in its cache. Production was not deployed.
+
+The Swagger deprecation of `Vote.billStatus` is also accommodated: normalization can
+join the modern `BillStatus.vote.id` relationship when the older backlink is absent.
+A regression test covers this without adding any extra API calls.
+
 The current bill response is still a single complete search with a large limit and
 an explicit total-count completeness check; a server cap/truncated response fails
 validation. No reliable general "modified since" feed is documented. Latest-status
@@ -137,6 +147,13 @@ only on a user's address search, not during acquisition. Legacy comparison scrip
 are outside the normal runtime path.
 
 ## Next data-model improvements, in priority order
+
+The most important remaining storage issue is measurable in the archived 2025
+canonical release: **94.2 MB**, including **73.3 MB of bill detail/actions**. A new
+release ID currently gives unchanged files new public paths, so a small source change
+can require publishing another full canonical copy. The preseason dataset conceals
+this cost. Sharing canonical objects is therefore the first follow-up for the full-session
+upload budget; the current API changes do not solve that release-layout issue.
 
 1. **Share immutable canonical entity objects across releases.** Source and hosted
    recovery storage already use checksums, but public canonical releases still copy

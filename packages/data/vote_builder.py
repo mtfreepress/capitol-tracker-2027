@@ -229,6 +229,11 @@ def source_vote_index(
     context = context or vote_build_context(state)
     index: dict[int, dict[str, Any]] = {}
 
+    # New API schema links status -> vote; vote -> billStatus is deprecated.
+    status_by_vote_id = {
+        item["vote"]["id"]: status_id for status_id, item in status_by_id.items()
+        if isinstance(item.get("vote"), dict) and type(item["vote"].get("id")) is int
+    }
     votes_path = state / "sessions" / str(session_id) / "votes" / f"{bill_key}.json"
     if votes_path.exists():
         for source in read_json(votes_path):
@@ -236,6 +241,8 @@ def source_vote_index(
             if isinstance(motion, str) and "indefinitely postpone" in motion.lower():
                 continue
             status_id = (source.get("billStatus") or {}).get("id")
+            if status_id not in status_by_id:
+                status_id = status_by_vote_id.get(source.get("id"))
             status = status_by_id.get(status_id)
             if not isinstance(status_id, int) or not status:
                 continue
