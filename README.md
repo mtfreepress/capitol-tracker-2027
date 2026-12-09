@@ -1,5 +1,19 @@
 # Montana Free Press Capitol Tracker
 
+For local 2027 testing:
+
+```sh
+npm run dev             # serve the prepared 2027 Astro preview
+npm run local:build     # rebuild current code/inputs from cached 2027 sources
+npm run local:refresh   # acquire fresh 2027 sources and rebuild, with no AWS writes
+```
+
+Open the URL printed by `npm run dev` (normally
+http://127.0.0.1:3000/capitol-tracker-2027-next/). This is a built preview; restart it
+after rebuilding. See [run-local.md](run-local.md) for fresh-checkout setup and a
+reviewable cleanup command for old local 2025 artifacts. `npm run dev:next` retains
+the historical Next development command for explicit archive comparisons.
+
 For the complete **2027 staging pipeline**, activate `.venv` and run:
 
 ```sh
@@ -57,7 +71,11 @@ python3 -m pip install -e .
 
 For day-to-day local work, `npm install` is also fine if you are not reproducing CI exactly.
 
-## Common commands
+## Advanced root-workspace commands
+
+The low-level commands below use `config/session.json`, which is retained for the
+archived 2025 comparison workspace. For current 2027 testing, use the local commands
+above; for current deployment, use `pipeline:run` and its selected 2027 profile.
 
 ```bash
 # Acquire source JSON/PDFs, generate canonical data, validate, and promote a local release.

@@ -58,7 +58,7 @@ function createApp({ buildPath = path.join(__dirname, 'build'), fallbackBuildPat
     if (releasePointerPath) {
         app.get(`${prefix}/data/current.json`, (req, res, next) => {
             res.set('Cache-Control', REVALIDATE_CACHE_CONTROL);
-            res.sendFile(path.resolve(releasePointerPath), error => { if (error) next(error); });
+            res.sendFile(path.basename(releasePointerPath), { root: path.dirname(path.resolve(releasePointerPath)) }, error => { if (error) next(error); });
         });
     }
     app.use(prefix || '/', express.static(buildPath, staticOptions));

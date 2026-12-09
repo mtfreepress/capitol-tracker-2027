@@ -31,6 +31,15 @@ Hosted staging: https://projects.montanafreepress.org/capitol-tracker-2027-next/
 - Acquisition/normalization/build/partial-upload failure checks and remote rollback passed. All 1,466 final hosted site/data objects matched retained checksums. Final reconciliation took 94 seconds, with 12.7 MB site/data and 1.83 MB document/index deltas.
 - User-dependent boxes remain open: GitHub deployment credentials/manual dispatch/schedule activation; current editorial inputs; late-December state-data review; and production approval/cutover. See `handoff.md` for exact files and steps.
 
+## Local testing update — December 9
+
+`npm run dev` now serves a validated session-3 Astro preview. Use `local:build` for
+cached-source regeneration and `local:refresh` for live API acquisition/build without
+AWS writes. Current instructions and guarded 2025 local-cache cleanup are in
+`run-local.md`. Cleanup has only been dry-run; tracked 2025 comparison fixtures and
+production/legacy retirement remain unchecked. Primary/governor results are not
+required for the selected 2026 general-election display.
+
 ## 1. Finish the session configuration and input connections
 
 - [x] Select one validated configuration for the whole run; propagate it to every acquisition, generation, build and persistence step.

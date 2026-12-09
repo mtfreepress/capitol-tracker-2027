@@ -6,6 +6,19 @@ are unchecked in [todo.md](todo.md).
 
 Staging: https://projects.montanafreepress.org/capitol-tracker-2027-next/
 
+## Local testing — updated December 9
+
+`npm run dev` now selects and serves a successful 2027 Astro build, normally at
+http://127.0.0.1:3000/capitol-tracker-2027-next/. Use `local:build` to rebuild from
+cached sources, or `local:refresh` to fetch current sources and rebuild without AWS
+writes. Stop/restart the preview after rebuilding; this is a static build preview.
+The old Next command is explicitly named `dev:next`.
+
+[run-local.md](run-local.md) has the current instructions and the guarded
+`local:clean:2025` dry-run/apply command. Cleanup has not been applied automatically;
+the tracked `src/data` comparison dataset remains a separate retirement task. Primary
+and governor results are optional old charts and are not prerequisites for 2027.
+
 ## What a run does
 
 ```sh

@@ -43,7 +43,8 @@ describe.each(['/capitol-local', ''])('static preview at %s', prefix => {
   });
 
   it('serves only an explicitly selected release pointer for the live update timestamp', async () => {
-    const pointer = join(root, 'current.json');
+    mkdirSync(join(root, '.artifacts'), { recursive: true });
+    const pointer = join(root, '.artifacts/current.json');
     writeFileSync(pointer, JSON.stringify({ releaseId: 'abc', generatedAt: '2027-01-01T00:00:00Z' }));
     const preview = createApp({ prefix, buildPath: join(root, 'build'), releasePointerPath: pointer });
     const response = await supertest(preview).get(`${prefix}/data/current.json`);

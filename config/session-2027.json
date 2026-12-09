@@ -25,7 +25,8 @@
     "participationText": "inputs/sessions/2027/pages/participation.md",
     "articles": "inputs/sessions/2027/articles.json",
     "electionResults": "inputs/raw-results/2026-general.csv",
-    "districtGeographies": "inputs/districts/2024-to-2033-district-geographies.csv"
+    "districtGeographies": "inputs/districts/2024-to-2033-district-geographies.csv",
+    "contactText": "inputs/sessions/2027/pages/about.md"
   },
   "legislatureId": 3,
   "automatedSessionInputs": true
