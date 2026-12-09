@@ -117,7 +117,7 @@ class RunnerReadinessTest(unittest.TestCase):
             (workspace / "build-astro").mkdir(parents=True)
             (workspace / "build-astro/index.html").write_text("version one")
             artifacts = workspace / ".artifacts"; (artifacts / "releases/abc").mkdir(parents=True)
-            (artifacts / "releases/abc/manifest.json").write_text('{}')
+            (artifacts / "releases/abc/manifest.json").write_text('{"releaseId":"abc","files":{}}')
             (artifacts / "current.json").write_text('{"releaseId":"abc"}')
             store = MemoryStore()
             first = site_versions.save(store, workspace, configuration={"sessionId": 3}, source_snapshot="0" * 64, revision="commit")

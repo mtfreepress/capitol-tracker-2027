@@ -232,3 +232,13 @@ blocks normalization with a report rather than silently inventing a mapping. Sta
 publication is not atomic across all S3 objects; dependency-first uploads, retained
 older objects and tested recovery reduce the impact of a partial failure. CI operation
 cannot be claimed complete until the account setup and manual dispatches above pass.
+
+## Shared canonical publication — December 9
+
+Canonical JSON/text publication now shares content-addressed objects across releases.
+Local build inputs remain unchanged; new public consumers follow the version-2 pointer
+and manifest references. The full archived-session header-change benchmark reduced
+canonical upload bytes from 94.4 MB to 441 KB, with domain validation after restoration.
+The first deployment uploads the object set once; remote history is retained.
+See [the contract and recovery commands](docs/canonical-publication.md) and
+[measured evidence](docs/canonical-publication-verification.json).

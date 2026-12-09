@@ -62,6 +62,7 @@ def main() -> None:
     parser.add_argument("--public", type=Path, default=DEFAULT_PUBLIC)
     parser.add_argument("--distribution-id")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--force", action="store_true")
     parser.add_argument("--retain-removed", action="store_true", help="Do not delete PDFs referenced by previously served releases")
     parser.add_argument("--report", type=Path, default=ROOT / ".artifacts/document-deploy-report.json")
     parser.add_argument(
@@ -107,6 +108,8 @@ def main() -> None:
         )
 
     changed, deleted = diff_manifests(local, remote)
+    if arguments.force:
+        changed = sorted(local)
     if arguments.retain_removed:
         local = {**remote, **local}
         deleted = []

@@ -1,0 +1,17 @@
+{
+  "scenario": "Only data/pages/header.json updateTime changes; site bytes fixed",
+  "archivedReleaseId": "9e210743c9329e8d",
+  "changedReleaseId": "67449db625dcf510",
+  "logicalFiles": 2089,
+  "canonicalBytes": 94176218,
+  "oldCanonicalUploadBytes": 94424388,
+  "newCanonicalUploadBytes": 440562,
+  "reductionPercent": 99.53,
+  "uploadedObjects": 1,
+  "uploadedObjectBytes": 43,
+  "uploadedManifests": 1,
+  "uploadedPointers": 1,
+  "unchangedReplayUploadBytes": 0,
+  "materializedDomainValidation": "passed",
+  "scope": "Canonical publication only; excludes changed HTML, source acquisition and PDFs"
+}

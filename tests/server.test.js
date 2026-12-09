@@ -53,6 +53,22 @@ describe.each(['/capitol-local', ''])('static preview at %s', prefix => {
     expect((await supertest(preview).get(`${prefix}/data/private.json`)).status).toBe(404);
   });
 
+  it('serves only the selected public object graph from private artifacts', async () => {
+    const source = join(root, 'private.json');
+    writeFileSync(source, '{}');
+    const hash = 'a'.repeat(64);
+    const publicationFiles = Object.fromEntries(['data/current.json', `data/manifests/${hash}.json`, `data/objects/${hash}.json`].map(key => [key, { source }]));
+    const preview = createApp({ prefix, buildPath: join(root, 'build'), publicationFiles });
+    const pointer = await supertest(preview).get(`${prefix}/data/current.json`);
+    expect(pointer.status).toBe(200);
+    expect(pointer.headers['cache-control']).toContain('must-revalidate');
+    const object = await supertest(preview).get(`${prefix}/data/objects/${hash}.json`);
+    expect(object.status).toBe(200);
+    expect(object.headers['cache-control']).toContain('immutable');
+    expect((await supertest(preview).get(`${prefix}/data/publication/files.json`)).status).toBe(404);
+    expect(() => createApp({ publicationFiles: { 'data/../private.json': { source } } })).toThrow('Invalid public canonical route');
+  });
+
   it.each(['/missing/', '/_next/static/missing.js', '/bill-texts/HB-2/missing.pdf'])('returns a real 404 for %s', async route => {
     const response = await supertest(app).get(`${prefix}${route}`);
     expect(response.status).toBe(404);

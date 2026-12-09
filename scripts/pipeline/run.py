@@ -118,7 +118,7 @@ def run(args):
         command(sys.executable, "scripts/pipeline/deploy_documents.py", "--bucket", args.bucket, "--prefix", args.prefix,
                 "--documents", archive, "--public", public, "--retain-removed", "--allow-empty",
                 "--distribution-id", args.distribution, "--report", workspace / ".artifacts/document-deploy-report.json",
-                *(["--remote-manifest", workspace / ".artifacts/empty-remote-manifest.json"] if force else []),
+                *(["--force"] if force else []),
                 *([] if args.deploy else ["--dry-run"]))
     def deploy_site(site=workspace / "build-astro", artifacts=workspace / ".artifacts", force=False):
         if args.fail_phase == "site-upload" and not force:
@@ -129,7 +129,7 @@ def run(args):
             raise RuntimeError("Injected staging upload failure after a mutable-object replacement")
         command(sys.executable, "scripts/pipeline/deploy.py", "--bucket", args.bucket, "--prefix", args.prefix,
                 "--site", site, "--artifacts", artifacts, "--retain-removed", "--distribution-id", args.distribution,
-                *(["--remote-manifest", workspace / ".artifacts/empty-remote-manifest.json"] if force else []),
+                *(["--force", "--published-snapshot"] if force else []),
                 *([] if args.deploy else ["--dry-run"]))
     def persist():
         nonlocal source_snapshot
@@ -147,9 +147,6 @@ def run(args):
         restore(store, restored, identity, snapshot_id=version["sourceSnapshot"])
         # A failed upload can change objects without updating its manifest. Force
         # restoration rather than trusting the last successful manifest's hashes.
-        empty = workspace / ".artifacts/empty-remote-manifest.json"
-        empty.parent.mkdir(parents=True, exist_ok=True)
-        empty.write_text('{}\n')
         public = recovery / "public"
         public.mkdir()
         for name in ("document-index.json", "bills-with-amendments.txt"):
@@ -240,7 +237,7 @@ def run(args):
             except Exception as lock_error:
                 report.update(status="failed", lockReleaseError=str(lock_error))
         for key, path in {"data": ".artifacts/pipeline-report.json", "documents": ".artifacts/document-deploy-report.json",
-                          "build": ".artifacts/astro-build-report.json", "site": ".artifacts/deploy-report.json",
+                          "build": ".artifacts/astro-build-report.json", "publication": ".artifacts/publication-report.json", "site": ".artifacts/deploy-report.json",
                           "referenceReview": ".artifacts/bill-parity.json",
                           "electionReview": ".artifacts/election-inputs-report.json",
                           "voteReview": ".artifacts/vote-acquisition-report.json",

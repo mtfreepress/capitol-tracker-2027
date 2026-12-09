@@ -14,6 +14,8 @@ flowchart TD
     R --> N[Normalize and validate]
     I[2026 SOS canvass, editorial inputs and manual overrides] --> N
     N --> C[Immutable canonical JSON release]
+    C --> O[Shared public JSON objects and release manifest]
+    O --> W
     C --> V[Compact page and lookup data]
     V --> B[Astro static build and checks]
     B --> W[Changed site files to S3 and CloudFront]
@@ -148,19 +150,15 @@ are outside the normal runtime path.
 
 ## Next data-model improvements, in priority order
 
-The most important remaining storage issue is measurable in the archived 2025
-canonical release: **94.2 MB**, including **73.3 MB of bill detail/actions**. A new
-release ID currently gives unchanged files new public paths, so a small source change
-can require publishing another full canonical copy. The preseason dataset conceals
-this cost. Sharing canonical objects is therefore the first follow-up for the full-session
-upload budget; the current API changes do not solve that release-layout issue.
-
-1. **Share immutable canonical entity objects across releases.** Source and hosted
-   recovery storage already use checksums, but public canonical releases still copy
-   every entity under a new release directory. Put entity JSON under stable content
-   hashes and let each release manifest reference the hashes. A small correction would
-   then publish changed objects plus a manifest, rather than a new path for unchanged
-   entities. Keep release validation and rollback aware of the references.
+1. **Share immutable canonical entity objects across releases — implemented.** Public
+   JSON/text bodies now live at `data/objects/<sha256>.<extension>`, and complete
+   manifests live at `data/manifests/<sha256>.json`. `data/current.json` selects the
+   release. Local build/validation files keep their existing layout. A controlled
+   header-only change against the complete 2025 archive reduced canonical uploads
+   from 94,424,388 bytes to 440,562 bytes (99.53%): one 43-byte object, one manifest
+   and one pointer. This excludes changed HTML, acquisition and PDFs. See
+   [the publication contract](canonical-publication.md) and
+   [reproducible measurements](canonical-publication-verification.json).
 2. **Store relationships by IDs, materialize small UI views.** Introduce a normalized
    internal entity layer: bills/drafts, source actions, votes, individual ballots,
    legislators, committees, memberships, hearings and document revisions. Store each

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { chromium, expect } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -109,6 +110,35 @@ try {
       } else expect(response.status()).toBe(404);
     });
   }
+  await check('Published canonical object graph and cache headers', async () => {
+    const base = origin + prefix + '/data/';
+    const pointerResponse = await context.request.get(base + 'current.json');
+    expect(pointerResponse.status()).toBe(200);
+    const pointer = await pointerResponse.json();
+    expect(pointer.storageVersion).toBe(2);
+    expect(pointerResponse.headers()['cache-control']).toContain('must-revalidate');
+    expect(pointer.manifest).toBe(`manifests/${pointer.manifestSha256}.json`);
+    const manifestResponse = await context.request.get(new URL(pointer.manifest, base).href);
+    expect(manifestResponse.status()).toBe(200);
+    const raw = await manifestResponse.body();
+    expect(createHash('sha256').update(raw).digest('hex')).toBe(pointer.manifestSha256);
+    expect(manifestResponse.headers()['cache-control']).toContain('immutable');
+    const manifest = JSON.parse(raw.toString());
+    expect(manifest.releaseId).toBe(pointer.releaseId);
+    // Fetch every unique current object: transport checks include text indexes.
+    const unique = [...new Map(Object.values(manifest.files).map(item => [item.object, item])).values()];
+    for (let start = 0; start < unique.length; start += 12) {
+      await Promise.all(unique.slice(start, start + 12).map(async item => {
+        const response = await context.request.get(new URL(item.object, new URL(pointer.manifest, base)).href);
+        expect(response.status()).toBe(200);
+        const bytes = await response.body();
+        expect(bytes.length).toBe(item.bytes);
+        expect(createHash('sha256').update(bytes).digest('hex')).toBe(item.sha256);
+        expect(response.headers()['cache-control']).toContain('immutable');
+      }));
+    }
+    return { releaseId: pointer.releaseId, logicalFiles: Object.keys(manifest.files).length, uniqueObjects: unique.length };
+  });
   await context.close();
 } finally {
   await browser.close();

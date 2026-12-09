@@ -1,5 +1,5 @@
 const path = require('node:path');
-const { readFileSync } = require('node:fs');
+const { readFileSync, existsSync } = require('node:fs');
 const { createApp } = require('../server.cjs');
 const { basePath } = require('../config/site.cjs');
 
@@ -12,7 +12,14 @@ for (const name of ['astro-build-report']) {
   }
 }
 
+const publicationIndex = path.join(artifacts, 'publication/files.json');
+let publicationFiles;
+if (existsSync(publicationIndex)) {
+  const publication = JSON.parse(readFileSync(publicationIndex));
+  if (publication.releaseId === release) publicationFiles = publication.files;
+}
 const app = createApp({
+  publicationFiles,
   buildPath: path.resolve(__dirname, '../build-astro'),
   releasePointerPath: path.join(artifacts, 'current.json'),
 });

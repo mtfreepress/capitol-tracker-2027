@@ -105,13 +105,13 @@ class DeployManifestTest(unittest.TestCase):
             old = artifacts / "releases" / "old-release"
             current.mkdir(parents=True)
             old.mkdir(parents=True)
-            (current / "manifest.json").write_text("{}")
+            (current / "manifest.json").write_text('{"releaseId":"current-release","files":{}}')
             (old / "manifest.json").write_text("{}")
             (artifacts / "current.json").write_text('{"releaseId":"current-release"}')
 
             manifest = build_deploy_manifest(site, artifacts)
 
-            self.assertIn("data/releases/current-release/manifest.json", manifest)
+            self.assertEqual(sum(key.startswith("data/manifests/") for key in manifest), 1)
             self.assertNotIn("data/releases/old-release/manifest.json", manifest)
 
     def test_documents_have_an_independent_deploy_manifest(self) -> None:

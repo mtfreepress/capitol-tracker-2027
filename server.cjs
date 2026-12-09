@@ -16,7 +16,7 @@ function currentDocumentIndexPath() {
     return path.join(__dirname, '.artifacts/releases', releaseId, 'data/documents');
 }
 
-function createApp({ buildPath = path.join(__dirname, 'build'), fallbackBuildPath, documentsPath = path.join(__dirname, '.documents'), documentIndexPath = currentDocumentIndexPath(), releasePointerPath, prefix = basePath } = {}) {
+function createApp({ buildPath = path.join(__dirname, 'build'), fallbackBuildPath, documentsPath = path.join(__dirname, '.documents'), documentIndexPath = currentDocumentIndexPath(), releasePointerPath, publicationFiles, prefix = basePath } = {}) {
     const app = express();
     const cacheControlForPath = (filePath) => {
         const root = fallbackBuildPath && filePath.startsWith(`${fallbackBuildPath}${path.sep}`) ? fallbackBuildPath : buildPath;
@@ -55,7 +55,17 @@ function createApp({ buildPath = path.join(__dirname, 'build'), fallbackBuildPat
     }
 
     // Serve static files (JS, CSS, etc.)
-    if (releasePointerPath) {
+    if (publicationFiles) {
+        for (const [key, item] of Object.entries(publicationFiles)) {
+            if (!/^data\/(current\.json|manifests\/[a-f0-9]{64}\.json|objects\/[a-f0-9]{64}\.(json|txt))$/.test(key)) {
+                throw new Error('Invalid public canonical route');
+            }
+            app.get(`${prefix}/${key}`, (req, res, next) => {
+                res.set('Cache-Control', key === 'data/current.json' ? REVALIDATE_CACHE_CONTROL : NEXT_STATIC_CACHE_CONTROL);
+                res.sendFile(path.basename(item.source), { root: path.dirname(path.resolve(item.source)) }, error => { if (error) next(error); });
+            });
+        }
+    } else if (releasePointerPath) {
         app.get(`${prefix}/data/current.json`, (req, res, next) => {
             res.set('Cache-Control', REVALIDATE_CACHE_CONTROL);
             res.sendFile(path.basename(releasePointerPath), { root: path.dirname(path.resolve(releasePointerPath)) }, error => { if (error) next(error); });

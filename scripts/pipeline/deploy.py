@@ -7,6 +7,7 @@ import mimetypes
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -14,6 +15,8 @@ from time import monotonic
 from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from packages.data import publication
 
 
 def file_metadata(path: Path) -> dict[str, Any]:
@@ -45,36 +48,25 @@ def build_manifest(roots: Iterable[tuple[Path, str]]) -> dict[str, dict[str, Any
     return manifest
 
 
-def build_deploy_manifest(site: Path, artifacts: Path) -> dict[str, dict[str, Any]]:
+def build_deploy_manifest(site: Path, artifacts: Path, *, published_snapshot=False) -> dict[str, dict[str, Any]]:
     if not (site / "index.html").is_file():
         raise ValueError(f"Refusing site deployment without a built index.html: {site}")
+    if not (artifacts / "current.json").is_file():
+        raise ValueError(f"Refusing site deployment without a release pointer: {artifacts / 'current.json'}")
+    if published_snapshot:
+        if artifacts.resolve() != (site / "data").resolve():
+            raise ValueError("Published snapshot must contain its data/ directory")
+        publication.read_graph(artifacts)
+        return build_manifest(((site, ""),))
     manifest = build_manifest(((site, ""),))
-    pointer_path = artifacts / "current.json"
-    if not pointer_path.exists():
-        raise ValueError(f"Refusing site deployment without a release pointer: {pointer_path}")
-
-    pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
-    release_id = pointer["releaseId"]
-    if not isinstance(release_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", release_id):
-        raise ValueError("Invalid release ID in current.json")
-    if not (artifacts / "releases" / release_id / "manifest.json").is_file():
-        raise ValueError(f"Current release is missing its manifest: {release_id}")
-    pointer_key = "data/current.json"
-    manifest[pointer_key] = {
-        "sha256": sha256(pointer_path),
-        "bytes": pointer_path.stat().st_size,
-        "contentType": "application/json",
-        "source": str(pointer_path),
-    }
-    manifest.update(
-        build_manifest(
-            ((
-                artifacts / "releases" / release_id,
-                f"data/releases/{release_id}",
-            ),)
-        )
-    )
+    if any(key.startswith("data/") for key in manifest):
+        raise ValueError("Build must not embed public canonical data; deploy it from artifacts")
+    manifest.update(publication.prepare(artifacts, file_metadata))
     return manifest
+
+
+def immutable_canonical(key):
+    return key.startswith(("data/objects/", "data/manifests/", "data/releases/"))
 
 
 def diff_manifests(
@@ -121,7 +113,7 @@ def read_remote_manifest(
 
 
 def cache_control(key: str) -> str:
-    if "/releases/" in key or "_next/static/" in key or key.startswith("_astro/"):
+    if immutable_canonical(key) or "/releases/" in key or "_next/static/" in key or key.startswith("_astro/"):
         return "public,max-age=31536000,immutable"
     if "_next/data/" in key and key.endswith(".json"):
         return "public,max-age=120"
@@ -167,12 +159,14 @@ def upload_changed(
             ]
         )
     regular = [key for key in sorted(changed) if key != "data/current.json"]
-    dependencies = [key for key in regular if not key.endswith(".html")]
+    manifests = [key for key in regular if key.startswith("data/manifests/") or (key.startswith("data/releases/") and key.endswith("/manifest.json"))]
+    dependencies = [key for key in regular if not key.endswith(".html") and key not in manifests]
     pages = [key for key in regular if key.endswith(".html")]
     with ThreadPoolExecutor(max_workers=8) as pool:
         # Every immutable script/JSON dependency must exist before HTML can
         # reference it, including while CloudFront serves a mixed generation.
         list(pool.map(upload, dependencies))
+        list(pool.map(upload, manifests))
         list(pool.map(upload, pages))
     if "data/current.json" in changed:
         upload("data/current.json")
@@ -236,9 +230,9 @@ def invalidate(distribution_id: str, prefix: str, changed: list[str], deleted: l
         {
             f"/{prefix.strip('/')}/{key}"
             for key in changed + deleted
-            if key.endswith((".html", "current.json", "manifest.json", ".txt"))
+            if not immutable_canonical(key) and (key.endswith((".html", "current.json", "manifest.json", ".txt"))
             or key == "document-index.json"
-            or key.lower().endswith(".pdf")
+            or key.lower().endswith(".pdf"))
         }
     )
     # Website origins cache the requested directory URL, not just index.html.
@@ -260,7 +254,7 @@ def invalidate(distribution_id: str, prefix: str, changed: list[str], deleted: l
 
 
 def deploy_site(arguments: argparse.Namespace, report: dict[str, Any]) -> None:
-    local = build_deploy_manifest(arguments.site, arguments.artifacts)
+    local = build_deploy_manifest(arguments.site, arguments.artifacts, published_snapshot=getattr(arguments, "published_snapshot", False))
     if arguments.manifest_output:
         public_manifest = {
             key: {field: value for field, value in item.items() if field != "source"}
@@ -275,6 +269,20 @@ def deploy_site(arguments: argparse.Namespace, report: dict[str, Any]) -> None:
     else:
         remote = {} if arguments.dry_run else read_remote_manifest(arguments.bucket, arguments.prefix)
     changed, deleted = diff_manifests(local, remote)
+    if getattr(arguments, "force", False):
+        changed = sorted(local)
+    objects = [key for key in local if key.startswith("data/objects/")]
+    changed_keys = set(changed)
+    uploaded = [key for key in objects if key in changed_keys]
+    report["canonical"] = {"objects": len(objects), "uploadedObjects": len(uploaded),
+                           "uploadedObjectBytes": sum(local[key]["bytes"] for key in uploaded),
+                           "reusedObjects": len(objects) - len(uploaded),
+                           "uploadedManifestBytes": sum(local[key]["bytes"] for key in changed if key.startswith("data/manifests/"))}
+    # Old pointers, open browser tabs and retained hosted versions may still use
+    # these immutable keys. Garbage collection requires a separate reachability pass.
+    retained = {key: value for key, value in remote.items() if immutable_canonical(key)}
+    deleted = [key for key in deleted if key not in retained]
+    local = {**retained, **local}
     if getattr(arguments, "retain_removed", False):
         local = {**remote, **local}
         deleted = []
@@ -311,6 +319,8 @@ def main() -> None:
     parser.add_argument("--artifacts", type=Path, default=ROOT / ".artifacts")
     parser.add_argument("--distribution-id")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--published-snapshot", action="store_true", help="Restore exact retained public paths, including legacy releases")
+    parser.add_argument("--force", action="store_true", help="Restore every local file despite last-successful remote hashes")
     parser.add_argument("--retain-removed", action="store_true", help="Retain old routes/assets/releases needed for recovery")
     parser.add_argument("--remote-manifest", type=Path)
     parser.add_argument("--manifest-output", type=Path)

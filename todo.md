@@ -129,7 +129,7 @@ events and derive final status/progress from the complete current history.
 
 - [x] Audit all four supplied Swagger exports and validate active endpoints. Implement and measure supported bulk vote/action/hearing reads, direct PDF download, shared metadata and pooled connections; retain per-bill output compatibility.
 - [x] Prevent superseded HTTP response blobs and obsolete bulk-query indices from accumulating in the latest source snapshot; retain remote history and expose cleanup/request metrics.
-- [ ] Share canonical entity objects by content hash across releases, with version-aware validation/rollback. High-priority follow-up for the full-session upload budget: the archived 2025 canonical release is 94.2 MB and unchanged files get new public paths on each release. Current preseason measurements do not prove the full-session target.
+- [x] Share canonical entity objects by content hash across releases, with version-aware validation/rollback. Full archived-session header-change test: 94.4 MB → 441 KB of canonical uploads; restored graph passes domain validation. Public storage version 2 preserves local build inputs and legacy recovery. See `docs/canonical-publication.md`.
 - [ ] Introduce stable source IDs and normalized bill/action/vote/ballot/membership/document relationships internally while retaining compact UI projections. Profile full-session data before selecting an internal database/cache.
 - [ ] Add dependency-aware generation and an explicit retention policy after current-session measurements identify worthwhile savings.
 
