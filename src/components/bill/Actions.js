@@ -1,16 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { css } from '@emotion/react';
 import { statusColors } from '../../config/config';
-import Link from 'next/link';
-import Layout from '../../design/Layout';
 
 import InfoPopup from '../InfoPopup';
-
-import processAnnotations from '../../data/process-annotations.json';
 
 import {
   dateFormat,
   committeeUrl,
+  fetchBillActions,
+  fetchVetoDocuments,
 } from '../../config/utils';
 
 import {
@@ -74,31 +72,75 @@ const highlightRow = css`
   background-color: #cebc9f;
 `;
 
-const BillActions = ({ actions, lawsUrl, vetoMemoUrl }) => {
+const BillActions = ({ billKey, identifier, actions = [], lawsUrl, vetoMemoUrl, vetoPollUrl, howBillsMove }) => {
   const [showMinorActions, setShowMinorActions] = useState(false);
   const [showVotes, setShowVotes] = useState(true);
+  const [loadedActions, setLoadedActions] = useState(actions);
+  const [isLoadingActions, setIsLoadingActions] = useState(!actions.length && Boolean(billKey));
+  const [vetoDocuments, setVetoDocuments] = useState({ vetoMemoUrl: null, vetoPollUrl: null });
+
+  useEffect(() => {
+    let isMounted = true;
+    if (!billKey || actions.length > 0) return undefined;
+
+    const loadActions = async () => {
+      setIsLoadingActions(true);
+      const fetchedActions = await fetchBillActions(billKey);
+      if (isMounted) {
+        setLoadedActions(fetchedActions);
+        setIsLoadingActions(false);
+      }
+    };
+
+    loadActions();
+    return () => {
+      isMounted = false;
+    };
+  }, [actions.length, billKey]);
+
+  useEffect(() => {
+    let isMounted = true;
+    if (!identifier) return undefined;
+
+    const loadVetoDocuments = async () => {
+      const indexedVetoDocuments = await fetchVetoDocuments(identifier);
+      if (isMounted) {
+        setVetoDocuments(indexedVetoDocuments);
+      }
+    };
+
+    loadVetoDocuments();
+    return () => {
+      isMounted = false;
+    };
+  }, [identifier]);
 
   const toggleShowMinorActions = () => setShowMinorActions(!showMinorActions);
 
-  const howBillsMoveObj = processAnnotations.find(item => item.key === "howBillsMove");
-  const howBillsMove = howBillsMoveObj ? howBillsMoveObj.content : null;
   const actionFilter = showMinorActions ? (d) => true : (d) => d.isMajor;
   const annotations = [
     {
       key: 'vetoMemo',
       descriptionFilter: (action) =>
         ['Vetoed by Governor', "Returned with Governor's Line-item Veto"].includes(action.description),
-      label: (action) => 'Veto memo',
-      url: (action) => vetoMemoUrl,
+      label: (action) => 'Governor veto letter',
+      url: (action) => vetoDocuments.vetoMemoUrl,
+    },
+    {
+      key: 'vetoPoll',
+      descriptionFilter: (action) =>
+        action.description === 'Veto Override Vote Mail Poll in Progress',
+      label: (action) => 'Veto override poll',
+      url: (action) => vetoDocuments.vetoPollUrl,
     },
   ];
 
   // Sort actions by committeeHearingTime if it exists, otherwise by date
-  const sortedActions = actions.sort((a, b) => {
+  const sortedActions = useMemo(() => [...loadedActions].sort((a, b) => {
     const dateA = a.committeeHearingTime ? new Date(a.committeeHearingTime) : new Date(a.date);
     const dateB = b.committeeHearingTime ? new Date(b.committeeHearingTime) : new Date(b.date);
     return dateA - dateB;
-  });
+  }), [loadedActions]);
 
   const rows = sortedActions.filter(actionFilter).map((d, i) => Action(d, showVotes, annotations));
 
@@ -106,6 +148,7 @@ const BillActions = ({ actions, lawsUrl, vetoMemoUrl }) => {
     <div>
       <h3>Legislative actions</h3>
       <InfoPopup label="How bills move through the Legislature" content={howBillsMove} />
+      {isLoadingActions && <div className="note">Loading legislative actions...</div>}
       <div className="note">
         {showMinorActions ? 'Showing all recorded bill actions. ' : 'Showing major bill actions only. '}
         <button className='inline-button' onClick={toggleShowMinorActions}>
@@ -201,7 +244,7 @@ const Action = (action, showVotes, annotations) => {
             .filter((a) => a.descriptionFilter(action))
             .map((annot, index) => {
               if (annot.url(action)) {
-                return <Link key={index} href={annot.url(action)}>{annot.label(action)}</Link>;
+                return <a key={index} href={annot.url(action)} target="_blank" rel="noopener noreferrer">{annot.label(action)}</a>;
               } else {
                 return <span key={index}>{annot.label(action)}</span>;
               }

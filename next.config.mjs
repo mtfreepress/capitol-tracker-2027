@@ -1,15 +1,29 @@
-const isProd = process.env.NODE_ENV === 'production'
-const currentBasePath = '/capitol-tracker-2025'
+import { readFileSync } from 'node:fs';
+import site from './config/site.cjs';
 
-// TODO: Fix HTTPS issue with assetPrefix
+const currentBasePath = site.basePath;
+
+const normalizeAssetPrefix = value => {
+    const trimmed = value?.trim();
+    return trimmed ? trimmed.replace(/\/+$/, '') : undefined;
+};
+
+const currentAssetPrefix = normalizeAssetPrefix(process.env.CAPITOL_ASSET_PREFIX);
+
+const getReleaseId = () => {
+    try {
+        return JSON.parse(readFileSync('.artifacts/current.json', 'utf8')).releaseId;
+    } catch {
+        return process.env.GITHUB_SHA || 'local-development';
+    }
+};
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     output: 'export',
+    generateBuildId: async () => getReleaseId(),
     distDir: 'build',
-    assetPrefix: isProd ? 'https://projects.montanafreepress.org/capitol-tracker-2025' : undefined,
-    // assetPrefix: 'http://projjects.montanafreepress.org/capitol-tracker-2025',
-    // assetPrefix: 'http://localhost:3000/capitol-tracker-2025',
+    assetPrefix: currentAssetPrefix,
     basePath: currentBasePath,
     env: {
         BASE_PATH: currentBasePath,

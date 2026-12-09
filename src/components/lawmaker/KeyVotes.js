@@ -1,6 +1,6 @@
 import React from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link'; 
+import Link from '../InternalLink';
 
 import {
     billUrl
@@ -86,7 +86,7 @@ const KeyVote = ({
         <tr className="vote-row">
             <td className="description-col">
                 <div>{voteData.motion} /</div>
-                <Link href={`/bills/${url}`}><strong>{identifier}</strong>: {title}</Link>
+                <Link href={`/bills/${url}`} prefetch={false}><strong>{identifier}</strong>: {title}</Link>
                 {/* <div>{explanation}</div> */}
             </td>
             <td className="name-col" style={{ background: positionColors(vote) }}>

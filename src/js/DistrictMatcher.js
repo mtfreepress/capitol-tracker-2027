@@ -1,8 +1,9 @@
 import { getCorrespondingSenateDistrictNumber } from '../lib/utils';
 
-const BASE_PATH = 'https://39tcu96a0k.execute-api.us-west-2.amazonaws.com/prod';
-const GEOCODE_API_URL = `${BASE_PATH}/geocode`;
-const HOUSE_DISTRICT_API_URL = `${BASE_PATH}/hd-lookup`;
+// Official replacements documented by the Montana State Library:
+// https://www.msl.mt.gov/geoinfo/GISWebServiceChanges
+const GEOCODE_API_URL = 'https://gisservice.mt.gov/arcgis/rest/services/msdi_address_locator_geocode_v1/GeocodeServer/findAddressCandidates';
+const HOUSE_DISTRICT_API_URL = 'https://gisservice.mt.gov/arcgis/rest/services/msdi_administrative_boundaries_map_v1/MapServer/63/query';
 
 export default class DistrictMatcher {
     async matchAddressToLawmakers(address, callback, fallback) {
@@ -31,13 +32,10 @@ export default class DistrictMatcher {
         const payload = {
             SingleLine: address,
             f: 'json',
-            outSR: "{'wkid': 102100}"
+            outSR: '102100'
         };
         const url = this.makeQuery(GEOCODE_API_URL, payload);
-        const data = await fetch(url)
-            .then(resp => resp.json())
-            .catch(err => console.error(err));
-        return data;
+        return this.requestJson(url);
     }
 
     async getDistrict(coords, apiUrl) {
@@ -50,14 +48,20 @@ export default class DistrictMatcher {
             geometry: `{"x":${coords.x},"y":${coords.y},"spatialReference":${crs}}`,
             geometryType: 'esriGeometryPoint',
             inSR: '102100',
-            outFields: '*',
+            outFields: 'District',
             outSR: '102100',
         };
         const url = this.makeQuery(apiUrl, payload);
-        const data = await fetch(url)
-            .then(resp => resp.json())
-            .catch(err => console.error(err));
-        if (!data || !data.features) return null;
+        const data = await this.requestJson(url);
+        if (!Array.isArray(data.features) || !data.features.length || !data.features[0].attributes?.District) return null;
+        return data;
+    }
+
+    async requestJson(url) {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('District service request failed');
+        const data = await response.json();
+        if (!data || typeof data !== 'object' || data.error) throw new Error('Invalid district service response');
         return data;
     }
 
@@ -70,7 +74,7 @@ export default class DistrictMatcher {
     };
 
     pickAddress = (locations) => {
-        if (!locations || locations.candidates.length === 0) return null;
+        if (!Array.isArray(locations?.candidates) || locations.candidates.length === 0) return null;
         return locations.candidates[0];
     };
 }

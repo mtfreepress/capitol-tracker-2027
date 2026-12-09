@@ -1,16 +1,5 @@
-
-# Build
-npm run build
-
-# Deploy HTML/JS/CSS only — PDFs and assets are deployed by legislative-interface
-aws s3 sync build s3://projects.montanafreepress.org/capitol-tracker-2027 \
-  --delete \
-  --exact-timestamps \
-  --exclude "bill-texts/*" \
-  --exclude "amendments/*" \
-  --exclude "fiscal-notes/*" \
-  --exclude "legal-notes/*" \
-  --exclude "veto-letters/*"
-
-# Invalidate CloudFront for site pages only
-aws cloudfront create-invalidation --distribution-id E1G7ISX2SZFY34 --paths "/capitol-tracker-2027/*"
+#!/usr/bin/env bash
+set -euo pipefail
+PIPELINE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$PIPELINE_ROOT"
+exec python3 scripts/pipeline/run.py --deploy "$@"

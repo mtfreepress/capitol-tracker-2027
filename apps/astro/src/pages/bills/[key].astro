@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Contact } from '../../components/Shell';
+import BillStatus from '../../../../../src/components/bill/Status';
+import BillInfo from '../../../../../src/components/bill/Info';
+import BillActions from '../../../../../src/components/bill/Actions';
+import LinksList from '../../../../../src/components/LinksList';
+import NewsletterSignup from '../../../../../src/components/NewsletterSignup';
+import Markdown from '../../components/Markdown';
+import { getBill, getBills, getProcessAnnotations, getShellData } from '../../../../../src/lib/server-data';
+import { sessionYear } from '../../../../../src/config/session';
+
+export function getStaticPaths() {
+  return getBills().map(({ key }) => ({ params: { key } }));
+}
+
+const bill = getBill(Astro.params.key);
+const shellData = getShellData();
+const howBillsMove = getProcessAnnotations().find(item => item.key === 'howBillsMove')?.content || null;
+// Serialize only the fields consumed by this island, never the complete bill/actions.
+const info = Object.fromEntries(['identifier', 'lawsUrl', 'textUrl', 'fiscalNoteUrl', 'legalNoteUrl', 'amendmentsUrl', 'voteMajorityRequired', 'sponsor', 'requestor'].map(key => [key, bill[key]]));
+---
+<Layout title={`${bill.identifierLong}: ${bill.title} | ${sessionYear} MTFP Capitol Tracker`}
+  description="Bill text, sponsor, details and status."
+  socialTitle={`${bill.identifierLong} | ${sessionYear} MTFP Capitol Tracker`}
+  socialDescription={`Official short title: ${bill.title}.`}
+  route={`/bills/${bill.key}`} shellData={shellData}>
+  <h1>{bill.identifierLong}: {bill.title}</h1>
+  <div>{bill.explanation}</div>
+  <BillStatus chamber={bill.chamber} status={bill.status} progress={bill.progress} vetoProgress={bill.vetoProgress} />
+  <hr />
+  <BillInfo bill={info} client:load />
+  <Markdown text={bill.billPageText} />
+  {bill.articles.length > 0 && <div>
+    <h3 id="mtfp-articles">Montana Free Press coverage</h3>
+    <div>MTFP stories involving the bill</div>
+    <LinksList articles={bill.articles} />
+  </div>}
+  <NewsletterSignup />
+  <BillActions billKey={bill.key} identifier={bill.identifier} lawsUrl={bill.lawsUrl}
+    vetoMemoUrl={bill.vetoMemoUrl} vetoPollUrl={bill.vetoPollUrl} howBillsMove={howBillsMove} client:load />
+  <Contact shellData={shellData} />
+</Layout>

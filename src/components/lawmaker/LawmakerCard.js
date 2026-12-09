@@ -1,6 +1,6 @@
+import { sessionYear, siteUrl } from '../../config/session';
 import React from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
 
 import "../../styles/base.css";
 import LawmakerPortrait from './Portrait';
@@ -102,7 +102,7 @@ const lawmakerCardCss = css`
 
 `
 // TODO: Change this to projects.montanafreepress.org
-const BASE_URL = 'https://projects.montanafreepress.org/capitol-tracker-2025';
+const BASE_URL = siteUrl;
 
 const LawmakerCard = ({ lawmaker, portrait, hideEmbed = false }) => {
   const {
@@ -121,8 +121,6 @@ const LawmakerCard = ({ lawmaker, portrait, hideEmbed = false }) => {
   const color = partyColors(party);
   const mainCommittee = committees[0];
   const otherCommittees = committees.slice(1);
-
-  console.log(committees)
 
   const embedCode = `<div class="tracker-sidebar alignleft">
   <style>
@@ -146,9 +144,9 @@ const LawmakerCard = ({ lawmaker, portrait, hideEmbed = false }) => {
     <div>
       <div id="embed" css={lawmakerCardCss}>
         <div>
-          <Link href={`${BASE_URL}/lawmakers/${key}`}>
+          <a href={`${BASE_URL}/lawmakers/${key}`}>
             <div className="name">{title} {name}</div>
-          </Link>
+          </a>
         </div>
         <div className="top-section" style={{ borderBottom: `3px solid ${color}` }}>
           <div className="left">
@@ -168,27 +166,27 @@ const LawmakerCard = ({ lawmaker, portrait, hideEmbed = false }) => {
           </div>
         </div>
         <div className="bottom-section">
-          <div className="session">2025 Legislature – {ordinalize(legislativeHistory.length)} session</div>
+          <div className="session">{sessionYear} Legislature – {ordinalize(legislativeHistory.length)} session</div>
           <div className="item">
             {committees && committees.length > 0 ? (
               <>
                 👥 {mainCommittee.role} of {mainCommittee.displayName} and{' '}
                 <strong>{otherCommittees.length}</strong>{' '}
-                <Link href={`${BASE_URL}/lawmakers/${key}#committees`}>
+                <a href={`${BASE_URL}/lawmakers/${key}#committees`}>
                   other committee assignment{pluralize(otherCommittees.length)}
-                </Link>
+                </a>
               </>
             ) : (
               <>👥 <strong>0</strong> committee assignments</>
             )}
           </div>
-          <div className="item"><Link href={`${BASE_URL}/lawmakers/${key}#bills-sponsored`}>📋 <strong>{sponsoredBills.length}</strong> bill(s) introduced</Link></div>
-          <div className="promo"><Link href={`${BASE_URL}/`}>See more</Link> on MTFP&#39;s 2025 Capitol Tracker.</div>
+          <div className="item"><a href={`${BASE_URL}/lawmakers/${key}#bills-sponsored`}>📋 <strong>{sponsoredBills.length}</strong> bill(s) introduced</a></div>
+          <div className="promo"><a href={`${BASE_URL}/`}>See more</a> on MTFP&#39;s {sessionYear} Capitol Tracker.</div>
         </div>
       </div>
       {
         !hideEmbed && (
-          <div>
+          <div data-embed-code>
             <div>Embed code (Copy into HTML block in MTFP CMS)</div>
             <textarea rows="12" cols="80" value={embedCode} readOnly></textarea>
           </div>

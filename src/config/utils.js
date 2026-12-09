@@ -1,6 +1,16 @@
 import { format } from 'd3-format'
 import { timeFormat, timeParse } from 'd3-time-format'
 
+const BASE_PATH = process.env.BASE_PATH || ''
+
+const publicAssetPath = value => {
+  if (!value || typeof value !== 'string') return value
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith('//')) return value
+  const path = value.startsWith('/') ? value : `/${value}`
+  if (!BASE_PATH || path.startsWith(`${BASE_PATH}/`)) return path
+  return `${BASE_PATH}${path}`
+}
+
 // Numeric displays
 export const dollarFormat = format('$,.0f')
 export const percentFormat = format('.0%')
@@ -147,7 +157,7 @@ export async function fetchBillsWithAmendments() {
 
     // Reuse the in-flight promise so simultaneous callers share one network request
     if (!_billsFetchPromise) {
-      _billsFetchPromise = fetch('/capitol-tracker-2025/bills-with-amendments.txt')
+      _billsFetchPromise = fetch(publicAssetPath('/bills-with-amendments.txt'))
         .then(response => {
           if (!response.ok) throw new Error('Bills with amendments list not found');
           return response.text();
@@ -172,6 +182,43 @@ export async function fetchBillsWithAmendments() {
 
 // Module-level promise reference to deduplicate concurrent document-index fetches
 let _documentIndexPromise = null;
+const _billActionsCache = new Map();
+const _billActionsPromises = new Map();
+
+const expandVoteCount = count => ({
+  A: 0,
+  E: 0,
+  N: 0,
+  O: 0,
+  Y: 0,
+  ...(count || {}),
+})
+
+const expandVoteRow = row => {
+  if (!Array.isArray(row)) return row
+  return {
+    lastName: row[0],
+    locale: row[1],
+    name: row[2],
+    option: row[3],
+    party: row[4],
+  }
+}
+
+const expandBillAction = action => ({
+  ...action,
+  recordings: action.recordings || [],
+  vote: action.vote
+    ? {
+        ...action.vote,
+        count: expandVoteCount(action.vote.count),
+        demCount: expandVoteCount(action.vote.demCount),
+        gopCount: expandVoteCount(action.vote.gopCount),
+        thresholdRequired: action.vote.thresholdRequired || 'simple',
+        votes: (action.vote.votes || []).map(expandVoteRow),
+      }
+    : null,
+})
 
 export async function fetchDocumentList(type, billId) {
   try {
@@ -181,7 +228,7 @@ export async function fetchDocumentList(type, billId) {
     // use cached index
     if (!documentCache.getDocumentIndex()) {
       if (!_documentIndexPromise) {
-        _documentIndexPromise = fetch('/capitol-tracker-2025/document-index.json')
+        _documentIndexPromise = fetch(publicAssetPath('/document-index.json'))
           .then(response => {
             if (!response.ok) throw new Error('Document index not found');
             return response.json();
@@ -204,6 +251,48 @@ export async function fetchDocumentList(type, billId) {
     console.error(`Error fetching ${type} documents:`, error);
     return [];
   }
+}
+
+export async function fetchBillActions(key) {
+  try {
+    if (!key) return [];
+    if (_billActionsCache.has(key)) return _billActionsCache.get(key);
+    if (!_billActionsPromises.has(key)) {
+      const promise = fetch(publicAssetPath(`/bill-actions/${key}.json`))
+        .then(response => {
+          if (!response.ok) throw new Error(`Bill actions not found for ${key}`);
+          return response.json();
+        })
+        .then(actions => {
+          const safeActions = Array.isArray(actions) ? actions.map(expandBillAction) : [];
+          _billActionsCache.set(key, safeActions);
+          _billActionsPromises.delete(key);
+          return safeActions;
+        })
+        .catch(err => {
+          _billActionsPromises.delete(key);
+          throw err;
+        });
+      _billActionsPromises.set(key, promise);
+    }
+    return await _billActionsPromises.get(key);
+  } catch (error) {
+    console.error(`Error fetching actions for ${key}:`, error);
+    return [];
+  }
+}
+
+export async function fetchVetoDocuments(billId) {
+  const documents = await fetchDocumentList('veto-letters', billId);
+  return documents.reduce((result, document) => {
+    const value = `${document.name || ''} ${document.url || ''}`;
+    if (/GovVeto/i.test(value)) {
+      result.vetoMemoUrl = document.url;
+    } else if (/Veto-Poll/i.test(value)) {
+      result.vetoPollUrl = document.url;
+    }
+    return result;
+  }, { vetoMemoUrl: null, vetoPollUrl: null });
 }
 // export const sortByIdentifier = (a, b) => {
 // Not working

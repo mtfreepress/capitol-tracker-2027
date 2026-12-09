@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Contact } from '../components/Shell';
+import NewsletterSignup from '../../../../src/components/NewsletterSignup';
+import BillList from '../components/BillList.astro';
+import { getAllBillsData } from '../../../../src/lib/landing';
+import { getShellData } from '../../../../src/lib/server-data';
+import { sessionYear, basePath } from '../../../../src/config/session';
+import { capitalize, numberFormat } from '../../../../src/config/utils';
+const { groups, totalCount } = getAllBillsData();
+const title = `All Introduced Bills | ${sessionYear} MTFP Capitol Tracker`;
+const description = `The lawmakers, bills and votes making Montana's laws at the ${sessionYear} Legislature.`;
+const shellData = getShellData();
+---
+<Layout title={title} description={description} socialTitle={title} socialDescription={description} route="/all-bills" shellData={shellData}>
+  <h1>All {sessionYear} bills</h1>
+  <div class="note"><strong>{numberFormat(totalCount)}</strong> total bills, resolutions, and other measures introduced</div>
+  <div>{groups.map((group, index) => <span>{index ? ' • ' : ''}<a href={`${basePath}/all-bills#${group.type.replace(' ', '-')}`}>{capitalize(group.type)}s ({group.table.bills.length})</a></span>)}</div>
+  {groups.map((group, index) => <div id={group.type.replace(' ', '-')}>
+    <h2>{capitalize(group.type)}s ({group.table.bills.length}){' '}
+      {index !== 0 && <a class="top-link" href={`${basePath}/all-bills`}>» top of page</a>}
+    </h2>
+    <BillList table={group.table} />
+    {index === 0 && <NewsletterSignup />}
+  </div>)}
+  <Contact shellData={shellData} />
+</Layout>
+<style>h2 .top-link { font-size: 0.7em; font-weight: normal; font-style: italic; }</style>

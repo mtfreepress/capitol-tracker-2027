@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NotFoundContent from '../../../../../src/components/errors/NotFoundContent';
+import { getShellData, getCalendarIndex } from '../../../../../src/lib/server-data';
+---
+<Layout title="Page Not Found | MTFP Capitol Tracker" description="The page you requested could not be found." route="/404" shellData={getShellData()}>
+  <NotFoundContent dateKeys={getCalendarIndex().dateKeys} client:load />
+</Layout>

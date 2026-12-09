@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
+import Link from '../InternalLink';
 import { cleanPhoneString } from '../../config/utils';
 import DistrictMatcher from '../../js/DistrictMatcher';
 
@@ -55,6 +55,20 @@ const messageLineCss = css`
     font-style: italic;
 `;
 
+const expandLawmakerIndexRow = row => Array.isArray(row)
+    ? {
+        key: row[0],
+        title: row[1],
+        name: row[2],
+        party: row[3],
+        district: row[4],
+        locale: row[5],
+        phone: row[6],
+        email: row[7],
+        isActive: Boolean(row[8]),
+    }
+    : row;
+
 const defaultAddress = 'e.g., 1301 E 6th Ave, Helena';
 class DistrictLookup extends Component {
     constructor(props) {
@@ -79,13 +93,18 @@ class DistrictLookup extends Component {
         this.setState({ value: event.target.value });
     }
 
-    handleSubmit(event) {
+    async handleSubmit(event) {
         event.preventDefault();
-        this.districtMatcher.matchAddressToLawmakers(this.state.value, this.handleResult, this.handleFailedSubmit);
+        try {
+            if (this.props.loadLawmakers) this.loadedLawmakers = await this.props.loadLawmakers();
+            await this.districtMatcher.matchAddressToLawmakers(this.state.value, this.handleResult, this.handleFailedSubmit);
+        } catch {
+            this.handleFailedSubmit();
+        }
     }
 
     handleResult({ hd, sd, location }) {
-        const lawmakers = this.props.lawmakers;
+        const lawmakers = (this.loadedLawmakers || this.props.lawmakers).map(expandLawmakerIndexRow);
         const representative = lawmakers.find(lawmaker => lawmaker.district === hd);
         const senator = lawmakers.find(lawmaker => lawmaker.district === sd);
         this.setState({
@@ -139,11 +158,13 @@ const LawmakerEntry = ({ lawmaker, subtitle }) => {
         <div css={resultItem}>
             <div css={resultLabel}>{district.replace('SD', 'Senate District').replace('HD', 'House District')}</div>
             <div css={resultName}>
-                <Link href={`/lawmakers/${key}`}>{title} {name}</Link>
+                <Link href={`/lawmakers/${key}`} prefetch={false}>{title} {name}</Link>
             </div>
-            <div>({party} - {locale})</div>
+            <div>({party}{locale ? ` - ${locale}` : ''})</div>
             <div>
-                <a href={`tel:${cleanPhoneString(phone)}`}>{phone}</a> • <a href={`mailto:${email}`}>{email}</a>
+                {phone && <a href={`tel:${cleanPhoneString(phone)}`}>{phone}</a>}
+                {phone && email && ' • '}
+                {email && <a href={`mailto:${email}`}>{email}</a>}
             </div>
         </div>
     );

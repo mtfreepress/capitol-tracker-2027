@@ -1,0 +1,5037 @@
+[
+  {
+    "key": "HD 1",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 1"
+      ]
+    },
+    "locale_description": "Eureka, Troy",
+    "region": "Western Montana",
+    "counties": "Lincoln",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MICHELLE BIANCO",
+          "party": "R",
+          "votes": 4546,
+          "percent": 0.7613465081225925
+        },
+        {
+          "name": "DAKOTA V ADAMS",
+          "party": "D",
+          "votes": 1425,
+          "percent": 0.23865349187740748
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 2",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 1"
+      ]
+    },
+    "locale_description": "Libby",
+    "region": "Western Montana",
+    "counties": "Flathead, Lincoln",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TOM MILLETT",
+          "party": "R",
+          "votes": 3789,
+          "percent": 0.7535799522673031
+        },
+        {
+          "name": "JANE MAAHS",
+          "party": "D",
+          "votes": 1239,
+          "percent": 0.2464200477326969
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 3",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 2"
+      ]
+    },
+    "locale_description": "North Whitefish, West Glacier",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "DEBO POWERS",
+          "party": "D",
+          "votes": 3431,
+          "percent": 0.5463375796178344
+        },
+        {
+          "name": "DEREK PEACHEY",
+          "party": "R",
+          "votes": 2849,
+          "percent": 0.4536624203821656
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 4",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 2"
+      ]
+    },
+    "locale_description": "Southeast Whitefish, Columbia Falls",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "PAULA KOCH",
+          "party": "D",
+          "votes": 2797,
+          "percent": 0.5450116913484022
+        },
+        {
+          "name": "SHAUN PANDINA",
+          "party": "R",
+          "votes": 2335,
+          "percent": 0.45498830865159784
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 5",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 3"
+      ]
+    },
+    "locale_description": "Hungry Horse",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "BRAXTON MITCHELL",
+          "party": "R",
+          "votes": 3790,
+          "percent": 0.7073534901082493
+        },
+        {
+          "name": "LUCA WELLE",
+          "party": "D",
+          "votes": 1568,
+          "percent": 0.2926465098917507
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 6",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 3"
+      ]
+    },
+    "locale_description": "Northwest of Kalispell",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JIM RILEY",
+          "party": "R",
+          "votes": 4091,
+          "percent": 0.63318371769076
+        },
+        {
+          "name": "DARREN FIX",
+          "party": "D",
+          "votes": 2370,
+          "percent": 0.36681628230924007
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 7",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 4"
+      ]
+    },
+    "locale_description": "Central Kalispell",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "COURTENAY SPRUNGER",
+          "party": "R",
+          "votes": 2195,
+          "percent": 0.5576727642276422
+        },
+        {
+          "name": "MADISON EVANS",
+          "party": "D",
+          "votes": 1741,
+          "percent": 0.4423272357723577
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 8",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 4"
+      ]
+    },
+    "locale_description": "Northeast Kalispell",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "LUKAS SCHUBERT",
+          "party": "R",
+          "votes": 3135,
+          "percent": 0.6714499892910688
+        },
+        {
+          "name": "CALVIN LIME",
+          "party": "D",
+          "votes": 1534,
+          "percent": 0.32855001070893125
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 9",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 5"
+      ]
+    },
+    "locale_description": "South of Kalispell",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "STEVEN C KELLY",
+          "party": "R",
+          "votes": 3730,
+          "percent": 0.6929221623629946
+        },
+        {
+          "name": "KATE MCLAUGHLIN",
+          "party": "D",
+          "votes": 1653,
+          "percent": 0.3070778376370054
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 10",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 5"
+      ]
+    },
+    "locale_description": "West Kalispell",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TERRY FALK",
+          "party": "R",
+          "votes": 3288,
+          "percent": 0.685428392745466
+        },
+        {
+          "name": "CATHERINE C ALLEN",
+          "party": "D",
+          "votes": 1509,
+          "percent": 0.3145716072545341
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 11",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 6"
+      ]
+    },
+    "locale_description": "East of Kalispell",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "ED BYRNE",
+          "party": "R",
+          "votes": 4510,
+          "percent": 0.7535505430242272
+        },
+        {
+          "name": "MAEVE KINTZLER",
+          "party": "D",
+          "votes": 1475,
+          "percent": 0.24644945697577275
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 12",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 6"
+      ]
+    },
+    "locale_description": "Bigfork, Flathead Lake",
+    "region": "Flathead Valley",
+    "counties": "Flathead, Lake",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TRACY A SHARP",
+          "party": "R",
+          "votes": 4200,
+          "percent": 0.6599622878692646
+        },
+        {
+          "name": "CINDY L BRUCKNER",
+          "party": "D",
+          "votes": 2164,
+          "percent": 0.34003771213073536
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 13",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 7"
+      ]
+    },
+    "locale_description": "Polson",
+    "region": "Western Montana",
+    "counties": "Lake",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "FINLEY WARDEN",
+          "party": "R",
+          "votes": 2780,
+          "percent": 0.5463836477987422
+        },
+        {
+          "name": "DALTON BRADFORD",
+          "party": "D",
+          "votes": 2308,
+          "percent": 0.45361635220125784
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 14",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 7"
+      ]
+    },
+    "locale_description": "Noxon, Trout Creek, Thompson Falls, Plains",
+    "region": "Western Montana",
+    "counties": "Sanders",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "PAUL FIELDER",
+          "party": "R",
+          "votes": 4245,
+          "percent": 0.7362122788761707
+        },
+        {
+          "name": "COLLEEN HINDS",
+          "party": "D",
+          "votes": 1521,
+          "percent": 0.26378772112382937
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 15",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 8"
+      ]
+    },
+    "locale_description": "South Browning, Heart Butte, St. Ignatius",
+    "region": "Western Montana",
+    "counties": "Flathead, Glacier, Lake, Pondera",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "THEDIS B CROWE",
+          "party": "D",
+          "votes": 1910,
+          "percent": 0.593167701863354
+        },
+        {
+          "name": "RALPH FOSTER",
+          "party": "R",
+          "votes": 1310,
+          "percent": 0.40683229813664595
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 16",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 8"
+      ]
+    },
+    "locale_description": "North Browning, East Glacier, Cut Bank",
+    "region": "Western Montana",
+    "counties": "Glacier",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "LONA R RUNNING WOLF",
+          "party": "D",
+          "votes": 2546,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 17",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 9"
+      ]
+    },
+    "locale_description": "Choteau, Fairfield, Wolf Creek, North Helena Valley",
+    "region": "North-central Montana",
+    "counties": "Lewis and Clark, Teton",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JUSTIN W CLEVELAND",
+          "party": "R",
+          "votes": 3751,
+          "percent": 0.700336071695295
+        },
+        {
+          "name": "CHRIS BECHTOLD",
+          "party": "D",
+          "votes": 1605,
+          "percent": 0.299663928304705
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 18",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 9"
+      ]
+    },
+    "locale_description": "Conrad, Valier, Shelby, Dutton",
+    "region": "North-central Montana",
+    "counties": "Pondera, Teton, Toole",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "BRUCE \"BUTCH\" GILLESPIE",
+          "party": "R",
+          "votes": 3708,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 19",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 10"
+      ]
+    },
+    "locale_description": "Downtown Great Falls",
+    "region": "Great Falls area",
+    "counties": "Cascade",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JANE WEBER",
+          "party": "D",
+          "votes": 1657,
+          "percent": 0.6417505809450039
+        },
+        {
+          "name": "HANNAH TREBAS",
+          "party": "R",
+          "votes": 925,
+          "percent": 0.35824941905499613
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 20",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 10"
+      ]
+    },
+    "locale_description": "East-central Great Falls",
+    "region": "Great Falls area",
+    "counties": "Cascade",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "STEVE KELLER",
+          "party": "D",
+          "votes": 1988,
+          "percent": 0.5061099796334012
+        },
+        {
+          "name": "MELISSA NIKOLAKAKOS",
+          "party": "R",
+          "votes": 1940,
+          "percent": 0.4938900203665988
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 21",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 11"
+      ]
+    },
+    "locale_description": "Northwest Great Falls, Black Eagle",
+    "region": "Great Falls area",
+    "counties": "Cascade",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TREVOR P FUNSETH",
+          "party": "R",
+          "votes": 2511,
+          "percent": 0.5827338129496403
+        },
+        {
+          "name": "LELA GRAHAM",
+          "party": "D",
+          "votes": 1798,
+          "percent": 0.4172661870503597
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 22",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 11"
+      ]
+    },
+    "locale_description": "East Great Falls, Malmstrom Air Force Base",
+    "region": "Great Falls area",
+    "counties": "Cascade",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JASON LORANG",
+          "party": "R",
+          "votes": 1325,
+          "percent": 0.5362201537838932
+        },
+        {
+          "name": "NEAL MILLER",
+          "party": "D",
+          "votes": 1146,
+          "percent": 0.46377984621610685
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 23",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 12"
+      ]
+    },
+    "locale_description": "South Great Falls",
+    "region": "Great Falls area",
+    "counties": "Cascade",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "ERIC TILLEMAN",
+          "party": "R",
+          "votes": 1848,
+          "percent": 0.5141903171953256
+        },
+        {
+          "name": "REBECCA BOGDEN-RICHARDS",
+          "party": "D",
+          "votes": 1746,
+          "percent": 0.48580968280467446
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 24",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 12"
+      ]
+    },
+    "locale_description": "West Great Falls",
+    "region": "Great Falls area",
+    "counties": "Cascade",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "STEVE FITZPATRICK",
+          "party": "R",
+          "votes": 2355,
+          "percent": 0.5829207920792079
+        },
+        {
+          "name": "PAM CARROLL",
+          "party": "D",
+          "votes": 1685,
+          "percent": 0.41707920792079206
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 25",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 13"
+      ]
+    },
+    "locale_description": "Cascade, Ulm, Vaughn",
+    "region": "North-central Montana",
+    "counties": "Cascade",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "STEVE GIST",
+          "party": "R",
+          "votes": 3017,
+          "percent": 0.7072198781059541
+        },
+        {
+          "name": "JERRY FERDERER",
+          "party": "D",
+          "votes": 1249,
+          "percent": 0.29278012189404595
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 26",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 13"
+      ]
+    },
+    "locale_description": "Fort Benton, Big Sandy, Geraldine",
+    "region": "North-central Montana",
+    "counties": "Cascade, Chouteau",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "RUSSEL MINER",
+          "party": "R",
+          "votes": 3579,
+          "percent": 0.6946816770186336
+        },
+        {
+          "name": "PAUL JEFFERSON",
+          "party": "D",
+          "votes": 1573,
+          "percent": 0.30531832298136646
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 27",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 14"
+      ]
+    },
+    "locale_description": "Havre",
+    "region": "North-central Montana",
+    "counties": "Hill",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "PAUL TUSS",
+          "party": "D",
+          "votes": 2157,
+          "percent": 0.669044665012407
+        },
+        {
+          "name": "JORDAN OPHUS",
+          "party": "L",
+          "votes": 1067,
+          "percent": 0.33095533498759305
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 28",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 14"
+      ]
+    },
+    "locale_description": "Chester, Chinook, Malta, Opheim",
+    "region": "North-central Montana",
+    "counties": "Blaine, Hill, Liberty, Phillips, Valley",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "CHISHOLM B CHRISTENSEN",
+          "party": "R",
+          "votes": 3649,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 29",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 15"
+      ]
+    },
+    "locale_description": "Glasgow, Nashua, Scobey, Plentywood ",
+    "region": "Eastern Montana",
+    "counties": "Daniels, Roosevelt, Sheridan, Valley",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "VALERIE MOORE",
+          "party": "R",
+          "votes": 3661,
+          "percent": 0.7929391379683778
+        },
+        {
+          "name": "TESS FAHLGREN",
+          "party": "D",
+          "votes": 956,
+          "percent": 0.20706086203162227
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 30",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 15"
+      ]
+    },
+    "locale_description": "Culbertson, Sidney",
+    "region": "Eastern Montana",
+    "counties": "Richland, Roosevelt",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MORGAN THIEL",
+          "party": "R",
+          "votes": 2769,
+          "percent": 0.8194732169280853
+        },
+        {
+          "name": "JASON BOESHORE",
+          "party": "D",
+          "votes": 610,
+          "percent": 0.18052678307191478
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 31",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 16"
+      ]
+    },
+    "locale_description": "Lodge Pole, Fort Peck, Wolf Point, Poplar, Brockton",
+    "region": "Eastern Montana",
+    "counties": "Blaine, Phillips, Roosevelt, Valley",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "NATALIE ONEAL",
+          "party": "D",
+          "votes": 1724,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 32",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 16"
+      ]
+    },
+    "locale_description": "Rocky Boy's, Harlem, Fort Belknap",
+    "region": "Eastern Montana",
+    "counties": "Blaine, Chouteau, Hill, Phillips, Valley",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MIKE FOX",
+          "party": "D",
+          "votes": 1941,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 33",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 17"
+      ]
+    },
+    "locale_description": "Glendive, Richey",
+    "region": "Eastern Montana",
+    "counties": "Dawson, Richland",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "BRANDON LER",
+          "party": "R",
+          "votes": 3109,
+          "percent": 0.7712726370627636
+        },
+        {
+          "name": "TRISTAN VEVERKA",
+          "party": "D",
+          "votes": 922,
+          "percent": 0.22872736293723642
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 34",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 17"
+      ]
+    },
+    "locale_description": "Circle, Terry, Wibaux, Baker, Ekalaka, Broadus",
+    "region": "Eastern Montana",
+    "counties": "Carter, Custer, Fallon, McCone, Powder River, Praire, Wibaux",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JERRY SCHILLINGER",
+          "party": "R",
+          "votes": 4391,
+          "percent": 0.8688167787890779
+        },
+        {
+          "name": "JASMINE ERICKSON",
+          "party": "D",
+          "votes": 663,
+          "percent": 0.13118322121092205
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 35",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 18"
+      ]
+    },
+    "locale_description": "Forsyth, Colstrip, Worden, Jordan",
+    "region": "Eastern Montana",
+    "counties": "Big Horn, Garfield, Rosebud, Treasure, Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "GARY PARRY",
+          "party": "R",
+          "votes": 3822,
+          "percent": 0.8059890341628005
+        },
+        {
+          "name": "NATALIE PARKER",
+          "party": "D",
+          "votes": 920,
+          "percent": 0.19401096583719948
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 36",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 18"
+      ]
+    },
+    "locale_description": "Miles City",
+    "region": "Eastern Montana",
+    "counties": "Custer",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TY LINGER",
+          "party": "R",
+          "votes": 2766,
+          "percent": 0.7305863708399366
+        },
+        {
+          "name": "BENJAMIN KEYES",
+          "party": "D",
+          "votes": 1020,
+          "percent": 0.2694136291600634
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 37",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 19"
+      ]
+    },
+    "locale_description": "Lewistown, Grass Range, Winnett, Winifred",
+    "region": "Central Montana",
+    "counties": "Fergus, Petroleum",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "SHANE KLAKKEN",
+          "party": "R",
+          "votes": 3810,
+          "percent": 0.7428348605966075
+        },
+        {
+          "name": "TRACEY MILLER KARCHER",
+          "party": "D",
+          "votes": 1319,
+          "percent": 0.2571651394033925
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 38",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 19"
+      ]
+    },
+    "locale_description": "Roundup, Ryegate, Lavina, Huntley",
+    "region": "Central Montana",
+    "counties": "Golden Valley, Musselshell, Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "GREG OBLANDER",
+          "party": "R",
+          "votes": 4604,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 39",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 20"
+      ]
+    },
+    "locale_description": "East Billings Heights",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "KERRI SEEKINS CROWE",
+          "party": "R",
+          "votes": 2269,
+          "percent": 0.6107671601615074
+        },
+        {
+          "name": "MELISSA SMITH",
+          "party": "D",
+          "votes": 1446,
+          "percent": 0.3892328398384926
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 40",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 20"
+      ]
+    },
+    "locale_description": "Lockwood",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MIKE VINTON",
+          "party": "R",
+          "votes": 2631,
+          "percent": 0.6980631467232687
+        },
+        {
+          "name": "GABRIEL BRADSHAW",
+          "party": "D",
+          "votes": 1138,
+          "percent": 0.30193685327673125
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 41",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 21"
+      ]
+    },
+    "locale_description": "Hardin, Busby, Lame Deer, Ashland",
+    "region": "Billings area",
+    "counties": "Big Horn, Rosebud",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JADE SOOKTIS",
+          "party": "D",
+          "votes": 1674,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 42",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 21"
+      ]
+    },
+    "locale_description": "Crow Agency, Lodge Grass, Wyola, Pryor",
+    "region": "Billings area",
+    "counties": "Big Horn, Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "SIDNEY CHIP FITZPATRICK",
+          "party": "D",
+          "votes": 1622,
+          "percent": 0.5472334682860999
+        },
+        {
+          "name": "JEREMIAH JABS",
+          "party": "R",
+          "votes": 1342,
+          "percent": 0.45276653171390013
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 43",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 22"
+      ]
+    },
+    "locale_description": "Central Billings Heights",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "LARRY BREWSTER",
+          "party": "R",
+          "votes": 2119,
+          "percent": 0.5868180559401828
+        },
+        {
+          "name": "RUDOLF HADEN",
+          "party": "D",
+          "votes": 1492,
+          "percent": 0.41318194405981723
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 44",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 22"
+      ]
+    },
+    "locale_description": "North Billings Heights, Shepherd",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "KATIE ZOLNIKOV",
+          "party": "R",
+          "votes": 2782,
+          "percent": 0.6258717660292463
+        },
+        {
+          "name": "MIKE EATON",
+          "party": "D",
+          "votes": 1663,
+          "percent": 0.3741282339707537
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 45",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 23"
+      ]
+    },
+    "locale_description": "North-Central Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "DENISE BAUM",
+          "party": "D",
+          "votes": 2406,
+          "percent": 0.589850453542535
+        },
+        {
+          "name": "BRYCE WALSTON",
+          "party": "R",
+          "votes": 1673,
+          "percent": 0.41014954645746504
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 46",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 23"
+      ]
+    },
+    "locale_description": "Central Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "DENISE JOY",
+          "party": "D",
+          "votes": 2163,
+          "percent": 0.5745019920318725
+        },
+        {
+          "name": "KIM WELZENBACH",
+          "party": "R",
+          "votes": 1602,
+          "percent": 0.4254980079681275
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 47",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 24"
+      ]
+    },
+    "locale_description": "Downtown and South Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JAMES REAVIS",
+          "party": "D",
+          "votes": 1605,
+          "percent": 0.6077243468383188
+        },
+        {
+          "name": "JOHN MAXWELL",
+          "party": "R",
+          "votes": 1036,
+          "percent": 0.39227565316168117
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 48",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 24"
+      ]
+    },
+    "locale_description": "South-central Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "CURTIS SCHOMER",
+          "party": "R",
+          "votes": 1760,
+          "percent": 0.502569960022844
+        },
+        {
+          "name": "TUCKER COLVIN",
+          "party": "D",
+          "votes": 1742,
+          "percent": 0.4974300399771559
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 49",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 25"
+      ]
+    },
+    "locale_description": "Southwest Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "CHARLIE LOVERIDGE",
+          "party": "R",
+          "votes": 2088,
+          "percent": 0.5440333507034913
+        },
+        {
+          "name": "REBECCA NOELL",
+          "party": "D",
+          "votes": 1750,
+          "percent": 0.4559666492965086
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 50",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 25"
+      ]
+    },
+    "locale_description": "West Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "STEWART HARRIS",
+          "party": "R",
+          "votes": 3003,
+          "percent": 0.6179012345679012
+        },
+        {
+          "name": "MARK PETERS",
+          "party": "D",
+          "votes": 1857,
+          "percent": 0.38209876543209875
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 51",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 26"
+      ]
+    },
+    "locale_description": "Northwest Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JODEE ETCHART",
+          "party": "R",
+          "votes": 2544,
+          "percent": 0.5753052917232022
+        },
+        {
+          "name": "PRECIOUS MCKENZIE",
+          "party": "D",
+          "votes": 1878,
+          "percent": 0.42469470827679784
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 52",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 26"
+      ]
+    },
+    "locale_description": "Northwest Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "STACY ZINN",
+          "party": "R",
+          "votes": 3519,
+          "percent": 0.6170436612309311
+        },
+        {
+          "name": "ELIZABETH HEALD",
+          "party": "D",
+          "votes": 2184,
+          "percent": 0.3829563387690689
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 53",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 27"
+      ]
+    },
+    "locale_description": "West of Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TROY CHARBONNEAU",
+          "party": "R",
+          "votes": 3664,
+          "percent": 0.7209759937032665
+        },
+        {
+          "name": "MATTHEW J HANKINS",
+          "party": "D",
+          "votes": 1418,
+          "percent": 0.2790240062967336
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 54",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 27"
+      ]
+    },
+    "locale_description": "Laurel, South of Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "LEE DEMING",
+          "party": "R",
+          "votes": 2610,
+          "percent": 0.6843209229155742
+        },
+        {
+          "name": "JANINE COOLE",
+          "party": "D",
+          "votes": 1204,
+          "percent": 0.3156790770844258
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 55",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 28"
+      ]
+    },
+    "locale_description": "Red Lodge, Bridger, Joliet",
+    "region": "South-central Montana",
+    "counties": "Carbon",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "BRAD BARKER",
+          "party": "R",
+          "votes": 4169,
+          "percent": 0.6910326537377756
+        },
+        {
+          "name": "RICHARD GESSLING",
+          "party": "D",
+          "votes": 1864,
+          "percent": 0.30896734626222444
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 56",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 28"
+      ]
+    },
+    "locale_description": "Columbus, Reed Point, Park City",
+    "region": "South-central Montana",
+    "counties": "Stillwater, Sweet Grass",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "FIONA B NAVE",
+          "party": "R",
+          "votes": 4576,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 57",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 29"
+      ]
+    },
+    "locale_description": "Gardiner, Cooke City, Clyde Park, east downtown Bozeman",
+    "region": "Bozeman area",
+    "counties": "Gallatin, Park",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "BECKY EDWARDS",
+          "party": "D",
+          "votes": 3654,
+          "percent": 0.5540561031084155
+        },
+        {
+          "name": "BOB CRANK",
+          "party": "R",
+          "votes": 2941,
+          "percent": 0.44594389689158453
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 58",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 29"
+      ]
+    },
+    "locale_description": "Livingston",
+    "region": "Bozeman area",
+    "counties": "Park",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JAMIE L ISALY",
+          "party": "D",
+          "votes": 3515,
+          "percent": 0.6155866900175131
+        },
+        {
+          "name": "JOSHUA CONGLETON",
+          "party": "R",
+          "votes": 2195,
+          "percent": 0.38441330998248685
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 59",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 30"
+      ]
+    },
+    "locale_description": "Southeast Bozeman",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "KATIE FIRE THUNDER",
+          "party": "D",
+          "votes": 4630,
+          "percent": 0.6483685758297157
+        },
+        {
+          "name": "MARC GREENDORFER",
+          "party": "R",
+          "votes": 2511,
+          "percent": 0.35163142417028426
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 60",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 30"
+      ]
+    },
+    "locale_description": "Big Sky, Gallatin Gateway, West Yellowstone",
+    "region": "Bozeman area",
+    "counties": "Gallatin, Madison",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "ALANAH GRIFFITH",
+          "party": "D",
+          "votes": 3035,
+          "percent": 0.5622452760281585
+        },
+        {
+          "name": "GREG LEMAN",
+          "party": "R",
+          "votes": 2363,
+          "percent": 0.4377547239718414
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 61",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 31"
+      ]
+    },
+    "locale_description": "Montana State University campus and surroundings",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "RIO ROLAND",
+          "party": "D",
+          "votes": 2421,
+          "percent": 0.8582063098192131
+        },
+        {
+          "name": "ERIC JACOBS",
+          "party": "R",
+          "votes": 400,
+          "percent": 0.14179369018078697
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 62",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 31"
+      ]
+    },
+    "locale_description": "Southwest Bozeman, Huffine Lane, South Four Corners",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JOSHUA A SECKINGER",
+          "party": "D",
+          "votes": 2868,
+          "percent": 0.5973755467610914
+        },
+        {
+          "name": "ESTHER FISHBAUGH",
+          "party": "R",
+          "votes": 1933,
+          "percent": 0.40262445323890855
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 63",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 32"
+      ]
+    },
+    "locale_description": "West Bozeman, Four Corners",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "PETER STRAND",
+          "party": "D",
+          "votes": 3330,
+          "percent": 0.6502636203866432
+        },
+        {
+          "name": "LAWRENCE R MOORE",
+          "party": "R",
+          "votes": 1791,
+          "percent": 0.34973637961335674
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 64",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 32"
+      ]
+    },
+    "locale_description": "Northwest Bozeman",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "BRADY BREMER",
+          "party": "D",
+          "votes": 3114,
+          "percent": 0.6150503653960103
+        },
+        {
+          "name": "DANIEL RICARDO MARTINEZ",
+          "party": "R",
+          "votes": 1949,
+          "percent": 0.38494963460398973
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 65",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 33"
+      ]
+    },
+    "locale_description": "Central Bozeman and northern outskirts",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "BRIAN CLOSE",
+          "party": "D",
+          "votes": 3333,
+          "percent": 0.6279201205727204
+        },
+        {
+          "name": "JOE FLYNN",
+          "party": "R",
+          "votes": 1975,
+          "percent": 0.3720798794272796
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 66",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 33"
+      ]
+    },
+    "locale_description": "Central Bozeman, north Gallatin County",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "ERIC MATTHEWS",
+          "party": "D",
+          "votes": 4090,
+          "percent": 0.6331269349845201
+        },
+        {
+          "name": "OWEN LANG",
+          "party": "R",
+          "votes": 2370,
+          "percent": 0.3668730650154799
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 67",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 34"
+      ]
+    },
+    "locale_description": "Belgrade",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JEDEDIAH HINKLE",
+          "party": "R",
+          "votes": 2457,
+          "percent": 0.5325097529258778
+        },
+        {
+          "name": "LOGAN HENKE",
+          "party": "D",
+          "votes": 2157,
+          "percent": 0.46749024707412223
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 68",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 34"
+      ]
+    },
+    "locale_description": "Amsterdam-Churchill, West Belgrade",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "RANDY CHAMBERLIN",
+          "party": "R",
+          "votes": 3120,
+          "percent": 0.673429743146989
+        },
+        {
+          "name": "JOCELYN KENT",
+          "party": "D",
+          "votes": 1513,
+          "percent": 0.326570256853011
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 69",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 35"
+      ]
+    },
+    "locale_description": "Ennis, Virginia City, Twin Bridges, Three Forks",
+    "region": "Southwest Montana",
+    "counties": "Jefferson, Gallatin, Madison",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TREVOR WALTER",
+          "party": "R",
+          "votes": 4532,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 70",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 35"
+      ]
+    },
+    "locale_description": "Dillon, Lima, Rocker",
+    "region": "Southwest Montana",
+    "counties": "Beaverhead, Silver Bow",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "SHANNON MANESS",
+          "party": "R",
+          "votes": 3592,
+          "percent": 0.6882544548764131
+        },
+        {
+          "name": "KOBI CRADDOCK",
+          "party": "D",
+          "votes": 1627,
+          "percent": 0.3117455451235869
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 71",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 36"
+      ]
+    },
+    "locale_description": "Anaconda, Warm Springs",
+    "region": "Butte/Anaconda",
+    "counties": "Deer Lodge, Silver Bow",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "SCOTT DEMAROIS",
+          "party": "D",
+          "votes": 2898,
+          "percent": 0.6319232446576537
+        },
+        {
+          "name": "SUZZANN NORDWICK",
+          "party": "R",
+          "votes": 1688,
+          "percent": 0.3680767553423463
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 72",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 36"
+      ]
+    },
+    "locale_description": "West Butte",
+    "region": "Butte/Anaconda",
+    "counties": "Silver Bow",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "DONAVON HAWK",
+          "party": "D",
+          "votes": 2932,
+          "percent": 0.6957759848125297
+        },
+        {
+          "name": "MICHAEL SAUL",
+          "party": "R",
+          "votes": 1282,
+          "percent": 0.30422401518747033
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 73",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 37"
+      ]
+    },
+    "locale_description": "Central Butte",
+    "region": "Butte/Anaconda",
+    "counties": "Silver Bow",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JENNIFER LYNCH",
+          "party": "D",
+          "votes": 2425,
+          "percent": 0.6693348054098813
+        },
+        {
+          "name": "GERRY KENNEDY",
+          "party": "R",
+          "votes": 1198,
+          "percent": 0.33066519459011867
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 74",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 37"
+      ]
+    },
+    "locale_description": "East Butte",
+    "region": "Butte/Anaconda",
+    "counties": "Silver Bow",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MARC J LEE",
+          "party": "D",
+          "votes": 3478,
+          "percent": 0.6613424605438296
+        },
+        {
+          "name": "TRENIN BAYLESS",
+          "party": "R",
+          "votes": 1781,
+          "percent": 0.3386575394561704
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 75",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 38"
+      ]
+    },
+    "locale_description": "Boulder, Whitehall, Clancy, Montana City",
+    "region": "Southwest Montana",
+    "counties": "Jefferson",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MARK REINSCHMIDT",
+          "party": "R",
+          "votes": 3754,
+          "percent": 0.620495867768595
+        },
+        {
+          "name": "PATRICK SULLIVAN",
+          "party": "D",
+          "votes": 2046,
+          "percent": 0.3381818181818182
+        },
+        {
+          "name": "GREG DEVRIES",
+          "party": "L",
+          "votes": 250,
+          "percent": 0.04132231404958678
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 76",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 38"
+      ]
+    },
+    "locale_description": "Deer Lodge, Philipsburg, Drummond, Seeley Lake",
+    "region": "Southwest Montana",
+    "counties": "Deer Lodge, Granite, Lewis and Clark, Missoula, Powell",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TRISH SCHREIBER",
+          "party": "R",
+          "votes": 3632,
+          "percent": 0.6666666666666666
+        },
+        {
+          "name": "SHAYNE MORGAN",
+          "party": "I",
+          "votes": 1816,
+          "percent": 0.3333333333333333
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 77",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 39"
+      ]
+    },
+    "locale_description": "Townsend, Wheatland, Manhattan, Winston",
+    "region": "Central Montana",
+    "counties": "Broadwater, Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JANE GILLETTE",
+          "party": "R",
+          "votes": 4582,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 78",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 39"
+      ]
+    },
+    "locale_description": "White Sulphur Springs, Stanford, Belt, Harlowton, Big Timber",
+    "region": "Central Montana",
+    "counties": "Cascade, Fergus, Judith Basin, Meagher, Sweet Grass, Wheatland",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "RANDYN GREGG",
+          "party": "R",
+          "votes": 3956,
+          "percent": 0.7737140621944064
+        },
+        {
+          "name": "MARK WHITE",
+          "party": "D",
+          "votes": 1157,
+          "percent": 0.22628593780559358
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 79",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 40"
+      ]
+    },
+    "locale_description": "Southwest Helena, West Helena Valley",
+    "region": "Helena area",
+    "counties": "Jefferson, Lewis and Clark",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "LUKE MUSZKIEWICZ",
+          "party": "D",
+          "votes": 3593,
+          "percent": 0.6019433740995142
+        },
+        {
+          "name": "CHIKO OLSON",
+          "party": "R",
+          "votes": 2376,
+          "percent": 0.39805662590048585
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 80",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 40"
+      ]
+    },
+    "locale_description": "Northwest Helena",
+    "region": "Helena area",
+    "counties": "Lewis and Clark",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MEGAN LANE",
+          "party": "D",
+          "votes": 2603,
+          "percent": 0.5781874722345625
+        },
+        {
+          "name": "KATIE FRUITS",
+          "party": "R",
+          "votes": 1899,
+          "percent": 0.4218125277654376
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 81",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 41"
+      ]
+    },
+    "locale_description": "Central Helena, Central Helena Valley",
+    "region": "Helena area",
+    "counties": "Lewis and Clark",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JANET ELLIS",
+          "party": "D",
+          "votes": 3182,
+          "percent": 0.6071360427399352
+        },
+        {
+          "name": "JOHN J LOONEY SR",
+          "party": "R",
+          "votes": 2059,
+          "percent": 0.3928639572600649
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 82",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 41"
+      ]
+    },
+    "locale_description": "Capitol area, Southeast Helena Valley",
+    "region": "Helena area",
+    "counties": "Lewis and Clark",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "PETE ELVERUM",
+          "party": "D",
+          "votes": 2695,
+          "percent": 0.6042600896860987
+        },
+        {
+          "name": "CLINTON MCKAY",
+          "party": "R",
+          "votes": 1765,
+          "percent": 0.3957399103139013
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 83",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 42"
+      ]
+    },
+    "locale_description": "East Helena, Southwest Helena",
+    "region": "Helena area",
+    "counties": "Lewis and Clark",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JOE COHENOUR",
+          "party": "D",
+          "votes": 3376,
+          "percent": 0.6219602063375093
+        },
+        {
+          "name": "AARON J LEAS",
+          "party": "R",
+          "votes": 2052,
+          "percent": 0.3780397936624908
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 84",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 42"
+      ]
+    },
+    "locale_description": "East and north of Helena",
+    "region": "Helena area",
+    "counties": "Lewis and Clark",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "ROY CALDWELL",
+          "party": "R",
+          "votes": 3815,
+          "percent": 0.6319363922478052
+        },
+        {
+          "name": "TIA NELSON",
+          "party": "D",
+          "votes": 2222,
+          "percent": 0.3680636077521948
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 85",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 43"
+      ]
+    },
+    "locale_description": "Darby, South Bitterroot Valley",
+    "region": "Bitterroot Valley",
+    "counties": "Ravalli",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "KIM DAILEY",
+          "party": "R",
+          "votes": 4411,
+          "percent": 0.7235892388451444
+        },
+        {
+          "name": "LAURA JACKSON",
+          "party": "D",
+          "votes": 1685,
+          "percent": 0.27641076115485563
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 86",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 43"
+      ]
+    },
+    "locale_description": "Hamilton",
+    "region": "Bitterroot Valley",
+    "counties": "Ravalli",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "WAYNE RUSK",
+          "party": "R",
+          "votes": 3314,
+          "percent": 0.5999275887038378
+        },
+        {
+          "name": "ARCHIE THOMAS",
+          "party": "D",
+          "votes": 2210,
+          "percent": 0.4000724112961622
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 87",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 44"
+      ]
+    },
+    "locale_description": "Victor, Central Bitterroot Valley",
+    "region": "Bitterroot Valley",
+    "counties": "Ravalli",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TERRY NELSON",
+          "party": "R",
+          "votes": 4251,
+          "percent": 0.7098013023877108
+        },
+        {
+          "name": "BILL JONES",
+          "party": "D",
+          "votes": 1738,
+          "percent": 0.29019869761228917
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 88",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 44"
+      ]
+    },
+    "locale_description": "Stevensville, Florence, North Bitterroot Valley",
+    "region": "Bitterroot Valley",
+    "counties": "Ravalli",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "GREG OVERSTREET",
+          "party": "R",
+          "votes": 4028,
+          "percent": 0.6520964869677837
+        },
+        {
+          "name": "EVAN SCHROEDEL",
+          "party": "D",
+          "votes": 2149,
+          "percent": 0.3479035130322163
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 89",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 45"
+      ]
+    },
+    "locale_description": "Lolo",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MARK A THANE",
+          "party": "D",
+          "votes": 3412,
+          "percent": 0.6217201166180758
+        },
+        {
+          "name": "LYN HELLEGAARD",
+          "party": "R",
+          "votes": 2076,
+          "percent": 0.3782798833819242
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 90",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 45"
+      ]
+    },
+    "locale_description": "Frenchtown, Alberton, Superior, St. Regis, Paradise",
+    "region": "Missoula area",
+    "counties": "Mineral, Missoula, Sanders",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JEFF STANEK",
+          "party": "R",
+          "votes": 4301,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 91",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 46"
+      ]
+    },
+    "locale_description": "Ronan, Arlee, Missoula's Upper Rattlesnake ",
+    "region": "Missoula area",
+    "counties": "Lake, Missoula, Sanders",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "SHELLY FYANT",
+          "party": "D",
+          "votes": 2992,
+          "percent": 0.5916551315008899
+        },
+        {
+          "name": "CHARLES HEADLEY",
+          "party": "R",
+          "votes": 2065,
+          "percent": 0.40834486849911017
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 92",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 46"
+      ]
+    },
+    "locale_description": "East Missoula, Bonner, Clearwater",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MONICA TRANEL",
+          "party": "D",
+          "votes": 4107,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 93",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 47"
+      ]
+    },
+    "locale_description": "Southeast Missoula, Clinton",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "BEN DAVIS",
+          "party": "D",
+          "votes": 3918,
+          "percent": 0.6809176225234619
+        },
+        {
+          "name": "ROY HANDLEY",
+          "party": "R",
+          "votes": 1836,
+          "percent": 0.31908237747653806
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 94",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 47"
+      ]
+    },
+    "locale_description": "South Missoula",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "ROBIN KENDALL",
+          "party": "D",
+          "votes": 4104,
+          "percent": 0.6545454545454545
+        },
+        {
+          "name": "GREG WOODWARD",
+          "party": "R",
+          "votes": 2166,
+          "percent": 0.34545454545454546
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 95",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 48"
+      ]
+    },
+    "locale_description": "Central Missoula, University of Montana campus",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "ZOOEY ZEPHYR",
+          "party": "D",
+          "votes": 4951,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 96",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 48"
+      ]
+    },
+    "locale_description": "South-central Missoula, west of Missoula",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "BOB CARTER",
+          "party": "D",
+          "votes": 3723,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 97",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 49"
+      ]
+    },
+    "locale_description": "West Missoula",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MELODY J CUNNINGHAM",
+          "party": "D",
+          "votes": 3440,
+          "percent": 0.6687402799377916
+        },
+        {
+          "name": "MICHAEL P HAGESTAD",
+          "party": "R",
+          "votes": 1704,
+          "percent": 0.3312597200622084
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 98",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 49"
+      ]
+    },
+    "locale_description": "Northwest Missoula",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "JONATHAN KARLEN",
+          "party": "D",
+          "votes": 3518,
+          "percent": 0.6744631901840491
+        },
+        {
+          "name": "BRYAN MUZZANA",
+          "party": "R",
+          "votes": 1698,
+          "percent": 0.3255368098159509
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 99",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 50"
+      ]
+    },
+    "locale_description": "North Missoula",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TOM FRANCE",
+          "party": "D",
+          "votes": 3632,
+          "percent": 0.64
+        },
+        {
+          "name": "RYAN DARLING",
+          "party": "R",
+          "votes": 2043,
+          "percent": 0.36
+        }
+      ]
+    }
+  },
+  {
+    "key": "HD 100",
+    "topology": {
+      "type": "hd",
+      "related": [
+        "SD 50"
+      ]
+    },
+    "locale_description": "Downtown Missoula",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "SJ HOWELL",
+          "party": "D",
+          "votes": 4095,
+          "percent": 0.836738863914998
+        },
+        {
+          "name": "MICHAEL DANIEL BOWLES",
+          "party": "R",
+          "votes": 651,
+          "percent": 0.1330200245198202
+        },
+        {
+          "name": "JC WINDMUELLER",
+          "party": "L",
+          "votes": 148,
+          "percent": 0.030241111565181854
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 1",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 1",
+        "HD 2"
+      ]
+    },
+    "locale_description": "Libby, Troy, Eureka",
+    "region": "Western Montana",
+    "counties": "Flathead, Lincoln",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "STEVE GUNDERSON",
+          "party": "R",
+          "votes": 8340,
+          "percent": 0.7571493418066273
+        },
+        {
+          "name": "JONATHAN RUSSELL JAMESON",
+          "party": "D",
+          "votes": 2675,
+          "percent": 0.24285065819337268
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 2",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 3",
+        "HD 4"
+      ]
+    },
+    "locale_description": "Whitefish, Columbia Falls, West Glacier",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 3",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 5",
+        "HD 6"
+      ]
+    },
+    "locale_description": "Hungry Horse, Central Flathead Valley",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 4",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 7",
+        "HD 8"
+      ]
+    },
+    "locale_description": "Central Kalispell",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "AMY REGIER",
+          "party": "R",
+          "votes": 5176,
+          "percent": 0.5973456433929601
+        },
+        {
+          "name": "KYLE WATERMAN",
+          "party": "D",
+          "votes": 3489,
+          "percent": 0.4026543566070398
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 5",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 9",
+        "HD 10"
+      ]
+    },
+    "locale_description": "South and West of Kalispell",
+    "region": "Flathead Valley",
+    "counties": "Flathead",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 6",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 11",
+        "HD 12"
+      ]
+    },
+    "locale_description": "Bigfork, East of Kalispell",
+    "region": "Flathead Valley",
+    "counties": "Flathead, Lake",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MARK NOLAND",
+          "party": "R",
+          "votes": 8520,
+          "percent": 0.687429401323221
+        },
+        {
+          "name": "PATRICK FITZPATRICK",
+          "party": "D",
+          "votes": 3874,
+          "percent": 0.3125705986767791
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 7",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 13",
+        "HD 14"
+      ]
+    },
+    "locale_description": "Plains, Thompson Falls, Noxon, Hot Springs",
+    "region": "Western Montana",
+    "counties": "Lake, Sanders",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 8",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 15",
+        "HD 16"
+      ]
+    },
+    "locale_description": "Browning, Cut Bank, Heart Butte, St. Ignatius",
+    "region": "Western Montana",
+    "counties": "Flathead, Glacier, Lake, Pondera",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "TYSON T RUNNING WOLF",
+          "party": "D",
+          "votes": 4042,
+          "percent": 0.6204144282425172
+        },
+        {
+          "name": "CHRISTOPHER PAUL BUCKLES",
+          "party": "R",
+          "votes": 2473,
+          "percent": 0.37958557175748275
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 9",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 17",
+        "HD 18"
+      ]
+    },
+    "locale_description": "Shelby, Conrad, Choteau, Wolf Creek, Lincoln",
+    "region": "North-central Montana",
+    "counties": "Lewis and Clark, Pondera, Teton, Toole",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "LLEW JONES",
+          "party": "R",
+          "votes": 7032,
+          "percent": 0.7512017946800555
+        },
+        {
+          "name": "NOY HOLLAND",
+          "party": "D",
+          "votes": 2329,
+          "percent": 0.24879820531994445
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 10",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 19",
+        "HD 20"
+      ]
+    },
+    "locale_description": "Central Great Falls",
+    "region": "Great Falls area",
+    "counties": "Cascade",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MARGARET MITCHELL",
+          "party": "D",
+          "votes": 3703,
+          "percent": 0.5666411629686304
+        },
+        {
+          "name": "JESSICA DYRDAHL",
+          "party": "R",
+          "votes": 2832,
+          "percent": 0.43335883703136957
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 11",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 21",
+        "HD 22"
+      ]
+    },
+    "locale_description": "North and East Great Falls, Malmstrom Air Force Base",
+    "region": "Great Falls area",
+    "counties": "Cascade",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "STEVEN GALLOWAY",
+          "party": "R",
+          "votes": 3680,
+          "percent": 0.5438155755874094
+        },
+        {
+          "name": "VALYNDA HOLLAND",
+          "party": "D",
+          "votes": 3087,
+          "percent": 0.4561844244125905
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 12",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 23",
+        "HD 24"
+      ]
+    },
+    "locale_description": "South and West Great Falls",
+    "region": "Great Falls area",
+    "counties": "Cascade",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "GEORGE NIKOLAKAKOS",
+          "party": "R",
+          "votes": 3965,
+          "percent": 0.5209565103140191
+        },
+        {
+          "name": "MINDY LEACH",
+          "party": "D",
+          "votes": 3646,
+          "percent": 0.4790434896859808
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 13",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 25",
+        "HD 26"
+      ]
+    },
+    "locale_description": "Cascade, Vaughn, Fort Benton, Big Sandy",
+    "region": "North-central Montana",
+    "counties": "Cascade, Chouteau",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 14",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 27",
+        "HD 28"
+      ]
+    },
+    "locale_description": "Havre, Chester, Chinook, Malta, Opheim",
+    "region": "North-central Montana",
+    "counties": "Blaine, Hill, Liberty, Phillips, Valley",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "ERIC ALBUS",
+          "party": "R",
+          "votes": 5057,
+          "percent": 0.6606139777922926
+        },
+        {
+          "name": "BLAKE BORST",
+          "party": "D",
+          "votes": 2598,
+          "percent": 0.33938602220770736
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 15",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 29",
+        "HD 30"
+      ]
+    },
+    "locale_description": "Sidney, Scobey, Plentywood",
+    "region": "Eastern Montana",
+    "counties": "Daniels, Richland, Roosevelt, Sheridan, Valley",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 16",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 31",
+        "HD 32"
+      ]
+    },
+    "locale_description": "Rocky Boy's, Harlem, Wolf Point, Poplar",
+    "region": "Eastern Montana",
+    "counties": "Blaine, Chouteau, Hill, Phillips, Roosevelt, Valley",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 17",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 33",
+        "HD 34"
+      ]
+    },
+    "locale_description": "Glandive, Circle, Baker, Ekalaka, Broadus",
+    "region": "Eastern Montana",
+    "counties": "Carter, Custer, Fallon, McCone, Powder River, Praire, Wibaux, Dawson, Richland",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 18",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 35",
+        "HD 36"
+      ]
+    },
+    "locale_description": "Miles City, Forsyth, Colstrip, Jordan",
+    "region": "Eastern Montana",
+    "counties": "Big Horn, Custer, Garfield, Rosebud, Treasure, Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "GREG KMETZ",
+          "party": "R",
+          "votes": 6393,
+          "percent": 0.7485948477751756
+        },
+        {
+          "name": "STAN TAYLOR",
+          "party": "D",
+          "votes": 2147,
+          "percent": 0.25140515222482435
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 19",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 37",
+        "HD 38"
+      ]
+    },
+    "locale_description": "Lewistown, Winifred, Winnett, Roundup",
+    "region": "Central Montana",
+    "counties": "Fergus, Petroleum, Golden Valley, Musselshell, Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "CHRIS RINDAL",
+          "party": "R",
+          "votes": 8165,
+          "percent": 0.7907990314769976
+        },
+        {
+          "name": "DEANNA J DAIGREPONT",
+          "party": "D",
+          "votes": 2160,
+          "percent": 0.20920096852300243
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 20",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 39",
+        "HD 40"
+      ]
+    },
+    "locale_description": "Billings Heights, Lockwood",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 21",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 41",
+        "HD 42"
+      ]
+    },
+    "locale_description": "Hardin, Crow Agency, Lame Deer, Lodge Grass, Pryor",
+    "region": "Billings area",
+    "counties": "Yellowstone, Big Horn, Rosebud",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 22",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 43",
+        "HD 44"
+      ]
+    },
+    "locale_description": "North Billings, Shepherd",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "DANIEL ZOLNIKOV",
+          "party": "R",
+          "votes": 5678,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 23",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 45",
+        "HD 46"
+      ]
+    },
+    "locale_description": "Central Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "EMMA KERR-CARPENTER",
+          "party": "D",
+          "votes": 4464,
+          "percent": 0.5698965913443125
+        },
+        {
+          "name": "JOANNA OBLANDER",
+          "party": "R",
+          "votes": 3369,
+          "percent": 0.43010340865568747
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 24",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 47",
+        "HD 48"
+      ]
+    },
+    "locale_description": "Downtown and South Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 25",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 49",
+        "HD 50"
+      ]
+    },
+    "locale_description": "West Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "DENNIS LENZ",
+          "party": "R",
+          "votes": 4985,
+          "percent": 0.5703008809060748
+        },
+        {
+          "name": "JULIE HIPPLER",
+          "party": "D",
+          "votes": 3756,
+          "percent": 0.42969911909392516
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 26",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 51",
+        "HD 52"
+      ]
+    },
+    "locale_description": "Northwest Billings",
+    "region": "Billings area",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 27",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 53",
+        "HD 54"
+      ]
+    },
+    "locale_description": "Laurel, South of Billings",
+    "region": "South-central Montana",
+    "counties": "Yellowstone",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 28",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 55",
+        "HD 56"
+      ]
+    },
+    "locale_description": "Red Lodge, Columbus",
+    "region": "South-central Montana",
+    "counties": "Carbon, Stillwater, Sweet Grass",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "FORREST J MANDEVILLE",
+          "party": "R",
+          "votes": 7924,
+          "percent": 0.6860012120162756
+        },
+        {
+          "name": "KELLY HALE",
+          "party": "D",
+          "votes": 3627,
+          "percent": 0.3139987879837243
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 29",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 57",
+        "HD 58"
+      ]
+    },
+    "locale_description": "Livingston, Gardiner, east downtown Bozeman",
+    "region": "Bozeman area",
+    "counties": "Gallatin, Park",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "SCOTT ROSENZWEIG",
+          "party": "D",
+          "votes": 6950,
+          "percent": 0.5633916990920882
+        },
+        {
+          "name": "JASON GUNDERSON",
+          "party": "R",
+          "votes": 5386,
+          "percent": 0.4366083009079118
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 30",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 59",
+        "HD 60"
+      ]
+    },
+    "locale_description": "South Bozeman, Big Sky, West Yellowstone",
+    "region": "Bozeman area",
+    "counties": "Gallatin, Madison",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 31",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 61",
+        "HD 62"
+      ]
+    },
+    "locale_description": "South Bozeman, Huffine Lane",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "KATHLEEN WILLIAMS",
+          "party": "D",
+          "votes": 5382,
+          "percent": 0.6972405752040419
+        },
+        {
+          "name": "RICHARD AUNGIER",
+          "party": "R",
+          "votes": 2337,
+          "percent": 0.302759424795958
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 32",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 63",
+        "HD 64"
+      ]
+    },
+    "locale_description": "Northwest Bozeman",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "KELLY KORTUM",
+          "party": "D",
+          "votes": 6547,
+          "percent": 0.637363707165109
+        },
+        {
+          "name": "NEAL GANSER",
+          "party": "R",
+          "votes": 3725,
+          "percent": 0.36263629283489096
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 33",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 65",
+        "HD 66"
+      ]
+    },
+    "locale_description": "Central Bozeman, north of Bozeman",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 34",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 67",
+        "HD 68"
+      ]
+    },
+    "locale_description": "Belgrade, west of Bozeman",
+    "region": "Bozeman area",
+    "counties": "Gallatin",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "CALEB HINKLE",
+          "party": "R",
+          "votes": 5641,
+          "percent": 0.6080629513851461
+        },
+        {
+          "name": "CARL ANDERSON",
+          "party": "D",
+          "votes": 3636,
+          "percent": 0.39193704861485396
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 35",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 69",
+        "HD 70"
+      ]
+    },
+    "locale_description": "Ennis, Dillon, Twin Bridges, ",
+    "region": "Southwest Montana",
+    "counties": "Gallatin, Jefferson, Madison, Beaverhead, Silver Bow",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 36",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 71",
+        "HD 72"
+      ]
+    },
+    "locale_description": "Anaconda, Warm Springs, west Butte",
+    "region": "Butte/Anaconda",
+    "counties": "Deer Lodge, Silver Bow",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 37",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 73",
+        "HD 74"
+      ]
+    },
+    "locale_description": "Central and south Butte",
+    "region": "Butte/Anaconda",
+    "counties": "Silver Bow",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 38",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 75",
+        "HD 76"
+      ]
+    },
+    "locale_description": "Boulder, Deer Lodge, Philipsburg, Drummond",
+    "region": "Southwest Montana",
+    "counties": "Jefferson, Deer Lodge, Granite, Lewis and Clark, Missoula, Powell",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 39",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 77",
+        "HD 78"
+      ]
+    },
+    "locale_description": "White Sulphur Springs, Belt, Stanford, Harlowton",
+    "region": "Central Montana",
+    "counties": "Broadwater, Gallatin, Cascade, Fergus, Judith Basin, Meagher, Sweet Grass, Wheatland",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 40",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 79",
+        "HD 80"
+      ]
+    },
+    "locale_description": "West Helena and western Helena Valley",
+    "region": "Helena area",
+    "counties": "Jefferson, Lewis and Clark",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 41",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 81",
+        "HD 82"
+      ]
+    },
+    "locale_description": "Central Helena and Helena Valley",
+    "region": "Helena area",
+    "counties": "Lewis and Clark",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "ERIN FARRIS-OLSEN",
+          "party": "D",
+          "votes": 6084,
+          "percent": 0.6542638993440155
+        },
+        {
+          "name": "DRU KOESTER",
+          "party": "L",
+          "votes": 3215,
+          "percent": 0.34573610065598454
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 42",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 83",
+        "HD 84"
+      ]
+    },
+    "locale_description": "East Helena and northeast Helena Valley",
+    "region": "Helena area",
+    "counties": "Lewis and Clark",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "MARY ANN DUNWELL",
+          "party": "D",
+          "votes": 5851,
+          "percent": 0.5054859611231102
+        },
+        {
+          "name": "STEPHEN LAPRAIM",
+          "party": "R",
+          "votes": 5724,
+          "percent": 0.4945140388768898
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 43",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 85",
+        "HD 86"
+      ]
+    },
+    "locale_description": "Hamilton and southern Bitterroot Valley",
+    "region": "Bitterroot Valley",
+    "counties": "Ravalli",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "DAVID BEDEY",
+          "party": "R",
+          "votes": 8532,
+          "percent": 0.7386373474158081
+        },
+        {
+          "name": "STEPHEN LEUCHTMAN",
+          "party": "D",
+          "votes": 3019,
+          "percent": 0.26136265258419183
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 44",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 87",
+        "HD 88"
+      ]
+    },
+    "locale_description": "Northern Bitterroot Valley",
+    "region": "Bitterroot Valley",
+    "counties": "Ravalli",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 45",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 89",
+        "HD 90"
+      ]
+    },
+    "locale_description": "I-90 corridor from Frenchtown to Idaho border",
+    "region": "Missoula area",
+    "counties": "Mineral, Missoula, Sanders",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 46",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 91",
+        "HD 92"
+      ]
+    },
+    "locale_description": "East Missoula, Rattlesnake, Ronan",
+    "region": "Missoula area",
+    "counties": "Lake, Missoula, Sanders",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 47",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 93",
+        "HD 94"
+      ]
+    },
+    "locale_description": "Southeast Missoula, Clinton",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2024",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": []
+    }
+  },
+  {
+    "key": "SD 48",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 95",
+        "HD 96"
+      ]
+    },
+    "locale_description": "Central Missoula, west of Missoula",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "ANDREA OLSEN",
+          "party": "D",
+          "votes": 8732,
+          "percent": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 49",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 97",
+        "HD 98"
+      ]
+    },
+    "locale_description": "West Missoula",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "WILLIS CURDY",
+          "party": "D",
+          "votes": 7004,
+          "percent": 0.667619864645887
+        },
+        {
+          "name": "BRAD TSCHIDA",
+          "party": "R",
+          "votes": 3487,
+          "percent": 0.33238013535411304
+        }
+      ]
+    }
+  },
+  {
+    "key": "SD 50",
+    "topology": {
+      "type": "sd",
+      "related": [
+        "HD 99",
+        "HD 100"
+      ]
+    },
+    "locale_description": "Downtown and north of Missoula",
+    "region": "Missoula area",
+    "counties": "Missoula",
+    "area": null,
+    "pop_2010": null,
+    "ai_pop_2010": null,
+    "last_election": "2026",
+    "results_year": "2026",
+    "pri_elex": {
+      "leg": []
+    },
+    "gen_elex": {
+      "leg": [
+        {
+          "name": "SHANE A MORIGEAU",
+          "party": "D",
+          "votes": 8431,
+          "percent": 1.0
+        }
+      ]
+    }
+  }
+]

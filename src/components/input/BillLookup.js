@@ -1,14 +1,18 @@
 import React, { Component } from 'react';
 import { css } from '@emotion/react';
 import TextInput from './TextInput';
-import Link from 'next/link';
+import Link from '../InternalLink';
 
 const standardize = string => string.toUpperCase().replace(/ /g, '');
+const expandBillIndexRow = row => Array.isArray(row)
+    ? { key: row[0], identifier: row[1], title: row[2] }
+    : row;
 
 class BillLookup extends Component {
     constructor(props) {
         super(props);
         this.state = {
+            error: false,
             billsFound: []
         };
 
@@ -19,46 +23,25 @@ class BillLookup extends Component {
         this.searchByTitle = this.searchByTitle.bind(this);
     }
 
-    searchByIdentifier(input) {
-        const { bills } = this.props;
-        const minSearchLength = 1;
-        const resultLimit = 10;
+    searchByIdentifier(input) { return this.search(input, 'identifier'); }
+    searchByTitle(input) { return this.search(input, 'title'); }
 
-        this.refTitleInput.current.reset();
-        if (input.length < minSearchLength) {
-            this.setState({
-                billsFound: []
-            });
-        } else {
-            const filterKey = standardize(input);
-            const billsFound = bills
-                .filter(d => standardize(d.identifier).includes(filterKey))
-                .sort((a, b) => a.identifier.length - b.identifier.length)
-                .slice(0, resultLimit);
-            this.setState({
-                billsFound
-            });
+    async search(input, field) {
+        this.latestSearch = { input, field };
+        const sequence = this.searchSequence = (this.searchSequence || 0) + 1;
+        (field === 'identifier' ? this.refTitleInput : this.refIdInput).current.reset();
+        if (input.length < (field === 'identifier' ? 1 : 3)) {
+            this.setState({ billsFound: [], error: false });
+            return;
         }
-    }
-
-    searchByTitle(input) {
-        const { bills } = this.props;
-        const minSearchLength = 3;
-        const resultLimit = 10;
-
-        this.refIdInput.current.reset();
-        if (input.length < minSearchLength) {
-            this.setState({
-                billsFound: []
-            });
-        } else {
-            const filterKey = standardize(input);
-            const billsFound = bills.filter(d => {
-                return standardize(d.title).includes(filterKey);
-            }).slice(0, resultLimit);
-            this.setState({
-                billsFound
-            });
+        try {
+            const rows = this.props.loadBills ? await this.props.loadBills() : this.props.bills;
+            if (sequence !== this.searchSequence) return;
+            let billsFound = rows.map(expandBillIndexRow).filter(bill => standardize(bill[field]).includes(standardize(input)));
+            if (field === 'identifier') billsFound.sort((a, b) => a.identifier.length - b.identifier.length);
+            this.setState({ billsFound: billsFound.slice(0, 10), error: false });
+        } catch {
+            if (sequence === this.searchSequence) this.setState({ billsFound: [], error: true });
         }
     }
 
@@ -80,6 +63,7 @@ class BillLookup extends Component {
                     ref={this.refTitleInput}
                 />
 
+                {this.state.error && <div role="alert">Search is temporarily unavailable. <button onClick={() => this.search(this.latestSearch.input, this.latestSearch.field)}>Try again</button></div>}
                 <div css={resultContainer}>
                     {billsFound.length > 0 ? (
                         billsFound.map(bill => <BillEntry key={bill.key} bill={bill} />)
@@ -125,7 +109,7 @@ const BillEntry = ({ bill }) => {
     return (
         <div css={resultItem}>
             <div>
-                <Link href={`/bills/${key}`}>{identifier}:</Link> {title}
+                <Link href={`/bills/${key}`} prefetch={false}>{identifier}:</Link> {title}
             </div>
         </div>
     );

@@ -1,9 +1,9 @@
-# *
+# Block all search engine indexing until ready to go live
 User-agent: *
-Allow: /
+Disallow: /
 
 # Host
-Host: https://projects.montanafreepress.org/capitol-tracker-2025
+Host: https://projects.montanafreepress.org/capitol-tracker-2027
 
 # Sitemaps
-Sitemap: https://projects.montanafreepress.org/capitol-tracker-2025/sitemap.xml
+Sitemap: https://projects.montanafreepress.org/capitol-tracker-2027/sitemap.xml

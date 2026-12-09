@@ -1,3 +1,5 @@
+import { sessionYear } from '../../config/session';
+import MarkdownLink from '../common/MarkdownLink';
 import React from "react";
 import ReactMarkdown from 'react-markdown';
 
@@ -10,10 +12,10 @@ import BillStatus from '../bill/Status';
 import BillInfo from '../bill/Info';
 import BillActions from '../bill/Actions';
 
-const BillPage = ({ bill }) => {
+const BillPage = ({ bill, howBillsMove }) => {
   const {
-    key, identifier, identifierLong, title, status, progress, chamber,
-    lawsUrl, vetoMemoUrl, articles, actions,
+    key, identifier, identifierLong, title, status, progress, vetoProgress, chamber,
+    lawsUrl, vetoMemoUrl, vetoPollUrl, articles,
     explanation, type,
     billPageText
   } = bill;
@@ -21,10 +23,10 @@ const BillPage = ({ bill }) => {
   return (
     <div>
       <Layout
-        relativePath={`/${key}`}
-        pageTitle={`${identifierLong}: ${title} | 2025 MTFP Capitol Tracker`}
+        relativePath={`/bills/${key}`}
+        pageTitle={`${identifierLong}: ${title} | ${sessionYear} MTFP Capitol Tracker`}
         pageDescription={"Bill text, sponsor, details and status."}
-        socialTitle={`${identifierLong} | 2025 MTFP Capitol Tracker`}
+        socialTitle={`${identifierLong} | ${sessionYear} MTFP Capitol Tracker`}
         socialDescription={`Official short title: ${title}.`}
       >
         <h1>{identifierLong}: {title}</h1>
@@ -36,13 +38,14 @@ const BillPage = ({ bill }) => {
           type={type}
           status={status}
           progress={progress}
+          vetoProgress={vetoProgress}
         />
 
         <hr />
 
         <BillInfo bill={bill} />
 
-        <ReactMarkdown>{billPageText}</ReactMarkdown>
+        <ReactMarkdown components={{ a: MarkdownLink }}>{billPageText}</ReactMarkdown>
 
         {articles.length > 0 && (
           <div>
@@ -54,7 +57,14 @@ const BillPage = ({ bill }) => {
 
         <NewsletterSignup />
 
-        <BillActions actions={actions} lawsUrl={lawsUrl} vetoMemoUrl={vetoMemoUrl} />
+        <BillActions
+          billKey={key}
+          identifier={identifier}
+          lawsUrl={lawsUrl}
+          vetoMemoUrl={vetoMemoUrl}
+          vetoPollUrl={vetoPollUrl}
+          howBillsMove={howBillsMove}
+        />
 
         <ContactUs />
       </Layout>

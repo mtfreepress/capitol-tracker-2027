@@ -1,5 +1,5 @@
+import { sessionYear } from '../config/session';
 import React from "react";
-import Link from 'next/link';
 import Layout from '../design/Layout';
 import BillTable from '../components/BillTable';
 import InfoPopup from '../components/InfoPopup';
@@ -9,12 +9,9 @@ import BillLookup from '../components/input/BillLookup';
 import LawmakerLookup from '../components/input/LawmakerLookup';
 import DistrictLookup from '../components/input/DistrictLookup';
 import { urlize } from '../config/utils';
-import processAnnotations from '../data/process-annotations.json';
-import keyBillCategories from '../data/bill-categories.json';
-import bills from '../data/bills.json'
-import lawmakers from '../data/lawmakers.json'
+import { billTableRow, getBillCategories, getBills, getLawmakers, getProcessAnnotations, withShellData } from '../lib/server-data';
 
-const Index = ({ keyBills, billIndex, lawmakerIndex }) => {
+const Index = ({ keyBills, billIndex, lawmakerIndex, keyBillCategories, processAnnotations }) => {
   const howBillsMoveObj = processAnnotations.find(item => item.key === "howBillsMove");
   const howBillsMove = howBillsMoveObj ? howBillsMoveObj.content : null;
 
@@ -22,10 +19,10 @@ const Index = ({ keyBills, billIndex, lawmakerIndex }) => {
     <div>
       <Layout home
           relativePath='/'
-          pageTitle={"2025 Montana Capitol Tracker | Montana Free Press"}
-          pageDescription={"The lawmakers, bills and votes making Montana's laws at the 2025 Legislature."}
-          socialTitle={"2025 Montana Free Press Capitol Tracker"}
-          socialDescription={"The lawmakers, bills and votes making Montana's laws at the 2025 Legislature."}
+          pageTitle={`${sessionYear} Montana Capitol Tracker | Montana Free Press`}
+          pageDescription={`The lawmakers, bills and votes making Montana's laws at the ${sessionYear} Legislature.`}
+          socialTitle={`${sessionYear} Montana Free Press Capitol Tracker`}
+          socialDescription={`The lawmakers, bills and votes making Montana's laws at the ${sessionYear} Legislature.`}
         >
         {/* TODO: Rework "Key Bills" */}
         {/* <h2 id="key-bill-status">Key bill progress</h2>
@@ -70,20 +67,39 @@ const Index = ({ keyBills, billIndex, lawmakerIndex }) => {
 };
 
 export async function getStaticProps() {
-  const keyBills = bills.filter(bill => bill.isMajorBill);
+  const bills = getBills();
+  const lawmakers = getLawmakers();
+  const keyBillCategories = getBillCategories();
+  const processAnnotations = getProcessAnnotations();
+  const keyBills = bills
+    .filter(bill => bill.isMajorBill)
+    .map(bill => ({
+      ...billTableRow(bill),
+      majorBillCategory: bill.majorBillCategory,
+    }));
   // Trim to only fields used by BillLookup (key, identifier, title)
-  const billIndex = bills.map(({ key, identifier, title }) => ({ key, identifier, title }));
+  const billIndex = bills.map(({ key, identifier, title }) => [key, identifier, title]);
   // Trim to only fields used by LawmakerLookup and DistrictLookup
-  const lawmakerIndex = lawmakers.map(({ key, title, name, party, district, locale, phone, email, isActive }) => ({
-    key, title, name, party, district, locale, phone, email, isActive,
-  }));
+  const lawmakerIndex = lawmakers.map(({ key, title, name, party, district, locale, phone, email, isActive }) => [
+    key,
+    title,
+    name,
+    party,
+    district,
+    locale,
+    phone,
+    email,
+    isActive ? 1 : 0,
+  ]);
 
   return {
-    props: {
+    props: withShellData({
       keyBills,
       billIndex,
       lawmakerIndex,
-    },
+      keyBillCategories,
+      processAnnotations,
+    }),
   };
 }
 

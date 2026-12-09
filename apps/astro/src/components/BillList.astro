@@ -1,0 +1,13 @@
+---
+import BillTable from '../../../../src/components/BillTable';
+import DeferredBillTable from '../../../../src/components/DeferredBillTable';
+import BulkBillTable from '../../../../src/components/landing/BulkBillTable';
+const { table } = Astro.props;
+const { bills, displayLimit, suppressCount, url } = table;
+---
+{!bills.length ? <BillTable bills={[]} /> : displayLimit > 10 ?
+  <BulkBillTable url={url} displayLimit={displayLimit} suppressCount={suppressCount} totalCount={bills.length} client:load>
+    <BillTable bills={bills} displayLimit={displayLimit} suppressCount={suppressCount} />
+  </BulkBillTable> : <DeferredBillTable initialBills={bills.slice(0, displayLimit)} totalCount={bills.length}
+    displayLimit={displayLimit} suppressCount={suppressCount}
+    url={bills.length > displayLimit ? url : null} client:load />}

@@ -1,8 +1,9 @@
+import Link from '../InternalLink';
 import React, { useState, useEffect } from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
-import { fetchDocumentList, fetchBillsWithAmendments } from '../../config/utils';
+import { fetchDocumentList, fetchBillsWithAmendments, fetchVetoDocuments } from '../../config/utils';
 import DocumentModal from '../common/DocumentModal';
+import BillTextLink from '../common/BillTextLink';
 
 import LawmakerInline from '../LawmakerInline';
 
@@ -51,6 +52,7 @@ const BillInfo = ({ bill }) => {
     const [documents, setDocuments] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [hasAmendments, setHasAmendments] = useState(false);
+    const [vetoDocuments, setVetoDocuments] = useState({ vetoMemoUrl: null, vetoPollUrl: null });
 
     useEffect(() => {
         const checkForAmendments = async () => {
@@ -59,6 +61,21 @@ const BillInfo = ({ bill }) => {
         };
 
         checkForAmendments();
+    }, [bill.identifier]);
+
+    useEffect(() => {
+        let isMounted = true;
+        const loadVetoDocuments = async () => {
+            const indexedVetoDocuments = await fetchVetoDocuments(bill.identifier);
+            if (isMounted) {
+                setVetoDocuments(indexedVetoDocuments);
+            }
+        };
+
+        loadVetoDocuments();
+        return () => {
+            isMounted = false;
+        };
     }, [bill.identifier]);
 
     const handleOpenModal = async () => {
@@ -77,9 +94,10 @@ const BillInfo = ({ bill }) => {
     const {
         lawsUrl, textUrl, fiscalNoteUrl, legalNoteUrl, amendmentsUrl,
         // transmittalDeadline, secondHouseReturnIfAmendedDeadline, 
-        voteMajorityRequired, vetoMemoUrl,
+        voteMajorityRequired,
         sponsor, requestor
     } = bill;
+    const { vetoMemoUrl, vetoPollUrl } = vetoDocuments;
 
     return (
         <div>
@@ -95,13 +113,13 @@ const BillInfo = ({ bill }) => {
                             📃 Bill text
                         </div>
                         <div css={infoColContentCss}>
-                        {textUrl ? (
-                            <Link href={textUrl} target="_blank" rel="noopener noreferrer">
+                        <BillTextLink
+                            identifier={bill.identifier}
+                            fallbackUrl={textUrl}
+                            absent={<span>Not available</span>}
+                        >
                             <span>Available here</span>
-                            </Link>
-                        ) : (
-                            <span>Not available</span>
-                        )}
+                        </BillTextLink>
                         </div>
                     </div>
 
@@ -144,7 +162,7 @@ const BillInfo = ({ bill }) => {
                         <div css={infoColContentCss}>
                             {hasAmendments ? (
                                 <span>
-                                    <a
+                                    <Link
                                         href="#"
                                         onClick={(e) => {
                                             e.preventDefault();
@@ -152,7 +170,7 @@ const BillInfo = ({ bill }) => {
                                         }}
                                     >
                                         Available here
-                                    </a>
+                                    </Link>
                                 </span>
                             ) : (
                                 <em>None on file</em>
@@ -163,7 +181,7 @@ const BillInfo = ({ bill }) => {
                     {vetoMemoUrl && (
                         <div css={infoColCss}>
                             <div css={infoColLabelCss}>
-                                🚫 Veto memo
+                                🚫 Veto letter
                             </div>
                             <div css={infoColContentCss}>
                                 {vetoMemoUrl ? (
@@ -176,10 +194,23 @@ const BillInfo = ({ bill }) => {
                             </div>
                         </div>
                     )}
+
+                    {vetoPollUrl && (
+                        <div css={infoColCss}>
+                            <div css={infoColLabelCss}>
+                                🗳 Veto override poll
+                            </div>
+                            <div css={infoColContentCss}>
+                                <span>
+                                    <Link href={vetoPollUrl} target="_blank" rel="noopener noreferrer">Available here</Link>
+                                </span>
+                            </div>
+                        </div>
+                    )}
                 </div>
 
                 <div className="note">
-                    See also: The <a href={lawsUrl} target="_blank" rel="noopener noreferrer">official bill page</a>.
+                    See also: The <Link href={lawsUrl} target="_blank" rel="noopener noreferrer">official bill page</Link>.
                 </div>
 
                 <div className="note">

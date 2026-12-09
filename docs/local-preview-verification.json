@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-09",
+  "tests": {
+    "python": 232,
+    "javascript": 161
+  },
+  "localBrowser": {
+    "status": "succeeded",
+    "checks": [
+      {
+        "viewport": "desktop",
+        "homepage2027": true,
+        "generalResults2026": true,
+        "holdover": true,
+        "pdf": true,
+        "releasePointer": true,
+        "real404": true
+      },
+      {
+        "viewport": "mobile",
+        "homepage2027": true,
+        "generalResults2026": true,
+        "holdover": true,
+        "pdf": true,
+        "releasePointer": true,
+        "real404": true
+      }
+    ],
+    "errors": []
+  },
+  "cleanup": "dry-run verified; --apply not executed",
+  "legacyComparisonDataRemoved": false,
+  "awsWrites": false,
+  "liveRefresh": {
+    "status": "succeeded",
+    "seconds": 68.268,
+    "deployed": false,
+    "counts": {
+      "actions": 1523,
+      "actionsWithVotes": 0,
+      "bills": 161,
+      "calendarDays": 0,
+      "committees": 40,
+      "generatedActionFiles": 161,
+      "generatedBillOverlays": 161,
+      "generatedBillRecords": 161,
+      "lawmakers": 150
+    },
+    "sourceHttp": {
+      "downloadedBytes": 10249429,
+      "notModified": 0,
+      "requests": 1356,
+      "staleFallbacks": 0
+    },
+    "buildChecks": {
+      "checkedUrls": 1970,
+      "errors": [],
+      "externalUrlsSkipped": 333,
+      "pages": 678
+    }
+  }
+}

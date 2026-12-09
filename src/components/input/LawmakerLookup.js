@@ -1,35 +1,48 @@
 import React, { Component } from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
+import Link from '../InternalLink';
 import { cleanPhoneString } from '../../config/utils';
 import TextInput from './TextInput';
 
 const standardize = (string) => string.toUpperCase().replace(' ', '').replace('-', '');
+const expandLawmakerIndexRow = row => Array.isArray(row)
+    ? {
+        key: row[0],
+        title: row[1],
+        name: row[2],
+        party: row[3],
+        district: row[4],
+        locale: row[5],
+        phone: row[6],
+        email: row[7],
+        isActive: Boolean(row[8]),
+    }
+    : row;
 
 class LawmakerLookup extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            lawmakersFound: [],
+            lawmakersFound: [], error: false,
         };
 
         this.searchByName = this.searchByName.bind(this);
     }
 
-    searchByName(input) {
-        const { lawmakers } = this.props;
+    async searchByName(input) {
+        this.latestSearch = input;
+        const sequence = this.searchSequence = (this.searchSequence || 0) + 1;
         if (input.length < 3) {
-            this.setState({
-                lawmakersFound: [],
-            });
-        } else {
-            const filterKey = standardize(input);
-            const lawmakersFound = lawmakers.filter((lawmaker) => {
-                return standardize(lawmaker.name).includes(filterKey);
-            });
-            this.setState({
-                lawmakersFound,
-            });
+            this.setState({ lawmakersFound: [], error: false });
+            return;
+        }
+        try {
+            const rows = this.props.loadLawmakers ? await this.props.loadLawmakers() : this.props.lawmakers;
+            if (sequence !== this.searchSequence) return;
+            const lawmakersFound = rows.map(expandLawmakerIndexRow).filter(lawmaker => standardize(lawmaker.name).includes(standardize(input)));
+            this.setState({ lawmakersFound, error: false });
+        } catch {
+            if (sequence === this.searchSequence) this.setState({ lawmakersFound: [], error: true });
         }
     }
 
@@ -42,6 +55,7 @@ class LawmakerLookup extends Component {
                     handleInput={this.searchByName}
                     placeholder='e.g., Matt Regier'
                 />
+                {this.state.error && <div role="alert">Search is temporarily unavailable. <button onClick={() => this.searchByName(this.latestSearch)}>Try again</button></div>}
                 <div css={resultContainer}>
                     {lawmakersFound.map((lawmaker) => (
                         <LawmakerEntry key={lawmaker.key} lawmaker={lawmaker} />
@@ -100,14 +114,14 @@ const LawmakerEntry = ({ lawmaker }) => {
     const { key, title, name, party, district, locale, phone, email, isActive } = lawmaker;
     return (
       <div css={resultItem}>
-        <div css={resultLabel}>{district.key}</div>
+        <div css={resultLabel}>{district}</div>
         <div css={resultName}>
-          <Link href={`/lawmakers/${key}`}>{title} {name}</Link>
+          <Link href={`/lawmakers/${key}`} prefetch={false}>{title} {name}</Link>
           {!isActive && <span css={inactiveBadge}>Inactive</span>}
         </div>
-        <div>({party} - {locale})</div>
-        <div><a href={`tel:${cleanPhoneString(phone)}`}>{phone}</a></div>
-        <div><a href={`mailto:${email}`}>{email}</a></div>
+        <div>({party}{locale ? ` - ${locale}` : ''})</div>
+        {phone && <div><a href={`tel:${cleanPhoneString(phone)}`}>{phone}</a></div>}
+        {email && <div><a href={`mailto:${email}`}>{email}</a></div>}
       </div>
     );
   };

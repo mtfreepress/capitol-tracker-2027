@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Contact } from '../../components/Shell';
+import CommitteeIntro from '../../../../../src/components/committee/Intro';
+import NewsletterSignup from '../../../../../src/components/NewsletterSignup';
+import CommitteeTable from '../../components/CommitteeTable.astro';
+import { getCommitteePageData } from '../../../../../src/lib/committee';
+import { getCommittees, getShellData } from '../../../../../src/lib/server-data';
+import { sessionYear } from '../../../../../src/config/session';
+import { shortDateWithWeekday } from '../../../../../src/config/utils';
+
+export function getStaticPaths() {
+  return getCommittees().map(({ key }) => ({ params: { key } }));
+}
+const { committee, scheduled, tables, unheardCount } = getCommitteePageData(Astro.params.key);
+const [unscheduled, awaiting, withdrawn, failed, passed, blasted] = tables;
+const { key, name, billCount } = committee;
+const title = `${name} | ${sessionYear} MTFP Capitol Tracker`;
+const description = `${name} members and bills.`;
+const shellData = getShellData();
+---
+<Layout title={title} description={description} socialTitle={title} socialDescription={description}
+  route={`/committees/${key}`} shellData={shellData}>
+  <CommitteeIntro committee={committee} />
+  <h2>Committee Bills ({billCount})</h2>
+  <h3 id="awaiting-hearing">🗓 Awaiting hearing ({unheardCount})</h3>
+  {scheduled.map(table => <div><h4>Hearing set {shortDateWithWeekday(new Date(table.date))}</h4><CommitteeTable table={table} /></div>)}
+  <h4>Unscheduled</h4>
+  <CommitteeTable table={unscheduled} />
+  <NewsletterSignup />
+  <h3 id="awaiting-votes">⌛️ Heard, awaiting vote ({awaiting.bills.length})</h3>
+  <CommitteeTable table={awaiting} />
+  <h3>🚫 Withdrawn ({withdrawn.bills.length})</h3>
+  <CommitteeTable table={withdrawn} />
+  <h3 id="failed">🚫 Voted down ({failed.bills.length})</h3>
+  <CommitteeTable table={failed} />
+  <h3 id="passed">✅ Voted forward ({passed.bills.length})</h3>
+  <CommitteeTable table={passed} />
+  {blasted.bills.length > 0 && <>
+    <h3 id="blasted">🧨 Blasted from committee</h3>
+    <div class="note">Blast motions on the House or Senate floor pull bills from committee for debate there.</div>
+    <CommitteeTable table={blasted} />
+  </>}
+  <Contact shellData={shellData} />
+</Layout>

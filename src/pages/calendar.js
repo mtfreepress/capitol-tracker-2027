@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
-import calendar from "../data/calendar.json";
+import { getCalendarIndex, withShellData } from "../lib/server-data";
 
-const CalendarRedirect = () => {
+const CalendarRedirect = ({ calendar }) => {
   const router = useRouter();
 
   useEffect(() => {
@@ -42,5 +42,13 @@ const CalendarRedirect = () => {
 
   return null;
 };
+
+export async function getStaticProps() {
+  return {
+    props: withShellData({
+      calendar: getCalendarIndex(),
+    }),
+  };
+}
 
 export default CalendarRedirect;

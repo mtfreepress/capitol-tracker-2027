@@ -1,0 +1,2 @@
+"""Montana Legislature acquisition adapters."""
+

@@ -1,0 +1,157 @@
+{
+  "status": "succeeded",
+  "checkedLawmakerPages": 150,
+  "with2026Results": 125,
+  "without2026Race": 25,
+  "unopposed": 17,
+  "samples": [
+    {
+      "district": "SD 2",
+      "key": "Dave-Fern",
+      "candidates": []
+    },
+    {
+      "district": "SD 1",
+      "key": "Steve-Gunderson",
+      "candidates": [
+        {
+          "name": "STEVE GUNDERSON",
+          "party": "R",
+          "percent": 0.7571493418066273,
+          "votes": 8340
+        },
+        {
+          "name": "JONATHAN RUSSELL JAMESON",
+          "party": "D",
+          "percent": 0.24285065819337268,
+          "votes": 2675
+        }
+      ]
+    },
+    {
+      "district": "HD 70",
+      "key": "Shannon-Maness",
+      "candidates": [
+        {
+          "name": "SHANNON MANESS",
+          "party": "R",
+          "percent": 0.6882544548764131,
+          "votes": 3592
+        },
+        {
+          "name": "KOBI CRADDOCK",
+          "party": "D",
+          "percent": 0.3117455451235869,
+          "votes": 1627
+        }
+      ]
+    }
+  ],
+  "electionReview": {
+    "districts": 150,
+    "districtsWithoutSelectedYearResults": [
+      "SD 13",
+      "SD 15",
+      "SD 16",
+      "SD 17",
+      "SD 2",
+      "SD 20",
+      "SD 21",
+      "SD 24",
+      "SD 26",
+      "SD 27",
+      "SD 3",
+      "SD 30",
+      "SD 33",
+      "SD 35",
+      "SD 36",
+      "SD 37",
+      "SD 38",
+      "SD 39",
+      "SD 40",
+      "SD 44",
+      "SD 45",
+      "SD 46",
+      "SD 47",
+      "SD 5",
+      "SD 7"
+    ],
+    "electionType": "general",
+    "electionYear": 2026,
+    "historicalResultsIncluded": false,
+    "houseRaces": 100,
+    "houseVotes": 468057,
+    "legislativeRows": 1958,
+    "primaryResultsIncluded": false,
+    "rawRows": 23754,
+    "schemaVersion": 1,
+    "senateRaces": 25,
+    "senateVotes": 228869,
+    "sources": {
+      "inputs/districts/2024-to-2033-district-geographies.csv": "f88ba6851536a23425783b662a571fddbb569f370c194dd77ed6e431b45f8124",
+      "inputs/raw-results/2026-general.csv": "2e8a872b476671c3f70c6580d0374c2a90bad8c2776416ce9821953f1ef72992"
+    }
+  },
+  "sourceApisCalled": 0,
+  "date": "2026-12-07",
+  "tests": {
+    "python": 232,
+    "javascript": 156
+  },
+  "build": {
+    "checkedUrls": 1884,
+    "errors": [],
+    "externalUrlsSkipped": 305,
+    "pages": 622
+  },
+  "hostedDeployment": {
+    "status": "succeeded",
+    "seconds": 82.473,
+    "site": {
+      "bytes": 74519729,
+      "changedBytes": 6367938,
+      "changedFiles": 496,
+      "deletedFiles": 0,
+      "dryRun": false,
+      "files": 2143,
+      "seconds": 8.796,
+      "status": "succeeded"
+    },
+    "documents": {
+      "changedBytes": 0,
+      "changedFiles": 0,
+      "deletedFiles": 0,
+      "files": 266,
+      "seconds": 0.0,
+      "status": "succeeded"
+    },
+    "sourceSnapshot": "c8e35d65ad8c42b4f2a5c970f530f1a1d7e2b31124749de0791286e2625265ab"
+  },
+  "hostedBrowser": {
+    "status": "succeeded",
+    "checks": 54,
+    "pageErrors": [],
+    "firstPartyFailures": [],
+    "externalFailures": [],
+    "escapedRequests": []
+  },
+  "cleanCheckoutTests": {
+    "status": "succeededAfterRetry",
+    "firstAttempt": [
+      {
+        "name": "python",
+        "exitCode": 0
+      },
+      {
+        "name": "javascript",
+        "exitCode": 1
+      }
+    ],
+    "retry": {
+      "name": "javascript",
+      "exitCode": 0,
+      "testsPassed": 156
+    },
+    "note": "First clean-checkout JavaScript run had one unexpected HTTP 401 from a localhost preview request (155/156 passed). The full unchanged JavaScript suite passed on rerun; cause not established. Python passed 232/232 on the first clean-checkout run."
+  }
+}

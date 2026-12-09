@@ -1,0 +1,15 @@
+---
+import CardLayout from '../../layouts/Card.astro';
+import BillCard from '../../../../../src/components/bill/BillCard';
+import BillTextControl from '../../../../../src/components/cards/BillTextControl';
+import { getBill, getBills } from '../../../../../src/lib/server-data';
+export function getStaticPaths() {
+  return getBills().map(({ key }) => ({ params: { key } }));
+}
+const bill = getBill(Astro.params.key);
+---
+<CardLayout>
+  <BillCard bill={bill}>
+    <BillTextControl slot="bill-text-control" identifier={bill.identifier} fallbackUrl={bill.textUrl} client:load />
+  </BillCard>
+</CardLayout>

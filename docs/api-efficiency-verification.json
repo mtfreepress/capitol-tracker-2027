@@ -1,0 +1,532 @@
+{
+  "date": "2026-12-09",
+  "documentation": {
+    "documents-api-docs.json": {
+      "sha256": "1c0cb6efa290d31df3e0e04cd94ce6b6b26ac55180415275bdb5cc2e83b23c50",
+      "paths": 57
+    },
+    "bills-api-docs.json": {
+      "sha256": "c1480387edf1edc1f3dcef4e1eda770e0e628de444c9ad9f4ad872ea1181b3e6",
+      "paths": 35
+    },
+    "legislators-api-docs.json": {
+      "sha256": "e7529d6f076923e4142cb918ddf41b75142a3befa63837b6c1b65ca977ac22af",
+      "paths": 38
+    },
+    "committees-api-docs.json": {
+      "sha256": "a766de0cd2874ab4c66460354c3dca74936f946f231c0bc843687ba74a678fda",
+      "paths": 57
+    }
+  },
+  "activeEndpointInventory": [
+    {
+      "service": "bills",
+      "method": "POST",
+      "path": "/v1/bills/search",
+      "summary": "Search bills based on filter criteria",
+      "documented": true
+    },
+    {
+      "service": "bills",
+      "method": "POST",
+      "path": "/v1/votes/search",
+      "summary": "Search votes based on filter criteria",
+      "documented": true
+    },
+    {
+      "service": "committees",
+      "method": "POST",
+      "path": "/v1/executiveActions/search",
+      "summary": "Search executiveActions based on filter criteria",
+      "documented": true
+    },
+    {
+      "service": "committees",
+      "method": "GET",
+      "path": "/v1/standingCommitteeMeetingBillHearings/findBySessionId",
+      "summary": "Get Standing Committee Bill Hearings by session Id",
+      "documented": true
+    },
+    {
+      "service": "legislators",
+      "method": "POST",
+      "path": "/v1/legislators/search",
+      "summary": "Search legislators using filter criteria",
+      "documented": true
+    },
+    {
+      "service": "committees",
+      "method": "GET",
+      "path": "/v1/standingCommittees/findBySessionId",
+      "summary": "Find standing committees by session ID",
+      "documented": true
+    },
+    {
+      "service": "committees",
+      "method": "GET",
+      "path": "/v1/nonStandingCommittees/findByLegislatureId",
+      "summary": "Get Non Standing Committee Meeting Details",
+      "documented": true
+    },
+    {
+      "service": "committees",
+      "method": "GET",
+      "path": "/v1/committeeTypes",
+      "summary": "Returns all committee types",
+      "documented": true
+    },
+    {
+      "service": "legislators",
+      "method": "GET",
+      "path": "/v1/organizations",
+      "summary": "Find all organizations",
+      "documented": true
+    },
+    {
+      "service": "legislators",
+      "method": "GET",
+      "path": "/v1/electedOfficialPositions",
+      "summary": "Returns all elected official positions",
+      "documented": true
+    },
+    {
+      "service": "legislators",
+      "method": "GET",
+      "path": "/v1/deadlineCodes",
+      "summary": "Find all deadline codes",
+      "documented": true
+    },
+    {
+      "service": "legislators",
+      "method": "GET",
+      "path": "/v1/legislativeCalendarDays/findBySessionId",
+      "summary": null,
+      "documented": true
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/v1/documents/getBillVersions",
+      "summary": "Gets all versions for a bill",
+      "documented": true
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/v1/documents/getBillAmendments",
+      "summary": "Gets all amendments for a bill",
+      "documented": true
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/v1/documents/getBillFiscalNotes",
+      "summary": "Gets all fiscal notes for a bill",
+      "documented": true
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/v1/documents/getBillOther",
+      "summary": "Gets all other documents for a bill",
+      "documented": true
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/v1/documents/getContent",
+      "summary": "Get document content",
+      "documented": true
+    }
+  ],
+  "controlledComparison": {
+    "baseline": {
+      "mode": "baseline",
+      "bills": 161,
+      "voteStreams": {
+        "bills": 161,
+        "changed": 0,
+        "votes": 0,
+        "executiveActions": 0,
+        "executiveActionsWithVotes": 0
+      },
+      "documents": {
+        "bills": 161,
+        "documents": 160,
+        "downloaded": 0,
+        "unchanged": 160,
+        "unpublishedFolders": 5
+      },
+      "documentHttp": {
+        "requests": 805,
+        "downloadedBytes": 48929,
+        "notModified": 0,
+        "staleFallbacks": 0
+      },
+      "voteSeconds": 9.973,
+      "documentSeconds": 23.858,
+      "seconds": 33.831
+    },
+    "optimized": {
+      "mode": "optimized",
+      "bills": 161,
+      "voteStreams": {
+        "bills": 161,
+        "votes": 0,
+        "executiveActionsWithVotes": 0,
+        "changed": 0,
+        "mode": "bulk",
+        "sourceRequests": 5
+      },
+      "documents": {
+        "bills": 161,
+        "documents": 160,
+        "downloaded": 0,
+        "unchanged": 160,
+        "unpublishedFolders": 5
+      },
+      "documentHttp": {
+        "requests": 644,
+        "downloadedBytes": 48458,
+        "notModified": 0,
+        "staleFallbacks": 0
+      },
+      "voteSeconds": 0.673,
+      "documentSeconds": 10.14,
+      "seconds": 10.814
+    },
+    "baselineHttp": {
+      "requests": 1288,
+      "downloadedBytes": 49895,
+      "notModified": 0,
+      "staleFallbacks": 0
+    },
+    "optimizedHttp": {
+      "requests": 649,
+      "downloadedBytes": 49728,
+      "notModified": 0,
+      "staleFallbacks": 0
+    },
+    "equivalence": {
+      "status": "succeeded",
+      "streamFiles": {
+        "votes": 161,
+        "executive-actions": 161,
+        "hearings": 161,
+        "documents/metadata": 805
+      },
+      "streamDifferences": [],
+      "documentFiles": 160,
+      "documentsEquivalent": true
+    },
+    "billListSha256": "1a4c8e8fb1f2c8535dd36eec1a92a888c6178a430e35d2930db1f7bf0327e37e",
+    "baselineImplementationRevision": "f503942142afd427c87011e7922722a8be6cc707"
+  },
+  "historicalNonemptyComparison": {
+    "status": "succeeded",
+    "forcedPageSize": 2,
+    "legacy": {
+      "bills": 3,
+      "changed": 9,
+      "votes": 18,
+      "executiveActions": 21,
+      "executiveActionsWithVotes": 18
+    },
+    "bulk": {
+      "bills": 3,
+      "votes": 18,
+      "executiveActionsWithVotes": 18,
+      "changed": 9,
+      "mode": "bulk",
+      "sourceRequests": 21
+    },
+    "checks": [
+      {
+        "bill": "HB-10",
+        "stream": "votes",
+        "records": 6,
+        "equivalent": true
+      },
+      {
+        "bill": "HB-10",
+        "stream": "executive-actions",
+        "records": 9,
+        "equivalent": true
+      },
+      {
+        "bill": "HB-10",
+        "stream": "hearings",
+        "records": 8,
+        "equivalent": true
+      },
+      {
+        "bill": "HB-1",
+        "stream": "votes",
+        "records": 5,
+        "equivalent": true
+      },
+      {
+        "bill": "HB-1",
+        "stream": "executive-actions",
+        "records": 7,
+        "equivalent": true
+      },
+      {
+        "bill": "HB-1",
+        "stream": "hearings",
+        "records": 2,
+        "equivalent": true
+      },
+      {
+        "bill": "HB-176",
+        "stream": "votes",
+        "records": 7,
+        "equivalent": true
+      },
+      {
+        "bill": "HB-176",
+        "stream": "executive-actions",
+        "records": 5,
+        "equivalent": true
+      },
+      {
+        "bill": "HB-176",
+        "stream": "hearings",
+        "records": 2,
+        "equivalent": true
+      }
+    ],
+    "normalizedActionsEquivalent": true
+  },
+  "directContent": [
+    {
+      "url": "https://api.legmt.gov/docs/v1/documents/getContent?documentId=16809565",
+      "status": 200,
+      "bytes": 109638,
+      "contentType": "application/octet-stream",
+      "pdf": true,
+      "matchesStored": true,
+      "etag": false,
+      "lastModified": false,
+      "seconds": 0.416
+    },
+    {
+      "url": "https://api-public.legmt.gov/docs/v1/documents/getContent?documentId=16809565",
+      "status": 200,
+      "bytes": 109638,
+      "contentType": "application/octet-stream",
+      "pdf": true,
+      "matchesStored": true,
+      "etag": false,
+      "lastModified": false,
+      "seconds": 0.317
+    }
+  ],
+  "documentKinds": {
+    "status": "succeeded",
+    "checks": [
+      {
+        "type": "amendments",
+        "documentId": 270289,
+        "pdf": true,
+        "bytes": 60520,
+        "matchesTemporaryUrlDownload": true
+      },
+      {
+        "type": "fiscal-notes",
+        "documentId": 292005,
+        "pdf": true,
+        "bytes": 706175,
+        "matchesTemporaryUrlDownload": true
+      },
+      {
+        "type": "legal-notes",
+        "documentId": 278171,
+        "pdf": true,
+        "bytes": 207116,
+        "matchesTemporaryUrlDownload": true
+      },
+      {
+        "type": "veto-letters",
+        "documentId": 328209,
+        "pdf": true,
+        "bytes": 194195,
+        "matchesTemporaryUrlDownload": true
+      }
+    ]
+  },
+  "fullLocalRun": {
+    "status": "succeeded",
+    "seconds": 40.747,
+    "deployed": false,
+    "voteReview": {
+      "bills": 161,
+      "changed": 0,
+      "executiveActions": 0,
+      "executiveActionsWithVotes": 0,
+      "mode": "bulk",
+      "sourceRequests": 5,
+      "votes": 0
+    },
+    "cacheReview": {
+      "removedBytes": 61906373,
+      "removedObjects": 18
+    }
+  },
+  "fullSourceHttp": {
+    "downloadedBytes": 7794258,
+    "notModified": 0,
+    "requests": 660,
+    "staleFallbacks": 0
+  },
+  "fullBuildChecks": {
+    "checkedUrls": 1970,
+    "errors": [],
+    "externalUrlsSkipped": 333,
+    "pages": 678
+  },
+  "tests": {
+    "python": 246,
+    "javascript": 161
+  },
+  "sessionEndpointAlternatives": [
+    {
+      "endpoint": "bills-by-session",
+      "bytes": 6477758,
+      "seconds": 17.457,
+      "records": 3061,
+      "fields": [
+        "billNumber",
+        "billType",
+        "carrierId",
+        "deadlineCodeId",
+        "draft",
+        "drafterStaffMemberId",
+        "enrolled",
+        "id",
+        "sessionId",
+        "sessionLawChapter",
+        "sessionLawChapterNumber",
+        "sponsorId",
+        "versionNumber"
+      ],
+      "withDraft": 3061,
+      "withSessionMemberships": 0
+    },
+    {
+      "endpoint": "roster-by-session",
+      "bytes": 182912,
+      "seconds": 0.594,
+      "records": 150,
+      "fields": [
+        "chamber",
+        "city",
+        "displayName",
+        "district",
+        "electionStatus",
+        "emailAddress",
+        "endDate",
+        "firstName",
+        "floorSeatNumber",
+        "id",
+        "lastName",
+        "legislature",
+        "middleName",
+        "namePrefix",
+        "nameSuffix",
+        "parkingSpace",
+        "phoneNumber",
+        "poBox",
+        "politicalParty",
+        "position",
+        "roomNumber",
+        "sessionMemberships",
+        "startDate"
+      ],
+      "withDraft": 0,
+      "withSessionMemberships": 150
+    }
+  ],
+  "historicalCanonicalSize": {
+    "releaseId": "9e210743c9329e8d",
+    "counts": {
+      "actions": 57056,
+      "actionsWithVotes": 8568,
+      "bills": 1759,
+      "calendarDays": 120,
+      "committees": 40,
+      "generatedActionFiles": 1759,
+      "generatedBillOverlays": 1759,
+      "generatedBillRecords": 1759,
+      "lawmakers": 151
+    },
+    "bytes": 94176225,
+    "byNamespace": {
+      "data/bills": 73288102,
+      "data/calendar": 10041864,
+      "data/collections": 5715313,
+      "data/committees": 99814,
+      "data/documents": 787201,
+      "data/indexes": 1692207,
+      "data/lawmakers": 2414484,
+      "data/pages": 137240
+    }
+  },
+  "stagingRun": {
+    "status": "succeeded",
+    "seconds": 84.958,
+    "deployed": true,
+    "voteReview": {
+      "bills": 161,
+      "changed": 84,
+      "executiveActions": 0,
+      "executiveActionsWithVotes": 0,
+      "mode": "bulk",
+      "sourceRequests": 5,
+      "votes": 0
+    },
+    "cacheReview": {
+      "removedBytes": 54595556,
+      "removedObjects": 16
+    },
+    "documents": {
+      "changedBytes": 4935566,
+      "changedFiles": 57,
+      "deletedFiles": 0,
+      "files": 322,
+      "seconds": 2.574,
+      "status": "succeeded"
+    },
+    "site": {
+      "bytes": 77842398,
+      "changedBytes": 13398325,
+      "changedFiles": 809,
+      "deletedFiles": 0,
+      "dryRun": false,
+      "files": 2603,
+      "seconds": 13.025,
+      "status": "succeeded"
+    },
+    "sourceSnapshot": "87f963979e580e2945c873505b2ec5353672a10935a10415fd609318817b28d1"
+  },
+  "stagingSourceHttp": {
+    "downloadedBytes": 10245589,
+    "notModified": 0,
+    "requests": 688,
+    "staleFallbacks": 0
+  },
+  "hostedChecks": {
+    "status": "succeeded",
+    "checks": 54,
+    "pageErrors": [],
+    "firstPartyFailures": [],
+    "externalFailures": [],
+    "escapedRequests": []
+  },
+  "persistedSnapshotRestore": {
+    "snapshotId": "87f963979e580e2945c873505b2ec5353672a10935a10415fd609318817b28d1",
+    "files": 1795,
+    "noSupersededHttpBlobs": true,
+    "status": "succeeded"
+  }
+}

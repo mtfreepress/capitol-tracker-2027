@@ -1,12 +1,13 @@
+import { sessionYear, legislatureOrdinal, basePath } from '../config/session';
 import React from "react";
 import { css } from '@emotion/react';
 
-import Link from 'next/link';
+import Link from '../components/InternalLink';
 
 // import MTFPLogo from '../images/mtfp-logo.png';
 import MTFPLogo from '../../public/mtfp-logo.png'
-import headerData from '../data/header.json';
-import { formatTimeLong } from '../config/utils';
+import { updateTime as formatUpdateTime } from '../lib/timestamps';
+import { useShellData } from '../lib/shell-context';
 
 import '../styles/base.css';
 
@@ -14,9 +15,11 @@ import '../styles/base.css';
 // import headerBackground from "../../public/cap-tracker-background.png";
 import headerBackground from "../../public/cap-tracker-background.jpg";
 
-const title = '2025 Capitol Tracker';
-const subtitle = 'The lawmakers, bills and votes of the 69th Montana Legislature'; 
-const headerDonateLink = "https://montanafreepress.org/donate?utm_source=website&utm_medium=capitoltracker&utm_campaign=2025-CapitolTracker-donate-header";
+const title = `${sessionYear} Capitol Tracker`;
+const ordinalSuffix = legislatureOrdinal % 100 >= 11 && legislatureOrdinal % 100 <= 13 ? 'th'
+    : ({ 1: 'st', 2: 'nd', 3: 'rd' }[legislatureOrdinal % 10] || 'th');
+const subtitle = `The lawmakers, bills and votes of the ${legislatureOrdinal}${ordinalSuffix} Montana Legislature`;
+const headerDonateLink = `https://montanafreepress.org/donate?utm_source=website&utm_medium=capitoltracker&utm_campaign=${sessionYear}-CapitolTracker-donate-header`;
 
 const headerStyle = css`
   background-color: var(--tan7);
@@ -73,20 +76,26 @@ const updateCss = css`
 `;
 
 const Header = () => {
-    const { updateTime } = headerData;
+    const { header = {} } = useShellData();
+    const { updateTime } = header;
 
     return (
         <div css={headerStyle}>
             <h1 css={titleStyle}>
-                <Link href="/">{title}</Link>
+                <Link href="/" prefetch={false}>{title}</Link>
             </h1>
             <h2 css={subtitleStyle}>{subtitle}</h2>
             <div css={mtfpBlurbCss}>
                 A digital guide by <img src={MTFPLogo.src} alt="MTFP Logo" style={{ height: '1.5em', verticalAlign: 'middle' }} /> | <a href={headerDonateLink}>Support this work</a>
             </div>
-            <div css={updateCss}>
-                Last update: {formatTimeLong(new Date(updateTime))}
-            </div>
+            {updateTime && (
+                <div css={updateCss}>
+                    Last update: {formatUpdateTime(updateTime)}
+                </div>
+            )}
+            {header.live && <div css={updateCss} hidden data-live-update-container>
+                Last update: <time data-live-update-url={`${basePath}/data/current.json`} />
+            </div>}
         </div>
     );
 }

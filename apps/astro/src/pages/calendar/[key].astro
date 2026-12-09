@@ -1,0 +1,81 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CalendarHeader from '../../../../../src/components/calendar/Header';
+import CalendarOverview from '../../../../../src/components/calendar/Overview';
+import Navigator from '../../../../../src/components/calendar/Navigator';
+import BillList from '../../components/CommitteeTable.astro';
+import { getCalendarPageData } from '../../../../../src/lib/calendar';
+import { getCalendarIndex, getShellData } from '../../../../../src/lib/server-data';
+import { basePath } from '../../../../../src/config/session';
+
+export function getStaticPaths() {
+  return getCalendarIndex().dateKeys.map(key => ({ params: { key } }));
+}
+const key = Astro.params.key;
+const { dateData, committees, chambers, other, active, formattedDate, redirect, days } = getCalendarPageData(key);
+const title = `Legislative Calendar for ${formattedDate} | MTFP Capitol Tracker`;
+const description = active ? `Committee hearings and legislative activity for ${formattedDate}` : `Montana legislative calendar for ${formattedDate}`;
+const target = redirect && redirect !== key ? `${basePath}/calendar/${redirect}/` : null;
+---
+<Layout title={title} description={description} route={`/calendar/${key}`} shellData={getShellData()}>
+  {active ? <>
+    <CalendarHeader day={formattedDate} client:load />
+    <div data-calendar-overview><CalendarOverview dateData={dateData} committees={committees} /></div>
+    <Navigator days={days} currentPageDate={key} client:load />
+    <div class="official-calendar"><a href={`https://www.legmt.gov/events/${key.split('-').slice(2).concat(key.split('-').slice(0,2)).join('-')}/`}
+      target="_blank" rel="noopener noreferrer"><span>Official Legislature Calendar</span></a></div>
+    {chambers.map(chamber => <section id={chamber.key} class="calendar-chamber">
+      <h2>{chamber.label}</h2>
+      <section id={`${chamber.key}-hearings`}>
+        <h3>Committee Hearings</h3>
+        <div class="note">Bill hearings allow the sponsor to explain a bill and enable public testimony.</div>
+        {chamber.hearings.length ? chamber.hearings.map(category => <div>
+          <h4>{category.title}</h4>
+          {category.committees.map(committee => <div><h4>👥 {committee.name}</h4><BillList table={committee.table} /></div>)}
+        </div>) : <p>No {chamber.key === 'house' ? 'House' : 'Senate'} committee hearings scheduled for this date.</p>}
+      </section>
+      <section id={`${chamber.key}-debates`}>
+        <h3>Floor Debates</h3>
+        {chamber.debates ? <><div class="note">Debates are followed by Second Reading votes.</div><BillList table={chamber.debates} /></>
+          : <p>No {chamber.key === 'house' ? 'House' : 'Senate'} floor debates scheduled for this date.</p>}
+      </section>
+      <section id={`${chamber.key}-votes`}>
+        <h3>Final Votes</h3>
+        {chamber.votes ? <><div class="note">Final votes determine if a bill advances to the next chamber or to the governor.</div><BillList table={chamber.votes} /></>
+          : <p>No {chamber.key === 'house' ? 'House' : 'Senate'} final votes scheduled for this date.</p>}
+      </section>
+    </section>)}
+    {(other.hearings || other.debates || other.votes) && <section id="other" class="calendar-chamber">
+      <h2>Other Events</h2>
+      {other.hearings && <section id="other-hearings"><h3>Committee Hearings</h3></section>}
+      {other.debates && <section id="other-debates"><h3>Floor Debates</h3><BillList table={other.debates} /></section>}
+      {other.votes && <section id="other-votes"><h3>Final Votes</h3><BillList table={other.votes} /></section>}
+    </section>}
+  </> : <>
+    <div id="calendar-header"><h1>Calendar — No Activity</h1></div>
+    <div class="no-activity"><h2>No Legislative Events on {formattedDate}</h2>
+      <p>There are no scheduled legislative events for this date. Please select a date from the calendar below.</p></div>
+    <Navigator days={days} currentPageDate={null} client:load />
+    {target && <script is:inline define:vars={{ target }}>window.location.replace(target);</script>}
+  </>}
+</Layout>
+<style>
+  .calendar-chamber { margin-bottom: 3em; }
+  .calendar-chamber > h2 { border-bottom: 2px solid var(--gray3); padding-bottom: 0.5em; margin-bottom: 1em; }
+  .no-activity { background: var(--gray1); padding: 1em; margin-bottom: 2em; border-radius: 4px; text-align: center; }
+  .official-calendar { text-align: center; margin: 1em 0 1.5em; }
+  .official-calendar a { display: inline-flex; align-items: center; background-color: var(--gray1); color: var(--link); padding: 0.5em 1em; border-radius: 4px; text-decoration: none; font-weight: 500; transition: all 0.2s ease; }
+  .official-calendar a:hover { background-color: var(--gray2); text-decoration: none; }
+  .official-calendar a::before { content: '🔗'; margin-right: 0.5em; }
+  .official-calendar span:hover { text-decoration: underline; }
+</style>
+<script>
+  document.querySelector('[data-calendar-overview]')?.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    const target = link && document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 198, behavior: 'smooth' });
+    window.history.pushState(null, '', link.hash);
+  });
+</script>

@@ -1,11 +1,8 @@
 import fs from 'fs';
 
 const writeJson = (path, data) => {
-  fs.writeFile(path, JSON.stringify(data, null, 2), err => {
-    if (err) throw err
-    console.log('JSON written to', path)
-  }
-  );
+  fs.writeFileSync(path, JSON.stringify(data, null, 2))
+  console.log('JSON written to', path)
 }
 
 const TAG = "2025-legislature" // Replace spaces in tag as seen in CMS with hyphens here
@@ -14,7 +11,7 @@ const QUERY_LIMIT = 100
 
 async function getStories(cursor) {
 
-  const stories = fetch('https://montanafreepress.org/graphql', {
+  const stories = await fetch('https://montanafreepress.org/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -61,11 +58,15 @@ async function getStories(cursor) {
         `,
     }),
   })
-    .then(res => res.json())
-    .then(json => json.data)
-    .catch(err => console.log(err))
+  if (!stories.ok) {
+    throw new Error(`MTFP GraphQL request failed: ${stories.status} ${stories.statusText}`)
+  }
+  const json = await stories.json()
+  if (!json.data?.posts) {
+    throw new Error(`MTFP GraphQL response missing posts: ${JSON.stringify(json).slice(0, 500)}`)
+  }
 
-  return stories
+  return json.data
 }
 
 function clean(raw) {
@@ -75,8 +76,8 @@ function clean(raw) {
     link: raw.link,
     tags: raw.tags.nodes.map(d => d.name),
     categories: raw.categories.nodes.map(d => d.name),
-    featuredImage: raw.featuredImage.node.link,
-    author: raw.author.node.name,
+    featuredImage: raw.featuredImage?.node?.link ?? null,
+    author: raw.author?.node?.name ?? null,
     // leave excerpt out
   }
 }
@@ -94,7 +95,7 @@ async function main() {
   const filtered = stories.filter(d => !d.tags.nodes.map(t => t.name).includes(EXCLUDE_TAG))
   console.log(`Found ${stories.length} MTFP stories tagged ${TAG}`)
   console.log(`Returned ${filtered.length} excluding tag ${EXCLUDE_TAG}`)
-  const cleaned = stories.map(clean)
+  const cleaned = filtered.map(clean)
 
   writeJson('./inputs/coverage/articles.json', cleaned)
   console.log('MTFP articles fetch done\n')

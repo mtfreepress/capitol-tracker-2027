@@ -1,7 +1,7 @@
 import React from 'react';
 import { css, Global } from '@emotion/react';
-import Link from 'next/link';
-import lawmakers from '../data/lawmakers.json'
+import Link from '../components/InternalLink';
+import { useShellData } from '../lib/shell-context';
 
 const navStyle = css`
     position: sticky;
@@ -104,11 +104,8 @@ const PAGE_LINKS = [
     // { path: '/participation/', label: '🙋 How to participate' },
 ];
 
-function getChamberControl(chamber) {
-    const activeLawmakers = lawmakers.filter((lawmaker) => lawmaker.isActive && lawmaker.chamber === chamber);
-
-    const republicans = activeLawmakers.filter((lawmaker) => lawmaker.party === 'R').length;
-    const democrats = activeLawmakers.filter((lawmaker) => lawmaker.party === 'D').length;
+function getChamberControl(navigation, chamber) {
+    const { republicans, democrats } = navigation[chamber];
 
     const control = republicans > democrats ? 'GOP' : 'Dem';
     const split = `${republicans}-${democrats}`;
@@ -117,8 +114,12 @@ function getChamberControl(chamber) {
 }
 
 const Nav = ({ location }) => {
-    const { control: houseControl, split: houseSplit } = getChamberControl('house');
-    const { control: senateControl, split: senateSplit } = getChamberControl('senate');
+    const { navigation = {
+        house: { republicans: 0, democrats: 0 },
+        senate: { republicans: 0, democrats: 0 },
+    } } = useShellData();
+    const { control: houseControl, split: houseSplit } = getChamberControl(navigation, 'house');
+    const { control: senateControl, split: senateSplit } = getChamberControl(navigation, 'senate');
 
     const isActiveStyle = location ? activeStyle : null;
 
@@ -126,6 +127,7 @@ const Nav = ({ location }) => {
         <Link
             key={l.path}
             href={l.path}
+            prefetch={false}
             css={[navItemStyle, navSecondaryStyle, isActiveStyle]}>
 
             {l.label}
@@ -149,19 +151,19 @@ const Nav = ({ location }) => {
                 </div>
 
                 <div css={[navRowStyle, navRowPrimary]}>
-                    <Link href='/house' css={[navItemStyle, navPrimaryStyle]}>
+                    <Link href='/house' prefetch={false} css={[navItemStyle, navPrimaryStyle]}>
 
                         <div css={navPrimaryTitle}>🏠 House</div>
                         <div css={navPrimaryInfo}>{houseControl}-held {houseSplit}</div>
 
                     </Link>
-                    <Link href='/senate' css={[navItemStyle, navPrimaryStyle]}>
+                    <Link href='/senate' prefetch={false} css={[navItemStyle, navPrimaryStyle]}>
 
                         <div css={navPrimaryTitle}>🏛 Senate</div>
                         <div css={navPrimaryInfo}>{senateControl}-held {senateSplit}</div>
 
                     </Link>
-                    <Link href='/governor' css={[navItemStyle, navPrimaryStyle]}>
+                    <Link href='/governor' prefetch={false} css={[navItemStyle, navPrimaryStyle]}>
 
                         <div css={navPrimaryTitle}>🖋 Governor</div>
                         <div css={navPrimaryInfo}>Greg Gianforte (R)</div>

@@ -1,69 +1,30 @@
 import React from "react";
-import Link from 'next/link';
+import Link from '../../components/InternalLink';
 import { css } from "@emotion/react";
 
+import ProgressTable from '../../components/reports/ProgressTable';
 import Layout from '../../design/Layout.js';
 
-import { dateFormat } from '../../config/utils.js';
-import bills from '../../data/bills.json';
+import { getBills, progressReportRow, withShellData } from '../../lib/server-data';
 
-const tableStyle = css`
-    td {
-        width: 100px;
-        font-size: 0.9em;
-        padding: 0.5em;
-        border: 1px solid var(--tan1);
-    }
-`;
-
-const STEP_ICONS = {
-    'future': ' ',
-    'current': '✴️',
-    'passed': '✅',
-    'blocked': '🛑',
-    'skipped': ' ',
-};
-
-const AllBillsProgress = () => {
-    const rows = bills.map(bill => {
-        const dataCells = bill.progress.map(step => (
-            <td key={step.statusDate}> {/* Added a key for each step */}
-                <div><strong>{step.statusLabel}</strong></div>
-                <div>{STEP_ICONS[step.status]} {step.statusDate && dateFormat(new Date(step.statusDate))}</div>
-            </td>
-        ));
-
-        return (
-            <tr key={bill.key}>
-                <td><Link href={`/bills/${bill.key}`}>{bill.identifier}</Link></td>
-                {dataCells}
-            </tr>
-        );
-    });
+const AllBillsProgress = ({ bills }) => {
 
     return (
         <div>
             <Layout>
                 <h1>List of all bills</h1>
-                <table css={tableStyle}>
-                    <thead>
-                        <tr>
-                            <th>Bill</th>
-                            <th>Introduction</th>
-                            <th>First chamber committees</th>
-                            <th>First chamber floor</th>
-                            <th>Second chamber</th>
-                            <th>Reconciliation</th>
-                            <th>Governor</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {rows}
-                    </tbody>
-                </table>
+                <ProgressTable bills={bills} />
             </Layout>
         </div>
     );
+}
+
+export async function getStaticProps() {
+    return {
+        props: withShellData({
+            bills: getBills().map(progressReportRow),
+        }),
+    };
 }
 
 export default AllBillsProgress;

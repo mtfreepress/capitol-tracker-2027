@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadBucketObjectExistenceAndStagingListings",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::projects.montanafreepress.org"
+    },
+    {
+      "Sid": "ManageOnlyTrackerStagingAndItsPersistentState",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": [
+        "arn:aws:s3:::projects.montanafreepress.org/capitol-tracker-2027-next/*",
+        "arn:aws:s3:::projects.montanafreepress.org/_pipeline/capitol-tracker-2027/session-3/*"
+      ]
+    },
+    {
+      "Sid": "InvalidateProjectsDistribution",
+      "Effect": "Allow",
+      "Action": "cloudfront:CreateInvalidation",
+      "Resource": "arn:aws:cloudfront::842675975767:distribution/E1G7ISX2SZFY34"
+    }
+  ]
+}

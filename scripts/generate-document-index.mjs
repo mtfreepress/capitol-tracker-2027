@@ -1,24 +1,73 @@
 import fs from 'fs';
 import path from 'path';
+import site from '../config/site.cjs';
 
-// setting up generation for fiscal-notes and legal-notes just in case™
-const documentTypes = ['amendments', 'fiscal-notes', 'legal-notes'];
-const baseDir = path.join(process.cwd(), 'public');
-const outputPath = path.join(baseDir, 'document-index.json');
+const documentTypes = ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters'];
+const documentDir = path.join(process.cwd(), '.documents');
+const publicDir = path.join(process.cwd(), 'public');
+const outputPath = path.join(publicDir, 'document-index.json');
 
 console.log('Generating document index...');
 const documentIndex = {};
 const billsWithAmendments = [];
 
+documentTypes.forEach(type => {
+    fs.mkdirSync(path.join(documentDir, type), { recursive: true });
+});
+
+const encodePathSegment = (value) =>
+    encodeURIComponent(value).replace(/[!'()*]/g, character =>
+        `%${character.charCodeAt(0).toString(16).toUpperCase()}`
+    );
+
+const documentUrl = (type, billDir, file) =>
+    `${site.basePath}/${type}/${encodePathSegment(billDir)}/${encodePathSegment(file)}`;
+
+const isBillTextAlias = (billDir, file) => {
+    const escaped = billDir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`^${escaped}(?:-\\d+)?\\.pdf$`, 'i').test(file);
+};
+
+const aliasNameForBillText = (billDir, index, total) =>
+    total === 1 ? `${billDir}.pdf` : `${billDir}-${index + 1}.pdf`;
+
+const ensureFileAlias = (source, alias) => {
+    if (source === alias) return;
+    if (fs.existsSync(alias)) {
+        fs.unlinkSync(alias);
+    }
+    try {
+        fs.linkSync(source, alias);
+    } catch {
+        fs.symlinkSync(path.basename(source), alias);
+    }
+};
+
+const prepareBillTextAliases = (billPath, billDir, files) => {
+    const originals = files.filter(file => !isBillTextAlias(billDir, file));
+    const sourceFiles = originals.length > 0 ? originals : files;
+    const desiredAliases = new Set(
+        sourceFiles.map((_, index) => aliasNameForBillText(billDir, index, sourceFiles.length))
+    );
+
+    files
+        .filter(file => isBillTextAlias(billDir, file) && !desiredAliases.has(file))
+        .forEach(file => fs.unlinkSync(path.join(billPath, file)));
+
+    sourceFiles.forEach((file, index) => {
+        const alias = aliasNameForBillText(billDir, index, sourceFiles.length);
+        ensureFileAlias(path.join(billPath, file), path.join(billPath, alias));
+    });
+
+    return sourceFiles.map((file, index) => ({
+        source: file,
+        alias: aliasNameForBillText(billDir, index, sourceFiles.length),
+    }));
+};
+
 // iterate through each document type
 documentTypes.forEach(type => {
-    const typeDir = path.join(baseDir, type);
-    if (!fs.existsSync(typeDir)) {
-        console.log(`Directory doesn't exist: ${typeDir}`);
-        documentIndex[type] = {};
-        return;
-    }
-
+    const typeDir = path.join(documentDir, type);
     documentIndex[type] = {};
     console.log(`Scanning ${type} directory...`);
 
@@ -30,9 +79,14 @@ documentTypes.forEach(type => {
             const billPath = path.join(typeDir, billDir);
             if (fs.statSync(billPath).isDirectory()) {
                 // read all docs
-                const files = fs.readdirSync(billPath)
-                    .filter(file => file.toLowerCase().endsWith('.pdf'))
-                    .map(file => {
+                const pdfFiles = fs.readdirSync(billPath)
+                    .filter(file => file.toLowerCase().endsWith('.pdf'));
+                const filesForIndex = type === 'bill-texts'
+                    ? prepareBillTextAliases(billPath, billDir, pdfFiles)
+                    : pdfFiles.map(file => ({ source: file, alias: file }));
+
+                const files = filesForIndex
+                    .map(({ source: file, alias: urlFile }) => {
                         // format filename for display
                         let name = file.replace(/\.pdf$/i, '');
 
@@ -69,7 +123,7 @@ documentTypes.forEach(type => {
 
                                 return {
                                     name: name,
-                                    url: `/capitol-tracker-2025/${type}/${billDir}/${encodeURIComponent(file)}`
+                                    url: documentUrl(type, billDir, urlFile)
                                 };
                             }
                         }
@@ -84,7 +138,7 @@ documentTypes.forEach(type => {
 
                         return {
                             name: name,
-                            url: `/capitol-tracker-2025/${type}/${billDir}/${encodeURIComponent(file)}`
+                            url: documentUrl(type, billDir, urlFile)
                         };
                     })
                     .sort((a, b) => a.name.localeCompare(b.name));
@@ -120,7 +174,7 @@ billsWithAmendments.sort((a, b) => {
 });
 
 // save simple text file to generate amendments to speed things up
-const billsWithAmendmentsPath = path.join(baseDir, 'bills-with-amendments.txt');
+const billsWithAmendmentsPath = path.join(publicDir, 'bills-with-amendments.txt');
 fs.writeFileSync(
     billsWithAmendmentsPath,
     billsWithAmendments.join('\n'),

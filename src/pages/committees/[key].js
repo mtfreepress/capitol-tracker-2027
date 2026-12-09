@@ -1,8 +1,8 @@
 import CommitteePage from '../../components/committee/CommitteePage';
-import committees from '../../data/committees.json';
-import bills from '../../data/bills.json';
+import { compactBillTableRow, getBills, getCommittee, getCommittees, withShellData } from '../../lib/server-data';
 
 export async function getStaticPaths() {
+    const committees = getCommittees();
     const paths = committees.map(committee => ({
         params: { key: committee.key },
     }));
@@ -16,7 +16,8 @@ const normalizeBillId = (id) => {
   };
 
 export async function getStaticProps({ params }) {
-    const committee = committees.find(committee => committee.key === params.key);
+    const committee = getCommittee(params.key);
+    const bills = getBills();
     // Use a Set for O(1) membership checks instead of O(n) array.includes()
     const normalizedCommitteeBillsSet = new Set(committee.bills.map(normalizeBillId));
     const relevantBills = bills.filter(bill =>
@@ -24,10 +25,10 @@ export async function getStaticProps({ params }) {
     );
 
     return {
-        props: {
+        props: withShellData({
             committee,
-            bills: relevantBills,
-        },
+            bills: relevantBills.map(compactBillTableRow),
+        }),
     };
 }
 

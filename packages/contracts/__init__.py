@@ -1,0 +1,2 @@
+"""Shared release contract definitions."""
+

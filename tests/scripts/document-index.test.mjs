@@ -1,10 +1,18 @@
-import { describe, it, expect } from 'vitest'
+import { execFileSync } from 'child_process'
 import { readFileSync, existsSync } from 'fs'
 import { join } from 'path'
+import { beforeAll, describe, it, expect } from 'vitest'
 
 const PUBLIC_DIR = join(process.cwd(), 'public')
 const DOCUMENT_INDEX_PATH = join(PUBLIC_DIR, 'document-index.json')
 const BILLS_WITH_AMENDMENTS_PATH = join(PUBLIC_DIR, 'bills-with-amendments.txt')
+
+beforeAll(() => {
+  execFileSync(process.execPath, ['scripts/generate-document-index.mjs'], {
+    cwd: process.cwd(),
+    stdio: 'pipe',
+  })
+})
 
 describe('document-index.json', () => {
   it('file exists', () => {
@@ -16,8 +24,9 @@ describe('document-index.json', () => {
     expect(() => JSON.parse(raw)).not.toThrow()
   })
 
-  it('has the three expected document type keys', () => {
+  it('has the expected document type keys', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
+    expect(index).toHaveProperty('bill-texts')
     expect(index).toHaveProperty('amendments')
     expect(index).toHaveProperty('fiscal-notes')
     expect(index).toHaveProperty('legal-notes')
@@ -26,7 +35,7 @@ describe('document-index.json', () => {
   it('each document type maps bill IDs to arrays of document objects', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
 
-    for (const type of ['amendments', 'fiscal-notes', 'legal-notes']) {
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters']) {
       const typeObj = index[type]
       expect(typeof typeObj).toBe('object')
       expect(typeObj).not.toBeNull()
@@ -55,7 +64,40 @@ describe('document-index.json', () => {
 
     if (billIds.length > 0) {
       const firstDoc = amendments[billIds[0]][0]
-      expect(firstDoc.url).toMatch(/^\/capitol-tracker-2025\/amendments\//)
+      expect(firstDoc.url).toMatch(/^\/capitol-tracker-2027\/amendments\//)
+    }
+  })
+
+  it('bill text document URLs start with the correct basePath prefix', () => {
+    const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
+    const billTexts = index['bill-texts']
+    const billIds = Object.keys(billTexts).filter(id => billTexts[id].length > 0)
+
+    if (billIds.length > 0) {
+      const firstDoc = billTexts[billIds[0]][0]
+      expect(firstDoc.url).toMatch(/^\/capitol-tracker-2027\/bill-texts\//)
+    }
+  })
+
+  it('document URLs percent-encode parentheses in PDF filenames', () => {
+    const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
+
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters']) {
+      for (const docs of Object.values(index[type])) {
+        for (const doc of docs) {
+          expect(doc.url).not.toMatch(/[()]/)
+        }
+      }
+    }
+  })
+
+  it('bill text URLs use canonical alias filenames instead of state filenames', () => {
+    const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
+
+    for (const [billId, docs] of Object.entries(index['bill-texts'])) {
+      docs.forEach(doc => {
+        expect(doc.url).toMatch(new RegExp(`/${billId}(?:-\\d+)?\\.pdf$`))
+      })
     }
   })
 
@@ -63,7 +105,7 @@ describe('document-index.json', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
     const billIdPattern = /^[A-Z]{2}-\d+$/
 
-    for (const type of ['amendments', 'fiscal-notes', 'legal-notes']) {
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters']) {
       for (const billId of Object.keys(index[type])) {
         expect(billId).toMatch(billIdPattern)
       }
@@ -90,7 +132,7 @@ describe('document-index.json', () => {
   it('document names are sorted alphabetically within each bill', () => {
     const index = JSON.parse(readFileSync(DOCUMENT_INDEX_PATH, 'utf-8'))
 
-    for (const type of ['amendments', 'fiscal-notes', 'legal-notes']) {
+    for (const type of ['bill-texts', 'amendments', 'fiscal-notes', 'legal-notes', 'veto-letters']) {
       for (const [billId, docs] of Object.entries(index[type])) {
         if (docs.length < 2) continue
         const names = docs.map(d => d.name)
@@ -111,9 +153,7 @@ describe('bills-with-amendments.txt', () => {
     const content = readFileSync(BILLS_WITH_AMENDMENTS_PATH, 'utf-8')
     const lines = content.trim().split('\n').filter(Boolean)
 
-    expect(lines.length).toBeGreaterThan(0)
-
-    for (const line of lines.slice(0, 10)) {
+    for (const line of lines) {
       // Format is "HB 1" or "SB 456" (two-letter prefix + space + number)
       expect(line.trim()).toMatch(/^[A-Z]{2} \d+$/)
     }

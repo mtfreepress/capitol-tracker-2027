@@ -1,15 +1,16 @@
 import React from 'react';
+import { sessionYear } from '../../config/session';
 import Layout from '../../design/Layout';
 import BillTable from '../../components/BillTable';
 import ContactUs from '../../components/ContactUs';
-import bills from '../../data/bills.json';
+import { compactBillTableRow, getBills, withShellData } from '../../lib/server-data';
 
 const BillsWithAmendments = ({ bills }) => {
   return (
     <div>
       <Layout>
-        <h1>2023 bills with proposed amendments</h1>
-        <BillTable bills={bills} displayLimit={1200} />
+        <h1>{sessionYear} bills with proposed amendments</h1>
+        <BillTable bills={bills} displayLimit={100} />
         <ContactUs />
       </Layout>
     </div>
@@ -17,13 +18,16 @@ const BillsWithAmendments = ({ bills }) => {
 };
 
 export const getStaticProps = async () => {
+  const bills = getBills();
   // Filter bills with proposed amendments
-  const billsWithAmendments = bills.filter(bill => bill.amendmentsUrl !== null);
+  const billsWithAmendments = bills
+    .filter(bill => bill.amendmentsUrl !== null)
+    .map(compactBillTableRow);
 
   return {
-    props: {
+    props: withShellData({
       bills: billsWithAmendments,
-    },
+    }),
   };
 };
 

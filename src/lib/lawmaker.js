@@ -1,12 +1,12 @@
-import lawmakersData from '../data/lawmakers.json';
+import { compactBillTableRow, getLawmaker, getLawmakers } from './server-data';
 
 
 export const getAllLawmakerKeys = () => {
-    return lawmakersData.map(lawmaker => lawmaker.key);
+    return getLawmakers().map(lawmaker => lawmaker.key);
 };
 
 export const fetchLawmakerData = (key) => {
-    const lawmaker = lawmakersData.find(lawmaker => lawmaker.key === key);
+    const lawmaker = getLawmaker(key);
 
     // If no lawmaker found, return null or handle error
     if (!lawmaker) {
@@ -28,7 +28,7 @@ export const fetchLawmakerData = (key) => {
         keyBillVotes: lawmaker.keyBillVotes || [],
         leadershipTitle: lawmaker.leadershipTitle || null,
         votingSummary: lawmaker.votingSummary,
-        sponsoredBills: lawmaker.sponsoredBills || [],
+        sponsoredBills: (lawmaker.sponsoredBills || []).map(compactBillTableRow),
         phone: lawmaker.phone || null,
         email: lawmaker.email || null,
         articles: lawmaker.articles || [],
@@ -38,17 +38,8 @@ export const fetchLawmakerData = (key) => {
     };
 };
 
-
-
-export const fetchPortraitImage = (imageSlug) => {
-    const basePath = process.env.BASE_PATH || '';
-    const imagePath = `${basePath}/images/portraits/${imageSlug}`;
-    return imagePath;
-  };
-
-
 export const fetchLawmakerPaths = () => {
-    return lawmakersData.map((lawmaker) => ({
+    return getLawmakers().map((lawmaker) => ({
         params: { key: lawmaker.key },
     }));
 };

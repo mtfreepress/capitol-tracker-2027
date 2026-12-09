@@ -37,30 +37,33 @@ const LawmakerElectionHistory = ({ lawmaker }) => {
         districtElexHistory
     } = lawmaker
 
-    const { last_election, replacementNote } = districtElexHistory
-    const govGenElex = districtElexHistory.gen_elex.gov
-    const legGenElex = districtElexHistory.gen_elex.leg
-    const legPriElex = districtElexHistory.pri_elex.leg.filter(d => d.party === party)
+    const { last_election, results_year, replacementNote } = districtElexHistory || {}
+    const govGenElex = districtElexHistory?.gen_elex?.gov || []
+    const legGenElex = districtElexHistory?.gen_elex?.leg || []
+    const legPriElex = (districtElexHistory?.pri_elex?.leg || []).filter(d => d.party === party)
 
     return <div css={sectionCss}>
-        <div className="note">Last in-cycle for {capitalize(chamber)} election in {last_election}. House seats are elected every two years, Senate seats every four.</div>
+        <div className="note">{last_election ? `Last in-cycle for ${capitalize(chamber)} election in ${last_election}. ` : ''}House seats are elected every two years, Senate seats every four.</div>
         {
             replacementNote && <div>{replacementNote}</div>
         }
         <div css={containerCss}>
-            <div>
+            {legGenElex.length > 0 && <div>
                 <h4>General election vote, {last_election}</h4>
                 <Election candidates={legGenElex} />
-            </div>
-            <div>
+            </div>}
+            {legPriElex.length > 0 && <div>
                 <h4>Party primary vote, {last_election}</h4>
                 <Election candidates={legPriElex} />
-            </div>
-            <div>
+            </div>}
+            {govGenElex.length > 0 && <div>
                 <h4>Governor vote in district, 2024</h4>
                 <Election candidates={govGenElex} />
-            </div>
+            </div>}
         </div>
+        {legGenElex.length === 0 && <div className="note">{results_year
+            ? `This district had no legislative general-election race in ${results_year}.`
+            : 'Election results are not available for this district.'}</div>}
         <div className="note">{last_election === '2022' ? 'Senators elected in 2022 were assigned new districts during the 2023 redistricting cycle.' : null}</div>
 
     </div>
@@ -73,6 +76,7 @@ const candidateLabelsCss = css`
 `
 
 const Election = ({ candidates }) => {
+    if (!candidates?.length) return null
     const totalVotes = candidates.reduce((acc, obj) => acc + obj.votes, 0)
     const xScale = scaleLinear().range([0, 240]).domain([0, totalVotes])
     let x = 1

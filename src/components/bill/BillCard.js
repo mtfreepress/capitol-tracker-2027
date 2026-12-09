@@ -1,11 +1,13 @@
+import { sessionYear, siteUrl } from '../../config/session';
+import Link from '../InternalLink';
 import React from "react";
 import { css } from '@emotion/react';
-import Link from "next/link";
 
 import "../../styles/base.css";
 import { embedInputContainerStyle } from '../../config/styles';
 import { lawmakerUrl } from '../../config/utils'
 import { billStatusSymbols, billProgressStepLabels } from '../../config/config';
+import BillTextControl from '../cards/BillTextControl';
 
 const billCardCss = css`
     width: 300px;
@@ -107,9 +109,9 @@ const progressStepStyle = css`
   }
 `
 
-const BASE_URL = 'https://projects.montanafreepress.org/capitol-tracker-2025';
+const BASE_URL = siteUrl;
 
-const BillCard = ({ bill }) => {
+const BillCard = ({ bill, billTextControl }) => {
     const {
         key, identifier, title, status, progress, chamber,
         textUrl, fiscalNoteUrl, legalNoteUrl,
@@ -149,32 +151,25 @@ const BillCard = ({ bill }) => {
         <div>
             <div id="embed" css={billCardCss}>
                 <div className="info">
-                    <a href={`${BASE_URL}/bills/${key}`} target="_blank" rel="noopener noreferrer">
+                    <Link href={`${BASE_URL}/bills/${key}`} target="_blank" rel="noopener noreferrer">
                         <div className="title">{identifier}: {title}</div>
-                    </a>
+                    </Link>
                     <div className="explanation">{explanation}</div>
                 </div>
 
                 <div className="sponsor">
-                    Sponsor: <a href={`${BASE_URL}/lawmakers/${lawmakerUrl(sponsor.name)}`} target="_blank" rel="noopener noreferrer">
+                    Sponsor: <Link href={`${BASE_URL}/lawmakers/${lawmakerUrl(sponsor.name)}`} target="_blank" rel="noopener noreferrer">
                         <strong>{sponsor.name}</strong>
-                    </a> ({sponsor.party}-{sponsor.locale})
+                    </Link> ({sponsor.party}-{sponsor.locale})
                 </div>
 
                 <div className="row">
                     <div className="info-boxes">
                         <div className="info-text">
-                        {textUrl ? (
-                            <Link href={textUrl} target="_blank" rel="noopener noreferrer">
-                            <span>📃 Bill text</span>
-                            </Link>
-                        ) : (
-                            <span className="info-absent">📃 No bill text</span>
-                        )}
+                        {billTextControl || <BillTextControl identifier={identifier} fallbackUrl={textUrl} />}
                         </div>
                         <div className="info-fiscal">
                             {fiscalNoteUrl ? (
-                                // <Link href={fiscalNoteUrl}  target="_blank">
                                 <Link href={fiscalNoteUrl} target="_blank" rel="noopener noreferrer">
                                     <span>💵 Fiscal note</span>
                                 </Link>
@@ -198,7 +193,7 @@ const BillCard = ({ bill }) => {
                     </div>
                 </div>
                 <div className="promo">
-                    <a href={`${BASE_URL}/bills/${key}`} target="_blank" rel="noopener noreferrer">See more</a> on MTFP&#39;s 2025 Capitol Tracker.
+                    <Link href={`${BASE_URL}/bills/${key}`} target="_blank" rel="noopener noreferrer">See more</Link> on MTFP&#39;s {sessionYear} Capitol Tracker.
                 </div>
             </div>
 

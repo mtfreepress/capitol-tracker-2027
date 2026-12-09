@@ -1,5 +1,5 @@
 import React from "react";
-import Link from 'next/link';
+import Link from './InternalLink';
 import { css } from '@emotion/react';
 
 const leadershipCss = css`
@@ -31,7 +31,7 @@ const ChamberLeadership = ({ leadership }) => {
           <div key={d.key} css={leadershipItemCss}> {/* Changed key to d.key */}
             <div css={roleCss}>{d.role}</div>
             <div css={nameCss}>
-              <Link href={`/lawmakers/${d.key}`}>
+              <Link href={`/lawmakers/${d.key}`} prefetch={false}>
                 {d.name} ({d.party}-{d.locale})
               </Link>
             </div>

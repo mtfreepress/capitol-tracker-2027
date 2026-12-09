@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Contact } from '../../components/Shell';
+import LawmakerIntro from '../../../../../src/components/lawmaker/Intro';
+import VotingSummary from '../../../../../src/components/lawmaker/VotingSummary';
+import ElectionHistory from '../../../../../src/components/lawmaker/ElectionHistory';
+import BillTable from '../../../../../src/components/BillTable';
+import NewsletterSignup from '../../../../../src/components/NewsletterSignup';
+import { fetchLawmakerData, fetchLawmakerPaths } from '../../../../../src/lib/lawmaker';
+import { fetchPortraitImage } from '../../../../../src/lib/portrait';
+import { getShellData } from '../../../../../src/lib/server-data';
+import { sessionYear } from '../../../../../src/config/session';
+
+export function getStaticPaths() {
+  return fetchLawmakerPaths();
+}
+const data = fetchLawmakerData(Astro.params.key);
+const lawmaker = { ...data, portrait: fetchPortraitImage(data.portrait) };
+const { key, title, name, party, locale, district } = lawmaker;
+const pageTitle = `${title} ${name}, ${party}-${locale || district} | ${sessionYear} MTFP Capitol Tracker`;
+const description = `Election history, sponsored bills, committee assignments and more for ${title} ${name}, ${party}-${locale || district}.`;
+const shellData = getShellData();
+---
+<Layout title={pageTitle} description={description} socialTitle={pageTitle}
+  socialDescription={description} route={`/lawmakers/${key}`} shellData={shellData}>
+  <LawmakerIntro lawmaker={lawmaker} />
+  <h3 id="bills-sponsored">Bills sponsored</h3>
+  <BillTable bills={lawmaker.sponsoredBills} client:load />
+  <NewsletterSignup />
+  <h3 id="floor-statistics">Floor vote statistics</h3>
+  <VotingSummary lawmaker={lawmaker} votingSummary={lawmaker.votingSummary} />
+  <h3 id="election-history">{`${district} election results`}</h3>
+  <ElectionHistory lawmaker={lawmaker} />
+  <Contact shellData={shellData} />
+</Layout>

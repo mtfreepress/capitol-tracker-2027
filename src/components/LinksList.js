@@ -1,10 +1,7 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
 
-import {
-    dateFormatWithYear
-} from '../config/utils';
+import { articleDate } from '../lib/timestamps';
 
 const linkContainerStyle = css`
     display: flex;
@@ -58,9 +55,14 @@ const linkStyle = css`
 `;
 
 // Handles null dates from improperly parsed links
-const presentDate = date => date ? dateFormatWithYear(new Date(date)) : null;
+const presentDate = articleDate;
 
 const LinksList = ({ articles }) => {
+    const sortedArticles = useMemo(
+        () => [...articles].sort((a, b) => new Date(b.date) - new Date(a.date)),
+        [articles]
+    );
+
     if (articles.length === 0) return (
         <div className="container">
             <div className='note'>No stories currently in our database.</div>
@@ -71,12 +73,11 @@ const LinksList = ({ articles }) => {
         <div className="container">
             <div css={linkContainerStyle}>
                 {
-                    articles
-                        .sort((a, b) => new Date(b.date) - new Date(a.date))
+                    sortedArticles
                         .map((article, i) => (
-                            <Link css={linkStyle} key={String(i)} href={article.link}>
-                                    <LinkItem {...article} />
-                            </Link>
+                            <a css={linkStyle} key={String(i)} href={article.link}>
+                                <LinkItem {...article} />
+                            </a>
                         ))
                 }
             </div>

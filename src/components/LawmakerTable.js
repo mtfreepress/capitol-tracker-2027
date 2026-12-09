@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { css } from '@emotion/react';
-import Link from 'next/link';
+import Link from './InternalLink';
 
 import { partyColors } from '../config/config';
 import { lawmakerUrl } from '../config/utils';
-import { fetchPortraitImage } from '@/lib/lawmaker';
+import { fetchPortraitImage } from '../lib/portrait';
 
 const lawmakerTableCss = css`
     max-width: 95vw;
@@ -65,6 +65,17 @@ const sortFunctions = {
     fractionVotesWithDemCaucus: (a, b) => a.votingSummary.fractionVotesWithDemCaucus - b.votingSummary.fractionVotesWithDemCaucus,
 };
 
+const expandLawmakerRow = row => Array.isArray(row)
+    ? {
+        key: row[0],
+        name: row[1],
+        party: row[2],
+        district: row[3],
+        locale: row[4],
+        imageSlug: row[5],
+    }
+    : row;
+
 const LawmakerTable = ({ lawmakers }) => {
     const [sortFunctionKey, setSortFunctionKey] = useState('district');
     const [isSortReversed, setIsSortReversed] = useState(false);
@@ -86,9 +97,9 @@ const LawmakerTable = ({ lawmakers }) => {
         (a, b) => sortFunctions[sortFunctionKey](b, a) // reverse sort direction
         : sortFunctions[sortFunctionKey];
 
-    const rows = lawmakers
+    const rows = lawmakers.map(expandLawmakerRow)
         .sort(rowSort)
-        .map(lawmaker => <Row key={lawmaker.key} lawmakers={lawmakers} {...lawmaker} />);
+        .map(({ key, ...lawmaker }) => <Row key={key} {...lawmaker} />);
 
     return (
         <div>
@@ -105,10 +116,7 @@ const LawmakerTable = ({ lawmakers }) => {
     );
 };
 
-const Row = ({ name, party, district, locale, portrait, lawmakers }) => {
-    const lawmakerData = lawmakers.find(lawmaker => lawmaker.name === name);
-
-    const imageSlug = lawmakerData.imageSlug; 
+const Row = ({ name, party, district, locale, imageSlug }) => {
     const imageUrl = imageSlug ? fetchPortraitImage(imageSlug) : null; 
 
     return (
@@ -119,13 +127,13 @@ const Row = ({ name, party, district, locale, portrait, lawmakers }) => {
             </td>
             <td css={[col2]}>
                 <div css={tableLinkStyle}>
-                    <Link href={`/lawmakers/${lawmakerUrl(name)}`}>{name}</Link>
+                    <Link href={`/lawmakers/${lawmakerUrl(name)}`} prefetch={false}>{name}</Link>
                 </div>
                 <div>{party}-{locale}</div>
             </td>
             <td>
                 {imageUrl && (
-                    <Link href={`/lawmakers/${lawmakerUrl(name)}`}>
+                    <Link href={`/lawmakers/${lawmakerUrl(name)}`} prefetch={false}>
                         <div css={{ width: '80px', height: '80px', overflow: 'hidden', position: 'relative' }}>
                             <img src={imageUrl} alt={`Portrait of ${name}`} css={{ width: '100%', height: 'auto', position: 'absolute', top: '0' }} />
                         </div>
@@ -137,4 +145,3 @@ const Row = ({ name, party, district, locale, portrait, lawmakers }) => {
 };
 
 export default LawmakerTable;
-

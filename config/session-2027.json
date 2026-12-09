@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "sessionId": 3,
+  "sessionOrdinal": 20271,
+  "legislatureOrdinal": 70,
+  "sessionYear": 2027,
+  "siteYear": 2027,
+  "featureImage": "mtfp-logo.png",
+  "sineDieDate": null,
+  "liveHeader": true,
+  "siteBasePath": "/capitol-tracker-2027",
+  "inputFiles": {
+    "lawmakerRoster": "inputs/generated/session-3/legislator-roster.json",
+    "officialRoster": "inputs/generated/session-3/official-roster.csv",
+    "districts": "inputs/districts/districts-2027.json",
+    "lawmakerReplacements": "inputs/sessions/2027/lawmaker-replacements.json",
+    "manualSignings": "inputs/sessions/2027/manual-signings.json",
+    "manualVetos": "inputs/sessions/2027/manual-vetos.json",
+    "committees": "inputs/generated/session-3/committees.csv",
+    "committeeDirectory": "inputs/generated/session-3/committees.json",
+    "billAnnotations": "inputs/sessions/2027/bills",
+    "lawmakerAnnotations": "inputs/sessions/2027/lawmakers",
+    "pageAnnotations": "inputs/sessions/2027/pages",
+    "governorText": "inputs/sessions/2027/pages/governor.md",
+    "participationText": "inputs/sessions/2027/pages/participation.md",
+    "articles": "inputs/sessions/2027/articles.json",
+    "electionResults": "inputs/raw-results/2026-general.csv",
+    "districtGeographies": "inputs/districts/2024-to-2033-district-geographies.csv",
+    "contactText": "inputs/sessions/2027/pages/about.md"
+  },
+  "legislatureId": 3,
+  "automatedSessionInputs": true
+}

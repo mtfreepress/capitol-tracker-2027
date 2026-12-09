@@ -1,7 +1,6 @@
 import React from 'react'
 import { css } from '@emotion/react'
 import LawmakerTable from '../components/LawmakerTable'
-import lawmakers from '../data/lawmakers.json' 
 
 
 const sideBySideTableCss = css`
@@ -15,17 +14,29 @@ const tableContainerCss = css`
   margin: 0.5em;
 `
 
+const expandLawmakerRow = row => Array.isArray(row)
+  ? {
+      key: row[0],
+      name: row[1],
+      party: row[2],
+      district: row[3],
+      locale: row[4],
+      imageSlug: row[5],
+    }
+  : row;
+
 const Roster = ({ lawmakers }) => {
+  const rows = lawmakers.map(expandLawmakerRow);
   return (
     <div>
       <div css={sideBySideTableCss}>
         <div css={tableContainerCss}>
           <h4>Republicans</h4>
-          <LawmakerTable lawmakers={lawmakers.filter(d => d.party === 'R')} />
+          <LawmakerTable lawmakers={rows.filter(d => d.party === 'R')} />
         </div>
         <div css={tableContainerCss}>
           <h4>Democrats</h4>
-          <LawmakerTable lawmakers={lawmakers.filter(d => d.party === 'D')} />
+          <LawmakerTable lawmakers={rows.filter(d => d.party === 'D')} />
         </div>
       </div>
     </div>

@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Contact } from '../../components/Shell';
+import BillList from '../../components/BillList.astro';
+import ProgressTable from '../../../../../src/components/reports/ProgressTable';
+import Articles from '../../../../../src/components/reports/Articles';
+import { BILL_REPORTS, getBillReport, getProgressRows, getReportArticles } from '../../../../../src/lib/reports';
+import { getShellData } from '../../../../../src/lib/server-data';
+import { sessionYear } from '../../../../../src/config/session';
+import { percentFormat } from '../../../../../src/config/utils';
+export function getStaticPaths() {
+  return [...BILL_REPORTS, 'all-bills-progress', 'mtfp-articles'].map(key => ({ params: { key } }));
+}
+const { key } = Astro.params;
+const report = BILL_REPORTS.includes(key) ? getBillReport(key) : null;
+const headings = {
+  'bills-with-amendments-proposed': `${sessionYear} bills with proposed amendments`,
+  'bills-with-fiscal-notes': `${sessionYear} bills with fiscal notes`,
+  'bills-with-legal-notes': `${sessionYear} bills with legal notes`,
+  'red-tape-relief-bills': 'Red Tape Relief Bills',
+  'all-bills-progress': 'List of all bills',
+  'mtfp-articles': `MTFP articles about the ${sessionYear} Legislature`,
+};
+const shellData = getShellData();
+---
+<Layout route={`/reports/${key}`} shellData={shellData}>
+  <h1>{headings[key]}</h1>
+  {report ? <>
+    {key === 'red-tape-relief-bills' && <ul>
+      <li>Introduced: {report.table.bills.length}</li>
+      {['Past first committee', 'Past first chamber', 'Past second chamber', 'Signed by governor'].map((label, index) => <li>{label}: <strong>{report.counts[index]}</strong> ({percentFormat(report.counts[index] / report.table.bills.length)})</li>)}
+    </ul>}
+    <BillList table={report.table} /><Contact shellData={shellData} />
+  </> : key === 'all-bills-progress' ? <ProgressTable bills={getProgressRows()} /> : <Articles articles={getReportArticles()} />}
+</Layout>

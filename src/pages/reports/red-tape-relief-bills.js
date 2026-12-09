@@ -1,35 +1,54 @@
-import React from "react";
+import React, { useMemo } from "react";
 import Layout from '../../design/Layout';
-import BillTable from '../../components/BillTable';
+import BillTable, { expandBillRow } from '../../components/BillTable';
 import ContactUs from '../../components/ContactUs';
 import { percentFormat } from '../../config/utils';
-import billsData from '../../data/bills.json';
+import { compactBillTableRow, getBills, withShellData } from '../../lib/server-data';
 
-const RedTapeBills = () => {
-  const bills = billsData.filter(bill => bill.tags.includes("Red Tape Relief bills"))
-    .sort((a, b) => +a.identifier.slice(2,) - +b.identifier.slice(2,));
+const COMPACT_PROGRESS_STEPS = ['first committee', 'first chamber', 'second chamber', 'reconciliation', 'governor'];
 
-  const pastFirstCommittee = bills.filter(bill => bill.progress.find(d => d.step === 'first committee').status === 'passed');
-  const pastFirstChamber = bills.filter(bill => bill.progress.find(d => d.step === 'first chamber').status === 'passed');
-  const pastSecondChamber = bills.filter(bill => bill.progress.find(d => d.step === 'second chamber').status === 'passed');
-  const signed = bills.filter(bill => bill.progress.find(d => d.step === 'governor').status === 'passed');
+const progressStatus = (bill, stepName) => {
+  if (Array.isArray(bill.progress) && bill.progress.length === COMPACT_PROGRESS_STEPS.length && bill.progress.every(item => item === null || typeof item === 'string')) {
+    return bill.progress[COMPACT_PROGRESS_STEPS.indexOf(stepName)];
+  }
+  return bill.progress.find(d => d.step === stepName)?.status;
+};
+
+const RedTapeBills = ({ bills }) => {
+  const billRows = useMemo(() => bills.map(expandBillRow), [bills]);
+  const pastFirstCommittee = billRows.filter(bill => progressStatus(bill, 'first committee') === 'passed');
+  const pastFirstChamber = billRows.filter(bill => progressStatus(bill, 'first chamber') === 'passed');
+  const pastSecondChamber = billRows.filter(bill => progressStatus(bill, 'second chamber') === 'passed');
+  const signed = billRows.filter(bill => progressStatus(bill, 'governor') === 'passed');
 
   return (
     <div>
       <Layout>
         <h1>Red Tape Relief Bills</h1>
         <ul>
-          <li>Introduced: {bills.length}</li>
-          <li>Past first committee: <strong>{pastFirstCommittee.length}</strong> ({percentFormat(pastFirstCommittee.length / bills.length)})</li>
-          <li>Past first chamber: <strong>{pastFirstChamber.length}</strong> ({percentFormat(pastFirstChamber.length / bills.length)})</li>
-          <li>Past second chamber: <strong>{pastSecondChamber.length}</strong> ({percentFormat(pastSecondChamber.length / bills.length)})</li>
-          <li>Signed by governor: <strong>{signed.length}</strong> ({percentFormat(signed.length / bills.length)})</li>
+          <li>Introduced: {billRows.length}</li>
+          <li>Past first committee: <strong>{pastFirstCommittee.length}</strong> ({percentFormat(pastFirstCommittee.length / billRows.length)})</li>
+          <li>Past first chamber: <strong>{pastFirstChamber.length}</strong> ({percentFormat(pastFirstChamber.length / billRows.length)})</li>
+          <li>Past second chamber: <strong>{pastSecondChamber.length}</strong> ({percentFormat(pastSecondChamber.length / billRows.length)})</li>
+          <li>Signed by governor: <strong>{signed.length}</strong> ({percentFormat(signed.length / billRows.length)})</li>
         </ul>
-        <BillTable bills={bills} displayLimit={1200} />
+        <BillTable bills={billRows} displayLimit={100} />
         <ContactUs />
       </Layout>
     </div>
   );
 };
+
+export async function getStaticProps() {
+  const bills = getBills()
+    .filter(bill => bill.tags.includes("Red Tape Relief bills"))
+    .sort((a, b) => +a.identifier.slice(2,) - +b.identifier.slice(2,));
+
+  return {
+    props: withShellData({
+      bills: bills.map(compactBillTableRow),
+    }),
+  };
+}
 
 export default RedTapeBills;

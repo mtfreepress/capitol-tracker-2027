@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import { css } from "@emotion/react";
 import Layout from "../../design/Layout";
-import BillTable from "../../components/BillTable";
+import BillTable, { expandBillRow } from "../../components/BillTable";
+import CalendarOverview from '../../components/calendar/Overview';
+import CalendarHeader from '../../components/calendar/Header';
 import CalendarNavigator from "../../components/CalendarNavigator";
 import { shortDateWithWeekday } from "../../config/utils";
-import calendar from "../../data/calendar.json";
-import allBills from "../../data/bills.json";
-import committees from "../../data/committees.json";
+import { compactBillTableRow, getBills, getCalendar, getCalendarDay, getCalendarIndex, getCommittees, withShellData } from "../../lib/server-data";
 
 
 
@@ -30,6 +30,32 @@ const groupHearingsByCommittee = hearings => {
     }, {});
 };
 
+const calendarEventRow = event => ({
+    data: {
+        bill: event?.data?.bill ?? null,
+        billHolder: event?.data?.billHolder ?? null,
+        committee: event?.data?.committee ?? null,
+    },
+});
+
+const calendarDayProps = day => ({
+    annotation: day.annotation ?? null,
+    date: day.date,
+    finalVotes: (day.finalVotes || []).map(calendarEventRow),
+    floorDebates: (day.floorDebates || []).map(calendarEventRow),
+    hearings: (day.hearings || []).map(calendarEventRow),
+    hasActivity: Boolean((day.hearings || []).length || (day.floorDebates || []).length || (day.finalVotes || []).length),
+    key: day.key,
+});
+
+const calendarCommitteeRow = committee => ({
+    key: committee.key,
+    name: committee.name,
+    chamber: committee.chamber,
+    time: committee.time,
+    type: committee.type,
+});
+
 const Committee = ({ committee, onCalendarBills, hearings }) => {
     const committeeHearingBills = hearings
         .filter((d) => d.data.committee === committee)
@@ -46,12 +72,10 @@ const Committee = ({ committee, onCalendarBills, hearings }) => {
     );
 };
 
-export default function CalendarDay({ dateData, onCalendarBills, committees, isInvalidDate, dateStr, redirectToDate }) {
+export default function CalendarDay({ dateData, onCalendarBills, committees, calendarDates, isInvalidDate, dateStr, redirectToDate }) {
     const router = useRouter();
-    const [isSticky, setIsSticky] = useState(false);
-    const [navHeight, setNavHeight] = useState(88);
-    const headerRef = useRef(null);
-    const observerRef = useRef(null);
+    const navHeight = 88;
+    const bills = useMemo(() => onCalendarBills.map(expandBillRow), [onCalendarBills]);
 
     useEffect(() => {
         // check if date has no activity
@@ -65,144 +89,8 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
         }
     }, [isInvalidDate, dateData, redirectToDate, dateStr, router]);
 
-    useEffect(() => {
-        
-        // calculate nav height for position of "sticky" header
-        function updateNavHeight() {
-            const navElement = document.querySelector('nav') ||
-                document.querySelector('header nav') ||
-                document.querySelector('[css*="navCss"]');
-
-            if (navElement) {
-                const isMobile = window.innerWidth <= 440;
-                const navRect = navElement.getBoundingClientRect();
-
-                const mobileHeight = navRect.height + 20;
-                const desktopHeight = navRect.height + 5;
-
-                setNavHeight(isMobile ? mobileHeight : desktopHeight);
-
-                document.documentElement.style.setProperty('--nav-height-mobile', `${mobileHeight}px`);
-                document.documentElement.style.setProperty('--nav-height-desktop', `${desktopHeight}px`);
-
-                console.log('Nav measurements:', {
-                    isMobile,
-                    height: navRect.height,
-                    mobileHeight,
-                    desktopHeight
-                });
-            }
-        }
-
-        observerRef.current = new IntersectionObserver(
-            ([entry]) => {
-                setIsSticky(!entry.isIntersecting);
-            },
-            {
-                rootMargin: `-${navHeight}px 0px 0px 0px`,
-                threshold: 0
-            }
-        );
-
-        if (headerRef.current) {
-            observerRef.current.observe(headerRef.current);
-        }
-
-        updateNavHeight();
-        window.addEventListener('resize', updateNavHeight);
-
-        return () => {
-            if (observerRef.current) {
-                observerRef.current.disconnect();
-            }
-            window.removeEventListener('resize', updateNavHeight);
-        };
-    }, [navHeight]);
-
     const initialHeaderStyle = css``;
 
-    const headerStyle = css`
-        display: flex;
-        justify-content: center;
-        
-        h1 {
-            color: white;
-            background-color: var(--gray5);
-            padding: 0.5em 0.5em;
-            padding-right: 120px;
-            border-radius: 4px;
-            margin: 0 0 0.5em 0;
-            display: flex;
-            align-items: center;
-            width: 100%;
-            max-width: 768px;
-            position: relative;
-            
-            &::before {
-                content: "📅";
-                margin-right: 0.5em;
-            }
-            
-            .back-to-top {
-                position: absolute;
-                right: 10px;
-                top: 50%;
-                transform: translateY(-50%);
-                background-color: transparent;
-                color: var(--link);
-                border: none;
-                padding: 0.3em 0.8em;
-                cursor: pointer;
-                font-size: 0.8em;
-                font-weight: normal;
-                text-transform: none;
-                letter-spacing: normal;
-                
-                /* Desktop-specific smaller size */
-                @media (min-width: 768px) {
-                    font-size: 0.7em;
-                    padding: 0.25em 0.7em;
-                }
-                
-               &:hover {
-                    background-color: transparent;
-                    text-decoration: underline;
-                    color: var(--link);
-                    border: none;
-                }
-            }
-        }
-    `;
-    
-
-    const stickyStyle = css`
-        position: fixed;
-        top: var(--nav-height-desktop, ${navHeight + 20}px);
-        left: 0;
-        right: 0;
-        z-index: 1000;
-        padding: 0;
-        width: 100%;
-
-        display: flex;
-        justify-content: center;
-
-        max-width: 800px;
-        margin-left: auto;
-        margin-right: auto;
-
-        h1 {
-            margin: 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            width: 100%;
-            max-width: 768px;
-        }
-
-        @media (max-width: 440px) {
-            top: var(--nav-height-mobile, ${navHeight + 65}px); 
-            width: 97%
-        }
-    `;
     // For invalid dates (no legislative activity), show a custom message
     if (isInvalidDate || (!dateData) || (dateData?.hearings?.length === 0 && dateData?.floorDebates?.length === 0 && dateData?.finalVotes?.length === 0)) {
         const formattedDate = dateStr ? (() => {
@@ -239,7 +127,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
                             <p>There are no scheduled legislative events for this date. Please select a date from the calendar below.</p>
                         </div>
                         <CalendarNavigator
-                            dates={calendar.dates}
+                            dates={calendarDates}
                             currentPageDate={null}
                         />
                     </>
@@ -291,13 +179,6 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
         ),
     };
 
-    const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    };
-
     const handleAnchorClick = (e, targetId) => {
         e.preventDefault();
 
@@ -345,257 +226,11 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
             pageDescription={`Committee hearings and legislative activity for ${day}`}
         >
 
-            <div
-                ref={headerRef}
-                id="header-observer"
-                css={css`height: 1px; margin-bottom: -1px;`}
-            />
+            <CalendarHeader day={day} />
 
-
-
-            <div css={[headerStyle, isSticky && stickyStyle]}>
-                {isSticky ? (
-                    <h1>
-                        {day}
-                        <button
-                            className="back-to-top"
-                            onClick={scrollToTop}
-                            aria-label="Back to top"
-                        >
-                            Back to top
-                        </button>
-                    </h1>
-                ) : (
-                    <h1>{day}</h1>
-                )}
-            </div>
-
-            {isSticky && (
-                <div css={css`
-                    height: 60px;
-                    margin-bottom: 0.5em;
-                    
-                    @media (max-width: 768px) {
-                        height: 70px;
-                    }
-                `}></div>
-            )}
-
-<div css={css`
-    background-color: var(--gray1);
-    padding: 0.75em;
-    border-radius: 4px;
-    margin-bottom: 1em;
-    text-align: center;
-    font-weight: 500;
-`}>
-    {dateData.hearings.length > 0 || dateData.floorDebates.length > 0 || dateData.finalVotes.length > 0 ? (
-        <>
-            <div css={css`
-                display: flex;
-                justify-content: space-around;
-                flex-wrap: wrap;
-                max-width: 900px;
-                margin: 0 auto;
-            `}>
-                {/* HOUSE SECTION */}
-                <div css={css`margin: 0.5em 1em;`}>
-                    <div css={css`font-weight: bold; margin-bottom: 0.5em;`}>🏠 House</div>
-                    <div css={css`
-                        display: flex;
-                        align-items: center;
-                        font-size: 1em;
-                    `}>
-                        {/* Hearings */}
-                        <div css={css`
-                            display: flex;
-                            flex-direction: column;
-                            align-items: center;
-                        `}>
-                            <b css={css`color: #ce5a00; margin-bottom: 0.1em;`}> {/* Reduced margin */}
-                                {dateData.hearings.filter(h => getCommitteeChamber(h.data.committee, committees) === 'house').length}
-                            </b>
-                            <a href="#house-hearings"
-                                onClick={(e) => handleAnchorClick(e, 'house-hearings')}
-                                css={css`
-                                    text-decoration: none;
-                                    &:hover { color: #ce5a00; }
-                                `}>
-                                Hearings
-                            </a>
-                        </div>
-                        
-                        {/* Bullet separator - centered */}
-                        <span css={css`
-                            margin: 0 0.8em;
-                            color: #ce5a00;
-                            align-self: center;
-                            position: relative;
-                            top: -0.1em; /* Slight adjustment to center with text */
-                        `}>•</span>
-                        
-                        {/* Floor Debates */}
-                        <div css={css`
-                            display: flex;
-                            flex-direction: column;
-                            align-items: center;
-                        `}>
-                            <b css={css`color: #ce5a00; margin-bottom: 0.1em;`}> {/* Reduced margin */}
-                                {dateData.floorDebates?.filter(debate => debate.data.billHolder?.toLowerCase() === "house").length || 0}
-                            </b>
-                            <a href="#house-debates"
-                                onClick={(e) => handleAnchorClick(e, 'house-debates')}
-                                css={css`
-                                    text-decoration: none;
-                                    display: flex;
-                                    flex-direction: column;
-                                    line-height: 0.85; /* Further tightened line spacing */
-                                    text-align: center;
-                                    &:hover { color: #ce5a00; }
-                                `}>
-                                <span>Floor</span>
-                                <span>Debates</span>
-                            </a>
-                        </div>
-                        
-                        {/* Bullet separator - centered */}
-                        <span css={css`
-                            margin: 0 0.8em;
-                            color: #ce5a00;
-                            align-self: center;
-                            position: relative;
-                            top: -0.1em; /* Slight adjustment to center with text */
-                        `}>•</span>
-                        
-                        {/* Floor Votes */}
-                        <div css={css`
-                            display: flex;
-                            flex-direction: column;
-                            align-items: center;
-                        `}>
-                            <b css={css`color: #ce5a00; margin-bottom: 0.1em;`}> {/* Reduced margin */}
-                                {dateData.finalVotes?.filter(vote => vote.data.billHolder?.toLowerCase() === "house").length || 0}
-                            </b>
-                            <a href="#house-votes"
-                                onClick={(e) => handleAnchorClick(e, 'house-votes')}
-                                css={css`
-                                    text-decoration: none;
-                                    display: flex;
-                                    flex-direction: column;
-                                    line-height: 0.85; /* Further tightened line spacing */
-                                    text-align: center;
-                                    &:hover { color: #ce5a00; }
-                                `}>
-                                <span>Floor</span>
-                                <span>Votes</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                {/* SENATE SECTION - with the same spacing adjustments */}
-                <div css={css`margin: 0.5em 1em;`}>
-                    <div css={css`font-weight: bold; margin-bottom: 0.5em;`}>🏛 Senate</div>
-                    <div css={css`
-                        display: flex;
-                        align-items: center;
-                        font-size: 1em;
-                    `}>
-                        {/* Hearings */}
-                        <div css={css`
-                            display: flex;
-                            flex-direction: column;
-                            align-items: center;
-                        `}>
-                            <b css={css`color: #ce5a00; margin-bottom: 0.1em;`}> {/* Reduced margin */}
-                                {dateData.hearings.filter(h => getCommitteeChamber(h.data.committee, committees) === 'senate').length}
-                            </b>
-                            <a href="#senate-hearings"
-                                onClick={(e) => handleAnchorClick(e, 'senate-hearings')}
-                                css={css`
-                                    text-decoration: none;
-                                    &:hover { color: #ce5a00; }
-                                `}>
-                                Hearings
-                            </a>
-                        </div>
-                        
-                        {/* Bullet separator - centered */}
-                        <span css={css`
-                            margin: 0 0.8em;
-                            color: #ce5a00;
-                            align-self: center;
-                            position: relative;
-                            top: -0.1em; /* Slight adjustment to center with text */
-                        `}>•</span>
-                        
-                        {/* Floor Debates */}
-                        <div css={css`
-                            display: flex;
-                            flex-direction: column;
-                            align-items: center;
-                        `}>
-                            <b css={css`color: #ce5a00; margin-bottom: 0.04em;`}> {/* Reduced margin */}
-                                {dateData.floorDebates?.filter(debate => debate.data.billHolder?.toLowerCase() === "senate").length || 0}
-                            </b>
-                            <a href="#senate-debates"
-                                onClick={(e) => handleAnchorClick(e, 'senate-debates')}
-                                css={css`
-                                    text-decoration: none;
-                                    display: flex;
-                                    flex-direction: column;
-                                    line-height: 0.85; /* Further tightened line spacing */
-                                    text-align: center;
-                                    &:hover { color: #ce5a00; }
-                                `}>
-                                <span>Floor</span>
-                                <span>Debates</span>
-                            </a>
-                        </div>
-                        
-                        {/* Bullet separator - centered */}
-                        <span css={css`
-                            margin: 0 0.8em;
-                            color: #ce5a00;
-                            align-self: center;
-                            position: relative;
-                            top: -0.1em; /* Slight adjustment to center with text */
-                        `}>•</span>
-                        
-                        {/* Floor Votes */}
-                        <div css={css`
-                            display: flex;
-                            flex-direction: column;
-                            align-items: center;
-                        `}>
-                            <b css={css`color: #ce5a00; margin-bottom: 0.04em;`}>
-                                {dateData.finalVotes?.filter(vote => vote.data.billHolder?.toLowerCase() === "senate").length || 0}
-                            </b>
-                            <a href="#senate-votes"
-                                onClick={(e) => handleAnchorClick(e, 'senate-votes')}
-                                css={css`
-                                    text-decoration: none;
-                                    display: flex;
-                                    flex-direction: column;
-                                    line-height: 0.85; /* Further tightened line spacing */
-                                    text-align: center;
-                                    &:hover { color: #ce5a00; }
-                                `}>
-                                <span>Floor</span>
-                                <span>Votes</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </>
-    ) : (
-        <span>No scheduled legislative activity</span>
-    )}
-</div>
-
+            <CalendarOverview dateData={dateData} committees={committees} handleAnchorClick={handleAnchorClick} />
             <CalendarNavigator
-                dates={calendar.dates}
+                dates={calendarDates}
                 currentPageDate={dateData.key}
             />
 
@@ -681,7 +316,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
                                                 key={`${day}-${committee.name}`}
                                                 committee={committee.name}
                                                 hearings={dateData.hearings}
-                                                onCalendarBills={onCalendarBills}
+                                                onCalendarBills={bills}
                                             />
                                         ))}
                                     </div>
@@ -703,7 +338,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
                                 Debates are followed by Second Reading votes.
                             </div>
                             <BillTable
-                                bills={onCalendarBills.filter(bill =>
+                                bills={bills.filter(bill =>
                                     dateData.floorDebates
                                         .filter(debate => debate.data.billHolder?.toLowerCase() === "house")
                                         .map(d => d.data.bill)
@@ -727,7 +362,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
                                 Final votes determine if a bill advances to the next chamber or to the governor.
                             </div>
                             <BillTable
-                                bills={onCalendarBills.filter(bill =>
+                                bills={bills.filter(bill =>
                                     dateData.finalVotes
                                         .filter(vote => vote.data.billHolder?.toLowerCase() === "house")
                                         .map(d => d.data.bill)
@@ -787,7 +422,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
                                                 key={`${day}-${committee.name}`}
                                                 committee={committee.name}
                                                 hearings={dateData.hearings}
-                                                onCalendarBills={onCalendarBills}
+                                                onCalendarBills={bills}
                                             />
                                         ))}
                                     </div>
@@ -809,7 +444,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
                                 Debates are followed by Second Reading votes.
                             </div>
                             <BillTable
-                                bills={onCalendarBills.filter(bill =>
+                                bills={bills.filter(bill =>
                                     dateData.floorDebates
                                         .filter(debate => debate.data.billHolder?.toLowerCase() === "senate")
                                         .map(d => d.data.bill)
@@ -833,7 +468,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
                                 Final votes determine if a bill advances to the next chamber or to the governor.
                             </div>
                             <BillTable
-                                bills={onCalendarBills.filter(bill =>
+                                bills={bills.filter(bill =>
                                     dateData.finalVotes
                                         .filter(vote => vote.data.billHolder?.toLowerCase() === "senate")
                                         .map(d => d.data.bill)
@@ -874,7 +509,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
                                 <section id="other-debates">
                                     <h3>Floor Debates</h3>
                                     <BillTable
-                                        bills={onCalendarBills.filter(bill =>
+                                        bills={bills.filter(bill =>
                                             dateData.floorDebates
                                                 .filter(debate => !debate.data.billHolder ||
                                                     (debate.data.billHolder.toLowerCase() !== "house" &&
@@ -894,7 +529,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
                                 <section id="other-votes">
                                     <h3>Final Votes</h3>
                                     <BillTable
-                                        bills={onCalendarBills.filter(bill =>
+                                        bills={bills.filter(bill =>
                                             dateData.finalVotes
                                                 .filter(vote => !vote.data.billHolder ||
                                                     (vote.data.billHolder.toLowerCase() !== "house" &&
@@ -914,6 +549,7 @@ export default function CalendarDay({ dateData, onCalendarBills, committees, isI
 }
 
 export async function getStaticPaths() {
+    const calendar = getCalendar();
     return {
         paths: calendar.dateKeys.map((key) => ({
             params: { key }
@@ -923,17 +559,22 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-    const dateData = calendar.dateMap[params.key];
+    const calendar = getCalendar();
+    const calendarIndex = getCalendarIndex();
+    const allBills = getBills();
+    const committees = getCommittees();
+    const dateData = getCalendarDay(params.key);
 
     if (!dateData) {
         return {
-            props: {
+            props: withShellData({
                 isInvalidDate: true,
                 dateStr: params.key, 
-                committees: committees || [],
+                committees: (committees || []).map(calendarCommitteeRow),
+                calendarDates: calendarIndex.dates,
                 onCalendarBills: [],
                 redirectToDate: calendar.mostRecentActiveDay
-            }
+            })
         };
     }
 
@@ -947,14 +588,15 @@ export async function getStaticProps({ params }) {
                        dateData.finalVotes.length > 0;
 
     return {
-        props: {
-            dateData,
-            onCalendarBills,
-            committees: committees || [],
+        props: withShellData({
+            dateData: calendarDayProps(dateData),
+            onCalendarBills: onCalendarBills.map(compactBillTableRow),
+            committees: (committees || []).map(calendarCommitteeRow),
+            calendarDates: calendarIndex.dates,
             isInvalidDate: false,
             dateStr: params.key,
             // set redirectToDate if this day has no activity
             redirectToDate: hasActivity ? null : calendar.mostRecentActiveDay
-        }
+        })
     };
 }
