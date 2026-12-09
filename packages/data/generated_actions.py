@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from packages.data.relationships import bill_records
 from packages.data.action_normalizer import (
     bill_identifier_from_state,
     load_committee_names,
@@ -32,9 +33,6 @@ def build_generated_actions(
     session_id: int,
     output: Path,
 ) -> dict[str, Any]:
-    records_root = state / "sessions" / str(session_id) / "bills" / "records"
-    if not records_root.exists():
-        raise FileNotFoundError(f"missing state bill records: {records_root}")
     committee_names = load_committee_names()
     vote_context = vote_build_context(state)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -43,8 +41,7 @@ def build_generated_actions(
     vote_count = 0
     bills = 0
     try:
-        for path in sorted(records_root.glob("*.json")):
-            record = json.loads(path.read_text(encoding="utf-8"))
+        for _, record in bill_records(state, session_id):
             identifier = bill_identifier_from_state(record)
             actions = normalize_actions_for_bill(
                 record,

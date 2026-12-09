@@ -237,7 +237,7 @@ def run(args):
             except Exception as lock_error:
                 report.update(status="failed", lockReleaseError=str(lock_error))
         for key, path in {"data": ".artifacts/pipeline-report.json", "documents": ".artifacts/document-deploy-report.json",
-                          "build": ".artifacts/astro-build-report.json", "publication": ".artifacts/publication-report.json", "site": ".artifacts/deploy-report.json",
+                          "build": ".artifacts/astro-build-report.json", "publication": ".artifacts/publication-report.json", "relationships": ".artifacts/relationships/model.report.json", "site": ".artifacts/deploy-report.json",
                           "referenceReview": ".artifacts/bill-parity.json",
                           "electionReview": ".artifacts/election-inputs-report.json",
                           "voteReview": ".artifacts/vote-acquisition-report.json",

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from packages.data.relationships import source_json, source_exists
 from packages.interface.session import configured_input
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,7 +15,7 @@ DEFAULT_NAME_ALIASES = ROOT / "inputs" / "lawmakers" / "name-aliases.json"
 
 
 def read_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return source_json(path)
 
 
 def normalize_name(value: str | None) -> str:
@@ -36,7 +37,7 @@ def roster_lookup(
     path: Path = DEFAULT_ROSTER,
     aliases_path: Path = DEFAULT_NAME_ALIASES,
 ) -> dict[tuple[str, str], dict[str, Any]]:
-    if not path.exists():
+    if not source_exists(path):
         return {}
     roster = read_json(path)
     lookup = {
@@ -63,7 +64,7 @@ def roster_lookup(
 
 def load_legislator_lookup(state: Path = DEFAULT_STATE) -> dict[str, dict[str, Any]]:
     path = state / "legislators" / "lookup.json"
-    if not path.exists():
+    if not source_exists(path):
         return {}
     lookup = read_json(path)
     return lookup if isinstance(lookup, dict) else {}
@@ -235,7 +236,7 @@ def source_vote_index(
         if isinstance(item.get("vote"), dict) and type(item["vote"].get("id")) is int
     }
     votes_path = state / "sessions" / str(session_id) / "votes" / f"{bill_key}.json"
-    if votes_path.exists():
+    if source_exists(votes_path):
         for source in read_json(votes_path):
             motion = source.get("motion")
             if isinstance(motion, str) and "indefinitely postpone" in motion.lower():
@@ -261,7 +262,7 @@ def source_vote_index(
                 index[status_id] = vote
 
     executive_path = state / "sessions" / str(session_id) / "executive-actions" / f"{bill_key}.json"
-    if executive_path.exists():
+    if source_exists(executive_path):
         for source in read_json(executive_path):
             status_id = source.get("billStatusId")
             status = status_by_id.get(status_id)

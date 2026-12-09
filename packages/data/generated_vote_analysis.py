@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from packages.data.relationships import source_json, source_exists
 from packages.data.release import canonical_json
 
 from packages.interface.session import configured_input
@@ -19,7 +20,7 @@ DEFAULT_REPORT = ROOT / ".artifacts" / "vote-analysis-parity.json"
 
 
 def read_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return source_json(path)
 
 
 def write_json(path: Path, value: Any) -> None:

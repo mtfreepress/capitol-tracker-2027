@@ -42,6 +42,20 @@ class UpdatePipelineTest(unittest.TestCase):
             self.assertEqual(result["sourceHttp"]["requests"], 4)
             self.assertEqual(result["sourceHttp"]["staleFallbacks"], 1)
 
+    def test_relationship_model_is_activated_only_after_successful_build(self):
+        environments = []
+        phases = [Phase("Validate source acquisition", ("source",)),
+                  Phase("Build normalized relationship repository", ("model",)),
+                  Phase("Generate", ("project",))]
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.dict("os.environ", {"CAPITOL_RELATIONSHIPS": "stale.sqlite"}), patch(
+                "scripts.pipeline.update.build_phases", return_value=phases
+            ), patch("scripts.pipeline.update.subprocess.run", side_effect=lambda *args, **kwargs: environments.append(dict(kwargs['env']))):
+                run_pipeline(acquire_state=False, report_path=Path(directory) / 'report.json')
+        self.assertNotIn('CAPITOL_RELATIONSHIPS', environments[0])
+        self.assertNotIn('CAPITOL_RELATIONSHIPS', environments[1])
+        self.assertTrue(environments[2]['CAPITOL_RELATIONSHIPS'].endswith('/relationships/model.sqlite'))
+
     def test_reconciliation_rejects_offline_execution(self) -> None:
         with patch("scripts.pipeline.update.subprocess.run") as run:
             with self.assertRaises(ValueError):
@@ -70,6 +84,9 @@ class UpdatePipelineTest(unittest.TestCase):
         normalization = next(i for i, command in enumerate(commands) if "packages.data.source_normalization" in command)
         actions = next(i for i, command in enumerate(commands) if "packages.data.generated_actions" in command)
         self.assertLess(normalization, actions)
+        relationships = next(i for i, command in enumerate(commands) if "packages.data.relationships" in command)
+        self.assertLess(normalization, relationships)
+        self.assertLess(relationships, actions)
         release = next(i for i, command in enumerate(commands) if "packages.data.release" in command)
         runtime = next(i for i, command in enumerate(commands) if "scripts/generate-runtime-indexes.mjs" in command)
         self.assertLess(release, runtime)

@@ -11,7 +11,8 @@ flowchart TD
     S3[Saved source and PDF snapshot in S3] --> A[Acquire official session data]
     API[Four state API services and committee website directory] --> A
     A --> R[Raw responses and per-bill source files]
-    R --> N[Normalize and validate]
+    R --> E[Validate and index internal entities and relationships]
+    E --> N[Generate and validate UI projections]
     I[2026 SOS canvass, editorial inputs and manual overrides] --> N
     N --> C[Immutable canonical JSON release]
     C --> O[Shared public JSON objects and release manifest]
@@ -159,14 +160,17 @@ are outside the normal runtime path.
    and one pointer. This excludes changed HTML, acquisition and PDFs. See
    [the publication contract](canonical-publication.md) and
    [reproducible measurements](canonical-publication-verification.json).
-2. **Store relationships by IDs, materialize small UI views.** Introduce a normalized
-   internal entity layer: bills/drafts, source actions, votes, individual ballots,
-   legislators, committees, memberships, hearings and document revisions. Store each
-   vote/ballot once and connect it by IDs; do not repeatedly embed complete bill/member
-   data into every relationship. Keep the present compact, ready-to-render page data
-   generated from that layer so the browser does not need many extra joins/requests.
-3. **Use stable source identities.** Key bill records by `(sessionId, billId)` and
-   actions by source status/hearing/vote IDs. HB numbers/slugs remain display/routing
+2. **Store relationships by IDs, materialize small UI views — implemented.** A
+   private build-time SQLite repository separates bills/drafts/statuses, votes,
+   ballots, legislators, committees/memberships, hearings and document metadata.
+   Generators resolve source views through it and preserve the existing UI output.
+   All 14,076 historical source views and 1,759 generated action files round-trip
+   exactly. Source identities are scoped by session and kind; partial/full records
+   remain explicit views of the same identity. This adds indexed local storage and
+   generation work; it is not yet a runtime speed improvement. See
+   [the model and measurements](internal-relationships.md).
+3. **Use stable source identities.** Internal source records now use session/kind/official IDs. Migrate public
+   actions to source status/hearing/vote IDs in a separately reviewed contract change. HB numbers/slugs remain display/routing
    fields. Current sequential normalized action IDs can change if an older event is
    inserted; stable IDs would improve change detection and reproducibility.
 4. **Add dependency-aware generation when measurements justify it.** Fingerprint a bill's

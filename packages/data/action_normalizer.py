@@ -9,6 +9,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from packages.data.relationships import source_json, source_exists
 from packages.data.rules import ACTIONS
 from packages.data.source_status import action_name
 from packages.data.hearings import merge_hearings
@@ -68,7 +69,7 @@ DEDUPLICATE_IF_VOTED_DESCRIPTIONS = {
 
 
 def read_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return source_json(path)
 
 
 def action_file(legacy: Path, identifier: str) -> Path:
@@ -314,7 +315,7 @@ def normalize_actions_for_bill(
                 action["vote"] = vote
         actions = drop_unvoted_duplicate_committee_actions(actions)
         hearings_path = state / "sessions" / str(session_id) / "hearings" / f"{bill_key}.json"
-        if hearings_path.exists():
+        if source_exists(hearings_path):
             actions = merge_hearings(actions, sorted_statuses, read_json(hearings_path), record, session_id, committee_names)
     actions = drop_duplicate_display_actions(actions)
     return actions

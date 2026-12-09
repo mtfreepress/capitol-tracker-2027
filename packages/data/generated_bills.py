@@ -17,6 +17,7 @@ try:
 except ModuleNotFoundError:  # pragma: no cover - exercised when PyYAML is not installed.
     yaml = None
 
+from packages.data.relationships import source_json, source_exists, bill_records
 from packages.data.action_normalizer import bill_identifier_from_state
 from packages.data.source_status import bill_status_key
 from packages.data.rules import LAWMAKER_NAME_CLEANING
@@ -101,7 +102,7 @@ STATUS_BY_KEY = {status["key"]: status for status in BILL_STATUSES}
 
 
 def read_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return source_json(path)
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -762,9 +763,6 @@ def build_generated_bills(
     documents: Path = DEFAULT_DOCUMENTS,
     calendar: Path = DEFAULT_GENERATED_CALENDAR,
 ) -> dict[str, Any]:
-    records_root = state / "sessions" / str(session_id) / "bills" / "records"
-    if not records_root.exists():
-        raise FileNotFoundError(f"missing state bill records: {records_root}")
     legislators = load_legislator_lookup(state)
     roster = roster_lookup()
     subject_labels = load_subject_labels()
@@ -778,7 +776,7 @@ def build_generated_bills(
     references = read_json(reference_path) if reference_path.exists() else None
     bills = [
         normalize_bill_record(
-            record := read_json(path),
+            record,
             session_id=session_id,
             legislators=legislators,
             roster=roster,
@@ -793,7 +791,7 @@ def build_generated_bills(
             bills_on_calendar=bills_on_calendar,
             references=references,
         )
-        for path in sorted(records_root.glob("*.json"))
+        for _, record in bill_records(state, session_id)
     ]
     bills.sort(key=lambda bill: bill["identifier"])
     comparison = compare_generated_bills(generated=bills, legacy=legacy)

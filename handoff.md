@@ -254,3 +254,14 @@ because the official GIS geocoder returned HTTP 503 (December 9, 18:43 UTC); the
 displayed its existing failure message. Recheck when that external service recovers.
 This does not block the shared-object implementation; do not treat the whole hosted
 acceptance suite as green while that external check is failing.
+
+
+## Internal relationships — December 9
+
+The runner now builds a private SQLite source repository before page generation.
+Official entity IDs connect votes/ballots, legislators, memberships, bills/statuses,
+hearings and document metadata. Existing public schemas and local commands remain.
+Historical source/action parity and exact 2027 release parity passed. This adds a
+local indexed cache and build cost; it is not claimed as a speedup. See
+[the model, costs and inspection commands](docs/internal-relationships.md) and
+[verification evidence](docs/relationship-verification.json). No owner setup is required.

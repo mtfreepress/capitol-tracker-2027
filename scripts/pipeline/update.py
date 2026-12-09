@@ -50,6 +50,7 @@ def build_phases(
     phases.append(Phase("Build document indexes", ("node", "scripts/generate-document-index.mjs")))
     if "electionResults" in configuration.get("inputFiles", {}):
         phases.append(Phase("Import selected final election canvass", module("packages.data.election_results")))
+    phases.append(Phase("Build normalized relationship repository", module("packages.data.relationships")))
     generators = [
         ("actions", "Build generated local actions", None),
         ("calendar", "Build generated calendar", "src/data/calendar.json"),
@@ -129,6 +130,7 @@ def run_pipeline(
         "CAPITOL_HTTP_METRICS": str(metrics_path),
         "CAPITOL_ACQUISITION_MODE": "reconcile" if reconcile else "incremental",
     }
+    environment.pop("CAPITOL_RELATIONSHIPS", None)
     write_report(report_path, report)
     try:
         for position, phase in enumerate(phases, start=1):
@@ -144,6 +146,8 @@ def run_pipeline(
             try:
                 subprocess.run(phase.command, cwd=ROOT, check=True, env=environment)
                 entry["status"] = "succeeded"
+                if phase.name == "Build normalized relationship repository":
+                    environment["CAPITOL_RELATIONSHIPS"] = str(ROOT / ".artifacts/relationships/model.sqlite")
             except BaseException as error:
                 entry["status"] = "failed"
                 entry["error"] = str(error)

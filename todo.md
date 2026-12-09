@@ -131,7 +131,8 @@ events and derive final status/progress from the complete current history.
 - [x] Audit all four supplied Swagger exports and validate active endpoints. Implement and measure supported bulk vote/action/hearing reads, direct PDF download, shared metadata and pooled connections; retain per-bill output compatibility.
 - [x] Prevent superseded HTTP response blobs and obsolete bulk-query indices from accumulating in the latest source snapshot; retain remote history and expose cleanup/request metrics.
 - [x] Share canonical entity objects by content hash across releases, with version-aware validation/rollback. Full archived-session header-change test: 94.4 MB → 441 KB of canonical uploads; restored graph passes domain validation. Public storage version 2 preserves local build inputs and legacy recovery. See `docs/canonical-publication.md`.
-- [ ] Introduce stable source IDs and normalized bill/action/vote/ballot/membership/document relationships internally while retaining compact UI projections. Profile full-session data before selecting an internal database/cache.
+- [x] Normalize internal bill/draft/status/vote/ballot/legislator/committee/membership/hearing/document relationships by scoped source IDs, retaining compact UI projections. Private indexed SQLite model; all 14,076 historical source views and 1,759 action files match. Profiled build/storage overhead is documented in `docs/internal-relationships.md`.
+- [ ] Migrate public sequential action IDs to stable source identities in a separately reviewed compatibility change. Internal IDs are stable now; public IDs remain unchanged.
 - [ ] Add dependency-aware generation and an explicit retention policy after current-session measurements identify worthwhile savings.
 
 Architecture, decisions and measured evidence: `docs/data-pipeline-architecture.md` and

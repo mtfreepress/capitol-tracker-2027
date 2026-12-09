@@ -10,6 +10,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
+from packages.data.relationships import source_json, source_exists, source_csv
 from packages.data.release import canonical_json
 
 from packages.interface.session import configured_input
@@ -29,7 +30,7 @@ ROLE_LABELS = {
 
 
 def read_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return source_json(path)
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -38,8 +39,7 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def read_committee_rows(path: Path = DEFAULT_COMMITTEES) -> list[dict[str, str]]:
-    with path.open(encoding="utf-8", newline="") as source:
-        return list(csv.DictReader(source))
+    return source_csv(path)
 
 
 def normalize_committee_name(value: str) -> str:

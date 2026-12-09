@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from packages.data.relationships import source_json, source_exists
 from packages.data.generated_bills import read_yaml
 from packages.data.generated_committees import DEFAULT_OUTPUT as DEFAULT_GENERATED_COMMITTEES_DIR
 from packages.data.release import canonical_json
@@ -28,7 +29,7 @@ DEFAULT_REPORT = ROOT / ".artifacts" / "lawmaker-parity.json"
 
 
 def read_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return source_json(path)
 
 
 def write_json(path: Path, value: Any) -> None:
