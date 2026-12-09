@@ -53,6 +53,11 @@ The 2027 profile imports the final 2026 SOS general canvass from `inputs/raw-res
 into district election totals during each run. Older raw canvasses remain archived
 without being selected. See [the election import guide](inputs/raw-results/README.md).
 
+The current data flow and API audit are documented in
+[docs/data-pipeline-architecture.md](docs/data-pipeline-architecture.md), including
+measured bulk-request savings and the proposed next model/storage improvements.
+The reference Swagger exports are in `state-api-documentation/`.
+
 ## Requirements
 
 - Node.js 22 for the current Next.js toolchain.

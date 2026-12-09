@@ -17,6 +17,14 @@ def summary(report):
         part = phase.get("result", {})
         if "uploadBytes" in part:
             lines.append(f"| {phase['name']} | {part.get('uploadObjects', 0)} | {part['uploadBytes']} |")
+    http = report.get("data", {}).get("sourceHttp", {})
+    if http:
+        lines += ["", f"Source HTTP: {http.get('requests', 0)} requests; {http.get('downloadedBytes', 0)} payload bytes; {http.get('notModified', 0)} not modified; {http.get('staleFallbacks', 0)} stale fallbacks."]
+    if report.get("voteReview", {}).get("mode") == "bulk":
+        lines += [f"Bulk vote/action/hearing reads: {report['voteReview'].get('sourceRequests', 0)} requests."]
+    if report.get("cacheReview"):
+        part = report["cacheReview"]
+        lines += [f"Superseded working-cache blobs removed: {part.get('removedObjects', 0)} objects, {part.get('removedBytes', 0)} bytes (remote history retained)."]
     if report.get("error"):
         lines += ["", "Failure: " + report["error"]]
     if "recovery" in report or "recoveryError" in report:

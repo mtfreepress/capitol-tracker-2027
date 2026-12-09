@@ -54,7 +54,9 @@ def acquire(state, config, sources, roster):
                     for m in p.get("sessionMemberships", []) if (m.get("session") or {}).get("legislature")}
     committees = {}
     for legislature in sorted(legislatures):
-        for p in fetch(f"requesterCommittees/{legislature}", f"/committees/v1/nonStandingCommittees/findByLegislatureId?legislatureId={legislature}"):
+        records = rows(sources["nonstanding"], "nonstanding") if legislature == config.legislature_id else fetch(
+            f"requesterCommittees/{legislature}", f"/committees/v1/nonStandingCommittees/findByLegislatureId?legislatureId={legislature}")
+        for p in records:
             if p.get("legislatureId") != legislature:
                 raise ValueError("Requester committee reference has wrong legislature")
             if p["id"] in committees and committees[p["id"]] != p:

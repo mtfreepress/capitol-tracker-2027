@@ -243,6 +243,8 @@ def run(args):
                           "build": ".artifacts/astro-build-report.json", "site": ".artifacts/deploy-report.json",
                           "referenceReview": ".artifacts/bill-parity.json",
                           "electionReview": ".artifacts/election-inputs-report.json",
+                          "voteReview": ".artifacts/vote-acquisition-report.json",
+                          "cacheReview": ".artifacts/cache-prune-report.json",
                           "inputReview": f"inputs/generated/session-{config.session_id}/session-inputs-report.json"}.items():
             if (workspace / path).is_file():
                 report[key] = json.loads((workspace / path).read_text())

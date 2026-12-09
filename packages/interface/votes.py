@@ -145,6 +145,52 @@ async def acquire_votes(
     }
 
 
+async def acquire_bulk_votes(*, state, session_id, bills, include_hearings=False, page_size=150, batch_size=100):
+    from packages.interface.bulk import paged_search, group_records
+    client = MontanaLegislatureClient(state / "http")
+    identities = [bill["id"] for bill in bills]
+    if any(type(identity) is not int for identity in identities) or len(set(identities)) != len(identities):
+        raise ValueError("Bulk acquisition requires distinct integer bill IDs")
+    groups = {kind: {identity: [] for identity in identities} for kind in ("votes", "executive-actions")}
+    semaphore = asyncio.Semaphore(4)
+    used_keys = set()
+    def record_key(key):
+        with client.cache._lock: used_keys.add(key)
+    async def fetch(kind, batch):
+        endpoint = "/bills/v1/votes/search" if kind == "votes" else "/committees/v1/executiveActions/search"
+        payload = {"billIds": batch}
+        if kind == "executive-actions": payload["sessionIds"] = [session_id]
+        async with semaphore:
+            records = await asyncio.to_thread(paged_search, client.cache, f"sessions/{session_id}/bulk/{kind}", client.API_ROOT + endpoint, payload, limit=page_size, record_key=record_key)
+        return kind, group_records(records, batch, session_id, kind)
+    tasks = [fetch(kind, sorted(identities)[start:start + batch_size])
+             for start in range(0, len(identities), batch_size) for kind in groups]
+    for kind, result in await asyncio.gather(*tasks): groups[kind].update(result)
+    if include_hearings:
+        records, _ = await asyncio.to_thread(client.cache.fetch_json, f"sessions/{session_id}/bulk/hearings",
+            client.API_ROOT + f"/committees/v1/standingCommitteeMeetingBillHearings/findBySessionId?sessionId={session_id}")
+        if not isinstance(records, list): raise ValueError("Session hearings must be an array")
+        groups["hearings"] = group_records(records, identities, session_id, "hearings", session_feed=True)
+    # Keep only the current complete query set; old immutable remote snapshots
+    # retain their own cache objects independently.
+    for kind in ("votes", "executive-actions"):
+        client.cache.retain_keys(f"sessions/{session_id}/bulk/{kind}/", used_keys)
+    # Validate every bulk response before replacing any per-bill stream files.
+    changed = 0
+    for bill in bills:
+        for kind, records in groups.items():
+            path = state / "sessions" / str(session_id) / kind / f"{bill_file_key(bill)}.json"
+            value = records[bill["id"]]
+            changed += int(not path.exists() or json.loads(path.read_text()) != value)
+            atomic_write_json(path, value)
+    if include_hearings:
+        atomic_write_json(state / "sessions" / str(session_id) / "source-features.json", {"hearings": True})
+    return {"bills": len(bills), "votes": sum(map(len, groups['votes'].values())),
+            "executiveActions": sum(map(len, groups['executive-actions'].values())),
+            "executiveActionsWithVotes": sum(bool(r.get('legislatorVotes')) for rows in groups['executive-actions'].values() for r in rows),
+            "changed": changed, "mode": "bulk", "sourceRequests": client.cache.metrics['requests']}
+
+
 async def main_async(arguments: argparse.Namespace) -> None:
     config = load_session_config(arguments.session_config)
     bills = load_bill_list(arguments.state, config.session_id)
@@ -153,19 +199,20 @@ async def main_async(arguments: argparse.Namespace) -> None:
         bills = [bill for bill in bills if bill_file_key(bill) in filters]
     if arguments.limit:
         bills = bills[: arguments.limit]
-    summary = await acquire_votes(
+    summary = await (acquire_bulk_votes if arguments.bulk else acquire_votes)(
         state=arguments.state,
         session_id=config.session_id,
         bills=bills,
-        concurrency=arguments.concurrency,
+        **({} if arguments.bulk else {"concurrency": arguments.concurrency}),
         include_hearings=arguments.include_hearings,
     )
+    atomic_write_json(arguments.report, summary)
     print(
         "Vote acquisition complete: "
         f"{summary['votes']} floor vote records and "
         f"{summary['executiveActionsWithVotes']} executive actions with votes "
         f"for {summary['bills']} bills "
-        f"({summary['changed']} changed cache entries)"
+        f"({summary['changed']} changed streams)"
     )
 
 
@@ -177,6 +224,8 @@ def main() -> None:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--concurrency", type=int, default=10)
     parser.add_argument("--include-hearings", action="store_true")
+    parser.add_argument("--bulk", action="store_true", help="Use validated paginated batch searches and session hearing feed")
+    parser.add_argument("--report", type=Path, default=Path(__file__).resolve().parents[2] / ".artifacts/vote-acquisition-report.json")
     arguments = parser.parse_args()
     if arguments.concurrency < 1 or arguments.concurrency > 32:
         parser.error("--concurrency must be between 1 and 32")

@@ -17,8 +17,7 @@ class MontanaLegislatureClient:
             f"sessions/{session_id}/bills",
             (
                 f"{self.API_ROOT}/bills/v1/bills/search"
-                "?includeCounts=true"
-                "&sort=billType.code,desc"
+                "?sort=billType.code,desc"
                 "&sort=billNumber,asc"
                 "&sort=draft.draftNumber,asc"
                 "&limit=9999&offset=0"

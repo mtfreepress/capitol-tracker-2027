@@ -37,12 +37,13 @@ def build_phases(
         phases.extend([
             Phase("Acquire Montana API source snapshot", module("packages.interface.acquire", "--no-parity")),
             *([] if automated_inputs else [Phase("Acquire Montana API legislator source", module("packages.interface.people"))]),
-            Phase("Acquire Montana API vote source", module("packages.interface.votes", *(["--include-hearings"] if automated_inputs else []))),
+            Phase("Acquire Montana API vote source", module("packages.interface.votes", *(["--include-hearings", "--bulk"] if automated_inputs else []))),
             Phase("Acquire legislative documents", module("packages.interface.documents")),
         ])
     if refresh_legacy_normalized_data:
         phases.append(Phase("Refresh legacy normalized UI data", module("packages.interface.legacy_normalized")))
     phases.append(Phase("Validate source acquisition", module("packages.data.source_validate")))
+    phases.append(Phase("Prune superseded HTTP cache blobs", (sys.executable, "scripts/pipeline/prune_cache.py")))
     phases.append(Phase("Validate source normalization vocabulary", module("packages.data.source_normalization")))
     # Alias creation must precede URL selection in bill normalization on both
     # fresh acquisition and restored/offline runs.

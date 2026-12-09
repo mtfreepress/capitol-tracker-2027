@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import atexit
 import asyncio
+import aiohttp
 import json
 import os
 import re
@@ -162,6 +163,8 @@ class DocumentAcquirer:
         self.unchanged = 0
         self.documents = 0
         self.missing_folders = set()
+        self.metadata_cache = {}
+        self.session = None
         self.http_metrics = {"requests": 0, "downloadedBytes": 0, "notModified": 0, "staleFallbacks": 0}
         self.metrics_lock = threading.Lock()
         if os.environ.get("CAPITOL_HTTP_METRICS"):
@@ -224,12 +227,44 @@ class DocumentAcquirer:
 
     async def request(self, method: str, url: str, *, response_type: str) -> Any:
         async with self.semaphore:
-            return await asyncio.to_thread(
-                self.request_sync,
-                method,
-                url,
-                response_type=response_type,
-            )
+            if self.session is None:
+                return await asyncio.to_thread(self.request_sync, method, url, response_type=response_type)
+            last_error = None
+            for attempt in range(1, 4):
+                delay = attempt
+                try:
+                    self.http_metrics["requests"] += 1
+                    async with self.session.request(method, url, allow_redirects=True) as response:
+                        contents = await response.read()
+                        self.http_metrics["downloadedBytes"] += len(contents)
+                        if response.status >= 400:
+                            try:
+                                failure = json.loads(contents)
+                            except (ValueError, UnicodeDecodeError):
+                                failure = {}
+                            if (response.status == 404 and response_type == "json" and method == "GET"
+                                    and "/docs/v1/documents/getBill" in url and isinstance(failure, dict)
+                                    and failure.get("className") == "gov.legmt.logicaldoc.exception.FolderNotFoundException"):
+                                raise DocumentFolderNotFound(failure.get("message", url))
+                            last_error = urllib.error.HTTPError(url, response.status, response.reason, response.headers, None)
+                            if response.status < 500 and response.status != 429:
+                                raise last_error
+                            retry_after = response.headers.get("Retry-After", "")
+                            if retry_after.isdecimal():
+                                delay = max(1, int(retry_after))
+                                if delay > 60:
+                                    raise RuntimeError("Upstream requested a long rate-limit delay; stopping rather than polling sooner")
+                        elif response_type == "json":
+                            return json.loads(contents)
+                        elif response_type == "text":
+                            return contents.decode("utf-8").strip()
+                        else:
+                            return contents
+                except (aiohttp.ClientError, TimeoutError) as error:
+                    last_error = error
+                if attempt < 3:
+                    await asyncio.sleep(delay)
+            raise RuntimeError(f"request failed after 3 attempts: {url}: {last_error}")
 
     async def fetch_metadata(
         self,
@@ -244,10 +279,15 @@ class DocumentAcquirer:
                 "billNumber": bill["billNumber"],
             }
         )
-        try:
-            documents = await self.request(
-                "GET", f"{API_ROOT}/docs/v1/documents/{document_type.endpoint}?{query}", response_type="json")
-        except DocumentFolderNotFound:
+        cache_key = (bill["billType"], bill["billNumber"], document_type.endpoint)
+        if cache_key not in self.metadata_cache:
+            try:
+                self.metadata_cache[cache_key] = await self.request(
+                    "GET", f"{API_ROOT}/docs/v1/documents/{document_type.endpoint}?{query}", response_type="json")
+            except DocumentFolderNotFound:
+                self.metadata_cache[cache_key] = None
+        documents = self.metadata_cache[cache_key]
+        if documents is None:
             self.missing_folders.add((bill["billType"], bill["billNumber"], document_type.key))
             return []
         if not isinstance(documents, list):
@@ -256,16 +296,6 @@ class DocumentAcquirer:
                 f"{bill['billType']}-{bill['billNumber']}"
             )
         return documents
-
-    async def fetch_pdf_url(
-        self,
-        document_id: int,
-    ) -> str:
-        return await self.request(
-            "POST",
-            f"{API_ROOT}/docs/v1/documents/shortPdfUrl?documentId={document_id}",
-            response_type="text",
-        )
 
     async def acquire_type(
         self,
@@ -280,19 +310,18 @@ class DocumentAcquirer:
         previous = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else []
         if previous and (bill["billType"], bill["billNumber"], document_type.key) in self.missing_folders:
             raise ValueError(f"Previously published document folder disappeared: {bill_id}/{document_type.key}")
-        previous_ids = {item["fileName"]: item["id"] for item in previous}
+        previous_records = {item["fileName"]: item for item in previous}
         expected_names = {safe_document_filename(document["fileName"]) for document in selected}
 
         destination = self.documents_root / document_type.key / bill_id
         destination.mkdir(parents=True, exist_ok=True)
         for document in selected:
             target = destination / document["fileName"]
-            if not self.reconcile and target.exists() and target.stat().st_size > 0 and previous_ids.get(target.name) == document["id"]:
+            if not self.reconcile and target.exists() and target.stat().st_size > 0 and previous_records.get(target.name) == document:
                 self.unchanged += 1
                 self.documents += 1
                 continue
-            pdf_url = await self.fetch_pdf_url(document["id"])
-            contents = await self.request("GET", pdf_url, response_type="bytes")
+            contents = await self.request("GET", f"{API_ROOT}/docs/v1/documents/getContent?documentId={document['id']}", response_type="bytes")
             if not contents.startswith(b"%PDF"):
                 raise ValueError(f"downloaded file is not a PDF: {bill_id}/{target.name}")
             atomic_write(target, contents)
@@ -314,6 +343,8 @@ class DocumentAcquirer:
         bills: list[dict[str, Any]],
         document_types: list[DocumentType],
     ) -> dict[str, int]:
+        self.metadata_cache.clear()
+        self.missing_folders.clear()
         for document_type in document_types:
             (self.documents_root / document_type.key).mkdir(parents=True, exist_ok=True)
 
@@ -343,9 +374,19 @@ class DocumentAcquirer:
                 finally:
                     queue.task_done()
 
-        await asyncio.gather(
-            *(worker() for _ in range(min(self.concurrency, max(total, 1))))
-        )
+        connector = aiohttp.TCPConnector(limit=self.concurrency, limit_per_host=self.concurrency)
+        async with aiohttp.ClientSession(connector=connector, timeout=aiohttp.ClientTimeout(total=60),
+                                        headers={"User-Agent": USER_AGENT}, cookie_jar=aiohttp.DummyCookieJar()) as session:
+            self.session = session
+            tasks = [asyncio.create_task(worker()) for _ in range(min(self.concurrency, max(total, 1)))]
+            try:
+                await asyncio.gather(*tasks)
+            except BaseException:
+                for task in tasks: task.cancel()
+                await asyncio.gather(*tasks, return_exceptions=True)
+                raise
+            finally:
+                self.session = None
 
         return {
             "bills": total,

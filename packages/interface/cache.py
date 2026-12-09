@@ -84,6 +84,7 @@ class HttpArtifactCache:
 
         last_error: BaseException | None = None
         for attempt in range(1, attempts + 1):
+            delay = min(2 ** (attempt - 1), 8)
             request = urllib.request.Request(
                 url,
                 data=body,
@@ -111,19 +112,34 @@ class HttpArtifactCache:
                 if error.code == 304 and previous and not self.reconcile:
                     self._count("notModified")
                     return self.read_json(key), False
-                if error.code < 500:
+                if error.code < 500 and error.code != 429:
                     raise
+                retry_after = (error.headers or {}).get("Retry-After", "")
+                if retry_after.isdecimal():
+                    delay = max(1, int(retry_after))
+                    if delay > 60:
+                        raise RuntimeError("Upstream requested a long rate-limit delay; stopping rather than polling sooner")
                 last_error = error
             except (TimeoutError, urllib.error.URLError) as error:
                 last_error = error
 
             if attempt < attempts:
-                time.sleep(min(2 ** (attempt - 1), 8))
+                time.sleep(delay)
 
         if previous and not self.reconcile:
             self._count("staleFallbacks")
             return self.read_json(key), False
         raise RuntimeError(f"request failed after {attempts} attempts: {url}: {last_error}")
+
+    def retain_keys(self, prefix: str, keep: set[str]) -> int:
+        """Drop obsolete query indices after a complete validated bulk acquisition."""
+        with self._lock:
+            obsolete = [key for key in self._index if key.startswith(prefix) and key not in keep]
+            for key in obsolete:
+                del self._index[key]
+            if obsolete:
+                self._write_index()
+            return len(obsolete)
 
     def put_json(self, key: str, value: Any, *, source_url: str | None = None) -> CacheRecord:
         raw = json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")

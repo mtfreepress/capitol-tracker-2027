@@ -67,6 +67,16 @@ class HttpCacheTest(unittest.TestCase):
         self.assertEqual(cache.read_json("bill"), {"id": 1})
         self.assertEqual(cache.metrics["staleFallbacks"], 0)
 
+    def test_rate_limit_retries_after_the_requested_delay(self):
+        error = urllib.error.HTTPError('https://example.com', 429, 'Too Many Requests', {'Retry-After': '3'}, None)
+        response = MagicMock(); response.__enter__.return_value = response
+        response.headers = {}; response.read.return_value = b'{"id":2}'
+        with patch('urllib.request.urlopen', side_effect=[error, response]), patch('time.sleep') as sleep:
+            value, changed = self.cache.fetch_json('bill', 'https://example.com/bill', attempts=2)
+        self.assertEqual(value, {'id': 2}); self.assertTrue(changed)
+        sleep.assert_called_once_with(3)
+        self.assertEqual(self.cache.metrics['requests'], 2)
+
     def test_reconciliation_rejects_unrequested_not_modified(self) -> None:
         with patch.dict("os.environ", {"CAPITOL_ACQUISITION_MODE": "reconcile"}):
             cache = HttpArtifactCache(self.cache.root)
