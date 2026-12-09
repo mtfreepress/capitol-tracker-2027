@@ -265,3 +265,9 @@ Historical source/action parity and exact 2027 release parity passed. This adds 
 local indexed cache and build cost; it is not claimed as a speedup. See
 [the model, costs and inspection commands](docs/internal-relationships.md) and
 [verification evidence](docs/relationship-verification.json). No owner setup is required.
+
+The staging replay passed in 17.0 seconds with the same canonical release
+`6d2771d2545a7898`, all 369 objects reused and zero site/data/PDF upload bytes.
+The selected 2027 relationship cache is 9.38 MB and built in 1.16 seconds. This
+verification used identical saved sources; it does not replace the existing pending
+live GIS-service recheck or tests of future 2027 votes/hearings.

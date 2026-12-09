@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from packages.data.relationships import Repository, build_repository, source_json, bill_records, close_active
+from packages.data.relationships import Repository, build_repository, source_json, bill_records, close_active, source_csv
 from packages.data.generated_actions import build_generated_actions
 
 
@@ -129,6 +129,16 @@ class RelationshipTest(unittest.TestCase):
             repo.read(self.session / 'votes/HB-10.json')
         with self.assertRaisesRegex(ValueError, 'wrong session'):
             repo.related('2/votes/200')
+
+    def test_missing_selected_csv_view_cannot_fall_back_to_stale_raw_input(self):
+        self.build()
+        db = sqlite3.connect(self.model)
+        db.execute("DELETE FROM root_edges WHERE path='input/committees'")
+        db.execute("DELETE FROM roots WHERE path='input/committees'")
+        db.commit(); db.close()
+        with patch.dict(os.environ, {'CAPITOL_RELATIONSHIPS': str(self.model)}):
+            with self.assertRaisesRegex(ValueError, 'Missing relationship source view'):
+                source_csv(self.committees)
 
     def test_current_source_assignment_requires_known_committee(self):
         self.committees.write_text('sourceId,committeeKey,displayName\n21,another,Other\n')

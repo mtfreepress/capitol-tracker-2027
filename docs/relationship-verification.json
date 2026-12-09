@@ -76,7 +76,7 @@
   "preseason": {
     "canonicalReleaseId": "6d2771d2545a7898",
     "model": {
-      "bytes": 11218944,
+      "bytes": 9375744,
       "entities": {
         "assignments": 555,
         "billTypes": 4,
@@ -103,7 +103,7 @@
       "relationships": 4780,
       "roots": 1454,
       "schemaVersion": 1,
-      "seconds": 1.182,
+      "seconds": 1.162,
       "sessionId": 3,
       "sourceFingerprint": "c7d027a50b81046fedca2af7edf5f498492d8dc7a69fb690026ec45666a76992",
       "unresolvedSourceIdentities": [],
@@ -114,7 +114,84 @@
     "status": "succeeded"
   },
   "scope": "Private normalized source repository; UI/public schema unchanged. This adds build work and indexed local storage; no speedup or payload reduction claimed.",
+  "staging": {
+    "codeRevision": "32adc8ccdd3f5cb08205c6a4f63c2f555c9370da",
+    "documents": {
+      "changedBytes": 0,
+      "changedFiles": 0,
+      "deletedFiles": 0,
+      "files": 322,
+      "seconds": 0.0,
+      "status": "succeeded"
+    },
+    "mode": "Offline replay of the identical acquired source/PDF snapshot; no fresh API acquisition or browser-suite rerun",
+    "publication": {
+      "logicalBytes": 1992352,
+      "logicalFiles": 370,
+      "manifestBytes": 80064,
+      "manifestSha256": "dc8509149d985422891dd8543ecf5af555d483f3fcfd3928a13e19e4f26e8123",
+      "objectBytes": 1992349,
+      "pointerBytes": 302,
+      "releaseId": "6d2771d2545a7898",
+      "storageVersion": 2,
+      "uniqueObjects": 369
+    },
+    "relationships": {
+      "bytes": 9375744,
+      "entities": {
+        "assignments": 555,
+        "billTypes": 4,
+        "bills": 3061,
+        "committeeCodes": 40,
+        "committeeMemberships": 555,
+        "committeeProfiles": 40,
+        "committeeTypes": 3,
+        "committees": 40,
+        "districts": 150,
+        "documents": 160,
+        "drafts": 3061,
+        "legislatorProfiles": 150,
+        "legislators": 150,
+        "membershipTypes": 3,
+        "progressCategories": 4,
+        "statusCodes": 13,
+        "statusGroups": 1,
+        "statuses": 7030,
+        "subjectCodes": 147,
+        "subjects": 5321
+      },
+      "inputBytes": 7828018,
+      "relationships": 4780,
+      "roots": 1454,
+      "schemaVersion": 1,
+      "seconds": 1.162,
+      "sessionId": 3,
+      "sourceFingerprint": "c7d027a50b81046fedca2af7edf5f498492d8dc7a69fb690026ec45666a76992",
+      "unresolvedSourceIdentities": [],
+      "views": 20488
+    },
+    "seconds": 17.011,
+    "site": {
+      "bytes": 79914954,
+      "canonical": {
+        "objects": 369,
+        "reusedObjects": 369,
+        "uploadedManifestBytes": 0,
+        "uploadedObjectBytes": 0,
+        "uploadedObjects": 0
+      },
+      "changedBytes": 0,
+      "changedFiles": 0,
+      "deletedFiles": 0,
+      "dryRun": false,
+      "files": 2973,
+      "seconds": 1.063,
+      "status": "succeeded"
+    },
+    "sourceSnapshot": "48710934e8c86aef5220f27a4f5488791a7bc596d4aa60d36d370e892224e9ea",
+    "status": "succeeded"
+  },
   "tests": {
-    "python": 263
+    "python": 264
   }
 }

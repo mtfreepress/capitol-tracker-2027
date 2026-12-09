@@ -379,7 +379,7 @@ def source_exists(path):
 
 def source_csv(path):
     repository = active()
-    if repository and repository.contains(path): return repository.read(path)
+    if repository and (repository.contains(path) or managed(repository.label(path))): return repository.read(path)
     with Path(path).open(encoding='utf-8', newline='') as source: return list(csv.DictReader(source))
 
 
