@@ -13,5 +13,97 @@
   "uploadedPointers": 1,
   "unchangedReplayUploadBytes": 0,
   "materializedDomainValidation": "passed",
-  "scope": "Canonical publication only; excludes changed HTML, source acquisition and PDFs"
+  "scope": "Canonical publication only; excludes changed HTML, source acquisition and PDFs",
+  "tests": {
+    "python": 254,
+    "javascript": 163,
+    "localEndToEnd": "passed",
+    "localPreviewGraph": "passed"
+  },
+  "staging": {
+    "url": "https://projects.montanafreepress.org/capitol-tracker-2027-next/",
+    "codeRevision": "00126e7fba3184a38c3524e9b85a6d1a99a5c512",
+    "sourceSnapshot": "48710934e8c86aef5220f27a4f5488791a7bc596d4aa60d36d370e892224e9ea",
+    "releaseId": "6d2771d2545a7898",
+    "firstMigration": {
+      "status": "succeeded",
+      "seconds": 66.897,
+      "siteChangedBytes": 2072715,
+      "canonical": {
+        "objects": 369,
+        "reusedObjects": 0,
+        "uploadedManifestBytes": 80064,
+        "uploadedObjectBytes": 1992349,
+        "uploadedObjects": 369
+      }
+    },
+    "unchangedReplay": {
+      "status": "succeeded",
+      "siteChangedBytes": 0,
+      "documentChangedBytes": 0
+    },
+    "legacyRollback": {
+      "status": "succeeded",
+      "publishedStorageVersion": 1
+    },
+    "sharedRestore": {
+      "status": "succeeded",
+      "publishedStorageVersion": 2
+    },
+    "partialUploadFailure": {
+      "expectedRunStatus": "failed",
+      "recovery": {
+        "restoredVersion": "b43a81a7ea5730cf85db6fe67323c1868ff1eb0074f2f53eec9ded892894b423"
+      },
+      "restoredHomepageChecksum": "matches retained version"
+    },
+    "postRecoveryReplay": {
+      "status": "succeeded",
+      "siteChangedBytes": 0,
+      "documentChangedBytes": 0,
+      "canonical": {
+        "objects": 369,
+        "reusedObjects": 369,
+        "uploadedManifestBytes": 0,
+        "uploadedObjectBytes": 0,
+        "uploadedObjects": 0
+      }
+    },
+    "productionDeployed": false,
+    "hostedChecks": {
+      "status": "failed",
+      "passed": 53,
+      "total": 55,
+      "failures": [
+        {
+          "name": "desktop: live address lookup",
+          "status": "failed",
+          "error": "expect(locator).toBeVisible() failed\n\nLocator: getByText(/^Districts for /)\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText(/^Districts for /) with timeout 20000ms\n  - waiting for getByText(/^Districts for /)\n"
+        },
+        {
+          "name": "mobile: live address lookup",
+          "status": "failed",
+          "error": "expect(locator).toBeVisible() failed\n\nLocator: getByText(/^Districts for /)\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText(/^Districts for /) with timeout 20000ms\n  - waiting for getByText(/^Districts for /)\n"
+        }
+      ],
+      "canonicalGraph": {
+        "name": "Published canonical object graph and cache headers",
+        "status": "succeeded",
+        "result": {
+          "releaseId": "6d2771d2545a7898",
+          "logicalFiles": 370,
+          "uniqueObjects": 369
+        }
+      },
+      "pageErrors": [],
+      "firstPartyFailures": [],
+      "externalServiceDiagnosis": {
+        "url": "https://gisservice.mt.gov/arcgis/rest/services/msdi_address_locator_geocode_v1/GeocodeServer/findAddressCandidates",
+        "status": 503,
+        "body": "503 Service Temporarily Unavailable",
+        "observedAt": "2026-12-09T18:43:53Z",
+        "browserBehavior": "Address search failed; 503 response lacks CORS header"
+      }
+    }
+  }
 }

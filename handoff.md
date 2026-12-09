@@ -242,3 +242,15 @@ canonical upload bytes from 94.4 MB to 441 KB, with domain validation after rest
 The first deployment uploads the object set once; remote history is retained.
 See [the contract and recovery commands](docs/canonical-publication.md) and
 [measured evidence](docs/canonical-publication-verification.json).
+
+Staging migration, an unchanged replay, rollback to the legacy public layout and
+restoration of the shared layout all passed. A controlled partial-upload failure
+recovered the homepage to its retained checksum; the next replay uploaded zero
+site/data and document bytes and reused all 369 current objects. Production is unchanged.
+
+Final hosted checks: 53/55 passed, including checksums/cache headers for all 369
+shared objects and the complete manifest. Both live address-lookup checks failed
+because the official GIS geocoder returned HTTP 503 (December 9, 18:43 UTC); the UI
+displayed its existing failure message. Recheck when that external service recovers.
+This does not block the shared-object implementation; do not treat the whole hosted
+acceptance suite as green while that external check is failing.

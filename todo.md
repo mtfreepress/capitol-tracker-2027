@@ -91,6 +91,7 @@ setup are not prerequisites. Discourage discovery using crawler rules and no sit
 - [x] Test a fresh-checkout run using only configured inputs, remote source state and the state APIs—no sibling interface repository or hidden workstation files.
 - [x] Check homepage/search, bill/lawmaker/committee pages, leadership, reports, calendar, card/embed routes and deferred table expansion on desktop and mobile.
 - [x] Check deployed fonts, live district/address lookup and the intended analytics behavior; local browser tests currently stub/block external services.
+- [ ] Recheck live district/address lookup after the official GIS service recovers. December 9 shared-publication verification passed 53/55 hosted checks; both address checks failed because the official geocoder returned HTTP 503 (confirmed directly at 18:43 UTC). Existing UI failure handling works.
 - [x] Verify document downloads/indexes and all asset/data requests remain under the intended staging destination.
 - [x] Repeat an unchanged run: confirm zero PDF uploads, stable generated content and zero unnecessary site/source-state uploads. Investigate timestamps or other nondeterministic output.
 - [x] Exercise added and replaced PDFs; confirm only changed documents upload and no PDF bytes enter the site build/upload.
