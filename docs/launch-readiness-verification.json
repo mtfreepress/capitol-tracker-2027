@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-10",
+  "environmentParity": "Canonical files match except data/documents/index.json, whose PDF URLs correctly carry different base paths.",
+  "hostedAfterOrdinaryGha": {
+    "canonicalGraph": {
+      "name": "Published canonical object graph and cache headers",
+      "result": {
+        "logicalFiles": 382,
+        "releaseId": "9e4979ae1ff9f473",
+        "uniqueObjects": 381
+      },
+      "status": "succeeded"
+    },
+    "checks": 55,
+    "escapedRequests": [],
+    "externalFailures": [],
+    "firstPartyFailures": [],
+    "pageErrors": [],
+    "status": "succeeded"
+  },
+  "iamReview": {
+    "attachedGroupPolicy": "AdministratorAccess",
+    "iamChangesMade": false,
+    "inheritedGroup": "MTFP-Admin",
+    "permissionsBoundary": null,
+    "user": "github-actions"
+  },
+  "ordinaryGha": {
+    "acquisitionMode": "incremental",
+    "codeRevision": "292dcb6aeb0145703198df11f078f958b0f0ee4c",
+    "documents": {
+      "changedBytes": 634659,
+      "changedFiles": 9,
+      "deletedFiles": 0,
+      "files": 346,
+      "seconds": 2.187,
+      "status": "succeeded"
+    },
+    "metadata": {
+      "analyticsIds": [],
+      "basePath": "/capitol-tracker-2027-next",
+      "contentPages": 375,
+      "environment": "staging",
+      "errors": [],
+      "noindexPages": 702,
+      "pages": 702,
+      "sitemapUrls": 0,
+      "socialImage": "https://projects.montanafreepress.org/capitol-tracker-2027-next/mtfp-logo.png",
+      "socialImageDimensions": [
+        593,
+        250
+      ],
+      "status": "succeeded"
+    },
+    "numberedBills": 173,
+    "pageChecks": {
+      "checkedUrls": 2006,
+      "errors": [],
+      "externalUrlsSkipped": 345,
+      "pages": 702
+    },
+    "pipelineSeconds": 103.747,
+    "reconcile": false,
+    "site": {
+      "bytes": 82505509,
+      "canonical": {
+        "objects": 381,
+        "reusedObjects": 368,
+        "uploadedManifestBytes": 82552,
+        "uploadedObjectBytes": 895384,
+        "uploadedObjects": 13
+      },
+      "changedBytes": 12508132,
+      "changedFiles": 406,
+      "deletedFiles": 0,
+      "dryRun": false,
+      "files": 3048,
+      "seconds": 11.037,
+      "status": "succeeded"
+    },
+    "sourceHttp": {
+      "downloadedBytes": 8206457,
+      "notModified": 0,
+      "requests": 712,
+      "staleFallbacks": 0
+    },
+    "sourceSnapshot": "068f1a11420904ba5c5c8e8abc88c8971005dcba2628bf902a1cd105ad382425",
+    "status": "succeeded",
+    "url": "https://github.com/mtfreepress/capitol-tracker-2027/actions/runs/48598070190"
+  },
+  "prChecks": {
+    "javascript": 166,
+    "note": "The final summary regression adds one Python test; final-head PR checks are visible on PR #3.",
+    "python": 279,
+    "status": "succeeded",
+    "url": "https://github.com/mtfreepress/capitol-tracker-2027/actions/runs/48597813886",
+    "validatedCodeRevision": "292dcb6aeb0145703198df11f078f958b0f0ee4c"
+  },
+  "productionBrowserPreview": {
+    "analyticsIntercepted": [
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-S068DPGXET",
+      "https://cdn.parsely.com/keys/montanafreepress.org/p.js"
+    ],
+    "checks": [
+      "desktop: /",
+      "desktop: /all-bills/",
+      "desktop: /bills/hb-16/",
+      "desktop: /lawmakers/Eric-Albus/",
+      "desktop: /committees/house-judiciary/",
+      "desktop: /calendar/",
+      "desktop: /bill-cards/hb-16/",
+      "desktop: bill/lawmaker search",
+      "desktop: PDF under production prefix",
+      "mobile: /",
+      "mobile: /all-bills/",
+      "mobile: /bills/hb-16/",
+      "mobile: /lawmakers/Eric-Albus/",
+      "mobile: /committees/house-judiciary/",
+      "mobile: /calendar/",
+      "mobile: /bill-cards/hb-16/",
+      "mobile: bill/lawmaker search",
+      "mobile: PDF under production prefix"
+    ],
+    "firstPartyFailures": [],
+    "pageErrors": [],
+    "prefix": "/capitol-tracker-2027",
+    "status": "succeeded"
+  },
+  "productionDeployed": false,
+  "productionPreview": {
+    "build": {
+      "bytes": 70464907,
+      "checkSeconds": 0.855,
+      "crawlers": {
+        "noindexPages": 323,
+        "production": true,
+        "removedSitemaps": [
+          "sitemap-0.xml",
+          "sitemap.xml"
+        ],
+        "sitemapUrls": 371
+      },
+      "deployed": false,
+      "files": 1231,
+      "metadataChecks": {
+        "analyticsIds": [
+          "G-S068DPGXET"
+        ],
+        "basePath": "/capitol-tracker-2027",
+        "contentPages": 371,
+        "environment": "production",
+        "errors": [],
+        "noindexPages": 323,
+        "pages": 694,
+        "sitemapUrls": 371,
+        "socialImage": "https://projects.montanafreepress.org/capitol-tracker-2027/mtfp-logo.png",
+        "socialImageDimensions": [
+          593,
+          250
+        ],
+        "status": "succeeded"
+      },
+      "pageChecks": {
+        "checkedUrls": 1994,
+        "errors": [],
+        "externalUrlsSkipped": 343,
+        "pages": 694
+      },
+      "preparationSeconds": 0.393,
+      "releaseId": "07993475d8a36641",
+      "renderSeconds": 4.762,
+      "scope": "full-site",
+      "seconds": 6.064,
+      "status": "succeeded"
+    },
+    "deployed": false,
+    "documents": {
+      "changedBytes": 30007402,
+      "changedFiles": 338,
+      "deletedFiles": 0,
+      "files": 338,
+      "seconds": 0.0,
+      "status": "planned"
+    },
+    "environment": "production",
+    "publication": {
+      "logicalBytes": 2054102,
+      "logicalFiles": 378,
+      "manifestBytes": 81723,
+      "manifestSha256": "fd78c334e2c850acec2a5d91e9adb9a5efed23d8abe84fcc922e52446e47e986",
+      "objectBytes": 2054099,
+      "pointerBytes": 302,
+      "releaseId": "07993475d8a36641",
+      "storageVersion": 2,
+      "uniqueObjects": 377
+    },
+    "seconds": 14.222,
+    "site": {
+      "bytes": 72601031,
+      "canonical": {
+        "objects": 377,
+        "reusedObjects": 0,
+        "uploadedManifestBytes": 81723,
+        "uploadedObjectBytes": 2054099,
+        "uploadedObjects": 377
+      },
+      "changedBytes": 72601031,
+      "changedFiles": 1610,
+      "deletedFiles": 0,
+      "dryRun": true,
+      "files": 1610,
+      "seconds": 0.22,
+      "status": "planned"
+    },
+    "status": "succeeded"
+  },
+  "restoredSourceSnapshot": {
+    "files": 1883,
+    "snapshotId": "f2c89fa305df989bc9ae5c848b01a703a2a8b83fa6d5ae86de8c5489979d8779"
+  },
+  "rootRobotsPlan": {
+    "applied": false,
+    "changed": true,
+    "existingRobots": "User-agent: *\nDisallow: /capitol-tracker-2027-next/\n",
+    "proposedRobots": "User-agent: *\nDisallow: /capitol-tracker-2027-next/\nSitemap: https://projects.montanafreepress.org/capitol-tracker-2027/sitemap.xml\n",
+    "sitemap": "https://projects.montanafreepress.org/capitol-tracker-2027/sitemap.xml"
+  },
+  "scheduledUpdatesEnabled": false,
+  "scope": "Production and staging previews are offline, use matching restored sources and make no AWS writes. No production publish/rollback or root-robots apply was run.",
+  "stagingLocalPreview": {
+    "build": {
+      "bytes": 70381696,
+      "checkSeconds": 0.843,
+      "crawlers": {
+        "noindexPages": 694,
+        "production": false,
+        "removedSitemaps": [
+          "sitemap-0.xml",
+          "sitemap.xml"
+        ],
+        "sitemapUrls": 0
+      },
+      "deployed": false,
+      "files": 1230,
+      "metadataChecks": {
+        "analyticsIds": [],
+        "basePath": "/capitol-tracker-2027-next",
+        "contentPages": 371,
+        "environment": "staging",
+        "errors": [],
+        "noindexPages": 694,
+        "pages": 694,
+        "sitemapUrls": 0,
+        "socialImage": "https://projects.montanafreepress.org/capitol-tracker-2027-next/mtfp-logo.png",
+        "socialImageDimensions": [
+          593,
+          250
+        ],
+        "status": "succeeded"
+      },
+      "pageChecks": {
+        "checkedUrls": 1994,
+        "errors": [],
+        "externalUrlsSkipped": 341,
+        "pages": 694
+      },
+      "preparationSeconds": 0.391,
+      "releaseId": "6307ef86020c2a10",
+      "renderSeconds": 4.608,
+      "scope": "full-site",
+      "seconds": 5.894,
+      "status": "succeeded"
+    },
+    "deployed": false,
+    "documents": {
+      "changedBytes": 30008242,
+      "changedFiles": 338,
+      "deletedFiles": 0,
+      "files": 338,
+      "seconds": 0.0,
+      "status": "planned"
+    },
+    "environment": "staging",
+    "publication": {
+      "logicalBytes": 2054942,
+      "logicalFiles": 378,
+      "manifestBytes": 81723,
+      "manifestSha256": "4375123a49b2c17f1e9434073cc01bfbcfb7462ee3272be7611f7e42e5ceb9ee",
+      "objectBytes": 2054939,
+      "pointerBytes": 302,
+      "releaseId": "6307ef86020c2a10",
+      "storageVersion": 2,
+      "uniqueObjects": 377
+    },
+    "seconds": 14.131,
+    "site": {
+      "bytes": 72518660,
+      "canonical": {
+        "objects": 377,
+        "reusedObjects": 0,
+        "uploadedManifestBytes": 81723,
+        "uploadedObjectBytes": 2054939,
+        "uploadedObjects": 377
+      },
+      "changedBytes": 72518660,
+      "changedFiles": 1609,
+      "deletedFiles": 0,
+      "dryRun": true,
+      "files": 1609,
+      "seconds": 0.218,
+      "status": "planned"
+    },
+    "status": "succeeded"
+  },
+  "strictGha": {
+    "documentChangedBytes": 3821605,
+    "pipelineSeconds": 94.773,
+    "reconcile": true,
+    "siteChangedBytes": 1942158,
+    "sourceSnapshot": "f2c89fa305df989bc9ae5c848b01a703a2a8b83fa6d5ae86de8c5489979d8779",
+    "status": "succeeded",
+    "url": "https://github.com/mtfreepress/capitol-tracker-2027/actions/runs/48422640261"
+  },
+  "tests": {
+    "javascript": 166,
+    "python": 280,
+    "workflowLint": "actionlint v1.7.12 passed"
+  }
+}

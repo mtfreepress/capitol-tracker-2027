@@ -34,7 +34,7 @@ and a separate cutover review. See [handoff.md](handoff.md) for current evidence
 the remaining account/data decisions, [todo.md](todo.md) for the checklist, and
 [deployment.md](deployment.md) for operation and CI setup.
 
-This repository builds and deploys Montana Free Press’ public Capitol Tracker site. The long-term architecture is a single repository with separated layers:
+This repository builds and deploys Montana Free Press’ public Capitol Tracker site. The implementation uses a single repository with separated layers:
 
 - `packages/interface/`: acquires raw Montana Legislature API data and document PDFs.
 - `packages/data/`: builds validated, immutable data releases consumed by the site.
@@ -42,7 +42,7 @@ This repository builds and deploys Montana Free Press’ public Capitol Tracker 
 
 The default pipeline now acquires and generates data within this repository. Rendering and runtime action generation require a validated immutable release. The legacy normalized bridge and archived `src/data` remain available only for explicitly requested migration comparisons; normal updates do not fetch or read them.
 
-Live staging/prod prefixes are controlled by workflow environment variables. The default public URL is:
+Live staging/prod prefixes are controlled by workflow environment variables. The prepared production URL, pending cutover approval, is:
 
 https://projects.montanafreepress.org/capitol-tracker-2027/
 
@@ -60,7 +60,7 @@ The reference Swagger exports are in `state-api-documentation/`.
 
 ## Requirements
 
-- Node.js 22 for the current Next.js toolchain.
+- Node.js 22 for Astro and the retained Next reference tooling.
 - Python 3.13+.
 - AWS credentials for deploys.
 - `GITHUB_TOKEN` only when explicitly refreshing the archived legacy comparison data.
@@ -408,9 +408,9 @@ Open `http://127.0.0.1:3001/capitol-tracker-2027/`. Restart older preview proces
 
 `astro:parity` compares the entire route inventory and semantic content against Next, including card body text, links, image bytes and textarea embed code outside `<main>`. It independently checks Astro without overlaying reference files, rejects Next payloads, validates generated-data hashes and checks island counts/styles with a 16 KiB props cap (largest 12,121 bytes). The 16 reviewed snapshots remain unchanged. Reports live in `.artifacts/astro-build-report.json` and `.artifacts/astro-parity-report.json`.
 
-Browser tests start ephemeral loopback servers for the two complete exports. They cover desktop/mobile interaction and visual comparisons across all route families, including generated-data failure/retry, stale searches, stubbed address lookup, long report tables, PDFs, iframe embeds, query/hash modes, and real 404 responses. Long reports use viewport screenshots plus complete semantic/row comparisons. External requests are blocked and fallback fonts match; live fonts, geocoding and analytics remain outside this local gate. Next's hash-embed hydration mismatch was corrected by applying URL mode after hydration. Astro continues to omit analytics pending integration/cutover work.
+Browser tests start ephemeral loopback servers for the two complete exports. They cover desktop/mobile interaction and visual comparisons across all route families, including generated-data failure/retry, stale searches, stubbed address lookup, long report tables, PDFs, iframe embeds, query/hash modes, and real 404 responses. Long reports use viewport screenshots plus complete semantic/row comparisons. External requests are blocked and fallback fonts match; live fonts, geocoding and analytics remain outside this local gate. Next's hash-embed hydration mismatch was corrected by applying URL mode after hydration. Staging omits analytics; production-mode builds include the selected GA/Parse.ly integration.
 
-For a fair loading comparison, use `npm run serve:build` (port 3000) against `serve:astro` (port 3001), on the same route with matching cache/browser/network conditions. `npm run dev` includes Next development overhead. Browser artifacts now retain navigation timings/HTML bytes and resource lists alongside screenshots; individual local observations are not a CDN benchmark.
+For a fair loading comparison, use `npm run serve:build` (port 3000) against `serve:astro` (port 3001), on the same route with matching cache/browser/network conditions. `npm run dev:next` includes Next development overhead; `npm run dev` serves the built 2027 Astro preview. Browser artifacts now retain navigation timings/HTML bytes and resource lists alongside screenshots; individual local observations are not a CDN benchmark.
 
 The current complete Astro export is about 186 MB, versus about 203 MB for Next, excluding PDFs. Full-site HTML plus route-data savings are about 15.6 MB; shared assets are measured separately. Both measured commands include local preparation and route/link checks; Astro additionally validates the release and copies a separate public-assets directory. Full reports and exact workstation timings are recorded in `docs/migration-review.md`. Generated indexes/lists are included in output measurements, and initial views remain populated before data loads.
 
@@ -419,20 +419,25 @@ The current complete Astro export is about 186 MB, versus about 203 MB for Next,
 
 `npm run serve:build` listens on loopback, serves archived PDFs, and returns 404 for unknown pages/assets. It supports both configured prefixes and root hosting.
 
-Active UI labels use `sessionYear` from `config/session.json`; `siteYear` remains available for deployment/campaign metadata. The social image filename is also configured independently. Historical election dates and editorial material keep their original years. The participation guide is explicitly archived from 2023 and still needs an editorial update before publication.
+Active UI labels use `sessionYear` from `config/session.json`; `siteYear` remains available for deployment/campaign metadata. The social image filename is also configured independently. Historical election dates and editorial material keep their original years. Review the selected 2027 participation copy before publication.
 
 ## Deployment
 
 The staging workflow is `.github/workflows/pipeline-v2.yml`.
 
-It runs on schedule and by manual dispatch:
+Deployment workflows in this branch are manual-only at the owner's request. The
+staging job installs dependencies, tests contracts, restores saved sources/PDFs,
+acquires and validates current data, generates through the private relationship
+model, saves complete sources, uploads changed PDFs, builds/checks Astro and
+publishes changed site files with retained recovery versions. Strict reconciliation
+has passed through actual GitHub Actions.
 
-1. Checks out the repository.
-2. Installs Node/Python dependencies.
-3. Runs `npm run pipeline:update`.
-4. Runs `npm run pipeline:test`.
-5. Builds once with strict release reads and deploys changed site files with `build-and-deploy.sh`.
-6. Publishes a Markdown pipeline summary.
+The separate **PR checks** workflow runs Python/JavaScript tests on PRs and main
+pushes without acquiring live data or deploying. **Manual production pipeline**
+defaults to a production preview with no AWS credentials or writes. Explicit
+publication/rollback waits for owner approval; production is not deployed. See
+[production readiness](docs/production-readiness.md) for the prepared URL, scoped
+policy, metadata checks and root-robots plan.
 
 Manual site deploy:
 
@@ -443,15 +448,10 @@ CAPITOL_CLOUDFRONT_DISTRIBUTION_ID=E1G7ISX2SZFY34 \
 ./build-and-deploy.sh
 ```
 
-If the data has already been prepared in the same job and you do not want `build-and-deploy.sh` to rerun offline preparation:
-
-```bash
-CAPITOL_SKIP_PREPARE=1 ./build-and-deploy.sh
-```
 
 Deploy behavior:
 
-- `scripts/pipeline/deploy.py` builds a content-hash manifest for `build/` and the current immutable data release.
+- `scripts/pipeline/deploy.py` receives the Astro build and publishes shared canonical objects through content-hash manifests. The unified runner supplies these paths explicitly.
 - It uploads changed files only.
 - It deletes remotely managed files no longer present locally.
 - It invalidates only HTML/current-data paths that need CloudFront refresh.
@@ -463,7 +463,7 @@ Deploy behavior:
 
 Benchmark reports live in ignored `.artifacts/`: `pipeline-report.json` records phase timing and failure status; `build-report.json` records strict-build duration, file count, and output bytes; `deploy-report.json` records the planned changed files/bytes, deletions, duration, and result. Deployment bytes exclude the small deployment manifest itself. Failed uploads may have partially completed; changed bytes describe the plan, not confirmed transferred bytes.
 
-The pipeline report also counts source JSON HTTP attempts (including retries), downloaded bytes, 304 responses, and stale-cache fallbacks from `HttpArtifactCache`. Legacy bridge downloads and the separate PDF acquisition command are outside this counter. Offline runs report zero requests. Raw counters are collected in `pipeline-report.http.jsonl`; reports describe the most recent invocation of each command.
+The unified pipeline report includes source HTTP attempts (including retries), downloaded bytes, cache/reconciliation and bulk-read metrics. Consult phase reports for their individual scope. Offline runs report zero requests. Raw counters are collected in `pipeline-report.http.jsonl`; reports describe the most recent invocation of each command.
 
 To check a repeated build locally without AWS access:
 
@@ -656,9 +656,9 @@ run acquisition concurrently with snapshot publishing; source directories are
 mutable and this is not a distributed locking protocol. Source snapshots are
 independent of public site deployment and do not provide atomic site rollback.
 
-The staging workflow has not been changed to restore/publish snapshots or schedule
-nightly reconciliation yet. Complete the remote round trip and live incremental/full
-comparison first; keep a serialized writer when wiring those steps into CI.
+The unified runner restores/publishes these snapshots and serializes hosted writers
+with an S3 lock. Remote round trips and strict reconciliation through GHA have passed.
+Scheduled updates remain explicitly deferred; use the manual workflow for testing.
 
 Compare two complete acquired archives (including JSON content and PDF bytes) with:
 

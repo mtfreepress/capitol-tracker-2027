@@ -4,7 +4,7 @@ The pipeline reuses S3 bucket `projects.montanafreepress.org` and CloudFront
 `E1G7ISX2SZFY34` in AWS account `842675975767`; region is `us-west-2`.
 No request-time compute or database is required.
 
-For GitHub Actions, supply a dedicated deployment principal using repository secrets
+GitHub Actions is configured with repository secrets
 `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. If the organization prefers OIDC,
 supply the approved role ARN/trust policy and switch the credential step accordingly.
 Do not put credentials in source files or chat. This work did not create a principal
@@ -18,10 +18,19 @@ or copy the developer's local credentials into GitHub.
 - CloudFront invalidation on the specified distribution.
 
 Production uses website prefix `capitol-tracker-2027` and state prefix
-`_pipeline/capitol-tracker-2027/production/session-3`; it needs a separately reviewed
-policy. Routine staging permissions exclude production and root `/robots.txt` writes.
+`_pipeline/capitol-tracker-2027/production/session-3`. Its prepared scoped template is
+[production-policy.json](production-policy.json). These templates exclude shared-root
+`robots.txt` writes; the staging template also excludes production object writes.
 The one-time staging crawler setup is already complete.
 
-After credentials and default-branch workflow are ready, perform both manual dispatches
-before setting `CAPITOL_STAGING_ENABLED=true`. See [deployment.md](../deployment.md)
-for schedule, lock recovery, reports and rollback instructions.
+A read-only policy review found that the existing `github-actions` user inherits
+`AdministratorAccess` through `MTFP-Admin`, without a user permissions boundary.
+No IAM changes were made. Adding these scoped templates does not reduce an existing
+administrator grant. Review any reduction/separate deployment identity with the owner,
+considering older repositories that share the user.
+
+Strict staging dispatch succeeded from GitHub Actions. Deployment workflows in this
+branch are manual-only; schedules remain deferred. Production preview requires no AWS
+credentials. See [production readiness](../docs/production-readiness.md) for launch
+choices, the root-robots plan and policy-review scope; [deployment.md](../deployment.md)
+contains locking, reports and rollback instructions.

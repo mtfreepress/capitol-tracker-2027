@@ -49,7 +49,8 @@ def copy_workspace(source, destination, configuration):
 
 def run(args):
     started = monotonic()
-    report = {"status": "running", "deployed": False, "phases": [], "reconcile": args.reconcile}
+    report = {"status": "running", "deployed": False, "deployRequested": args.deploy, "environment": args.environment,
+              "phases": [], "reconcile": args.reconcile}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     def write():
         report["seconds"] = round(monotonic() - started, 3)
@@ -164,7 +165,7 @@ def run(args):
                                         Body=json.dumps({"owner": owner}).encode(), IfNoneMatch="*", ServerSideEncryption="AES256")
                 lock_owner = owner
                 return {"serialized": True}
-            phase("Acquire staging writer lock", lock)
+            phase("Acquire deployment writer lock", lock)
         if args.rollback:
             mutation_started = True
             version = site_versions.previous(versions)
@@ -254,11 +255,11 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--session-config", type=Path, default=ROOT / "config/session-2027.json")
-    parser.add_argument("--deploy", action="store_true", help="Publish to the explicitly configured staging destination")
+    parser.add_argument("--deploy", action="store_true", help="Publish to the explicitly selected environment")
     parser.add_argument("--environment", choices=["staging", "production"], default="staging")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--reconcile", action="store_true")
-    parser.add_argument("--rollback", action="store_true", help="Restore the preceding successful hosted staging version")
+    parser.add_argument("--rollback", action="store_true", help="Restore the preceding successful hosted version of the selected environment")
     parser.add_argument("--fail-phase", choices=["acquisition", "build", "site-upload"], help="Controlled staging recovery verification")
     parser.add_argument("--seed-state", type=Path)
     parser.add_argument("--seed-documents", type=Path)
