@@ -1,6 +1,6 @@
 # Capitol Tracker 2027: remaining work
 
-Updated December 7, 2026. This is the active execution checklist; the parent workspace plan.md
+Updated December 10, 2026. This is the active execution checklist; the parent workspace plan.md
 contains implementation history and evidence. This file is the application-repository copy of the parent workspace checklist.
 See [handoff.md](handoff.md) for evidence, exact inputs and user-dependent steps.
 
@@ -17,7 +17,7 @@ data cleanup so the final review can concentrate on source data.
 - [x] Source/PDF snapshot persistence implementation and reconciliation command.
 - [x] Automated roster/committee import from saved JSON or live production APIs.
 - [x] Session-3 acquisition tested: 150 legislators, 40 standing committees and 555 assignments.
-- [x] Current baseline: 246 Python pipeline tests pass; hosted evidence is recorded below and in handoff.md.
+- [x] Current baseline: 279 Python pipeline tests and 166 JavaScript tests pass; hosted evidence is recorded below and in handoff.md.
 
 ## Evidence and remaining dependencies
 
@@ -29,7 +29,7 @@ Hosted staging: https://projects.montanafreepress.org/capitol-tracker-2027-next/
 - A controlled identical-input hosted replay finished in 11.8 seconds with zero source snapshot, recovery-object, PDF or site upload bytes. This is a no-change benchmark, not a prediction for a full-session update.
 - Desktop/mobile hosted checks passed 52 checks, including live address lookup, PDFs, deferred JSON, cards, fonts, search retry, crawler rules and real 404s. The final pass after recovery and reconciliation also passed; staging analytics were verified absent.
 - Acquisition/normalization/build/partial-upload failure checks and remote rollback passed. All 1,466 final hosted site/data objects matched retained checksums. Final reconciliation took 94 seconds, with 12.7 MB site/data and 1.83 MB document/index deltas.
-- User-dependent boxes remain open: GitHub deployment credentials/manual dispatch/schedule activation; current editorial inputs; late-December state-data review; and production approval/cutover. See `handoff.md` for exact files and steps.
+- GitHub AWS secrets and strict manual Actions reconciliation are verified. Scheduled updates are deliberately deferred at the owner’s request. Editorial/source review and production cutover remain open; see `handoff.md` and `docs/production-readiness.md`.
 
 ## Local testing update — December 9
 
@@ -69,7 +69,11 @@ required for the selected 2026 general-election display.
 - [x] Replace the current staging workflow's separate update/Next build path with the unified runner.
 - [x] Configure an explicit staging destination, source-state prefix, base path, AWS region and CDN distribution. Keep production and archived 2025 destinations separate.
 - [x] Serialize writers to the same source snapshot/deployment destination; avoid canceling a run halfway through publication.
-- [ ] **Needs your GitHub/AWS setup:** run ordinary incremental updates and strict nightly reconciliation through manual Actions dispatch first, then enable the schedule. Workflow code is complete; no repository or usable organization secrets were configured during this check.
+- [x] Configure repository AWS secrets, merge the unified workflow and run strict reconciliation through manual Actions dispatch. Owner run `48422640261` passed on merged main.
+- [ ] Run the ordinary `reconcile=false` GHA path on the hardening branch and inspect hosted results.
+- [ ] **Deferred by owner:** enable automatic live scheduling only when explicitly requested. Deployment workflows in the hardening branch are manual-only.
+- [x] Prepare PR/main test checks without AWS credentials, live acquisition or deployment.
+- [x] Prepare a manual production workflow with a read-only preview default and separate explicit publish/rollback choices.
 - [x] Add useful failure notifications and retain reports/artifacts for diagnosis.
 - [x] Measure the complete fresh-runner duration, including restoring the PDF archive; adjust timeout/scheduling using those measurements.
 
@@ -91,14 +95,14 @@ setup are not prerequisites. Discourage discovery using crawler rules and no sit
 - [x] Test a fresh-checkout run using only configured inputs, remote source state and the state APIs—no sibling interface repository or hidden workstation files.
 - [x] Check homepage/search, bill/lawmaker/committee pages, leadership, reports, calendar, card/embed routes and deferred table expansion on desktop and mobile.
 - [x] Check deployed fonts, live district/address lookup and the intended analytics behavior; local browser tests currently stub/block external services.
-- [ ] Recheck live district/address lookup after the official GIS service recovers. December 9 shared-publication verification passed 53/55 hosted checks; both address checks failed because the official geocoder returned HTTP 503 (confirmed directly at 18:43 UTC). Existing UI failure handling works.
+- [x] Recheck live district/address lookup after the official GIS service recovers. The later December 9 run passed all 55 hosted checks; the prior HTTP 503 outage remains recorded as historical evidence.
 - [x] Verify document downloads/indexes and all asset/data requests remain under the intended staging destination.
 - [x] Repeat an unchanged run: confirm zero PDF uploads, stable generated content and zero unnecessary site/source-state uploads. Investigate timestamps or other nondeterministic output.
 - [x] Exercise added and replaced PDFs; confirm only changed documents upload and no PDF bytes enter the site build/upload.
 - [ ] **Partly proved; needs actual 2027 events:** new bills and updated draft content propagate through source/data/HTML/JSON/CDN. First real 2027 vote/action changes still need a hosted spot-check when the state publishes them; do not mark that coverage complete from empty preseason feeds.
 - [x] Inject acquisition/normalization/build/upload failures and verify subsequent recovery, preserved hosted content and useful failure reports.
 - [x] Retain a matching prior code/data/site/document version and test remote recovery/rollback. The existing local release-pointer rollback is not a hosted site rollback.
-- [x] Complete at least five successful hosted updates and run the strict nightly-reconciliation command; compare source content/counts against full acquisition. Ten publications passed (five live, five controlled replays), including two manual strict reconciliations. Final source and normalized counts both contain 133 bills; the earlier 124 records were unchanged and nine newly published bills were added. Actual Actions cron remains pending account setup.
+- [x] Complete at least five successful hosted updates and run the strict nightly-reconciliation command; compare source content/counts against full acquisition. Ten publications passed (five live, five controlled replays), including two manual strict reconciliations. Final source and normalized counts both contain 133 bills; the earlier 124 records were unchanged and nine newly published bills were added. Strict Actions reconciliation subsequently passed; scheduling is now explicitly deferred by the owner.
 - [x] Record routine upload bytes and runtime. Treat the under-25-MB changed-page target and under-10-minute incremental target as measurements to prove, not promises.
 
 ## 6. Review state data in late December
@@ -120,7 +124,9 @@ events and derive final status/progress from the complete current history.
 ## 7. Production cutover and cleanup
 
 - [ ] Confirm the full staging acceptance checks pass with current 2027 inputs.
-- [ ] Select production destinations and deliberately switch crawler metadata: remove staging `noindex`/disallow behavior and generate the intended production sitemap/canonical URLs.
+- [x] Prepare production policy/workflow and validate production-mode URLs, social metadata, analytics and sitemap locally without publication. Cards, redirects and errors remain noindex.
+- [ ] **Needs owner confirmation:** approve the prepared production URL, launch time, analytics/image choices and deployment identity/permissions approach.
+- [ ] Apply the reviewed shared-root production sitemap declaration after approved publication; the read-only plan preserves staging restrictions.
 - [ ] Deploy production, verify representative pages/PDFs and monitor scheduled updates.
 - [ ] Keep a tested rollback version through the initial operating window.
 - [ ] Disable superseded workflows and retire legacy runtime paths after the rollback window. Preserve the archived 2025 site as intended.

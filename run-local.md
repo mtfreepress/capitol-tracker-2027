@@ -2,7 +2,8 @@
 
 Run commands inside `capitol-tracker-2027/`, where `package.json` lives.
 `npm run dev` now opens the **2027 standalone Astro build**, using an isolated
-workspace with session 3 data. It does not use the root archived 2025 release.
+workspace with session 3 data. Production builds with analytics are excluded from
+this automatic selection. It does not use the root archived 2025 release.
 
 ## This existing checkout
 

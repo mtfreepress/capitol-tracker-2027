@@ -5,11 +5,12 @@ from pathlib import Path
 
 def summary(report):
     lines = [f"Pipeline: **{report.get('status', 'no report')}**", "",
-             f"Session: {report.get('sessionId', 'unknown')}; deployed: {report.get('deployed', False)}; duration: {report.get('seconds', 0):.1f}s", "",
+             f"Environment: {report.get('environment', 'unknown')}; session: {report.get('sessionId', 'unknown')}; deployed: {report.get('deployed', False)}; duration: {report.get('seconds', 0):.1f}s", "",
              "| Phase | Result | Seconds |", "| --- | --- | ---: |"]
     for phase in report.get("phases", []):
         lines.append(f"| {phase['name']} | {phase['status']} | {phase.get('seconds', 0):.1f} |")
-    lines += ["", "| Upload | Changed files | Bytes |", "| --- | ---: | ---: |"]
+    heading = "Uploaded" if report.get("deployed") else "Planned uploads (no publication)"
+    lines += ["", f"| {heading} | Changed files | Bytes |", "| --- | ---: | ---: |"]
     for label, key in [("PDFs/indexes", "documents"), ("Site/data", "site")]:
         part = report.get(key, {})
         lines.append(f"| {label} | {part.get('changedFiles', 0)} | {part.get('changedBytes', 0)} |")
@@ -25,6 +26,12 @@ def summary(report):
     if report.get("cacheReview"):
         part = report["cacheReview"]
         lines += [f"Superseded working-cache blobs removed: {part.get('removedObjects', 0)} objects, {part.get('removedBytes', 0)} bytes (remote history retained)."]
+    metadata = report.get("build", {}).get("metadataChecks", {})
+    if metadata:
+        lines += ["", f"Publication metadata: {metadata.get('status')}; {metadata.get('contentPages', 0)} content pages; {metadata.get('sitemapUrls', 0)} sitemap URLs; {len(metadata.get('errors', []))} errors."]
+    review = report.get("inputReview", {})
+    if review:
+        lines += [f"Source review: {len(review.get('leadershipConflicts', []))} leadership conflicts; {len(review.get('committeeTypesNeedingEditorialClassification', []))} committees need editorial classification."]
     if report.get("error"):
         lines += ["", "Failure: " + report["error"]]
     if "recovery" in report or "recoveryError" in report:
