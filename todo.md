@@ -17,17 +17,17 @@ data cleanup so the final review can concentrate on source data.
 - [x] Source/PDF snapshot persistence implementation and reconciliation command.
 - [x] Automated roster/committee import from saved JSON or live production APIs.
 - [x] Session-3 acquisition tested: 150 legislators, 40 standing committees and 555 assignments.
-- [x] Current baseline: 279 Python pipeline tests and 166 JavaScript tests pass; hosted evidence is recorded below and in handoff.md.
+- [x] Current baseline: 280 Python pipeline tests and 166 JavaScript tests pass; hosted evidence is recorded below and in handoff.md.
 
 ## Evidence and remaining dependencies
 
 Hosted staging: https://projects.montanafreepress.org/capitol-tracker-2027-next/
 
 - The unified runner defaults to staging and restores complete source/PDF state from S3. Production has not been deployed.
-- Live runs acquired 150 legislators, 40 committees, 555 assignments and initially 115, then 124, finally 133 numbered bills as the state published more.
+- Latest ordinary GHA run acquired 173 numbered bills, 150 legislators, 40 committees and 555 assignments. Earlier evidence below retains its original counts.
 - Source-state restore verified all 1,176 files byte for byte. Separate PDF tests proved addition, same-filename replacement, unchanged no-op and retention.
 - A controlled identical-input hosted replay finished in 11.8 seconds with zero source snapshot, recovery-object, PDF or site upload bytes. This is a no-change benchmark, not a prediction for a full-session update.
-- Desktop/mobile hosted checks passed 52 checks, including live address lookup, PDFs, deferred JSON, cards, fonts, search retry, crawler rules and real 404s. The final pass after recovery and reconciliation also passed; staging analytics were verified absent.
+- Latest hosted verification passed all 55 desktop/mobile checks after ordinary GHA deployment, including live lookup, PDFs, deferred JSON, cards, fonts, retry, crawler rules, real 404s and every current canonical object. Staging analytics remain absent.
 - Acquisition/normalization/build/partial-upload failure checks and remote rollback passed. All 1,466 final hosted site/data objects matched retained checksums. Final reconciliation took 94 seconds, with 12.7 MB site/data and 1.83 MB document/index deltas.
 - GitHub AWS secrets and strict manual Actions reconciliation are verified. Scheduled updates are deliberately deferred at the owner’s request. Editorial/source review and production cutover remain open; see `handoff.md` and `docs/production-readiness.md`.
 
@@ -70,9 +70,9 @@ required for the selected 2026 general-election display.
 - [x] Configure an explicit staging destination, source-state prefix, base path, AWS region and CDN distribution. Keep production and archived 2025 destinations separate.
 - [x] Serialize writers to the same source snapshot/deployment destination; avoid canceling a run halfway through publication.
 - [x] Configure repository AWS secrets, merge the unified workflow and run strict reconciliation through manual Actions dispatch. Owner run `48422640261` passed on merged main.
-- [ ] Run the ordinary `reconcile=false` GHA path on the hardening branch and inspect hosted results.
+- [x] Run ordinary `reconcile=false` through GHA and inspect hosted results. Run `48598070190` passed in 103.7 seconds; all 55 hosted checks passed afterward.
 - [ ] **Deferred by owner:** enable automatic live scheduling only when explicitly requested. Deployment workflows in the hardening branch are manual-only.
-- [x] Prepare PR/main test checks without AWS credentials, live acquisition or deployment.
+- [x] Prepare PR/main test checks without AWS credentials, live acquisition or deployment; checks passed on GitHub’s Linux runner.
 - [x] Prepare a manual production workflow with a read-only preview default and separate explicit publish/rollback choices.
 - [x] Add useful failure notifications and retain reports/artifacts for diagnosis.
 - [x] Measure the complete fresh-runner duration, including restoring the PDF archive; adjust timeout/scheduling using those measurements.

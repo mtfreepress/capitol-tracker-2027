@@ -9,7 +9,14 @@ def summary(report):
              "| Phase | Result | Seconds |", "| --- | --- | ---: |"]
     for phase in report.get("phases", []):
         lines.append(f"| {phase['name']} | {phase['status']} | {phase.get('seconds', 0):.1f} |")
-    heading = "Uploaded" if report.get("deployed") else "Planned uploads (no publication)"
+    if report.get("deployed"):
+        heading = "Uploaded"
+    elif report.get("deployRequested") is False:
+        heading = "Planned uploads (no AWS writes)"
+    elif report.get("deployRequested"):
+        heading = "Upload attempts (see phase status)"
+    else:
+        heading = "Upload plan/results (see phase status)"
     lines += ["", f"| {heading} | Changed files | Bytes |", "| --- | ---: | ---: |"]
     for label, key in [("PDFs/indexes", "documents"), ("Site/data", "site")]:
         part = report.get(key, {})

@@ -30,7 +30,7 @@ is recoverable multi-file replacement, not an atomic whole-site switch.
   dependency installation, actual repository secrets, restore and AWS uploads worked.
 - Historical checks preserve all 14,076 source views and all 1,759 generated action
   files byte-for-byte, including 8,568 actions with votes. The current suites pass
-  279 Python and 166 JavaScript tests; actionlint v1.7.12 validates all workflows.
+  280 Python and 166 JavaScript tests; actionlint v1.7.12 validates all workflows.
 - Production-mode offline preview restored the latest 1,883-file source/PDF snapshot,
   built 694 HTML pages and checked 1,994 internal URLs with no errors. Metadata checks
   passed for 371 indexable content pages; cards, redirects and errors are excluded
@@ -38,9 +38,14 @@ is recoverable multi-file replacement, not an atomic whole-site switch.
   desktop/mobile route/search/PDF checks passed with analytics intercepted.
 - The matching staging preview checks all pages remain noindex, with no sitemap or
   analytics. Normal `npm run dev` excludes production builds to avoid local analytics.
-- The earlier external GIS outage recovered; all 55 hosted browser checks passed on
-  December 9. The hardening branch's ordinary GHA update/hosted checks are recorded
-  in the readiness evidence when complete.
+- [Ordinary GHA staging update](https://github.com/mtfreepress/capitol-tracker-2027/actions/runs/48598070190)
+  passed with `reconcile=false` in 103.7 seconds: 173 numbered bills, 12.51 MB site/data
+  changes (including the metadata corrections), 0.63 MB document/index changes and
+  no stale-source fallbacks. All 55 hosted desktop/mobile checks then passed, including
+  the recovered geocoder and every current canonical object. Staging metadata checks
+  covered 702 HTML pages with no sitemap or analytics.
+- [PR checks](https://github.com/mtfreepress/capitol-tracker-2027/actions/runs/48597813886)
+  passed on GitHub's Linux runner; final-head check results are visible on PR #3.
 - The root robots plan adds the production sitemap while preserving the staging
   restriction. It was generated read-only and has not been applied.
 

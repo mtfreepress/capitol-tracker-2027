@@ -75,8 +75,14 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(data['jobs']['update-build-deploy']['if'], "github.event_name == 'workflow_dispatch' || vars.CAPITOL_STAGING_ENABLED == 'true'")
 
     def test_summary_distinguishes_preview_plan_from_publication(self):
-        result = summary({'status': 'succeeded', 'environment': 'production', 'deployed': False,
+        result = summary({'status': 'succeeded', 'environment': 'production', 'deployed': False, 'deployRequested': False,
                           'site': {'changedFiles': 10, 'changedBytes': 50}})
         self.assertIn('production', result)
         self.assertIn('planned', result.lower())
         self.assertIn('deployed: False', result)
+
+    def test_failed_publication_does_not_claim_no_writes_after_document_upload(self):
+        result = summary({'status': 'failed', 'environment': 'production', 'deployRequested': True,
+                          'deployed': False, 'documents': {'status': 'succeeded', 'changedFiles': 1, 'changedBytes': 100}})
+        self.assertIn('Upload attempts', result)
+        self.assertNotIn('no AWS writes', result)

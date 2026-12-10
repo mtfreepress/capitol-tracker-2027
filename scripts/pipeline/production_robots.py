@@ -18,7 +18,8 @@ def merge(existing):
         if not rules.can_fetch(agent, SITEMAP.removesuffix('sitemap.xml')):
             raise ValueError(f'Existing root robots rules block production for {agent}; review them before cutover')
     line = 'Sitemap: ' + SITEMAP
-    if any(value.strip().lower() == line.lower() for value in existing.splitlines()): return existing
+    if any(value.partition(':')[0].strip().lower() == 'sitemap' and value.partition(':')[2].strip() == SITEMAP
+           for value in existing.splitlines()): return existing
     return existing.rstrip() + ('\n' if existing.strip() else '') + line + '\n'
 
 

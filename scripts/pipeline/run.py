@@ -49,7 +49,7 @@ def copy_workspace(source, destination, configuration):
 
 def run(args):
     started = monotonic()
-    report = {"status": "running", "deployed": False, "environment": args.environment,
+    report = {"status": "running", "deployed": False, "deployRequested": args.deploy, "environment": args.environment,
               "phases": [], "reconcile": args.reconcile}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     def write():

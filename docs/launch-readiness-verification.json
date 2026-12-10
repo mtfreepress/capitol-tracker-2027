@@ -1,12 +1,100 @@
 {
   "date": "2026-12-10",
   "environmentParity": "Canonical files match except data/documents/index.json, whose PDF URLs correctly carry different base paths.",
+  "hostedAfterOrdinaryGha": {
+    "canonicalGraph": {
+      "name": "Published canonical object graph and cache headers",
+      "result": {
+        "logicalFiles": 382,
+        "releaseId": "9e4979ae1ff9f473",
+        "uniqueObjects": 381
+      },
+      "status": "succeeded"
+    },
+    "checks": 55,
+    "escapedRequests": [],
+    "externalFailures": [],
+    "firstPartyFailures": [],
+    "pageErrors": [],
+    "status": "succeeded"
+  },
   "iamReview": {
     "attachedGroupPolicy": "AdministratorAccess",
     "iamChangesMade": false,
     "inheritedGroup": "MTFP-Admin",
     "permissionsBoundary": null,
     "user": "github-actions"
+  },
+  "ordinaryGha": {
+    "acquisitionMode": "incremental",
+    "codeRevision": "292dcb6aeb0145703198df11f078f958b0f0ee4c",
+    "documents": {
+      "changedBytes": 634659,
+      "changedFiles": 9,
+      "deletedFiles": 0,
+      "files": 346,
+      "seconds": 2.187,
+      "status": "succeeded"
+    },
+    "metadata": {
+      "analyticsIds": [],
+      "basePath": "/capitol-tracker-2027-next",
+      "contentPages": 375,
+      "environment": "staging",
+      "errors": [],
+      "noindexPages": 702,
+      "pages": 702,
+      "sitemapUrls": 0,
+      "socialImage": "https://projects.montanafreepress.org/capitol-tracker-2027-next/mtfp-logo.png",
+      "socialImageDimensions": [
+        593,
+        250
+      ],
+      "status": "succeeded"
+    },
+    "numberedBills": 173,
+    "pageChecks": {
+      "checkedUrls": 2006,
+      "errors": [],
+      "externalUrlsSkipped": 345,
+      "pages": 702
+    },
+    "pipelineSeconds": 103.747,
+    "reconcile": false,
+    "site": {
+      "bytes": 82505509,
+      "canonical": {
+        "objects": 381,
+        "reusedObjects": 368,
+        "uploadedManifestBytes": 82552,
+        "uploadedObjectBytes": 895384,
+        "uploadedObjects": 13
+      },
+      "changedBytes": 12508132,
+      "changedFiles": 406,
+      "deletedFiles": 0,
+      "dryRun": false,
+      "files": 3048,
+      "seconds": 11.037,
+      "status": "succeeded"
+    },
+    "sourceHttp": {
+      "downloadedBytes": 8206457,
+      "notModified": 0,
+      "requests": 712,
+      "staleFallbacks": 0
+    },
+    "sourceSnapshot": "068f1a11420904ba5c5c8e8abc88c8971005dcba2628bf902a1cd105ad382425",
+    "status": "succeeded",
+    "url": "https://github.com/mtfreepress/capitol-tracker-2027/actions/runs/48598070190"
+  },
+  "prChecks": {
+    "javascript": 166,
+    "note": "The final summary regression adds one Python test; final-head PR checks are visible on PR #3.",
+    "python": 279,
+    "status": "succeeded",
+    "url": "https://github.com/mtfreepress/capitol-tracker-2027/actions/runs/48597813886",
+    "validatedCodeRevision": "292dcb6aeb0145703198df11f078f958b0f0ee4c"
   },
   "productionBrowserPreview": {
     "analyticsIntercepted": [
@@ -257,7 +345,7 @@
   },
   "tests": {
     "javascript": 166,
-    "python": 279,
+    "python": 280,
     "workflowLint": "actionlint v1.7.12 passed"
   }
 }
