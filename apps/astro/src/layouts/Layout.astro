@@ -6,11 +6,13 @@ import { Masthead } from '../components/Shell';
 import Footer from '../../../../src/design/Footer';
 import { featureImage, siteUrl, sessionYear, liveHeader } from '../../../../src/config/session';
 import { articleMetadata } from '../../../../src/lib/metadata';
+import { socialImageDimensions } from '../../../../src/lib/social-image.server';
 
 const { title: suppliedTitle, description, socialTitle, socialDescription, route, shellData } = Astro.props;
 const title = suppliedTitle || `${sessionYear} Montana Capitol Tracker | Montana Free Press`;
 const canonical = route === '/' ? `${siteUrl}/` : `${siteUrl}${route}/`;
 const image = `${siteUrl}/${featureImage}`;
+const imageDimensions = await socialImageDimensions(featureImage);
 const presentationShell = liveHeader ? { ...shellData, header: { live: true } } : shellData;
 const production = process.env.CAPITOL_DEPLOY_ENV === 'production';
 ---
@@ -28,9 +30,10 @@ const production = process.env.CAPITOL_DEPLOY_ENV === 'production';
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={`${sessionYear} Capitol Tracker | Montana Free Press`} />
     <meta property="og:title" content={socialTitle || title} />
+    <meta property="og:description" content={socialDescription || description} />
     <meta property="og:image" content={image} />
-    <meta property="og:image:width" content="1920" />
-    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:width" content={imageDimensions.width} />
+    <meta property="og:image:height" content={imageDimensions.height} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@mtfreepress" />

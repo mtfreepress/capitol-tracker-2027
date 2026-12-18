@@ -1,0 +1,91 @@
+name: Manual production pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Preview builds without AWS access; publish and rollback modify production
+        type: choice
+        options: [preview, publish, rollback]
+        default: preview
+      reconcile:
+        description: Refetch sources and PDFs without stale cache fallback
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capitol-tracker-2027-production
+  cancel-in-progress: false
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CAPITOL_S3_BUCKET: projects.montanafreepress.org
+      CAPITOL_DEPLOY_PREFIX: capitol-tracker-2027
+      CAPITOL_CLOUDFRONT_DISTRIBUTION_ID: E1G7ISX2SZFY34
+      AWS_DEFAULT_REGION: us-west-2
+      AWS_EC2_METADATA_DISABLED: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate operation
+        env:
+          OPERATION: ${{ inputs.operation }}
+          RECONCILE: ${{ inputs.reconcile }}
+        run: |
+          case "$OPERATION" in preview|publish|rollback) ;; *) exit 1 ;; esac
+          if [[ "$OPERATION" == "rollback" && "$RECONCILE" == "true" ]]; then
+            echo '::error::Rollback restores retained content; it cannot reconcile.'
+            exit 1
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install -e .
+      - name: Test pipeline contracts
+        run: npm run pipeline:test
+      - name: Configure AWS credentials for explicit production writes
+        if: inputs.operation == 'publish' || inputs.operation == 'rollback'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-west-2
+      - name: Run selected production operation
+        env:
+          OPERATION: ${{ inputs.operation }}
+          RECONCILE: ${{ inputs.reconcile }}
+        shell: bash
+        run: |
+          args=(--environment production)
+          if [[ "$OPERATION" == "publish" ]]; then args+=(--deploy); fi
+          if [[ "$OPERATION" == "rollback" ]]; then args+=(--deploy --rollback); fi
+          if [[ "$RECONCILE" == "true" ]]; then args+=(--reconcile); fi
+          npm run pipeline:run -- "${args[@]}"
+      - name: Publish run summary
+        if: always()
+        run: python3 scripts/pipeline/run_summary.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-${{ inputs.operation }}-reports-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            .artifacts/runner-report.json
+            .pipeline-cache/runs/**/.artifacts/*report*.json
+            .pipeline-cache/runs/**/.artifacts/relationships/*.report.json
+            .pipeline-cache/runs/**/inputs/generated/**/session-inputs-report.json

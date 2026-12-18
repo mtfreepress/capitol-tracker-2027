@@ -38,6 +38,13 @@ describe('local 2027 Astro preview selection', () => {
     write(`${rel}/.artifacts/astro-build-report.json`, { status: 'succeeded', releaseId: 'old' });
     expect(findPreview(root)).toBeNull();
   }));
+  it('keeps production builds with analytics out of the default preview', () => fixture(({ root, write, rel, report }) => {
+    write(`${rel}/.artifacts/astro-build-report.json`, { status: 'succeeded', releaseId: 'abc', crawlers: { production: true } });
+    expect(findPreview(root)).toBeNull();
+    write(`${rel}/.artifacts/astro-build-report.json`, { status: 'succeeded', releaseId: 'abc' });
+    write('.artifacts/custom-staging-report.json', { ...report, environment: 'production' });
+    expect(findPreview(root)).toBeNull();
+  }));
   it('does not launch workspaces outside the repository cache', () => fixture(({ root, write, report }) => {
     write('.artifacts/custom-staging-report.json', { ...report, workspace: path.dirname(root) });
     expect(findPreview(root)).toBeNull();

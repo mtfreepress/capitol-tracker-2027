@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.pipeline.verify_pages import check_pages, configured_base_path, release_document_index
 from scripts.pipeline.crawlers import prepare as prepare_crawlers
+from scripts.pipeline.verify_metadata import check_metadata
 
 
 def finish_compatibility_routes(output):
@@ -79,6 +80,14 @@ def main():
         stabilize_islands(ROOT / 'build-astro')
         report['crawlers'] = prepare_crawlers(ROOT / 'build-astro', configured_base_path(ROOT),
                                              production=os.environ.get('CAPITOL_DEPLOY_ENV') == 'production')
+        session = json.loads((ROOT / 'config/session.json').read_text())
+        metadata = check_metadata(ROOT / 'build-astro', configured_base_path(ROOT),
+                                  production=os.environ.get('CAPITOL_DEPLOY_ENV') == 'production',
+                                  feature_image=session['featureImage'])
+        (artifacts / 'metadata-report.json').write_text(json.dumps(metadata, indent=2) + '\n')
+        report['metadataChecks'] = metadata
+        if metadata['errors']:
+            raise ValueError('Publication metadata checks failed: ' + json.dumps(metadata['errors'][:10]))
         report['renderSeconds'] = round(monotonic() - render_started, 3)
         checks_started = monotonic()
         with tempfile.TemporaryDirectory(prefix='astro-build-check-', dir=artifacts) as directory:

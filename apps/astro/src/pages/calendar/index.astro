@@ -9,6 +9,7 @@ const selection = { mostRecentActiveDay: index.mostRecentActiveDay,
   dateKeys: target ? [] : index.dateKeys };
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8" />
+  <title>Legislative Calendar | MTFP Capitol Tracker</title>
   {target && <meta http-equiv="refresh" content={`0;url=${target}`} />}
 </head><body>
   {index.dateKeys.length === 0 && <main>
