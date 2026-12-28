@@ -7,9 +7,6 @@ on:
         description: Refetch sources and PDFs without stale cache fallback
         type: boolean
         default: false
-  schedule:
-    - cron: "10 12-23,0-5 * * *"
-    - cron: "40 6 * * *"
 
 concurrency:
   group: capitol-tracker-2027-staging
@@ -53,7 +50,7 @@ jobs:
           aws-region: us-west-2
       - name: Restore, acquire, validate, deploy PDFs, build Astro and deploy changed site files
         env:
-          RECONCILE: ${{ inputs.reconcile || github.event.schedule == '40 6 * * *' }}
+          RECONCILE: ${{ inputs.reconcile }}
         shell: bash
         run: |
           args=(--deploy)
@@ -72,6 +69,7 @@ jobs:
           path: |
             .artifacts/runner-report.json
             .pipeline-cache/runs/**/.artifacts/*report*.json
+            .pipeline-cache/runs/**/.artifacts/relationships/*.report.json
             .pipeline-cache/runs/**/inputs/generated/**/session-inputs-report.json
       - name: Surface failed run
         if: failure()

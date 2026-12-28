@@ -92,9 +92,11 @@ It was installed and verified. The one-time helper is
 write permission. HTTPS, directory indexes, cache headers and real 404s are verified.
 Public staging is accessible without login, as requested.
 
-Production mode removes the staging directives and generates its own sitemap.
-Review the actual production canonical URLs, sitemap and root robots rules at
-cutover; production has not been deployed by this work.
+Production mode allows indexing of content pages and generates a checked sitemap.
+Embed cards, calendar redirects and error pages remain noindex and stay out of the
+sitemap. Both environments validate canonical/social/structured-data URLs, actual
+social-image dimensions and analytics selection before site publication. Production
+has not been deployed. See [production-readiness.md](docs/production-readiness.md).
 
 ## GitHub Actions setup
 
@@ -103,12 +105,21 @@ permissions template. Configure repository secrets `AWS_ACCESS_KEY_ID` and
 `AWS_SECRET_ACCESS_KEY` for a dedicated deployment principal, or replace that step
 with an approved OIDC role. No local personal credentials were copied to GitHub.
 
-After the workflow is available on the default branch, manually dispatch
-**Staging monorepo pipeline** once with `reconcile=false`, then with `true`.
-After both pass, set repository variable `CAPITOL_STAGING_ENABLED=true` to enable
-hourly runs at minute 10 during the configured active-hours window
-(`12–23,00–05 UTC`) and strict reconciliation daily at `06:40 UTC`.
-Scheduled workflows use the default branch. Confirm these UTC times suit the desk.
+Repository secrets are configured. Strict reconciliation through the staging
+workflow passed on merged main (run `48422640261`). Dispatch **Staging monorepo
+pipeline** with `reconcile=false` for ordinary testing or `true` for strict refresh.
+Deployment workflows are manual-only in this branch at the owner's request. The
+former dormant cron entries are removed; setting `CAPITOL_STAGING_ENABLED` alone
+cannot start a timer. Future scheduling requires a reviewed workflow change and
+explicit owner direction.
+
+**PR checks** runs Python/JavaScript tests on pull requests and main pushes without
+AWS credentials, live acquisition or deployment. **Manual production pipeline**
+defaults to `preview` (no AWS credentials or writes), with explicit `publish` and
+`rollback` choices for an approved launch. The production workflow and scoped policy
+are prepared; its publish/rollback operations have not been run. The read-only root
+robots plan is a separate one-time launch step. See
+[production-readiness.md](docs/production-readiness.md) before selecting an operation.
 
 Concurrency waits instead of canceling a publisher. Timeout is 45 minutes; current
 preseason live runs take roughly 1–2 minutes, but full-session size is not yet measured.

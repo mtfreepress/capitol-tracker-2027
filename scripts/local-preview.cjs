@@ -22,6 +22,7 @@ function findPreview(root = ROOT) {
       const pointer = read(path.join(workspace, '.artifacts/current.json'));
       const build = read(path.join(workspace, '.artifacts/astro-build-report.json'));
       if (build.status !== 'succeeded' || build.releaseId !== pointer.releaseId) continue;
+      if (report.environment === 'production' || build.crawlers?.production === true) continue;
       if (!existsSync(path.join(workspace, 'build-astro/index.html'))) continue;
       const destination = new URL(report.destination);
       if (destination.protocol !== 's3:') continue;

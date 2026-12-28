@@ -4,6 +4,12 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 
+def indexable(relative: Path) -> bool:
+    return relative != Path('calendar/index.html') and relative.name == 'index.html' and relative.parts[0] not in {
+        'bill-cards', 'lawmaker-cards', '404', '_not-found', 'compat-errors',
+    }
+
+
 def prepare(output: Path, base_path: str, *, production: bool = False):
     removed = []
     for path in output.rglob("*"):
@@ -17,22 +23,26 @@ def prepare(output: Path, base_path: str, *, production: bool = False):
         if not production:
             html = re.sub(r"<head([^>]*)>", r'<head\1><meta name="robots" content="noindex, nofollow">', html, count=1, flags=re.I)
             count += 1
+        elif not indexable(path.relative_to(output)):
+            html = re.sub(r"<head([^>]*)>", r'<head\1><meta name="robots" content="noindex, follow">', html, count=1, flags=re.I)
+            count += 1
         if html != original:
             path.write_text(html)
     origin = "https://projects.montanafreepress.org"
     if production:
         urls = []
         for path in sorted(output.rglob("index.html")):
-            route = path.parent.relative_to(output).as_posix()
-            if route in {"404", "_not-found"}:
+            if not indexable(path.relative_to(output)):
                 continue
+            route = path.parent.relative_to(output).as_posix()
             urls.append(origin + base_path + "/" + (route + "/" if route != "." else ""))
         (output / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{escape(url)}</loc></url>' for url in urls) + '</urlset>\n')
         robots = f"User-agent: *\nAllow: /\nSitemap: {origin}{base_path}/sitemap.xml\n"
     else:
         robots = "User-agent: *\nDisallow: /\n"
     (output / "robots.txt").write_text(robots)
-    return {"noindexPages": count, "removedSitemaps": removed, "production": production}
+    return {"noindexPages": count, "removedSitemaps": removed, "production": production,
+            "sitemapUrls": len(urls) if production else 0}
 
 
 def remove_remote_sitemaps(client, bucket, prefix):
