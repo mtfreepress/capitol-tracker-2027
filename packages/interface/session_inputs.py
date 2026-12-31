@@ -116,11 +116,63 @@ def slug(value):
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
 
 
-def build_inputs(sources, session_id, overrides=None):
-    """Pure conversion: validate all sources before writing any output."""
+def profile_fields(photos, year, person):
+    identity = person["id"]
+    entry = photos.get(str(identity))
+    if not entry or any(entry[key] != person[key] for key in ("firstName", "lastName")):
+        return None, None, None
+    filename = entry["file"]
+    path = f"portraits/{year}/{filename}"
+    if not re.fullmatch(rf"{identity}-[a-f0-9]{{12}}\.(jpg|png)", filename) or not (ROOT / "public/images" / path).is_file():
+        raise ValueError(f"Invalid or missing portrait for legislator {identity}")
+    return path, entry.get("city"), entry.get("phone")
+
+
+def read_contacts(path):
+    contacts = {}
+    if not path.exists():
+        return contacts
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        rows = csv.DictReader(source)
+        if rows.fieldnames != ["sourceId", "name", "district", "missing", "city", "phone"]:
+            raise ValueError(f"{path}: expected sourceId,name,district,missing,city,phone")
+        seen = set()
+        for row in rows:
+            location = f"{path}:{rows.line_num}"
+            if None in row or None in row.values():
+                raise ValueError(f"{location}: expected six columns")
+            identity = row["sourceId"].strip()
+            if not identity.isdecimal() or int(identity) in seen:
+                raise ValueError(f"{location}: invalid or duplicate sourceId {identity!r}")
+            seen.add(int(identity))
+            city, phone = row["city"].strip(), row["phone"].strip()
+            if not city and not phone:
+                continue
+            if phone:
+                digits = re.sub(r"[ ().-]", "", phone)
+                if not re.fullmatch(r"[0-9]{10}", digits):
+                    raise ValueError(f"{location}: expected a 10-digit phone number")
+                phone = f"{digits[:3]}-{digits[3:6]}-{digits[6:]}"
+            contacts[int(identity)] = {"district": row["district"].strip(), "city": city, "phone": phone}
+    return contacts
+
+
+def build_inputs(sources, session_id, overrides=None, *, contacts=None):
+    """Validate source data and resolve session portraits before writing output."""
     people = rows(sources["legislators"], "legislators")
     people_by_id = index_by_id(people, "legislators")
+    contacts = contacts or {}
+    unknown = contacts.keys() - people_by_id.keys()
+    if unknown:
+        raise ValueError(f"Manual contacts have unknown legislator IDs: {sorted(unknown)}")
     metadata = session_metadata(people, session_id)
+    year = metadata["sessionYear"]
+    manifest = ROOT / "inputs/sessions" / str(year) / "portraits.json"
+    photos = {}
+    if manifest.is_file():
+        catalog = json.loads(manifest.read_text())
+        if catalog["sessionId"] == session_id:
+            photos = catalog["people"]
     standing = rows(sources["standing"], "standing committees")
     committees_by_id = index_by_id(standing, "standing committees")
     for committee in standing:
@@ -234,14 +286,19 @@ def build_inputs(sources, session_id, overrides=None):
         edits = overrides.get("lawmakers", {}).get(str(identity), {})
         position = edits.get("position", person.get("position"))
         title = POSITIONS.get(position) if identity not in conflicted else None
+        image_path, city, phone = profile_fields(photos, year, person)
+        contact = contacts.get(identity, {})
+        if contact and contact["district"] != district_key:
+            raise ValueError(f"Manual contact for legislator {identity}: expected {district_key}")
         record = {"sourceId": identity, "name": person.get("displayName") or f"{first} {last}",
                   "first_name": first, "last_name": last, "district": district_key,
                   "party": (person.get("politicalParty") or {}).get("code"),
-                  "locale": person.get("city"), "phone": person.get("phoneNumber"),
+                  "locale": person.get("city") or city or contact.get("city") or None,
+                  "phone": person.get("phoneNumber") or phone or contact.get("phone") or None,
                   "email": person.get("emailAddress"), "active": True,
                   "sessions": [{"year": str(metadata["sessionYear"]), "chamber": chamber}],
                   "committees": assigned[identity], "note": "", "source": "https://legislators.legmt.gov/",
-                  "image_path": None, "leadership_title": title, "sourcePosition": person.get("position")}
+                  "image_path": image_path, "leadership_title": title, "sourcePosition": person.get("position")}
         record.update({k: v for k, v in edits.items() if k != "position"})
         if "name" not in edits:
             record["name"] = name_rules.get(record["name"], record["name"])
@@ -287,8 +344,9 @@ def write_csv(path, records, fields):
         writer.writerows(records)
 
 
-def export_inputs(sources, session_id, output, overrides=None, provenance=None):
-    bundle = build_inputs(sources, session_id, overrides)
+def export_inputs(sources, session_id, output, overrides=None, provenance=None, *, contacts_path=None):
+    contacts = read_contacts(contacts_path) if contacts_path else {}
+    bundle = build_inputs(sources, session_id, overrides, contacts=contacts)
     if output.is_symlink():
         raise ValueError("output must not be a symlink")
     output = output.resolve()
@@ -391,7 +449,8 @@ def main():
     else:
         sources = {name: json.loads(path.read_text()) for name, path in supplied.items()}
         provenance = {name: str(path.resolve()) for name, path in supplied.items()}
-    report = export_inputs(sources, args.session_id, output, overrides, provenance)
+    contacts_path = ROOT / "inputs/session-overrides" / f"session-{args.session_id}-contacts.csv"
+    report = export_inputs(sources, args.session_id, output, overrides, provenance, contacts_path=contacts_path)
     print(f"Generated {report['legislators']} lawmakers, {report['standingCommittees']} standing committees, {report['assignments']} assignments")
     print(f"Leadership conflicts: {len(report['leadershipConflicts'])}; see {output / 'session-inputs-report.json'}")
     print(f"Review inputs: {output} (no release promotion)")

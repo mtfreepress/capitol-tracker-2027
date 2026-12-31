@@ -111,15 +111,17 @@ The current state website/API is authoritative. Differences from the frozen 2025
 tracker are diagnostic and do not themselves block a release. Preserve distinct
 events and derive final status/progress from the complete current history.
 
-- [ ] **Needs your late-December review:** refresh official session-3 data and review the generated missing-data/conflict report. Automated refresh and reports already work.
-- [ ] Resolve duplicate majority-leader roles if still present: the current source names two in each chamber. Confirm membership, chairs/vice chairs and any new committees.
-- [ ] Fill or source missing city, phone and portrait fields; confirm portrait assets exist. Apply tracker-specific fiscal/policy committee classifications and review meeting defaults as the state fills them in.
+- [ ] Review the Dec 28 session-3 report in `.artifacts/runner-report.json` under `inputReview`. The fresh local build has 150 lawmakers, 42 committees and 705 assignments.
+- [ ] Resolve duplicate House Speaker and both majority leader roles. Both state feeds still list two people per role. Confirm membership, chairs/vice chairs and any new committees.
+- [x] Import all 150 [official portraits](docs/lawmaker-data.md) and verify links on local profile and card pages.
+- [x] Show 139 cities and 121 tap-to-call numbers below email on lawmaker pages using Dec 28 state profiles.
+- [ ] Apply tracker-specific fiscal/policy committee classifications and review meeting defaults as the state fills them in.
 - [ ] Review district/election results, appointments/replacement notes, leadership annotations, homepage/chamber copy, participation content and featured bills/articles.
 - [x] Start session-specific manual signing/veto corrections empty; add only justified current-session corrections.
 - [x] Verify requester/requestor entities, including agencies/committees. Investigate the existing sponsor fallback and replace it where authoritative requester data is available.
 - [x] Resolve `deadlineCodeId` lookup/date mapping and replace legacy `"undefined"` deadline placeholders where supported by the source.
 - [ ] Spot-check statuses, progress, reconsideration, committee results and vote thresholds against the current state site/documents, as 2027 events appear. HB 10/HB 176 historical cases have already been verified against a fresh official 2025 response, preserving the distinct HB 10 committee outcomes and HB 176 final death.
-- [ ] Recheck actual hearings/calendar acquisition when 2027 schedules become available. Committee meeting defaults alone do not prove hearing coverage.
+- [x] Verified Dec 28 local calendar against all 97 source hearings. All 96 scheduled hearings appeared on the expected dates. SB 48 appeared Jan 18 and its canceled Jan 11 hearing was excluded.
 
 ## 7. Production cutover and cleanup
 
