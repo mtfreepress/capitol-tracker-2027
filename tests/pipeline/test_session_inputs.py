@@ -11,7 +11,7 @@ from unittest.mock import patch
 from packages.data.generated_chambers import chamber_leadership
 from packages.data.generated_committees import build_committees
 from packages.data.generated_lawmakers import build_lawmaker
-from packages.interface.session_inputs import build_inputs, export_inputs, fetch_sources
+from packages.interface.session_inputs import build_inputs, export_inputs, fetch_sources, read_contacts
 
 
 def sources():
@@ -41,6 +41,47 @@ def sources():
 
 
 class SessionInputsTest(unittest.TestCase):
+    def test_manual_contacts_fill_only_missing_fields_across_refreshes(self):
+        data = sources()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "contacts.csv"
+            path.write_text("sourceId,name,district,missing,city,phone\n"
+                            "1,Jane Doe,HD 1,city + phone, Helena ,(406) 555-0123\n"
+                            "2,John Roe,SD 2,phone,,\n")
+            output = Path(directory) / "bundle"
+            def refresh(edits=None):
+                export_inputs(data, 3, output, edits, contacts_path=path)
+                return json.loads((output / "legislator-roster.json").read_text())
+            jane, john = refresh()
+            self.assertEqual((jane["locale"], jane["phone"]), ("Helena", "406-555-0123"))
+            self.assertIsNone(john["phone"])
+            data["legislators"]["content"][0]["city"] = "Butte"
+            self.assertEqual(refresh()[0]["locale"], "Butte")
+            with patch("packages.interface.session_inputs.profile_fields", return_value=(None, None, "406-555-0199")):
+                self.assertEqual(refresh()[0]["phone"], "406-555-0199")
+            self.assertIsNone(refresh({"lawmakers": {"1": {"phone": None}}})[0]["phone"])
+
+    def test_rejects_invalid_manual_contacts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "contacts.csv"
+            for row in ["1,Jane,HD 1,phone,,123", "1,Jane,SD 1,city,Butte,",
+                        "99,Jane,HD 1,city,Butte,", "1,Jane,HD 1,city,,\n1,Jane,HD 1,city,Butte,"]:
+                path.write_text("sourceId,name,district,missing,city,phone\n" + row)
+                with self.subTest(row=row), self.assertRaises(ValueError):
+                    build_inputs(sources(), 3, contacts=read_contacts(path))
+
+    def test_profile_contacts_fill_roster_gaps_before_editorial_overrides(self):
+        data = sources()
+        with patch("packages.interface.session_inputs.profile_fields", return_value=(None, "Helena", "406-555-0123")):
+            def jane(edits=None):
+                return next(row for row in build_inputs(data, 3, edits)["roster"] if row["sourceId"] == 1)
+
+            self.assertEqual(jane()["locale"], "Helena")
+            self.assertEqual(jane()["phone"], "406-555-0123")
+            data["legislators"]["content"][0]["city"] = "Butte"
+            self.assertEqual(jane()["locale"], "Butte")
+            self.assertIsNone(jane({"lawmakers": {"1": {"phone": None}}})["phone"])
+
     def test_imports_scoped_data_into_existing_renderer_shapes(self):
         bundle = build_inputs(sources(), 3)
         self.assertEqual(bundle["session"]["sessionOrdinal"], 20271)

@@ -1,5 +1,8 @@
 # Montana Free Press Capitol Tracker
 
+See [Private transcript reads](docs/private-transcripts.md) for the standalone client and demo checks.
+See [Private legislative references](docs/reference-v1.md) for the separate reference export and offline fixtures.
+
 For local 2027 testing:
 
 ```sh
@@ -244,7 +247,8 @@ Output goes to `.pipeline-cache/session-3/session-inputs/`, or `--output PATH`:
 - `session-metadata.json`: source session/legislature IDs, document ordinals, start date and actual adjournment date, which may be null.
 - `raw/`, `applied-overrides.json`, and `session-inputs-report.json`: source snapshots, applied manual additions, provenance/checksums and remaining data gaps.
 
-Manual additions belong in [inputs/session-overrides/session-3.json](inputs/session-overrides/session-3.json),
+Fill missing cities and phone numbers in [the contact spreadsheet](inputs/session-overrides/session-3-contacts.csv).
+Explicit corrections belong in [inputs/session-overrides/session-3.json](inputs/session-overrides/session-3.json),
 keyed by state IDs; see [the override guide](inputs/session-overrides/README.md).
 Refreshes reapply these additions. Do not edit generated files directly.
 Incomplete pagination, wrong sessions, duplicate identities and unresolved member
@@ -253,7 +257,8 @@ not publish stale fallback as a successful refresh.
 
 The December 7 files and production acquisition both generate 150 legislators,
 40 standing committees and 555 assignments, with identical generated input files.
-Phone/city/portrait data is missing for all 150 people; the source supplies two
+The December 28 profile import supplies 150 portraits, 139 cities and 121 phone numbers.
+The December 7 roster supplied two
 conflicting singular majority-leader roles, so those titles are withheld for review.
 Historical session memberships lack historical chambers; the roster emits only
 the selected session and keeps all source memberships in `raw/`.
@@ -681,3 +686,5 @@ entities. Unknown action labels or latest bill-status categories stop the pipeli
 and write `.artifacts/source-normalization-report.json`. Review source IDs and
 `result` values and update normalization with regression coverage before retrying;
 do not treat successful HTTP acquisition as semantic release readiness.
+
+See [2027 lawmaker data](docs/lawmaker-data.md) for the transcription vocabulary and official portrait and contact refresh.

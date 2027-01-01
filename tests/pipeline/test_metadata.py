@@ -39,10 +39,11 @@ class MetadataTest(unittest.TestCase):
             path = self.root / name
             path.write_text(path.read_text().replace('</head>', '''<script src="https://www.googletagmanager.com/gtag/js?id=G-TEST"></script>
               <script>gtag('config','G-TEST');</script><script src="https://cdn.parsely.com/keys/montanafreepress.org/p.js"></script></head>'''))
-        prepare(self.root, self.prefix, production=True)
+        prepare(self.root, self.prefix, production=True, allow_indexing=True)
 
-    def check(self, production):
-        return check_metadata(self.root, self.prefix, production=production, feature_image='feature.png')
+    def check(self, production, allow_indexing=True):
+        return check_metadata(self.root, self.prefix, production=production, feature_image='feature.png',
+                              allow_indexing=allow_indexing)
 
     def test_production_indexes_content_and_excludes_cards_redirects_and_errors(self):
         self.production()
@@ -55,8 +56,26 @@ class MetadataTest(unittest.TestCase):
         sitemap = (self.root / 'sitemap.xml').read_text()
         for name in ['bill-cards', 'lawmaker-cards', 'calendar', '404', '_not-found']: self.assertNotIn(name, sitemap)
         before = (self.root / 'sitemap.xml').read_bytes()
-        prepare(self.root, self.prefix, production=True)
+        prepare(self.root, self.prefix, production=True, allow_indexing=True)
         self.assertEqual(before, (self.root / 'sitemap.xml').read_bytes())
+
+    def test_production_prelaunch_retains_analytics_and_requires_noindex_on_all_pages(self):
+        self.production()
+        result = prepare(self.root, self.prefix, production=True)
+        self.assertFalse(result['indexing'])
+        checks = self.check(True, allow_indexing=False)
+        self.assertEqual(checks['errors'], [])
+        self.assertEqual(checks['noindexPages'], checks['pages'])
+        self.assertEqual(checks['analyticsIds'], ['G-TEST'])
+        self.assertFalse(list(self.root.glob('sitemap*')))
+        path = self.root / 'index.html'
+        path.write_text(path.read_text().replace('noindex', 'index'))
+        self.write('sitemap.xml', 'unexpected')
+        reasons = {e['reason'] for e in self.check(True, allow_indexing=False)['errors']}
+        self.assertIn('page lacks required noindex', reasons)
+        self.assertIn('sitemap present with indexing disabled', reasons)
+        prepare(self.root, self.prefix, production=True, allow_indexing=True)
+        self.assertEqual(self.check(True)['errors'], [])
 
     def test_staging_retains_noindex_everywhere_and_has_no_analytics(self):
         prepare(self.root, self.prefix)

@@ -25,7 +25,8 @@ def setup(*, offline=False):
     output = config.input_files["lawmakerRoster"].parent
     overrides_path = ROOT / "inputs/session-overrides" / f"session-{config.session_id}.json"
     overrides = json.loads(overrides_path.read_text()) if overrides_path.exists() else {}
-    report = export_inputs(sources, config.session_id, output, overrides, provenance)
+    contacts_path = overrides_path.with_name(f"session-{config.session_id}-contacts.csv")
+    report = export_inputs(sources, config.session_id, output, overrides, provenance, contacts_path=contacts_path)
     metadata = report["session"]
     expected = {"sessionOrdinal": config.session_ordinal, "sessionYear": config.session_year,
                 "legislatureOrdinal": config.legislature_ordinal}

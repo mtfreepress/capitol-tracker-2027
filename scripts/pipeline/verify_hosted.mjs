@@ -86,10 +86,10 @@ try {
       expect((await response.body()).subarray(0, 4).toString()).toBe('%PDF');
       return { pdf: path };
     });
-    await check(`${name}: card embeds and fallback portrait`, async () => {
+    await check(`${name}: card embeds and official portrait`, async () => {
       await page.goto(origin + prefix + '/lawmaker-cards/Eric-Albus/?embed=true', { waitUntil: 'networkidle' });
       const image = page.locator('img').first();
-      expect(await image.getAttribute('src')).toContain('00-placeholder.png');
+      expect(await image.getAttribute('src')).toContain('/images/portraits/2027/186-');
       expect(await image.evaluate(element => element.complete && element.naturalWidth > 0)).toBe(true);
       await page.goto(origin + prefix + '/lawmaker-cards/Eric-Albus/#embed', { waitUntil: 'networkidle' });
       return { fonts: await page.evaluate(() => [...document.fonts].map(font => ({ family: font.family, status: font.status }))) };

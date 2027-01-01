@@ -33,6 +33,13 @@ const infoCol = css`
 const contactLineCss = css`
   font-size: 0.9em;
   margin-top: 0.4em;
+  a {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: 0.25em 0;
+  }
 `;
 
 const anchorLinksBoxStyle = css`
@@ -56,14 +63,13 @@ export default function LawmakerIntro({ lawmaker }) {
         </div>
         <div css={infoCol}>
           <h1>{`${title} ${name}`}</h1>
-          <div>{`${ordinalize(legislativeHistory.length)}-session ${getPartyLabel(party)} from ${locale}`}</div>
+          <div>{`${ordinalize(legislativeHistory.length)}-session ${getPartyLabel(party)}`}{locale && ` from ${locale}`}</div>
           {leadershipTitle && <div>{leadershipTitle}</div>}
           <div>{`Representing ${district.replace('SD', 'Senate District').replace('HD', 'House District')}`}</div>
           <div>{districtLocale}</div>
           <div css={contactLineCss}>
-            {phone && <a href={`tel:${cleanPhoneString(phone)}`}>{phone}</a>}
-            {phone && email && <span> • </span>}
             {email && <a href={`mailto:${email}`}>{email}</a>}
+            {phone && <a href={`tel:${cleanPhoneString(phone)}`}>{phone}</a>}
           </div>
         </div>
       </div>

@@ -78,12 +78,12 @@ def main():
                        env={**os.environ, 'ASTRO_TELEMETRY_DISABLED': '1'})
         finish_compatibility_routes(ROOT / 'build-astro')
         stabilize_islands(ROOT / 'build-astro')
-        report['crawlers'] = prepare_crawlers(ROOT / 'build-astro', configured_base_path(ROOT),
-                                             production=os.environ.get('CAPITOL_DEPLOY_ENV') == 'production')
         session = json.loads((ROOT / 'config/session.json').read_text())
+        policy = {'production': os.environ.get('CAPITOL_DEPLOY_ENV') == 'production',
+                  'allow_indexing': session.get('allowSearchIndexing') is True}
+        report['crawlers'] = prepare_crawlers(ROOT / 'build-astro', configured_base_path(ROOT), **policy)
         metadata = check_metadata(ROOT / 'build-astro', configured_base_path(ROOT),
-                                  production=os.environ.get('CAPITOL_DEPLOY_ENV') == 'production',
-                                  feature_image=session['featureImage'])
+                                  feature_image=session['featureImage'], **policy)
         (artifacts / 'metadata-report.json').write_text(json.dumps(metadata, indent=2) + '\n')
         report['metadataChecks'] = metadata
         if metadata['errors']:

@@ -37,7 +37,8 @@ class MetadataPage(Page):
             self.canonicals.append(values.get('href'))
 
 
-def check_metadata(output: Path, base_path: str, *, production: bool, feature_image: str):
+def check_metadata(output: Path, base_path: str, *, production: bool, feature_image: str, allow_indexing: bool = False):
+    indexing = production and allow_indexing is True
     errors, expected_urls, tracking_ids = [], set(), set()
     pages = list(sorted(output.rglob('*.html')))
     content_count = noindex_count = 0
@@ -55,12 +56,12 @@ def check_metadata(output: Path, base_path: str, *, production: bool, feature_im
         page = MetadataPage(); html = path.read_text(); page.feed(html)
         def fail(reason): errors.append({'path': relative.as_posix(), 'reason': reason})
         eligible = indexable(relative)
-        should_index = production and eligible
+        should_index = indexing and eligible
         directives = {part.strip().lower() for value in page.meta.get('robots', []) for part in value.split(',')}
         if should_index:
             if directives & {'noindex', 'nofollow', 'none'}: fail('production content blocks indexing')
         elif 'noindex' not in directives:
-            fail('staging, card or error page lacks noindex')
+            fail('page lacks required noindex')
         if 'noindex' in directives: noindex_count += 1
         ga = [url for url in page.scripts if urlsplit(url).hostname == 'www.googletagmanager.com']
         parsely = [url for url in page.scripts if urlsplit(url).hostname == 'cdn.parsely.com']
@@ -83,8 +84,9 @@ def check_metadata(output: Path, base_path: str, *, production: bool, feature_im
                 if not isinstance(metadata, dict) or metadata.get('url') != canonical or metadata.get('image') != image_url:
                     fail('structured data does not match canonical/social URLs')
             except (ValueError, TypeError): fail('invalid structured data')
-        if production:
+        if should_index:
             expected_urls.add(canonical)
+        if production:
             if len(ga) != 1 or len(parsely) != 1: fail('production content missing or duplicating analytics')
             for url in ga:
                 identifier = parse_qs(urlsplit(url).query).get('id', [''])[0]
@@ -92,7 +94,7 @@ def check_metadata(output: Path, base_path: str, *, production: bool, feature_im
                 pattern = r"gtag\s*\(\s*['\"]config['\"]\s*,\s*['\"]" + re.escape(identifier) + r"['\"]"
                 if not identifier or not re.search(pattern, html): fail('analytics tag lacks matching configuration')
     sitemap = output / 'sitemap.xml'
-    if production:
+    if indexing:
         try:
             tree = ET.fromstring(sitemap.read_text())
             urls = [node.text for node in tree.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
@@ -100,14 +102,14 @@ def check_metadata(output: Path, base_path: str, *, production: bool, feature_im
                 errors.append({'path': 'sitemap.xml', 'reason': 'sitemap does not match indexable content pages'})
         except (OSError, ET.ParseError): errors.append({'path': 'sitemap.xml', 'reason': 'missing or invalid sitemap'})
     elif list(output.glob('sitemap*')):
-        errors.append({'path': 'sitemap*', 'reason': 'staging contains a sitemap'})
+        errors.append({'path': 'sitemap*', 'reason': 'sitemap present with indexing disabled'})
     robots = output / 'robots.txt'
     text = robots.read_text() if robots.is_file() else ''
-    expected_robots = f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}{base_path}/sitemap.xml\n' if production else 'User-agent: *\nDisallow: /\n'
+    expected_robots = f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}{base_path}/sitemap.xml\n' if indexing else 'User-agent: *\nDisallow: /\n'
     if text != expected_robots: errors.append({'path': 'robots.txt', 'reason': 'incorrect environment crawler rules'})
     return {'status': 'failed' if errors else 'succeeded', 'environment': 'production' if production else 'staging',
             'basePath': base_path, 'pages': len(pages), 'contentPages': content_count, 'noindexPages': noindex_count,
-            'sitemapUrls': len(expected_urls), 'analyticsIds': sorted(tracking_ids),
+            'indexing': indexing, 'sitemapUrls': len(expected_urls), 'analyticsIds': sorted(tracking_ids),
             'socialImage': image_url, 'socialImageDimensions': image_dimensions, 'errors': errors}
 
 
@@ -119,7 +121,8 @@ def main():
     args = parser.parse_args()
     session = json.loads((args.workspace / 'config/session.json').read_text())
     result = check_metadata(args.workspace / 'build-astro', args.base_path,
-                            production=args.environment == 'production', feature_image=session['featureImage'])
+                            production=args.environment == 'production', feature_image=session['featureImage'],
+                            allow_indexing=session.get('allowSearchIndexing') is True)
     target = args.workspace / '.artifacts/metadata-report.json'
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(result, indent=2) + '\n')

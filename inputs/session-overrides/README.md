@@ -1,5 +1,25 @@
 # Session input additions
 
+## Filling in missing cities and phones
+
+Open [session-3-contacts.csv](session-3-contacts.csv) in a spreadsheet or text editor.
+The first four columns identify the lawmaker and show gaps as of December 28.
+Enter verified public contact details in **city** and **phone**. Leave unknown
+values blank. Use a ten-digit number such as `406-555-0123`. Save as UTF-8 CSV
+with the same header and run `npm run local:build` followed by `npm run dev`.
+
+The tracker matches by state ID and checks the district. Name and missing
+are reference columns. To add another lawmaker, append a row with their
+`sourceId`, name and district (for example `HD 1`) from the generated roster.
+The missing column is a snapshot and does not control which values are used.
+Refreshes leave this file intact. Clear a cell to remove a manual addition.
+
+Each field uses the session roster first, then the official profile, then
+this CSV. To correct or suppress a value even when the state supplies it,
+use the JSON overrides below. A JSON `null` suppresses a value.
+
+## Explicit overrides
+
 `npm run pipeline:session-inputs -- --session-id 3 --fetch` automatically loads
 `session-3.json` here. Use `--overrides FILE` to select another file. Both saved
 JSON imports and live refreshes apply the same overrides after source validation.

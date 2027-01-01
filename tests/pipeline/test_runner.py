@@ -83,7 +83,7 @@ class RunnerReadinessTest(unittest.TestCase):
             before = (root / "card/index.html").read_bytes()
             prepare(root, "/capitol-tracker-2027-next")
             self.assertEqual((root / "card/index.html").read_bytes(), before)
-            prepare(root, "/capitol-tracker-2027", production=True)
+            prepare(root, "/capitol-tracker-2027", production=True, allow_indexing=True)
             self.assertNotIn("noindex", (root / "index.html").read_text())
             self.assertTrue((root / "sitemap.xml").exists())
 

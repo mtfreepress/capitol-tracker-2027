@@ -203,6 +203,19 @@ def run(args):
         if args.fail_phase == "build":
             raise RuntimeError("Injected build failure after document upload")
         phase("Build and check standalone Astro", lambda: command(sys.executable, "scripts/pipeline/build_astro.py"))
+        reference_dir = os.environ.get("CAPITOL_STAGING_REFERENCE_DIR")
+        if reference_dir and args.environment == "staging":
+            try:
+                target = Path(reference_dir)
+                if not target.is_absolute() or any(target.resolve().is_relative_to(ROOT / p)
+                                                   for p in ("public", "build", "build-astro", ".deploy-stage", "src")):
+                    raise ValueError("Expected an absolute private reference directory")
+                command(sys.executable, "-m", "scripts.pipeline.reference", "--config", "config/session.json",
+                        "--state", state, "--routes", workspace, "--output", target,
+                        "--cache", target / "private-http", "--cached-only" if args.offline else "--refresh")
+                report["reference"] = {"status": "succeeded"}
+            except Exception as error:
+                report["reference"] = {"status": "failed", "error": str(error)}
         version = None
         if versions:
             version = phase("Retain recoverable hosted content", lambda: site_versions.save(versions, workspace,

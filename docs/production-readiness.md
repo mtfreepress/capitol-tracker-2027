@@ -1,6 +1,6 @@
 # Production preparation and manual testing
 
-Updated December 10, 2026. Production has not been deployed. Deployment workflows
+Updated December 31, 2026. Production has not been deployed. Deployment workflows
 are manual-only in this branch; automatic PR/main checks run tests without acquiring
 live data, AWS credentials or publication. The previous staging workflow's dormant
 cron entries are removed so manual testing does not produce skipped scheduled jobs.
@@ -21,9 +21,29 @@ production profile is the same session-3/2027 data profile used for staging. The
 runner selects the production base path and separate persistence/rollback prefix.
 The archived 2025 site is preserved.
 
+## Before announcement
+
+Use the production destination and leave `allowSearchIndexing` false in
+`config/session-2027.json`. Only literal true in production enables indexing.
+Check that the selected workflow revision includes this setting and the crawler
+changes. Preview first. Verify the build report has `indexing: false`, zero
+sitemap URLs and matching page and noindex counts. Publish that same revision.
+The site is accessible to anyone with the URL.
+
+Leave the shared root robots rules unchanged so crawlers can see the HTML
+directive. Skip the root sitemap helper until announcement. PDFs and JSON
+cannot carry an HTML meta tag. To cover these files, configure a CloudFront
+response header `X-Robots-Tag: noindex` scoped to `/capitol-tracker-2027/*`
+before publishing, preserving existing routing and cache settings. Check the
+header on a PDF and verify it does not affect other projects.
+
+At announcement set `allowSearchIndexing` to true, preview and publish. Remove
+any temporary CloudFront noindex header, verify a content page and the sitemap,
+then review the shared sitemap declaration. Staging always remains noindex.
+
 ## Manual production workflow
 
-After this PR is merged, choose **Actions → Manual production pipeline → Run workflow**.
+On the revision containing the changes, choose **Actions → Manual production pipeline → Run workflow**.
 The `operation` choice defaults to **preview**:
 
 | Operation | Behavior | AWS credentials |
@@ -64,10 +84,10 @@ Both build modes now check the actual generated HTML before site upload:
 - Social-image URLs stay under the selected base path. Open Graph dimensions come
   from the real image asset, not the old hard-coded 1920×1080 dimensions.
 - Staging has no sitemap or analytics and keeps every page `noindex, nofollow`.
-- Production content pages allow indexing and include the existing GA/Parse.ly
-  integration. Embed cards, calendar redirects and error pages remain `noindex` and
+- Production content pages include the existing GA/Parse.ly integration.
+  Indexing requires the explicit launch setting. Embed cards, calendar redirects and error pages remain `noindex` and
   are omitted from the sitemap. Calendar date pages remain eligible for indexing.
-- The production sitemap exactly matches the eligible rendered pages, with no
+- When enabled, the production sitemap matches the eligible rendered pages, with no
   duplicate or nonexistent routes.
 - Existing internal route, PDF-index and asset checks still run.
 
@@ -114,7 +134,7 @@ adds only:
 Sitemap: https://projects.montanafreepress.org/capitol-tracker-2027/sitemap.xml
 ```
 
-After approved production publication, an administrator can apply the plan using
+After announcement and indexable publication, an administrator can apply the plan using
 `--apply`. The helper re-reads the current object, preserves staging restrictions,
 fails if current rules block production, and uses an ETag/absence precondition to
 avoid overwriting someone else's intervening update. Root-object permission is
@@ -128,8 +148,8 @@ intentionally outside routine deployment policies. No root change has been appli
    and House/Senate majority-leader duplicates. Those roles are not guessed.
 3. Confirm the analytics/image choices and deployment identity/permissions approach.
 4. Run the manual production preview in GHA after merge; inspect its reports.
-5. Authorize publish, verify representative live pages/PDFs, apply the reviewed root
-   sitemap declaration and retain rollback through the initial operating window.
+5. Authorize publish, verify representative live pages/PDFs, defer the root sitemap
+   declaration until announcement and retain rollback through the initial operating window.
 6. Verify first real 2027 votes/hearings when available. Empty preseason feeds and
    historical cases are covered; future events cannot be checked before publication.
 
