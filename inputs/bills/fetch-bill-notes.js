@@ -1,6 +1,9 @@
 import fs from 'fs/promises';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { createRequire } from 'node:module';
+
+const { sessionId } = createRequire(import.meta.url)('../../config/session.json');
 
 const UPDATE_URLS = {
     legalNotes: 'https://raw.githubusercontent.com/mtfreepress/legislative-interface/refs/heads/main/interface/legal-note-updates.json',
@@ -11,11 +14,11 @@ const UPDATE_URLS = {
 };
 
 const RAW_URL_BASES = {
-    legalNotes: 'https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/legal-note-pdfs-2/',
-    fiscalNotes: 'https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/fiscal-note-pdfs-2/',
-    amendments: 'https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/amendment-pdfs-2/',
-    vetoLetters: 'https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/veto-letter-pdfs-2/',
-    billText: 'https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/bill-text-pdfs-2/',
+    legalNotes: `https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/legal-note-pdfs-${sessionId}/`,
+    fiscalNotes: `https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/fiscal-note-pdfs-${sessionId}/`,
+    amendments: `https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/amendment-pdfs-${sessionId}/`,
+    vetoLetters: `https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/veto-letter-pdfs-${sessionId}/`,
+    billText: `https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/bill-text-pdfs-${sessionId}/`,
 };
 
 const __filename = fileURLToPath(import.meta.url);

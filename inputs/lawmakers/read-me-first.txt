@@ -1,2 +1,3 @@
-legislator-roster-2025.json is fed as an input to our interface pipeline. 
-If modified we will want to manually run the legislator script in that repo
+The 2027 pipeline generates inputs/generated/session-3/legislator-roster.json
+from official session data. Use npm run local:refresh to update the local preview.
+The year-specific roster files in this directory preserve previous sessions.

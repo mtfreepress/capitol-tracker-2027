@@ -1,4 +1,4 @@
-// Opt-in cleanup of ignored local artifacts; tracked migration fixtures stay in Git.
+// Opt-in cleanup of ignored local artifacts.
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
@@ -68,7 +68,7 @@ if (require.main === module) {
         } catch {}
       }
       console.log('Removed only the listed local artifacts. 2027 previews, raw election archives and tracked files were retained.');
-    } else console.log('Dry run only. Add -- --apply to remove these files. Tracked src/data comparison fixtures are not included.');
+    } else console.log('Dry run only. Add -- --apply to remove these files. Tracked files are excluded.');
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
 module.exports = { cleanupPlan };

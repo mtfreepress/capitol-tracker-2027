@@ -36,8 +36,8 @@ Hosted staging: https://projects.montanafreepress.org/capitol-tracker-2027-next/
 `npm run dev` now serves a validated session-3 Astro preview. Use `local:build` for
 cached-source regeneration and `local:refresh` for live API acquisition/build without
 AWS writes. Current instructions and guarded 2025 local-cache cleanup are in
-`run-local.md`. Cleanup has only been dry-run; tracked 2025 comparison fixtures and
-production/legacy retirement remain unchecked. Primary/governor results are not
+`run-local.md`. The old local releases and undated 2025 data have been removed.
+Production and legacy retirement remain open. Primary/governor results are not
 required for the selected 2026 general-election display.
 
 ## 1. Finish the session configuration and input connections

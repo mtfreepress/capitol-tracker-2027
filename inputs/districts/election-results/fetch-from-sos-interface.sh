@@ -28,3 +28,10 @@ curl -o \
 curl -o \
     ./inputs/districts/election-results/2024-general-statewide-precinct-vote-counts.csv \
     https://raw.githubusercontent.com/mtfreepress/sos-election-data-interface/refs/heads/main/cleaned/2024/general/precinct-results.csv
+
+# 2026 Statewide general election results
+# Precinct-by-precinct so we can tabulate statewide results in specific legislative districts
+
+curl -o \
+    ./inputs/districts/election-results/2026-general-statewide-precinct-vote-counts.csv \
+    https://raw.githubusercontent.com/mtfreepress/sos-election-data-interface/refs/heads/main/cleaned/2026/general/precinct-results.csv

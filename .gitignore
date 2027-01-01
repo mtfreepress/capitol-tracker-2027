@@ -32,8 +32,9 @@ venv/
 .deploy-stage/
 packages/interface/state/
 inputs/generated/
-src/data/navigation.json
-src/data/calendar-index.json
+src/data/
+inputs/bills/**/*.json
+inputs/coverage/articles.json
 
 # IDE specific
 .vscode/

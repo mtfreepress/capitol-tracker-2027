@@ -1,3 +1,4 @@
+import { inputs } from './config/session.js'
 import { getJson, collectJsons, writeJson, getYaml, collectYamls, getText, getCsv } from './utils.js'
 import fs from 'fs'
 
@@ -28,25 +29,25 @@ const actionsFlat = Array.isArray(actionsRaw) && actionsRaw.some(Array.isArray) 
 // sort actionsFlat by bill identifier alphabetically
 actionsFlat.sort((a, b) => a.bill.localeCompare(b.bill));
 
-const districtsRaw = getJson('./inputs/districts/districts-2025.json')
-const lawmakersRaw = getJson('./inputs/lawmakers/legislator-roster-2025.json')
-// const committeesRaw = await getCsv('./inputs/committees/committees.csv')
+const districtsRaw = getJson(inputs.districts)
+const lawmakersRaw = getJson(inputs.lawmakerRoster)
+// const committeesRaw = await getCsv(inputs.committees)
 
 // Legislative article list from Montana Free Press CMS
-const articlesRaw = getJson('./inputs/coverage/articles.json')
+const articlesRaw = getJson(inputs.articles)
 
 // Annotations from YAML and MD files (can also use CSVs in future here)
-const billAnnotations = collectYamls('./inputs/annotations/bills/*.yml')
-const lawmakerAnnotations = collectYamls('./inputs/annotations/lawmakers/*.yml')
+const billAnnotations = collectYamls(`${inputs.billAnnotations}/*.yml`)
+const lawmakerAnnotations = collectYamls(`${inputs.lawmakerAnnotations}/*.yml`)
 const processNotes = getYaml('./inputs/annotations/process-notes.yml')
 
 // Text content
-const homePageTopper = getText('./inputs/annotations/pages/home.md')
-const housePageTopper = getText('./inputs/annotations/pages/house.md')
-const senatePageTopper = getText('./inputs/annotations/pages/senate.md')
-const governorPageTopper = getText('./inputs/annotations/pages/governor.md')
-const participationPageContent = getText('./inputs/annotations/pages/participation.md')
-const contactUsComponentText = getText('./inputs/annotations/components/about.md')
+const homePageTopper = getText(`${inputs.pageAnnotations}/home.md`)
+const housePageTopper = getText(`${inputs.pageAnnotations}/house.md`)
+const senatePageTopper = getText(`${inputs.pageAnnotations}/senate.md`)
+const governorPageTopper = getText(inputs.governorText)
+const participationPageContent = getText(inputs.participationText)
+const contactUsComponentText = getText(inputs.contactText)
 
 function normalizeBillKey(key) {
     return key.replace(/[\s\-]/g, '').toLowerCase();
@@ -133,7 +134,6 @@ const allActions = bills.flatMap(bill => bill.actions);
 const calendarOutput = new CalendarPage({ actions: allActions, bills, updateTime }).export();
 bills.forEach(bill => bill.data.isOnCalendar = calendarOutput.billsOnCalendar.includes(bill.data.identifier))
 // Manual handling for house blast motions and their 55 vote majority requirement 
-// Senate is bare majority for 2025 session
 bills.forEach(bill => {
     bill.actions.forEach(action => {
       const actionData = action.data;

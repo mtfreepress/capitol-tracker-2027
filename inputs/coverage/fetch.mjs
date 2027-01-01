@@ -5,7 +5,8 @@ const writeJson = (path, data) => {
   console.log('JSON written to', path)
 }
 
-const TAG = "2025-legislature" // Replace spaces in tag as seen in CMS with hyphens here
+const session = JSON.parse(fs.readFileSync('./config/session.json', 'utf8'))
+const TAG = `${session.sessionYear}-legislature`
 const EXCLUDE_TAG = 'Tracker Exclude'
 const QUERY_LIMIT = 100
 
@@ -97,7 +98,7 @@ async function main() {
   console.log(`Returned ${filtered.length} excluding tag ${EXCLUDE_TAG}`)
   const cleaned = filtered.map(clean)
 
-  writeJson('./inputs/coverage/articles.json', cleaned)
+  writeJson(session.inputFiles.articles, cleaned)
   console.log('MTFP articles fetch done\n')
 }
 main()

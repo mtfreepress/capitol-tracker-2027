@@ -11,7 +11,7 @@ from packages.data.vote_builder import build_vote_object, enrich_legislator_vote
 
 class VoteBuilderTest(unittest.TestCase):
     def test_aliases_and_whitespace_join_roster_summaries_and_key_votes(self):
-        roster = roster_lookup()
+        roster = roster_lookup(Path("inputs/lawmakers/legislator-roster-2025.json"))
         for source, canonical, district in (
             ("Gayle  Lammers", "Gayle Lammers", "SD 21"),
             ("Chip Fitzpatrick", "Sidney Fitzpatrick", "HD 42"),

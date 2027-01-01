@@ -94,7 +94,10 @@ class UpdatePipelineTest(unittest.TestCase):
     def test_offline_pipeline_has_no_acquisition_or_legacy_inputs(self) -> None:
         phases = build_phases(acquire_state=False)
         commands = [phase.command for phase in phases]
-        self.assertFalse(any("packages.interface." in " ".join(command) for command in commands))
+        self.assertEqual(
+            [command for command in commands if "packages.interface." in " ".join(command)],
+            [(sys.executable, "-m", "packages.interface.session_setup", "--offline")],
+        )
         self.assertFalse(any("src/data" in " ".join(command) for command in commands))
         self.assertIn((sys.executable, "-m", "packages.data.generated_header"), commands)
 
@@ -109,9 +112,9 @@ class UpdatePipelineTest(unittest.TestCase):
             refresh_legacy_normalized_data=True,
         )
 
-        self.assertEqual(
-            phases[0].command,
+        self.assertIn(
             (sys.executable, "-m", "packages.interface.legacy_normalized"),
+            [phase.command for phase in phases],
         )
         self.assertNotIn(
             (sys.executable, "-m", "packages.interface.acquire", "--no-parity"),

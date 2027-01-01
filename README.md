@@ -43,7 +43,7 @@ This repository builds and deploys Montana Free Press’ public Capitol Tracker 
 - `packages/data/`: builds validated, immutable data releases consumed by the site.
 - `src/`: the public UI. The UI and routes should remain stable while the internals are replaced.
 
-The default pipeline now acquires and generates data within this repository. Rendering and runtime action generation require a validated immutable release. The legacy normalized bridge and archived `src/data` remain available only for explicitly requested migration comparisons; normal updates do not fetch or read them.
+The default pipeline now acquires and generates data within this repository. Rendering and runtime action generation require a validated immutable release. The old 2025 inputs and generated `src/data` snapshot were removed. For legacy comparison commands, use a checkout from before the cleanup.
 
 Live staging/prod prefixes are controlled by workflow environment variables. The prepared production URL, pending cutover approval, is:
 
@@ -81,8 +81,8 @@ For day-to-day local work, `npm install` is also fine if you are not reproducing
 
 ## Advanced root-workspace commands
 
-The low-level commands below use `config/session.json`, which is retained for the
-archived 2025 comparison workspace. For current 2027 testing, use the local commands
+The low-level commands below use `config/session.json`, which selects the 70th Montana
+Legislature (2027). The historical reference export uses `config/session-2025.json`. For current 2027 testing, use the local commands
 above; for current deployment, use `pipeline:run` and its selected 2027 profile.
 
 ```bash
@@ -115,7 +115,7 @@ npm run pipeline:source:inventory
 # Build a source-derived bill collection preview and compare it to legacy bills.json.
 npm run pipeline:bills:generate
 
-# Build source-derived MTFP article page data from inputs/coverage/articles.json.
+# Build source-derived MTFP article page data from inputs/sessions/2027/articles.json.
 npm run pipeline:articles:generate
 
 # Build source-derived governor page data from page annotations and generated articles.
@@ -151,7 +151,7 @@ npm run pipeline:votes:inventory
 # Run Python pipeline tests.
 npm run pipeline:test
 
-# Optional: validate the archived legacy src/data inputs directly.
+# Historical checkout only: validate legacy src/data inputs.
 npm run pipeline:validate:inputs
 
 # Run JS/Vitest tests.
@@ -179,7 +179,7 @@ npm run pipeline:e2e:strict
 # Prove generation/rendering work without src/data, copied legacy code, or existing releases.
 npm run pipeline:e2e:isolated
 
-# Optional diagnostics against the archived src/data snapshot.
+# Historical checkout only: compare against the src/data snapshot.
 npm run pipeline:compare:legacy
 
 # Restore the previous validated LOCAL release, then render it without regenerating data.
@@ -509,7 +509,7 @@ packages/data/                      Release builder and validators.
 packages/contracts/                 Data release schemas and contract helpers.
 src/pages/                          Public routes.
 src/components/                     UI components.
-src/data/                           Legacy normalized UI data during transition.
+inputs/sessions/2027/               Session-specific editorial data and manual corrections.
 inputs/                             Manual annotations, rosters, districts, coverage inputs.
 public/                             Static public assets and generated document indexes.
 .documents/                         Ignored local PDF archive.
@@ -528,7 +528,10 @@ scripts/pipeline/                   Update, parity, deploy, document, report scr
 
 ## Migration status
 
-Current completed migration pieces:
+The figures and comparisons below describe the historical 2025 migration.
+For the current 70th Legislature, use the session 3 reports from `npm run local:build`.
+The 2027 pipeline generates roster and committee files in `inputs/generated/session-3/`
+and loads editorial data from `inputs/sessions/2027/`.
 
 - The repository now has explicit interface, data, contract, pipeline, and UI boundaries.
 - The main deploy path uses content-hash manifests and uploads changed files instead of blindly syncing the whole static output.
@@ -536,11 +539,11 @@ Current completed migration pieces:
 - The legacy normalized-data bridge is inside `packages.interface.legacy_normalized` and is opt-in for archived comparisons; `refresh-inputs.sh` remains a deprecated compatibility wrapper.
 - Pipeline validation now checks normalized UI inputs, immutable release artifacts, source coverage, action-normalization smoke reports, vote coverage, and release-vs-legacy smoke parity. Current Montana Legislature source data is authoritative when it conflicts with the archived 2025 tracker.
 - Current local source coverage is complete for bills: `1759/1759` current legacy bills match acquired Montana API bill state, with `0` missing legacy action files.
-- Source-derived bill collection generation is active in `packages.data.generated_bills`. It writes `.artifacts/generated/bills/bills.json` and `.artifacts/bill-parity.json`; the immutable release now uses this generated collection directly instead of using legacy `src/data/bills.json` as a base. The generator assembles state bill metadata, configurable progress, requester labels, document URLs (`textUrl`, `fiscalNoteUrl`, `legalNoteUrl`, `amendmentsUrl`), calendar flags, editorial bill annotations from `inputs/annotations/bills/`, article links from `inputs/coverage/articles.json`, governor-veto memo URLs, veto-poll URLs, and generated veto-progress steps. The latest generated set has `1759` bill text URLs, `829` fiscal-note URLs, `26` legal-note URLs, `860` amendment URLs, `1759` requester labels, and `1756` bills marked on the calendar. Bill parity is now diagnostic; current Montana Legislature source data is authoritative where it differs from the archived 2025 tracker.
-- Source-derived global MTFP article page data is active in `packages.data.generated_articles`. It normalizes the current `inputs/coverage/articles.json` feed to the same UI shape used by bill pages and writes `.artifacts/generated/pages/articles.json`; the latest generated page contains `217/217` coverage articles and is a required immutable-release input.
+- Source-derived bill collection generation is active in `packages.data.generated_bills`. It writes `.artifacts/generated/bills/bills.json` and `.artifacts/bill-parity.json`; the immutable release now uses this generated collection directly instead of using legacy `src/data/bills.json` as a base. The generator assembles state bill metadata, configurable progress, requester labels, document URLs (`textUrl`, `fiscalNoteUrl`, `legalNoteUrl`, `amendmentsUrl`), calendar flags, editorial bill annotations from `inputs/sessions/2027/bills/`, article links from `inputs/sessions/2027/articles.json`, governor-veto memo URLs, veto-poll URLs, and generated veto-progress steps. The latest generated set has `1759` bill text URLs, `829` fiscal-note URLs, `26` legal-note URLs, `860` amendment URLs, `1759` requester labels, and `1756` bills marked on the calendar. Bill parity is now diagnostic; current Montana Legislature source data is authoritative where it differs from the archived 2025 tracker.
+- Source-derived global MTFP article page data is active in `packages.data.generated_articles`. It normalizes the current `inputs/sessions/2027/articles.json` feed to the same UI shape used by bill pages and writes `.artifacts/generated/pages/articles.json`; an empty article list is valid until coverage is available.
 - Source-derived governor page data is active in `packages.data.generated_governor`. It reads the page topper from `inputs/annotations/pages/governor.md`, filters generated article data for the configured governor tag, and writes `.artifacts/generated/pages/governor.json`; the latest generated page contains `40` current-source articles tagged `Greg Gianforte` and is a required immutable-release input.
 - Source-derived House/Senate summary page data is active in `packages.data.generated_chambers`. It reads chamber page toppers from `inputs/annotations/pages/`, maps leadership from `inputs/lawmakers/official-roster-2025.csv`, and writes `.artifacts/generated/pages/house.json` and `.artifacts/generated/pages/senate.json`; the latest generated chamber pages match legacy output exactly and are required immutable-release inputs.
-- Source-derived static page/component data is active in `packages.data.generated_static_pages`. It reads `inputs/annotations/components/about.md`, `inputs/annotations/pages/participation.md`, `inputs/annotations/process-notes.yml`, and bill-category metadata from `inputs/annotations/bills/`, then writes `contact.json`, `participation.json`, `process-annotations.json`, and `bill-categories.json` under `.artifacts/generated/pages/`. The latest generated static page set matches legacy for `3/4` files; `bill-categories.json` intentionally differs because it now reflects current annotation inputs while categories without explicit `showCategory: true` remain hidden in the UI.
+- Source-derived static page/component data is active in `packages.data.generated_static_pages`. It reads `inputs/annotations/components/about.md`, `inputs/annotations/pages/participation.md`, `inputs/annotations/process-notes.yml`, and bill-category metadata from `inputs/sessions/2027/bills/`, then writes `contact.json`, `participation.json`, `process-annotations.json`, and `bill-categories.json` under `.artifacts/generated/pages/`. The latest generated static page set matches legacy for `3/4` files; `bill-categories.json` intentionally differs because it now reflects current annotation inputs while categories without explicit `showCategory: true` remain hidden in the UI.
 - Source-derived committee collection generation is active in `packages.data.generated_committees`. It reads committee display/config rows from `inputs/committees/committees.csv`, member assignments from `inputs/lawmakers/legislator-roster-2025.json`, and bill buckets from generated actions, then writes `.artifacts/generated/committees/committees.json` and `.artifacts/committee-parity.json`. The latest generated collection contains `40` committees: all `37` legacy committee keys plus `senate-finance-and-claims`, `senate-energy-and-telecommunications`, and `senate-executive-review-committee` from source inputs. Committee release smoke parity now checks existence/chamber only; detailed bill/name/member differences live in the committee parity report.
 - Source-derived lawmaker vote analysis is active in `packages.data.generated_vote_analysis`. It reads generated action vote objects, computes chamber-specific floor-vote summaries, computes key-bill last votes, and writes `.artifacts/generated/vote-analysis/lawmakers.json` plus `.artifacts/vote-analysis-parity.json`. The latest generated analysis covers `151` lawmakers, with `146` lawmakers receiving key-bill vote rows. Key-bill vote parity matches legacy for `147/151` lawmakers; `votingSummary` is source-derived and intentionally differs from legacy where current generated action/vote records differ by small amounts from the archived 2025 tracker.
 - Source-derived lawmaker collection generation is active in `packages.data.generated_lawmakers`. It reads roster/session/committee assignments from `inputs/lawmakers/legislator-roster-2025.json`, district/election data from `inputs/districts/districts-2025.json`, annotations from `inputs/annotations/lawmakers/`, generated bill sponsorships from `.artifacts/generated/bills/bills.json`, generated article tags from `.artifacts/generated/pages/articles.json`, generated committee display names from `.artifacts/generated/committees/committees.json`, and generated vote analysis from `.artifacts/generated/vote-analysis/lawmakers.json`. It writes `.artifacts/generated/lawmakers/lawmakers.json` and `.artifacts/lawmaker-parity.json`; the latest generated collection contains `151` lawmakers and `17/22` compared fields match legacy exactly. Remaining expected mismatches are current-source `votingSummary`, `keyBillVotes`, `articles`, `committees`, and `sponsoredBills`.

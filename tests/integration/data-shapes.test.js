@@ -1,16 +1,35 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync, existsSync } from 'fs'
+import { readFileSync } from 'fs'
 import { join } from 'path'
 
-const DATA_DIR = join(process.cwd(), 'src', 'data')
+import { findPreview } from '../../scripts/local-preview.cjs'
 
-const readJson = (filename) =>
-  JSON.parse(readFileSync(join(DATA_DIR, filename), 'utf-8'))
+const preview = findPreview()
+const readJson = (filename) => {
+  const artifacts = join(preview.workspace, '.artifacts')
+  const { releaseId } = JSON.parse(readFileSync(join(artifacts, 'current.json'), 'utf8'))
+  const data = join(artifacts, 'releases', releaseId, 'data')
+  const file = filename === 'calendar.json' ? 'calendar/index.json'
+    : ['bills.json', 'lawmakers.json', 'committees.json'].includes(filename)
+      ? `collections/${filename}` : `pages/${filename}`
+  return JSON.parse(readFileSync(join(data, file), 'utf8'))
+}
 
+// Fresh checkouts have no generated release until npm run local:refresh.
+const describeRelease = describe.runIf(preview !== null)
+
+describeRelease('current session', () => {
+  it('identifies the 2027 tracker and 70th Legislature on the homepage', () => {
+    const html = readFileSync(join(preview.workspace, 'build-astro/index.html'), 'utf8')
+    expect(html).toContain('2027 Capitol Tracker')
+    expect(html).toContain('70th Montana Legislature')
+    expect(html).not.toContain('69th Montana Legislature')
+  })
+})
 
 // bills.json
 
-describe('bills.json', () => {
+describeRelease('bills.json', () => {
   it('is a non-empty array', () => {
     const bills = readJson('bills.json')
     expect(Array.isArray(bills)).toBe(true)
@@ -39,7 +58,7 @@ describe('bills.json', () => {
 
 // lawmakers.json
 
-describe('lawmakers.json', () => {
+describeRelease('lawmakers.json', () => {
   it('is a non-empty array', () => {
     const lawmakers = readJson('lawmakers.json')
     expect(Array.isArray(lawmakers)).toBe(true)
@@ -78,7 +97,7 @@ describe('lawmakers.json', () => {
 
 // committees.json
 
-describe('committees.json', () => {
+describeRelease('committees.json', () => {
   it('is a non-empty array', () => {
     const committees = readJson('committees.json')
     expect(Array.isArray(committees)).toBe(true)
@@ -97,7 +116,7 @@ describe('committees.json', () => {
 
 // calendar.json
 
-describe('calendar.json', () => {
+describeRelease('calendar.json', () => {
   it('exists and is an object', () => {
     const cal = readJson('calendar.json')
     expect(typeof cal).toBe('object')
@@ -109,7 +128,7 @@ describe('calendar.json', () => {
 
 // house.json
 
-describe('house.json', () => {
+describeRelease('house.json', () => {
   it('exists and is an object', () => {
     const house = readJson('house.json')
     expect(typeof house).toBe('object')
@@ -120,7 +139,7 @@ describe('house.json', () => {
 
 // senate.json
 
-describe('senate.json', () => {
+describeRelease('senate.json', () => {
   it('exists and is an object', () => {
     const senate = readJson('senate.json')
     expect(typeof senate).toBe('object')
@@ -131,7 +150,7 @@ describe('senate.json', () => {
 
 // governor.json
 
-describe('governor.json', () => {
+describeRelease('governor.json', () => {
   it('exists and is an object', () => {
     const gov = readJson('governor.json')
     expect(typeof gov).toBe('object')
@@ -142,7 +161,7 @@ describe('governor.json', () => {
 
 // articles.json
 
-describe('articles.json', () => {
+describeRelease('articles.json', () => {
   it('is an array', () => {
     const articles = readJson('articles.json')
     expect(Array.isArray(articles)).toBe(true)
@@ -162,7 +181,7 @@ describe('articles.json', () => {
 
 // bill-categories.json
 
-describe('bill-categories.json', () => {
+describeRelease('bill-categories.json', () => {
   it('is an array (may be empty at end of session)', () => {
     const cats = readJson('bill-categories.json')
     expect(Array.isArray(cats)).toBe(true)
@@ -180,7 +199,7 @@ describe('bill-categories.json', () => {
 
 // process-annotations.json
 
-describe('process-annotations.json', () => {
+describeRelease('process-annotations.json', () => {
   it('is an array of annotation objects', () => {
     const annotations = readJson('process-annotations.json')
     expect(Array.isArray(annotations)).toBe(true)
@@ -198,7 +217,7 @@ describe('process-annotations.json', () => {
 
 // participation.json
 
-describe('participation.json', () => {
+describeRelease('participation.json', () => {
   it('exists and is non-null', () => {
     const p = readJson('participation.json')
     expect(p).not.toBeNull()
@@ -209,7 +228,7 @@ describe('participation.json', () => {
 
 // contact.json
 
-describe('contact.json', () => {
+describeRelease('contact.json', () => {
   it('exists and is non-null', () => {
     const c = readJson('contact.json')
     expect(c).not.toBeNull()

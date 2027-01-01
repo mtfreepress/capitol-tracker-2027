@@ -1,3 +1,4 @@
+import { inputs } from './config/session.js'
 import { timeFormat, timeParse } from 'd3-time-format'
 
 
@@ -13,8 +14,8 @@ import {
 
 import { getJson, getCsv } from './utils.js'
 
-const roster = getJson('./inputs/lawmakers/legislator-roster-2025.json')
-const committees = await getCsv('./inputs/committees/committees.csv')
+const roster = getJson(inputs.lawmakerRoster)
+const committees = await getCsv(inputs.committees)
 
 export const billKey = (identifier) => identifier.substring(0, 2).toLowerCase() + '-' + identifier.substring(3,)
 export const lawmakerKey = (name) => name.replace(/\s/g, '-')

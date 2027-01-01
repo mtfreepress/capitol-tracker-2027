@@ -7,7 +7,7 @@ The tracker produces version 1 files. The transcription service owns evidence, i
 Run from the repository root with the project Python dependencies, including jsonschema 4. These two commands read the state API and write an ignored local mirror. They do not invoke the public site pipeline.
 
 ```sh
-.venv/bin/python -m scripts.pipeline.reference --config config/session.json --output .artifacts/reference-pins --refresh
+.venv/bin/python -m scripts.pipeline.reference --config config/session-2025.json --output .artifacts/reference-pins --refresh
 .venv/bin/python -m scripts.pipeline.reference --config config/session-2027.json --output .artifacts/reference-pins --refresh --routes "$(node -p "require('./scripts/local-preview.cjs').findPreview().workspace")"
 ```
 
@@ -15,7 +15,7 @@ Omit `--routes` if there is no prepared preview. Unverified profiles stay null. 
 
 ```sh
 preview=$(node -p "require('./scripts/local-preview.cjs').findPreview().workspace")
-.venv/bin/python -m scripts.pipeline.reference --config config/session.json --output .artifacts/reference-handoff --cached-only --as-of 2026-12-31T17:19:00Z
+.venv/bin/python -m scripts.pipeline.reference --config config/session-2025.json --output .artifacts/reference-handoff --cached-only --as-of 2026-12-31T17:19:00Z
 .venv/bin/python -m scripts.pipeline.reference --config config/session-2027.json --output .artifacts/reference-handoff --cached-only --as-of 2026-12-31T17:19:00Z --routes "$preview"
 ```
 

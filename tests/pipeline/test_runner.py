@@ -35,6 +35,11 @@ class MemoryStore:
 
 
 class RunnerReadinessTest(unittest.TestCase):
+    def test_default_session_matches_current_pipeline_profile(self):
+        default = json.loads(Path("config/session.json").read_text())
+        self.assertEqual(default, json.loads(Path("config/session-2027.json").read_text()))
+        self.assertEqual((default["sessionYear"], default["legislatureOrdinal"]), (2027, 70))
+
     def test_unknown_end_date_does_not_end_active_session(self):
         progress = generate_progress(identifier="HB 1", bill_type="house bill", first_chamber="house",
             actions=[{"key": "Introduced", "date": "01/04/2027", "billHolder": "house", "introduction": True}],

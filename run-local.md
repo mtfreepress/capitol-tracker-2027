@@ -3,7 +3,7 @@
 Run commands inside `capitol-tracker-2027/`, where `package.json` lives.
 `npm run dev` now opens the **2027 standalone Astro build**, using an isolated
 workspace with session 3 data. Production builds with analytics are excluded from
-this automatic selection. It does not use the root archived 2025 release.
+this automatic selection. The root configuration also selects the 70th Montana Legislature.
 
 ## This existing checkout
 
@@ -59,7 +59,9 @@ reports are also retained so a failed refresh does not discard a usable preview.
 
 ## Cleaning old 2025 artifacts
 
-First check the working 2027 preview above. Then review the dry run:
+These commands apply only to older checkouts where the root configuration and
+release still select 2025. The cleanup refuses the current 2027 configuration.
+Check the working 2027 preview first, then review the dry run.
 
 ```sh
 npm run local:clean:2025
@@ -76,20 +78,22 @@ The command validates that the root configuration/release belong to archived ses
 confirmed old release directories, the old root PDF/source cache, disposable
 2025 clean-checkout test copies, and verified old
 build outputs. It retains current 2027 workspaces, runner reports and all raw election
-files, including the 2022/2024 canvasses you asked to keep. The cleanup was dry-run
-tested; deletion has not been performed automatically.
+files, including the 2022/2024 canvasses you asked to keep. Run this only on a checkout that still has the old root release.
 
 This is local disk cleanup; it does not change hosted staging, production or the
 archived 2025 website. Avoid deleting `.pipeline-cache` or `.artifacts` wholesale:
 they also contain the current 2027 preview and its reports.
 
-The tracked `src/data/` collection is a separate legacy comparison dataset (about
-577 MB in this checkout). It is not read by the current 2027 pipeline or preview;
-older data-shape tests and explicit comparison commands still use it. Removing it
-from the repository belongs with retiring those comparison tests/commands. The
-cleanup command deliberately leaves tracked comparison data, rules and historical
-fixtures intact. Historical renderer instructions are in
-[docs/archive-local-2025.md](docs/archive-local-2025.md).
+The 2025 `src/data/` snapshot and undated session inputs have been removed.
+The integration data checks use the latest successful 2027 preview and skip
+when no preview exists. For historical comparisons, use a checkout from before
+the cleanup and follow [the archive instructions](docs/archive-local-2025.md).
+
+## Article coverage
+
+The 2027 preview reads `inputs/sessions/2027/articles.json`. The initial list is
+empty. Running `node inputs/coverage/fetch.mjs` replaces it with CMS posts tagged
+`2027-legislature`. Run `npm run local:build` to include changes in the preview.
 
 ## Election results
 

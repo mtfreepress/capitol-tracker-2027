@@ -1,17 +1,20 @@
 import fs from 'fs/promises';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { createRequire } from 'node:module';
+
+const { sessionId } = createRequire(import.meta.url)('../../config/session.json');
 
 const GITHUB_API_URLS = {
-    legalNotes: 'https://api.github.com/repos/mtfreepress/legislative-interface/contents/interface/downloads/legal-note-pdfs-2',
-    fiscalNotes: 'https://api.github.com/repos/mtfreepress/legislative-interface/contents/interface/downloads/fiscal-note-pdfs-2',
-    amendments: 'https://api.github.com/repos/mtfreepress/legislative-interface/contents/interface/downloads/amendment-pdfs-2'
+    legalNotes: `https://api.github.com/repos/mtfreepress/legislative-interface/contents/interface/downloads/legal-note-pdfs-${sessionId}`,
+    fiscalNotes: `https://api.github.com/repos/mtfreepress/legislative-interface/contents/interface/downloads/fiscal-note-pdfs-${sessionId}`,
+    amendments: `https://api.github.com/repos/mtfreepress/legislative-interface/contents/interface/downloads/amendment-pdfs-${sessionId}`
 };
 
 const RAW_URL_BASES = {
-    legalNotes: 'https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/legal-note-pdfs-2/',
-    fiscalNotes: 'https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/fiscal-note-pdfs-2/',
-    amendments: 'https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/amendment-pdfs-2/'
+    legalNotes: `https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/legal-note-pdfs-${sessionId}/`,
+    fiscalNotes: `https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/fiscal-note-pdfs-${sessionId}/`,
+    amendments: `https://raw.githubusercontent.com/mtfreepress/legislative-interface/main/interface/downloads/amendment-pdfs-${sessionId}/`
 };
 
 const __filename = fileURLToPath(import.meta.url);

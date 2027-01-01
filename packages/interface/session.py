@@ -88,6 +88,10 @@ def configured_input(name: str, path: Path = DEFAULT_SESSION_CONFIG, *, default:
             return default
         raise ValueError(f"session config inputFiles missing {name}")
     result = config.input_files[name]
+    # Session setup creates these files after the generator modules are imported.
+    # Resolve the paths now and let readers require the files when used.
+    if result.is_relative_to(path.resolve().parent.parent / "inputs/generated"):
+        return result
     directory_input = name in {"billAnnotations", "lawmakerAnnotations", "pageAnnotations"}
     if not (result.is_dir() if directory_input else result.is_file()):
         raise FileNotFoundError(f"Configured input is missing: {name}: {result}")

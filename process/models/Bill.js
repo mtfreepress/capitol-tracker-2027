@@ -16,7 +16,7 @@ import {
     // lastActionWithFlag
 } from '../functions.js'
 
-const sessionEndDate = timeParse('%Y-%m-%d')(SESSION_END_DATE);
+const sessionEndDate = SESSION_END_DATE && timeParse('%Y-%m-%d')(SESSION_END_DATE);
 
 export default class Bill {
     constructor({
@@ -388,7 +388,7 @@ export default class Bill {
                     const senateHasOverridenVeto = progressFlagInActions(governorActions, 'vetoOverriddenSenate')
                     const legislatureHasOverridenVeto = progressFlagInActions(governorActions, 'vetoOverridden')
                     if (lastGovernorAction.lineItemVetoed) {
-                        if (now > sessionEndDate) {
+                        if (sessionEndDate && now > sessionEndDate) {
                             status = 'passed';
                             statusLabel = 'Became law with line-item vetoes';
                             hasPassedGovernor = true;
@@ -410,7 +410,7 @@ export default class Bill {
                 }
             }
         })
-        if (now > sessionEndDate) {
+        if (sessionEndDate && now > sessionEndDate) {
             // find committee step
             const committeeStepIdx = progressionSteps.findIndex(s => s.step === 'first committee');
             let committeeStepWasBlast = false;
