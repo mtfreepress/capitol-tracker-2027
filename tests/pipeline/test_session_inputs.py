@@ -82,6 +82,34 @@ class SessionInputsTest(unittest.TestCase):
             self.assertEqual(jane()["locale"], "Butte")
             self.assertIsNone(jane({"lawmakers": {"1": {"phone": None}}})["phone"])
 
+    def test_prior_service_follows_member_across_chambers_and_gaps(self):
+        data = sources()
+        person = data["legislators"]["content"][1]
+        person.update(firstName="Llew", lastName="Jones")
+        def senate_history():
+            roster = build_inputs(data, 3)["roster"]
+            return next(r["sessions"] for r in roster if r["sourceId"] == 2)
+        terms = senate_history()
+        self.assertEqual([s["year"] for s in terms], [str(y) for y in range(2005, 2028, 2)])
+        self.assertEqual([s["year"] for s in terms if s["chamber"] == "senate"],
+                         ["2011", "2013", "2015", "2017", "2027"])
+        person.update(firstName="Wayne", lastName="Rusk")
+        self.assertEqual(senate_history(), [{"year": "2023", "chamber": "house"},
+                                            {"year": "2027", "chamber": "senate"}])
+        person.update(firstName="Unrelated", lastName="Jones")
+        self.assertEqual(senate_history(), [{"year": "2027", "chamber": "senate"}])
+
+    def test_service_before_archived_rosters_is_scoped_to_the_member(self):
+        data = sources()
+        person = data["legislators"]["content"][1]
+        person.update(id=1864, firstName="Kathleen", lastName="Williams")
+        roster = build_inputs(data, 3)["roster"]
+        terms = next(r["sessions"] for r in roster if r["sourceId"] == 1864)
+        self.assertEqual(terms[:-1], [{"year": year, "chamber": "house"} for year in ("2011", "2013", "2015")])
+        person["firstName"] = "Other"
+        with self.assertRaisesRegex(ValueError, "Historical service ID"):
+            build_inputs(data, 3)
+
     def test_imports_scoped_data_into_existing_renderer_shapes(self):
         bundle = build_inputs(sources(), 3)
         self.assertEqual(bundle["session"]["sessionOrdinal"], 20271)

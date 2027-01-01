@@ -17,6 +17,7 @@ import {
   pluralize,
   capitalize,
   ordinalize,
+  sessionOrdinal,
   titleCase,
 } from '../../src/config/utils.js'
 
@@ -229,6 +230,14 @@ describe('capitalize', () => {
   it('preserves rest of string', () => {
     expect(capitalize('hELLO')).toBe('HELLO')
   })
+})
+
+it('counts a session once when a member served in both chambers', () => {
+  expect(sessionOrdinal([
+    { year: '2019', chamber: 'house' },
+    { year: '2019', chamber: 'senate' },
+    { year: '2021', chamber: 'senate' },
+  ])).toBe('Second')
 })
 
 describe('ordinalize', () => {

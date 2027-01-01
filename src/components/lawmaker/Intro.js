@@ -6,7 +6,7 @@ import LawmakerPortrait from './Portrait';
 import LawmakerCommittees from './Committees';
 import LinksList from '../LinksList';
 import { sessionYear } from '../../config/session';
-import { listToText, cleanPhoneString, ordinalize } from '../../config/utils';
+import { listToText, cleanPhoneString, sessionOrdinal } from '../../config/utils';
 import { partyColors } from '../../config/config';
 
 const topperBar = css`
@@ -63,7 +63,7 @@ export default function LawmakerIntro({ lawmaker }) {
         </div>
         <div css={infoCol}>
           <h1>{`${title} ${name}`}</h1>
-          <div>{`${ordinalize(legislativeHistory.length)}-session ${getPartyLabel(party)}`}{locale && ` from ${locale}`}</div>
+          <div>{`${sessionOrdinal(legislativeHistory)}-session ${getPartyLabel(party)}`}{locale && ` from ${locale}`}</div>
           {leadershipTitle && <div>{leadershipTitle}</div>}
           <div>{`Representing ${district.replace('SD', 'Senate District').replace('HD', 'House District')}`}</div>
           <div>{districtLocale}</div>
@@ -78,7 +78,7 @@ export default function LawmakerIntro({ lawmaker }) {
         <a href="#committees">Committees</a> •
         <a href="#bills-sponsored">Bills</a> •
         <a href="#floor-statistics">Voting stats</a> •
-        <a href="#election-history">2024 election margin</a> •
+        <a href="#election-history">2026 election margin</a> •
         {articles.length > 0 && <a href="#mtfp-coverage">MTFP Coverage</a>}
       </div>
 

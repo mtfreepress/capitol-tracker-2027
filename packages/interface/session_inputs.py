@@ -157,6 +157,43 @@ def read_contacts(path):
     return contacts
 
 
+def archived_service(year):
+    """Use the newest matching cumulative roster, including members returning after a gap."""
+    path = ROOT / "inputs/sessions" / str(year) / "service-history.json"
+    if not path.is_file():
+        return {}, {}
+    settings = json.loads(path.read_text())
+    history = {}
+    for previous in sorted(settings["rosterYears"]):
+        if previous >= year:
+            raise ValueError(f"Expected a roster before {year}, got {previous}")
+        roster = ROOT / "inputs/lawmakers" / f"legislator-roster-{previous}.json"
+        seen = set()
+        for member in json.loads(roster.read_text()):
+            name = member["name"]
+            if name in seen:
+                raise ValueError(f"{roster}: ambiguous historical name {name}")
+            seen.add(name)
+            history[name] = {(int(s["year"]), s["chamber"]) for s in member["sessions"]}
+    return history, settings["additionalService"]
+
+
+def service_history(record, year, chamber, history, additions):
+    name = record["name"]
+    prior = history.get(name, set()).copy()
+    extra = additions.get(str(record["sourceId"]))
+    if extra:
+        if extra["name"] != name:
+            raise ValueError(f"Historical service ID does not match {name}")
+        for body in ("house", "senate"):
+            prior.update((term, body) for term in extra.get(body, []))
+    if any(term >= year or body not in {"house", "senate"} for term, body in prior):
+        raise ValueError(f"Invalid prior service for {name}")
+    return [{"year": str(term), "chamber": body} for term, body in sorted(prior)] + [
+        {"year": str(year), "chamber": chamber}
+    ]
+
+
 def build_inputs(sources, session_id, overrides=None, *, contacts=None):
     """Validate source data and resolve session portraits before writing output."""
     people = rows(sources["legislators"], "legislators")
@@ -266,6 +303,7 @@ def build_inputs(sources, session_id, overrides=None, *, contacts=None):
                  for (chamber, position), identities in sorted(position_groups.items()) if len(identities) > 1]
     conflicted = {i for c in conflicts for i in c["legislatorIds"]}
     roster, official, districts, names = [], [], set(), set()
+    history, additions = archived_service(year)
     name_rules = json.loads((ROOT / "inputs/normalization/lawmaker-names.json").read_text())
     for person in sorted(people, key=lambda p: p["id"]):
         identity = person["id"]
@@ -296,7 +334,6 @@ def build_inputs(sources, session_id, overrides=None, *, contacts=None):
                   "locale": person.get("city") or city or contact.get("city") or None,
                   "phone": person.get("phoneNumber") or phone or contact.get("phone") or None,
                   "email": person.get("emailAddress"), "active": True,
-                  "sessions": [{"year": str(metadata["sessionYear"]), "chamber": chamber}],
                   "committees": assigned[identity], "note": "", "source": "https://legislators.legmt.gov/",
                   "image_path": image_path, "leadership_title": title, "sourcePosition": person.get("position")}
         record.update({k: v for k, v in edits.items() if k != "position"})
@@ -304,6 +341,7 @@ def build_inputs(sources, session_id, overrides=None, *, contacts=None):
             record["name"] = name_rules.get(record["name"], record["name"])
         if record["name"] in names:
             raise ValueError(f"duplicate display name {record['name']!r}; add a name override")
+        record["sessions"] = service_history(record, year, chamber, history, additions)
         names.add(record["name"])
         roster.append(record)
         official.append({"First Name": first, "Last Name": last, "Display Name": record["name"],
@@ -321,8 +359,9 @@ def build_inputs(sources, session_id, overrides=None, *, contacts=None):
         warnings.append("No standing committees returned; roster generation succeeded but assignments are not ready.")
     if not nonstanding:
         warnings.append("No nonstanding committees supplied/returned; no interim or conference assignments inferred.")
-    warnings.append("Historical membership years are retained in raw sources; only the target session is emitted because historical chambers are not provided.")
+
     report = {"schemaVersion": 1, "session": metadata, "legislators": len(roster),
+              "membersWithPriorService": sum(len(p["sessions"]) > 1 for p in roster),
               "chambers": dict(collections.Counter(p["chamber"] for p in people)),
               "standingCommittees": len(standing), "assignments": len(assignments),
               "nonstandingCommittees": len(nonstanding), "ignoredDirectoryEntries": ignored_directory,

@@ -12,8 +12,8 @@ npm run local:refresh   # acquire fresh 2027 sources and rebuild, with no AWS wr
 ```
 
 Open the URL printed by `npm run dev` (normally
-http://127.0.0.1:3000/capitol-tracker-2027-next/). This is a built preview; restart it
-after rebuilding. See [run-local.md](run-local.md) for fresh-checkout setup and a
+http://127.0.0.1:3000/capitol-tracker-2027/). If your cached preview uses the staging path,
+run `npm run local:build` once before starting it. Restart the server after rebuilding. See [run-local.md](run-local.md) for fresh-checkout setup and a
 reviewable cleanup command for old local 2025 artifacts. `npm run dev:next` retains
 the historical Next development command for explicit archive comparisons.
 
@@ -52,9 +52,10 @@ https://projects.montanafreepress.org/capitol-tracker-2027/
 For archived renderer comparisons, see [run-local.md](run-local.md). The supported
 2027 staging workflow is documented in [deployment.md](deployment.md).
 
-The 2027 profile imports the final 2026 SOS general canvass from `inputs/raw-results`
-into district election totals during each run. Older raw canvasses remain archived
-without being selected. See [the election import guide](inputs/raw-results/README.md).
+The 2027 profile uses 2026 legislative results for 125 seats and 2024 results
+for 25 holdover senators. Pages show the party primary and the 2024 governor
+vote in each district. The pipeline checks 2026 general-election totals against the
+final SOS canvass. See [the election import guide](inputs/raw-results/README.md).
 
 The current data flow and API audit are documented in
 [docs/data-pipeline-architecture.md](docs/data-pipeline-architecture.md), including
@@ -260,8 +261,14 @@ The December 7 files and production acquisition both generate 150 legislators,
 The December 28 profile import supplies 150 portraits, 139 cities and 121 phone numbers.
 The December 7 roster supplied two
 conflicting singular majority-leader roles, so those titles are withheld for review.
-Historical session memberships lack historical chambers; the roster emits only
-the selected session and keeps all source memberships in `raw/`.
+
+The state API does not identify the chamber for past memberships. For each 2027
+member, the importer uses the newest cumulative roster matching the full display
+name from 2025, 2023 or 2021. This preserves earlier service across gaps and
+chamber changes. [Service history](inputs/sessions/2027/service-history.json)
+lists the roster years and additional verified terms keyed by state ID and name.
+Each chamber appears in the biography, but a year counts only once on profiles
+and cards. The original API memberships remain available in `raw/`.
 
 This is a separately runnable acquisition/import pipeline. It does not select a
 new default session, promote a release, deploy a site, or overwrite the archived

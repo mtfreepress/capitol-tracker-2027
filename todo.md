@@ -37,8 +37,7 @@ Hosted staging: https://projects.montanafreepress.org/capitol-tracker-2027-next/
 cached-source regeneration and `local:refresh` for live API acquisition/build without
 AWS writes. Current instructions and guarded 2025 local-cache cleanup are in
 `run-local.md`. The old local releases and undated 2025 data have been removed.
-Production and legacy retirement remain open. Primary/governor results are not
-required for the selected 2026 general-election display.
+Production and legacy retirement remain open. Check the June 12 primary snapshot against final certified totals when available.
 
 ## 1. Finish the session configuration and input connections
 
@@ -47,7 +46,7 @@ required for the selected 2026 general-election display.
 - [x] Support a null/unknown adjournment date throughout validation, calendar generation and bill progress. Use the actual end date once available; do not substitute the 2025 end date or an invented date.
 - [x] Connect generated roster, official leadership CSV, committee metadata/IDs, assignments and legislator lookup to the main update command. Remove remaining fixed input paths that prevent selecting a complete session.
 - [x] Keep state-derived fields refreshable and manual additions separate in the session override file.
-- [x] Select updated 2026 district election results and isolate 2027 editorial inputs. The final SOS canvass now generates 100 House and 25 Senate district totals; the other 25 Senate seats have no 2026 race. Only 2026 results are imported; older raw files are retained. Editorial copy/annotations still need the separate review below.
+- [x] Select updated 2026 district election results and isolate 2027 editorial inputs. The final SOS canvass now generates 100 House and 25 Senate district totals; the other 25 Senate seats have no 2026 race. The 25 holdover seats use the 2024 legislative general and primary results. Editorial copy/annotations still need the separate review below.
 - [x] Verify that valid preseason conditions work: unnumbered drafts, empty votes/hearings, no nonstanding committees and incomplete optional contact details.
 
 ## 2. Connect one end-to-end runner

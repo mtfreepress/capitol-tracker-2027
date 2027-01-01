@@ -20,6 +20,11 @@ Next and dual-renderer comparisons remain optional diagnostics in [run-local.md]
 
 ## Destinations and profiles
 
+For a [local preview](run-local.md), run `npm run local:build` with cached data
+or `npm run local:refresh` with fresh data, then `npm run dev`. Open
+[the local tracker](http://127.0.0.1:3000/capitol-tracker-2027/). Local previews
+use the production URL path with analytics disabled and make no AWS writes.
+
 | Environment | Website/PDF prefix in `projects.montanafreepress.org` | Source/recovery prefix |
 | --- | --- | --- |
 | Staging, the default | `capitol-tracker-2027-next` | `_pipeline/capitol-tracker-2027/session-3` |

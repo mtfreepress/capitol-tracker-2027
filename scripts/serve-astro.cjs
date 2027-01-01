@@ -24,6 +24,13 @@ const app = createApp({
   releasePointerPath: path.join(artifacts, 'current.json'),
 });
 const port = process.env.PORT || 3001;
-app.listen(port, '127.0.0.1', () => {
+app.listen(port, '127.0.0.1', error => {
+  if (error) {
+    console.error(error.code === 'EADDRINUSE'
+      ? `Port ${port} is in use. Stop the existing preview or choose another PORT.`
+      : error.message);
+    process.exitCode = 1;
+    return;
+  }
   console.log(`Local standalone Astro preview: http://127.0.0.1:${port}${basePath}/`);
 });

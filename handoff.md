@@ -106,8 +106,8 @@ votes/hearings, cancellations/rescheduling and reconsideration still need hosted
 spot-checks when published; empty preseason streams do not prove future events.
 
 The 2026 final SOS canvass is integrated: 100 House races, 25 Senate races and 25
-holdover Senate seats without a 2026 race. Supplied older canvasses are retained.
-Primary/governor results are not required for the selected general-election display.
+holdover Senate seats with 2024 general and primary results.
+Pages include the June 12, 2026 primary snapshot for in-cycle seats and the 2024 governor comparison for all districts.
 The session end date may remain unknown until officially available.
 
 Internal source identities and relationships are normalized; public sequential

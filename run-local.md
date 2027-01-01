@@ -5,18 +5,21 @@ Run commands inside `capitol-tracker-2027/`, where `package.json` lives.
 workspace with session 3 data. Production builds with analytics are excluded from
 this automatic selection. The root configuration also selects the 70th Montana Legislature.
 
-## This existing checkout
+## Start a local preview
 
-A current 2027 preview has already been prepared:
+If your existing preview was built for the staging path, run `npm run local:build`
+once to reuse the cached data and rebuild links for `/capitol-tracker-2027/`.
+For a fresh checkout, follow the setup instructions below. Once the build finishes, start the preview.
 
 ```sh
 npm run dev
 ```
 
-Open **http://127.0.0.1:3000/capitol-tracker-2027-next/**.
+Open **http://127.0.0.1:3000/capitol-tracker-2027/**.
 Stop any older process occupying port 3000, or use `PORT=3001 npm run dev`.
 The launcher prints the actual address and selects only a successful session-3
-workspace whose release matches its Astro build.
+workspace whose release matches its Astro build and whose URL matches the local path.
+Hosted staging keeps its separate `/capitol-tracker-2027-next/` path.
 
 This serves a built preview, not a hot-reloading editor server. To test source/input
 edits, stop the preview with Ctrl+C, rebuild, then restart:
@@ -97,7 +100,8 @@ empty. Running `node inputs/coverage/fetch.mjs` replaces it with CMS posts tagge
 
 ## Election results
 
-The 2027 pages use the 2026 legislative general-election results. The old component
-could additionally show a party primary and a 2024 governor comparison; those are
-optional historical charts and are omitted from the selected 2026-only data. No
-primary file is required, and no governor race is expected in the 2026 canvass.
+All 150 lawmaker pages show the general election and the member’s party primary
+for the seat’s last election, plus the 2024 governor vote in that district.
+The 25 holdover senators use 2024 legislative results. The other 125 seats use
+2026 results. See the [election import guide](inputs/raw-results/README.md)
+for the primary snapshot and split-precinct estimates.

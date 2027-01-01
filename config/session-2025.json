@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "sessionId": 2,
+  "sessionOrdinal": 20251,
+  "legislatureOrdinal": 69,
+  "sessionYear": 2025,
+  "siteYear": 2027,
+  "featureImage": "2025-capitol-tracker-feature-image.png",
+  "sineDieDate": "2025-04-30",
+  "siteBasePath": "/capitol-tracker-2027",
+  "inputFiles": {
+    "lawmakerRoster": "inputs/lawmakers/legislator-roster-2025.json",
+    "officialRoster": "inputs/lawmakers/official-roster-2025.csv",
+    "districts": "inputs/districts/districts-2025.json",
+    "lawmakerReplacements": "inputs/normalization/lawmaker-replacements.json",
+    "manualSignings": "inputs/normalization/manual-signings.json",
+    "manualVetos": "inputs/normalization/manual-vetos.json"
+  }
+}

@@ -3,10 +3,11 @@ const { existsSync, readFileSync, readdirSync, statSync, copyFileSync } = requir
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
+const { siteBasePath } = require('../config/session-2027.json');
 const ROOT = path.resolve(__dirname, '..');
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 
-function findPreview(root = ROOT) {
+function findPreview(root = ROOT, { forSeed = false } = {}) {
   const artifacts = path.join(root, '.artifacts');
   if (!existsSync(artifacts)) return null;
   const candidates = [];
@@ -28,6 +29,8 @@ function findPreview(root = ROOT) {
       if (destination.protocol !== 's3:') continue;
       const prefix = destination.pathname.replace(/\/$/, '');
       if (!/^\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(prefix)) continue;
+      // Earlier staging builds can supply cached sources, but their links use a different base path.
+      if (!forSeed && prefix !== siteBasePath) continue;
       candidates.push({ workspace, prefix, reportPath, time: statSync(reportPath).mtimeMs });
     } catch { /* Incomplete or unrelated reports are not valid previews. */ }
   }
@@ -40,13 +43,13 @@ function main(args = process.argv.slice(2)) {
   if (args.some(arg => !['--refresh', '--offline'].includes(arg)) || (offline && !refresh)) {
     throw new Error('Use npm run dev, npm run local:refresh, or npm run local:build.');
   }
-  const current = findPreview();
+  const current = findPreview(ROOT, { forSeed: refresh });
   if (refresh) {
     if (offline && !current) throw new Error('No prepared 2027 data found. Run npm run local:refresh first.');
     const localPython = path.join(ROOT, '.venv/bin/python');
     const python = existsSync(localPython) ? localPython : 'python3';
     const report = `.artifacts/local-preview-${Date.now()}-${process.pid}.json`;
-    const command = ['scripts/pipeline/run.py', '--report', report];
+    const command = ['scripts/pipeline/run.py', '--report', report, '--prefix', siteBasePath.slice(1)];
     if (current) command.push('--seed-state', path.join(current.workspace, 'packages/interface/state'), '--seed-documents', path.join(current.workspace, '.documents'));
     if (offline) command.push('--offline');
     const result = spawnSync(python, command, { cwd: ROOT, stdio: 'inherit' });
@@ -56,7 +59,10 @@ function main(args = process.argv.slice(2)) {
     console.log('\n2027 preview prepared. Run npm run dev to open it. No AWS objects were changed.');
     return;
   }
-  if (!current) throw new Error('No successful 2027 Astro preview found. Run npm run local:refresh first.');
+  if (!current) {
+    const command = findPreview(ROOT, { forSeed: true }) ? 'local:build' : 'local:refresh';
+    throw new Error(`No preview built for ${siteBasePath}/. Run npm run ${command} first.`);
+  }
   console.log('Serving the prepared 2027 Astro build. Rebuild source edits with npm run local:build; fetch fresh state data with npm run local:refresh.');
   const result = spawnSync(process.execPath, [path.join(current.workspace, 'scripts/serve-astro.cjs')], {
     cwd: current.workspace, stdio: 'inherit',

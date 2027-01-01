@@ -18,7 +18,7 @@ function fixture(test) {
   write(`${rel}/.artifacts/current.json`, { releaseId: 'abc' });
   write(`${rel}/.artifacts/astro-build-report.json`, { status: 'succeeded', releaseId: 'abc' });
   write(`${rel}/build-astro/index.html`, '<h1>2027</h1>');
-  const report = { status: 'succeeded', workspace, destination: 's3://bucket/preview' };
+  const report = { status: 'succeeded', workspace, destination: 's3://bucket/capitol-tracker-2027' };
   write('.artifacts/custom-staging-report.json', report);
   try { test({ root, workspace, write, rel, report }); }
   finally { rmSync(root, { recursive: true, force: true }); }
@@ -26,7 +26,14 @@ function fixture(test) {
 
 describe('local 2027 Astro preview selection', () => {
   it('finds custom report names and preserves the compiled URL prefix', () => fixture(({ root, workspace }) => {
-    expect(findPreview(root)).toMatchObject({ workspace, prefix: '/preview' });
+    expect(findPreview(root)).toMatchObject({ workspace, prefix: '/capitol-tracker-2027' });
+  }));
+  it('only uses staging builds to seed local rebuilds', () => fixture(({ root, write, report, workspace }) => {
+    write('.artifacts/custom-staging-report.json', { ...report, destination: 's3://bucket/capitol-tracker-2027-next' });
+    expect(findPreview(root)).toBeNull();
+    expect(findPreview(root, { forSeed: true })).toMatchObject({ workspace });
+    write('.artifacts/local-preview-report.json', report);
+    expect(findPreview(root)).toMatchObject({ prefix: '/capitol-tracker-2027' });
   }));
   it('rejects archived sessions, failed runs and mismatched builds', () => fixture(({ root, write, rel, report }) => {
     write(`${rel}/config/session.json`, { sessionId: 2, sessionYear: 2025 });

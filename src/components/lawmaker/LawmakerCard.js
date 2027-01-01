@@ -4,7 +4,7 @@ import { css } from '@emotion/react';
 
 import "../../styles/base.css";
 import LawmakerPortrait from './Portrait';
-import { pluralize, ordinalize } from '../../config/utils';
+import { pluralize, sessionOrdinal } from '../../config/utils';
 import { partyColors } from '../../config/config';
 
 const lawmakerCardCss = css`
@@ -166,7 +166,7 @@ const LawmakerCard = ({ lawmaker, portrait, hideEmbed = false }) => {
           </div>
         </div>
         <div className="bottom-section">
-          <div className="session">{sessionYear} Legislature – {ordinalize(legislativeHistory.length)} session</div>
+          <div className="session">{sessionYear} Legislature – {sessionOrdinal(legislativeHistory)} session</div>
           <div className="item">
             {committees && committees.length > 0 ? (
               <>

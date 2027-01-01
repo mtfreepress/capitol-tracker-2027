@@ -75,6 +75,29 @@ describeRelease('lawmakers.json', () => {
     }
   })
 
+  it('shows general, party primary and governor results on every lawmaker page', () => {
+    const lawmakers = readJson('lawmakers.json')
+    for (const member of lawmakers) {
+      const history = member.districtElexHistory
+      expect(history.gen_elex.leg.length, member.name).toBeGreaterThan(0)
+      const page = join(preview.workspace, 'build-astro/lawmakers', member.key, 'index.html')
+      const html = readFileSync(page, 'utf8').replaceAll('<!-- -->', '')
+      expect(html, member.name).toContain(`General election vote, ${history.last_election}`)
+      expect(html, member.name).toContain(`Party primary vote, ${history.last_election}`)
+      expect(html, member.name).toContain('Governor vote in district, 2024')
+      expect(history.pri_elex.leg.some(candidate => candidate.party === member.party)).toBe(true)
+      expect(history.gen_elex.gov).toHaveLength(3)
+    }
+  })
+
+  it('renders both chambers and the correct session count for Llew Jones', () => {
+    const html = readFileSync(join(preview.workspace, 'build-astro/lawmakers/Llew-Jones/index.html'), 'utf8')
+    expect(html).toContain('Twelfth-session Republican')
+    const card = readFileSync(join(preview.workspace, 'build-astro/lawmaker-cards/Llew-Jones/index.html'), 'utf8')
+    expect(card.replaceAll('<!-- -->', '')).toContain('2027 Legislature – Twelfth session')
+    expect(html).toContain('Jones previously served in the Montana Senate in 2011, 2013, 2015 and 2017, as well as the House in 2005, 2007, 2009, 2019, 2021, 2023 and 2025.')
+  })
+
   it('party values are valid', () => {
     const lawmakers = readJson('lawmakers.json')
     const validParties = new Set(['R', 'D', 'I', 'L'])

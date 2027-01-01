@@ -61,6 +61,9 @@ const LawmakerElectionHistory = ({ lawmaker }) => {
                 <Election candidates={govGenElex} />
             </div>}
         </div>
+        {govGenElex.length > 0 && <div className="note">
+            The 2024 governor vote is estimated for split precincts using the share of House votes cast in each district.
+        </div>}
         {legGenElex.length === 0 && <div className="note">{results_year
             ? `This district had no legislative general-election race in ${results_year}.`
             : 'Election results are not available for this district.'}</div>}

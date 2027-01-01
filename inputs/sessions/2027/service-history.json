@@ -1,0 +1,15 @@
+{
+  "rosterYears": [2021, 2023, 2025],
+  "additionalService": {
+    "29": {
+      "name": "Forrest Mandeville",
+      "house": [2015, 2017, 2019],
+      "source": "https://archive.legmt.gov/legislator-information/roster/individual/4799.html"
+    },
+    "1864": {
+      "name": "Kathleen Williams",
+      "house": [2011, 2013, 2015],
+      "source": "https://archive.legmt.gov/legislator-information/roster/individual/4541.html"
+    }
+  }
+}

@@ -64,6 +64,9 @@ export const documentCache = {
 export const parseDate = timeParse('%Y-%m-%d')
 export const pluralize = value => (value === 1) ? '' : 's'
 export const capitalize = string => `${string[0].toUpperCase()}${string.slice(1)}`
+// A member may serve in both chambers during the same session.
+export const sessionOrdinal = history => ordinalize(new Set(history.map(term => String(term.year))).size)
+
 export const ordinalize = value => ({
   1: "First",
   2: "Second",
