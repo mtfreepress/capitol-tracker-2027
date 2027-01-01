@@ -1,5 +1,8 @@
 # Montana Free Press Capitol Tracker
 
+See [Private transcript reads](docs/private-transcripts.md) for the standalone client and demo checks.
+See [Private legislative references](docs/reference-v1.md) for the separate reference export and offline fixtures.
+
 For local 2027 testing:
 
 ```sh

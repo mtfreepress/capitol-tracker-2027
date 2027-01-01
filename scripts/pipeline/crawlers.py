@@ -10,7 +10,8 @@ def indexable(relative: Path) -> bool:
     }
 
 
-def prepare(output: Path, base_path: str, *, production: bool = False):
+def prepare(output: Path, base_path: str, *, production: bool = False, allow_indexing: bool = False):
+    indexing = production and allow_indexing is True
     removed = []
     for path in output.rglob("*"):
         if path.is_file() and path.name.lower().startswith("sitemap") and path.suffix.lower() in {".xml", ".gz", ".txt"}:
@@ -20,7 +21,7 @@ def prepare(output: Path, base_path: str, *, production: bool = False):
     for path in output.rglob("*.html"):
         original = path.read_text()
         html = re.sub(r'<meta\s+[^>]*name=["\']robots["\'][^>]*>', '', original, flags=re.I)
-        if not production:
+        if not indexing:
             html = re.sub(r"<head([^>]*)>", r'<head\1><meta name="robots" content="noindex, nofollow">', html, count=1, flags=re.I)
             count += 1
         elif not indexable(path.relative_to(output)):
@@ -29,7 +30,7 @@ def prepare(output: Path, base_path: str, *, production: bool = False):
         if html != original:
             path.write_text(html)
     origin = "https://projects.montanafreepress.org"
-    if production:
+    if indexing:
         urls = []
         for path in sorted(output.rglob("index.html")):
             if not indexable(path.relative_to(output)):
@@ -42,7 +43,7 @@ def prepare(output: Path, base_path: str, *, production: bool = False):
         robots = "User-agent: *\nDisallow: /\n"
     (output / "robots.txt").write_text(robots)
     return {"noindexPages": count, "removedSitemaps": removed, "production": production,
-            "sitemapUrls": len(urls) if production else 0}
+            "indexing": indexing, "sitemapUrls": len(urls) if indexing else 0}
 
 
 def remove_remote_sitemaps(client, bucket, prefix):

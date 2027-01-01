@@ -38,8 +38,7 @@ retain distinct reports. Current-session input review is nested under `inputRevi
 
 Use `--session-config PATH` for a different validated profile. Production requires
 `--environment production --deploy`, its own permissions and a completed cutover
-review. The runner rejects an environment/prefix mismatch. The GitHub workflow is
-fixed to staging; production scheduling has not been activated.
+review. The runner rejects an environment/prefix mismatch. Separate manual workflows handle staging and production. Production scheduling is off.
 
 ## Source state, documents and publication
 
@@ -92,9 +91,11 @@ It was installed and verified. The one-time helper is
 write permission. HTTPS, directory indexes, cache headers and real 404s are verified.
 Public staging is accessible without login, as requested.
 
-Production mode allows indexing of content pages and generates a checked sitemap.
-Embed cards, calendar redirects and error pages remain noindex and stay out of the
-sitemap. Both environments validate canonical/social/structured-data URLs, actual
+Before announcement, keep `allowSearchIndexing` false in `config/session-2027.json`.
+Production retains analytics and canonical URLs, tags every HTML file with
+`noindex, nofollow` and omits sitemaps. At launch set the flag to true, preview and
+republish. Eligible content enters the sitemap. Embed cards, calendar redirects
+and error pages remain noindex. Both environments validate canonical/social/structured-data URLs, actual
 social-image dimensions and analytics selection before site publication. Production
 has not been deployed. See [production-readiness.md](docs/production-readiness.md).
 

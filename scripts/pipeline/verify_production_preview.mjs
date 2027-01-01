@@ -11,6 +11,8 @@ if (runner.status !== 'succeeded' || runner.environment !== 'production' || runn
 const workspace = runner.workspace;
 const build = JSON.parse(readFileSync(path.join(workspace, '.artifacts/astro-build-report.json')));
 if (!build.crawlers.production || build.releaseId !== runner.publication.releaseId) throw new Error('Preview build/release mismatch');
+const indexing = JSON.parse(readFileSync(path.join(workspace, 'config/session.json'))).allowSearchIndexing === true;
+expect(build.crawlers.indexing).toBe(indexing);
 const prefix = new URL(runner.destination).pathname;
 const port = process.env.CAPITOL_PREVIEW_PORT || '3018';
 const origin = `http://127.0.0.1:${port}`;
@@ -47,7 +49,7 @@ try {
         expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe('https://projects.montanafreepress.org' + prefix + route);
         expect(await page.locator('script[src*="googletagmanager.com"]').count()).toBe(1);
         expect(await page.locator('script[src*="parsely.com"]').count()).toBe(1);
-        expect(await page.locator('meta[name="robots"][content*="noindex"]').count()).toBe(0);
+        expect(await page.locator('meta[name="robots"][content*="noindex"]').count()).toBe(indexing ? 0 : 1);
       } else expect(await page.locator('meta[name="robots"]').getAttribute('content')).toContain('noindex');
       report.checks.push(`${name}: ${route}`);
     }
